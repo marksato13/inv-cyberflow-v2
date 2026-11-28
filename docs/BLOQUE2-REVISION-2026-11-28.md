@@ -47,7 +47,9 @@ El primer intento de la auditoría nueva falló por un corchete omitido en el pr
 
 El commit `a8179e0` del piloto corregido quedó instalado con respaldo `codigo-268083b` y hash idéntico en bastión, Sensor1 y Clientes; `--comprobar` aprobó en los tres. El primer intento de instalación falló por ruta del paquete en el bastión y está conservado junto con el reintento correcto. Véase `BLOQUE4-GUARDAS-ALMACENAMIENTO-2026-11-28.md`. Esto verifica la **configuración desplegada**, no la ejecución del piloto.
 
-La revisión final desplegada es `1af31dd`; Sensor1 repitió la auditoría E1 con ese código y obtuvo un JSON idéntico al local. Los respaldos `codigo-268083b` y `codigo-a8179e0` permanecen.
+La revisión intermedia `1af31dd` se desplegó; Sensor1 repitió la auditoría E1 con ese código y obtuvo un JSON idéntico al local. Los respaldos `codigo-268083b` y `codigo-a8179e0` permanecen.
+
+La versión operativa posterior es `c56d751`: conserva el mismo JSON y la misma auditoría, y exige 6 GB más 4 GB de reserva en el preflight del piloto. Los hashes y respaldos se comprobaron de nuevo en los tres equipos; `parado: si`.
 
 ## Discrepancias documentales corregidas y estado
 
