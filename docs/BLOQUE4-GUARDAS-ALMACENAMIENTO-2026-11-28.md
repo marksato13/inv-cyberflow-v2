@@ -1,5 +1,7 @@
 # Preparación B2/B4: anclas, relojes y capacidad (28-nov-2026)
 
+> Estado posterior a la ampliación del disco virtual: `BLOQUE4-AMPLIACION-SENSOR1-2026-11-28.md`. La sección de almacenamiento de abajo documenta el estado previo; la partición y LVM siguen pendientes de sudo.
+
 No se ejecutó el piloto final, el cierre V4-a ni las 49 h. Se conservan el despliegue `268083b`, la prueba técnica concurrente V4-b, T1/T2 y las entradas originales.
 
 ## Piloto y extracción E1

@@ -1,0 +1,10 @@
+disco_b=193273528320 particion_b=82623577600 raiz=/dev/mapper/ubuntu--vg-ubuntu--lv fs=ext4
+NAME                              SIZE FSTYPE      MOUNTPOINT TYPE
+sda                       193273528320                        disk
+├─sda1                      1127219200 vfat        /boot/efi  part
+├─sda2                      2147483648 ext4        /boot      part
+└─sda3                     82623577600 LVM2_member            part
+  └─ubuntu--vg-ubuntu--lv  82619400192 ext4        /          lvm
+Filesystem                          1B-blocks        Used   Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 81133551616 61896654848 15722938368  80% /
+a5c357a5d4c10241ca7c42b0db4bf6dbc9f0a96f4b26a2e3fe79279c495f3f35  /tmp/cf-ampliar-sensor1.sh
