@@ -1,5 +1,7 @@
 # Bloque 4: despliegue y prueba técnica preparatoria (28-nov-2026)
 
+> Actualización posterior: `BLOQUE4-GUARDAS-ALMACENAMIENTO-2026-11-28.md` audita el piloto anterior contra E1, define el piloto integrado de 10 080 s, mide DC1 directamente y dimensiona el almacenamiento local. Este documento conserva los resultados y hashes del despliegue y V4-b anteriores; V4-a sigue pendiente.
+
 ## Alcance y estado por bloque
 
 | Bloque | Resultado comprobado | Pendiente |
@@ -51,7 +53,7 @@ El 28-nov a las 06:02 UTC, Sensor1 tenía **16,22 GB** libres en `/`; la parada 
 
 En el piloto integrado autorizado posteriormente, antes de cualquier captura definitiva:
 
-1. Comprobar `parado: si`, versiones y hashes desplegados, espacio, referencias y relojes; fijar `CF_TIPO_EJECUCION=piloto_final` y ejecutar `lanzar_v2.sh` con `programas/piloto-30min.json` (1800 s), guardando salida, ID, estado, contadores y manifiestos originales.
+1. Comprobar `parado: si`, versiones y hashes desplegados, espacio, referencias y relojes; fijar `CF_TIPO_EJECUCION=piloto_final` y ejecutar `lanzar_v2.sh` con `programas/piloto-integrado.json` (10 080 s), guardando salida, ID, estado, contadores y manifiestos originales. Véase la corrección posterior en `BLOQUE4-GUARDAS-ALMACENAMIENTO-2026-11-28.md`; las referencias históricas a 1 800 s de arriba describen el despliegue anterior.
 2. Dejar terminar el programa y ejecutar `cerrar_v2.sh <ID>`; conservar el registro incluso si falla. Exigir el paso `suricata_stats_ventana rc=0` y `registros/suricata-stats-ventana-<ID>.jsonl` con SHA-256 idéntico al del resumen `suricata-stats-ventana.json`.
 3. Exigir muestra stats anterior/en inicio y posterior/en fin a ≤ 16 s, huecos ≤ 16 s, `uptime` y contadores continuos; solo se reintenta si falta la muestra posterior (hasta cinco lecturas con `--reintentos 4`). Cualquier rc 3/4, ausencia de contador o reinicio deja C9 sin aprobación y exige diagnóstico.
 4. Conciliar `resultado-global.json`, C7/C9–C13, transacciones de P1–P6, cobertura, referencias de srv-dmz y DC1, aislamiento, espacio y relojes; reproducir el dictamen desde las entradas y conservar cualquier intento fallido. La salida sintética de V4-b no sustituye este cierre.

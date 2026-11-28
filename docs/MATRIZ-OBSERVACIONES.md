@@ -40,3 +40,22 @@ La tabla anterior conserva el historial de las revisiones, incluidas sus cifras 
 | R2.5: variación por perfil, periodo, carga y deriva | P1–P6, J1–J7, niveles reducido/base/aumentado, semillas por bloque (`CONTRATO-GENERADOR-49H`) | Excel/programa y ventanas exactas; T1/T2 con seis perfiles y tres niveles (`evidencias/bloque2/`); programa de 176 400 s validado en Clientes desplegado (`evidencias/bloque4/preparacion-2026-11-28/validacion-programa-desplegado.txt`) | Siete jornadas reales, piloto integrado, tasas por nivel, almacenamiento, deriva y estratos observados; no inferir variabilidad prolongada desde pruebas cortas. **Parcial** |
 
 La preparación B4 se detalla en `BLOQUE4-PREPARACION-2026-11-28.md`. En R1.2 y R1.3 siguen pendientes los datos definitivos y las etiquetas de ataques; en R1.5 la inferencia estadística; en R1.7 el comportamiento de las transacciones bajo carga larga. R2.1–R2.4 siguen pendientes de campaña o manuscrito. La prueba sintética V4-b demuestra rendimiento y contadores concurrentes del paso de stats, no esos requisitos. El cierre V4-a y la capacidad para 49 h son condiciones preparatorias abiertas. Ningún código R1.x ni R2.x se marca atendido por esta revisión.
+
+### Actualización B2/B4: interacción piloto–extractor, tiempo y almacenamiento
+
+La tabla siguiente precisa el estado de las observaciones; conserva el alcance histórico de las filas anteriores. Detalle y entradas: `BLOQUE4-GUARDAS-ALMACENAMIENTO-2026-11-28.md` y `evidencias/bloque4/piloto-guardas-2026-11-28/`.
+
+| Código | Configuración definida | Prueba y evidencia | Verificación pendiente / estado |
+|---|---|---|---|
+| R1.1 | Bloques definitivos, particiones y semillas intactos; piloto integrado 14 × 720 s | Contraste Excel B2; SHA de `captura-49h.json` intacto; auditoría E1 114/114 combinaciones | Congelado y evaluación de la nueva captura; **parcial** |
+| R1.2 | Seis IP, metadatos por bloque y exclusión E1 de 230 s | Piloto anterior 0 anclas, nuevo ≥17 por combinación; `test_piloto_extraccion.py` 14/14 con generador | Conteos y exclusiones sobre PCAP/EVE reales; **parcial** |
+| R1.3 | Etiquetas de transacción externas al detector | T1/T2 y perfiles P1–P6; B2 `auditoria-t1-t2.json` | Episodios de ataque y etiquetas finales; **parcial** |
+| R1.4 | UTC/monotónico, cierre y C10 definidos | V4-b cuatro intentos detallados; dos medidas cruzadas DC1−Sensor1 −3,866/−3,965 ms | V4-a, medición al inicio/fin y deriva de 49 h; **parcial** |
+| R1.5 | Particiones definitivas intactas | Excel y hash de 49 h; sin datos nuevos | FPR, incertidumbre y remuestreo; **pendiente** |
+| R1.6 | Programas y auditoría reproducibles; solución local de 100 GB dimensionada | JSON histórico y nuevo, pruebas 14/14, evidencia V4-b, hash de captura intacto | Instalar/ampliar disco, comprobar ≥69 GB, V4-a y publicación de datos finales; **parcial** |
+| R1.7 | Respuestas y clases de P1–P6 definidas | T1/T2, pruebas de generador y servidor, auditoría de anclas por nivel | Tráfico real integrado y carga larga; **parcial** |
+| R2.1 | Datos intactos y desarrollo separado | Extractor reproducible, sin entrenamiento nuevo | Captura, entrenamiento y ablación; **pendiente** |
+| R2.2 | Reglas de episodios e interrupciones definidas | Se conservan fallos previos, cuatro intentos técnicos y el piloto histórico inválido para E1 | Episodios de ataque y denominador final; **pendiente** |
+| R2.3 | Control sin respuesta previsto | Aislamiento/preflight histórico B1 | Campaña B; **pendiente** |
+| R2.4 | Comparación [11]/[26] prevista | Esta preparación no la verifica | Manuscrito; **pendiente** |
+| R2.5 | Siete patrones, P1–P6, niveles y pulsos con anclas utilizables | T1/T2 y auditoría E1 por 114 combinaciones; piloto no iniciado | Variación, carga, deriva y tasas observadas en piloto/49 h; **parcial** |

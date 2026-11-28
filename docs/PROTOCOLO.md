@@ -211,14 +211,14 @@ Para que V2 no entre en el aprendizaje de V1, cada ejecución añade a `excluir_
 
 **Congelado:** al terminar el desarrollo se congelan el modelo, α, las reglas, la vía rápida y las versiones, antes de E1–E3.
 
-## 10. Piloto de 30 min
+## 10. Piloto integrado de 2 h 48 min
 
-Programa `programas/piloto-30min.json`: **1800 s (30 min de programa)**, siete jornadas abreviadas: J1 de 360 s y J2–J7 de 240 s, con catorce bloques (dos de 180 s y doce de 120 s). J1 contiene los dos minutos adicionales de referencia base; las ventanas abreviadas J2–J7 no cambiaron. El programa prueba niveles, cambios y resiembra; no sustituye la captura de 49 h ni valida sus duraciones. Los niveles y ventanas exactos están en el JSON y en `CONTRATO-GENERADOR-49H.md` §7. No se ha iniciado el piloto final.
+Programa `programas/piloto-integrado.json`: **10 080 s (2 h 48 min)**, siete jornadas abreviadas de 1 440 s y catorce bloques de 720 s. Tras la guarda E1 de 230 s, cada bloque conserva al menos 17 anclas por perfil y nivel; P6 tiene al menos cinco anclas ON por nivel. Las ráfagas J4 y los periodos J6/J7 ocupan 360–540 s de cada bloque, después de la guarda, con referencia previa y posterior. La auditoría de las diez fases del reloj y el JSON histórico de 30 min están en `evidencias/bloque4/piloto-guardas-2026-11-28/`. El piloto integrado comprueba la cadena programa → fronteras → guarda → extracción y el cambio de nivel, pero no prueba las frecuencias ni la duración de los pulsos de la captura definitiva. La captura de 49 h conserva sus siete jornadas de siete horas y su SHA-256 `3fc7b033…016652c`. No se ha iniciado el piloto final.
 
 ### Comprobaciones del piloto y criterio de aceptación (versión 3, actualizada el 28-nov antes del piloto final)
 
 Sustituye la tabla de fases de V1. Su actualización precede al piloto final V3, aún no iniciado. Se lanzará con
-`CF_TIPO_EJECUCION=piloto_final bash lanzar_v2.sh piloto-30min.json PILOTO 2` y se cerrará con `bash cerrar_v2.sh <ID>`.
+`CF_TIPO_EJECUCION=piloto_final bash lanzar_v2.sh piloto-integrado.json PILOTO 2` y se cerrará con `bash cerrar_v2.sh <ID>`.
 Un criterio que falle no se corrige repitiendo el piloto hasta que pase: se documenta la causa,
 se corrige y se registra el intento fallido. Ningún criterio mira resultados del detector.
 

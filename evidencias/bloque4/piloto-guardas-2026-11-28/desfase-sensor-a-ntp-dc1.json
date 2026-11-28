@@ -1,0 +1,67 @@
+{
+  "metodo": "NTP cuatro marcas t1..t4; sin ajuste de reloj",
+  "origen": "cyberflow-sensor",
+  "destino": "10.10.10.1",
+  "muestras": [
+    {
+      "i": 0,
+      "t1": 1795887163.9456484,
+      "t2": 1795887163.9460204,
+      "t3": 1795887163.9460893,
+      "t4": 1795887163.9462552,
+      "offset_dc1_menos_sensor_ms": 0.102996826171875,
+      "retardo_red_ms": 0.537872314453125
+    },
+    {
+      "i": 1,
+      "t1": 1795887163.9965417,
+      "t2": 1795887163.9965417,
+      "t3": 1795887163.9965417,
+      "t4": 1795887163.997008,
+      "offset_dc1_menos_sensor_ms": -0.23317337036132812,
+      "retardo_red_ms": 0.46634674072265625
+    },
+    {
+      "i": 2,
+      "error": "timed out"
+    },
+    {
+      "i": 3,
+      "error": "timed out"
+    },
+    {
+      "i": 4,
+      "error": "timed out"
+    },
+    {
+      "i": 5,
+      "error": "timed out"
+    },
+    {
+      "i": 6,
+      "error": "timed out"
+    },
+    {
+      "i": 7,
+      "error": "timed out"
+    },
+    {
+      "i": 8,
+      "error": "timed out"
+    },
+    {
+      "i": 9,
+      "error": "timed out"
+    }
+  ],
+  "validas": 2,
+  "mejor_retardo": {
+    "i": 1,
+    "t1": 1795887163.9965417,
+    "t2": 1795887163.9965417,
+    "t3": 1795887163.9965417,
+    "t4": 1795887163.997008,
+    "offset_dc1_menos_sensor_ms": -0.23317337036132812,
+    "retardo_red_ms": 0.46634674072265625
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "metodo": "NTP cuatro marcas t1..t4; sin ajuste de reloj",
+  "origen": "VM-AD-DC",
+  "destino": "10.10.60.1",
+  "muestras": [
+    {
+      "i": 0,
+      "t1": 1795887163.6687334,
+      "t2": 1795887163.6729465,
+      "t3": 1795887163.673023,
+      "t4": 1795887163.6692579,
+      "offset_dc1_menos_sensor_ms": 3.989100456237793,
+      "retardo_red_ms": 0.44798851013183594
+    },
+    {
+      "i": 1,
+      "t1": 1795887163.7194028,
+      "t2": 1795887163.7194028,
+      "t3": 1795887163.7194028,
+      "t4": 1795887163.7201674,
+      "offset_dc1_menos_sensor_ms": -0.38230419158935547,
+      "retardo_red_ms": 0.7646083831787109
+    },
+    {
+      "i": 2,
+      "error": "timed out"
+    },
+    {
+      "i": 3,
+      "error": "timed out"
+    },
+    {
+      "i": 4,
+      "error": "timed out"
+    },
+    {
+      "i": 5,
+      "error": "timed out"
+    },
+    {
+      "i": 6,
+      "error": "timed out"
+    },
+    {
+      "i": 7,
+      "error": "timed out"
+    },
+    {
+      "i": 8,
+      "error": "timed out"
+    },
+    {
+      "i": 9,
+      "error": "timed out"
+    }
+  ],
+  "validas": 2,
+  "mejor_retardo": {
+    "i": 0,
+    "t1": 1795887163.6687334,
+    "t2": 1795887163.6729465,
+    "t3": 1795887163.673023,
+    "t4": 1795887163.6692579,
+    "offset_dc1_menos_sensor_ms": 3.989100456237793,
+    "retardo_red_ms": 0.44798851013183594
+  }
+}

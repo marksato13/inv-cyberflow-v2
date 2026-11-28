@@ -67,21 +67,21 @@ def simular(prog, perfil, duracion_accion=0.01, parar_en=None, parche_h3=None):
 
 
 class TestPrograma(unittest.TestCase):
-    def test_piloto_abreviado_dura_30_minutos_y_cubre_siete_patrones(self):
+    def test_piloto_integrado_con_historia_y_siete_patrones(self):
         p = gp.piloto()
         prg.validar(p)
-        self.assertEqual(p["duracion_s"], 1800)
+        self.assertEqual(p["duracion_s"], 10080)
         self.assertEqual([j["fin_s"] - j["inicio_s"] for j in p["jornadas"]],
-                         [360] + [240] * 6)
+                         [1440] * 7)
         self.assertEqual([b["fin_s"] - b["inicio_s"] for b in p["bloques"]],
-                         [180, 180] + [120] * 12)
+                         [720] * 14)
         self.assertEqual([j["patron"] for j in p["jornadas"]],
                          [j["patron"] for j in gp.captura()["jornadas"]])
         for perfil in prg.PERFILES:
             estado, txs, _ = simular(p, perfil)
             self.assertEqual(estado, "completa")
             self.assertTrue(txs)
-            self.assertTrue(all(t["inicio_t_s"] < 1800 and t["clase"] == "ok" for t in txs))
+            self.assertTrue(all(t["inicio_t_s"] < 10080 and t["clase"] == "ok" for t in txs))
 
     def test_calendario(self):
         p = gp.captura()

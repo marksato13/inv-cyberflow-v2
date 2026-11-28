@@ -142,14 +142,17 @@ def captura():
 
 
 def piloto():
-    prog = comun("V2-P49", "piloto", 1800)
+    # Cada bloque deja 230 s de historia y después ventanas de los dos niveles.
+    # La captura definitiva se genera aparte en captura() y conserva sus 49 h.
+    duracion_bloque = 720
+    prog = comun("V2-P49", "piloto", 14 * duracion_bloque)
     ventanas = []
     bases = {}
     cursor = 0
     for i in range(7):
         jid, a = "J%d" % (i + 1), cursor
-        duracion = 360 if i == 0 else 240  # 2 min adicionales de referencia base: piloto de 30 min
-        mitad = duracion // 2
+        duracion = 2 * duracion_bloque
+        mitad = duracion_bloque
         cursor += duracion
         patron = ("base", "web_aumentado", "archivo_app_aumentado", "rafagas_web_app",
                   "base_repetida", "reducido_periodos", "reducido_rafagas")[i]
@@ -160,21 +163,22 @@ def piloto():
         prog["equivalencia"][jid] = {
             "tipo": "prueba abreviada", "programa_definitivo": "V2-C49",
             "jornada_definitiva": jid, "patron": patron,
-            "compresion": "7 h a %d s; bloques de 3,5 h a %d s; ventanas abreviadas" %
+            "compresion": "7 h a %d s; bloques de 3,5 h a %d s; ventanas abreviadas tras guarda E1 de 230 s" %
                          (duracion, mitad)}
         if i == 1:
             ventanas.append((a, cursor, ("P1", "P2"), "aumentado"))
         if i == 2:
             ventanas.append((a, cursor, ("P3", "P4"), "aumentado"))
         if i == 3:
-            for x, y in ((90, 120), (210, 240)):
-                ventanas.append((a + x, a + y, ("P1", "P2", "P4"), "aumentado"))
+            for inicio in (a, a + mitad):
+                ventanas.append((inicio + 360, inicio + 540,
+                                 ("P1", "P2", "P4"), "aumentado"))
         if i == 5:
-            for x, y in ((30, 60), (150, 180)):
-                ventanas.append((a + x, a + y, PERFILES, "base"))
+            for inicio in (a, a + mitad):
+                ventanas.append((inicio + 360, inicio + 540, PERFILES, "base"))
         if i == 6:
-            for x, y in ((40, 55), (160, 175)):
-                ventanas.append((a + x, a + y, PERFILES, "base"))
+            for inicio in (a, a + mitad):
+                ventanas.append((inicio + 360, inicio + 540, PERFILES, "base"))
     niveles(prog, bases, ventanas)
     assert cursor == prog["duracion_s"]
     return prog
@@ -219,7 +223,7 @@ def transiciones():
 
 
 def todas():
-    return {"captura-49h.json": captura(), "piloto-30min.json": piloto(),
+    return {"captura-49h.json": captura(), "piloto-integrado.json": piloto(),
             "prueba-perfiles-aislados.json": aislados(),
             "prueba-niveles-transiciones.json": transiciones()}
 

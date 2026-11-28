@@ -98,7 +98,7 @@ tar czf - captura | ssh sensor1 'mkdir -p ~/cyberflow-v2/codigo ~/cyberflow-v2/c
 [Clientes adminclientes] Preflight:
 
 ```bash
-cd ~/cyberflow-v2/codigo; python3 operacion/v2ctl.py preflight --programa programas/piloto-30min.json
+cd ~/cyberflow-v2/codigo; python3 operacion/v2ctl.py preflight --programa programas/piloto-integrado.json
 ```
 
 ## 2. Inicio
@@ -114,7 +114,7 @@ cd ~/cyberflow-v2/codigo; setsid nohup python3 captura/archivar_v2.py --ejecucio
 [Clientes adminclientes] Generador:
 
 ```bash
-cd ~/cyberflow-v2/codigo; python3 operacion/v2ctl.py iniciar --programa programas/piloto-30min.json --ejecucion ID
+cd ~/cyberflow-v2/codigo; python3 operacion/v2ctl.py iniciar --programa programas/piloto-integrado.json --ejecucion ID
 python3 operacion/v2ctl.py estado --ejecucion ID
 ```
 
