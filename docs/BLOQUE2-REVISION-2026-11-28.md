@@ -45,6 +45,8 @@ El primer intento de la auditoría nueva falló por un corchete omitido en el pr
 
 **Corrección posterior de preparación B4.** La validación de 1 800 s comprobaba solo la terminación del generador. La auditoría E1 mostró que sus bloques de 180/120 s carecían de anclas utilizables. El programa anterior se conserva byte a byte (`fa2e789e…e5a9312`) en `evidencias/bloque4/piloto-guardas-2026-11-28/`; el nuevo tiene SHA-256 `21bf149d…03245`. T1 y T2 prueban perfiles, respuestas y transiciones dirigidas; el piloto integrado queda destinado a comprobar esas condiciones juntas con fronteras, guardas, referencias y cierre V4-a. Las distribuciones y tasas de 49 h siguen pendientes de datos reales.
 
+El commit `a8179e0` del piloto corregido quedó instalado con respaldo `codigo-268083b` y hash idéntico en bastión, Sensor1 y Clientes; `--comprobar` aprobó en los tres. El primer intento de instalación falló por ruta del paquete en el bastión y está conservado junto con el reintento correcto. Véase `BLOQUE4-GUARDAS-ALMACENAMIENTO-2026-11-28.md`. Esto verifica la **configuración desplegada**, no la ejecución del piloto.
+
 ## Discrepancias documentales corregidas y estado
 
 `PROTOCOLO.md`, README, comentario de `lanzar_v2.sh` y `PENDIENTES.md` aún mencionaban 42 h, jornadas de 6 h, fases/multiplicadores de V1, POST aleatorio de V1 y una guarda de 60 s. Se actualizaron hacia el contrato v3 y la guarda de estado de 230 s, conservando los informes históricos. La sección de criterios del piloto se adaptó a jornadas/niveles/semillas V3; los criterios de captura C7–C13 no se dan por superados.

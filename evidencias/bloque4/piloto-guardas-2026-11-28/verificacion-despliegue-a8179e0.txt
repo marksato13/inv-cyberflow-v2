@@ -1,0 +1,20 @@
+EQUIPO:local
+EQUIPO:sensor1
+bash: line 1: cat /home/gadmin/cyberflow-v2/codigo/VERSION; sha256sum /home/gadmin/cyberflow-v2/codigo/programas/piloto-integrado.json /home/gadmin/cyberflow-v2/codigo/programas/captura-49h.json /home/gadmin/cyberflow-v2/codigo/programas/generar_programas.py /home/gadmin/cyberflow-v2/codigo/operacion/lanzar_v2.sh; test -d /home/gadmin/cyberflow-v2/codigo-268083b && echo respaldo-anterior-presente; test ! -e /home/gadmin/cyberflow-v2/codigo/programas/piloto-30min.json && echo piloto-viejo-retirado; cd /home/gadmin/cyberflow-v2/codigo && python3 programas/generar_programas.py --comprobar && echo programas-comprobados: No such file or directory
+a8179e0
+21bf149d784908a54b8d7538d912722658968710090fb4af79ae8f04bba03245  /home/m4rk/cyberflow-v2/codigo/programas/piloto-integrado.json
+3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c  /home/m4rk/cyberflow-v2/codigo/programas/captura-49h.json
+5e16a6df87d5fe3ed5aa42d473e63fa4bd79d7f1066bd21589e2718a739ef04b  /home/m4rk/cyberflow-v2/codigo/programas/generar_programas.py
+805496af28ad3c9294b9466b8c32ff3ac23a8767696949eb4421e26362efc65e  /home/m4rk/cyberflow-v2/codigo/operacion/lanzar_v2.sh
+respaldo-anterior-presente
+piloto-viejo-retirado
+programas-comprobados
+EQUIPO:clientes
+a8179e0
+21bf149d784908a54b8d7538d912722658968710090fb4af79ae8f04bba03245  /home/adminclientes/cyberflow-v2/codigo/programas/piloto-integrado.json
+3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c  /home/adminclientes/cyberflow-v2/codigo/programas/captura-49h.json
+5e16a6df87d5fe3ed5aa42d473e63fa4bd79d7f1066bd21589e2718a739ef04b  /home/adminclientes/cyberflow-v2/codigo/programas/generar_programas.py
+805496af28ad3c9294b9466b8c32ff3ac23a8767696949eb4421e26362efc65e  /home/adminclientes/cyberflow-v2/codigo/operacion/lanzar_v2.sh
+respaldo-anterior-presente
+piloto-viejo-retirado
+programas-comprobados

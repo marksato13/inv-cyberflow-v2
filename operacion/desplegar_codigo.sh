@@ -10,7 +10,8 @@ SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
 if $SSH sensor1 "pgrep -f '[a]rchivar_v2.py' >/dev/null" || $SSH clientes "pgrep -f '[c]lientes_lab_v2.py' >/dev/null"; then
   echo "hay una ejecución en curso: no se despliega"; exit 1; fi
 sha256sum "$TGZ"
-instalar='set -e; cd ~/cyberflow-v2; ant=$(cat codigo/VERSION 2>/dev/null || echo desconocida);
+instalar='set -e; tar -tzf /tmp/'$(basename "$TGZ")' >/dev/null;
+  cd ~/cyberflow-v2; ant=$(cat codigo/VERSION 2>/dev/null || echo desconocida);
   if [ "$ant" != "'$VER'" ]; then [ -e codigo-$ant ] && mv codigo codigo-$ant-$(date +%s) || mv codigo codigo-$ant; fi
   mkdir -p codigo && tar -C codigo -xzf /tmp/'$(basename "$TGZ")' && echo '$VER' > codigo/VERSION && echo "$(hostname): $ant -> $(cat codigo/VERSION)"'
 bash -c "$instalar"

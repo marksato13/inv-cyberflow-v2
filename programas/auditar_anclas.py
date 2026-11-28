@@ -26,8 +26,8 @@ def auditar(prog):
         total_e1 = 0
         anchor = (math.floor(inicio / 10) + 1) * 10
         while anchor <= inicio + prog["duracion_s"]:
-            indice, motivo, _ = ex.marcar(anchor, inicio, fronteras,
-                                           estado="por-bloque")
+            # cerrar_v2.sh usa el modo continuo predeterminado del extractor.
+            indice, motivo, _ = ex.marcar(anchor, inicio, fronteras)
             trel = anchor - inicio
             bloque = tramo(prog["bloques"], trel - 5)
             dentro = 0 <= trel - 10 and trel <= prog["duracion_s"]

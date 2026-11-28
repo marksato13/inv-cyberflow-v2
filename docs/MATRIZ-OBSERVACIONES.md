@@ -52,7 +52,7 @@ La tabla siguiente precisa el estado de las observaciones; conserva el alcance h
 | R1.3 | Etiquetas de transacción externas al detector | T1/T2 y perfiles P1–P6; B2 `auditoria-t1-t2.json` | Episodios de ataque y etiquetas finales; **parcial** |
 | R1.4 | UTC/monotónico, cierre y C10 definidos | V4-b cuatro intentos detallados; dos medidas cruzadas DC1−Sensor1 −3,866/−3,965 ms | V4-a, medición al inicio/fin y deriva de 49 h; **parcial** |
 | R1.5 | Particiones definitivas intactas | Excel y hash de 49 h; sin datos nuevos | FPR, incertidumbre y remuestreo; **pendiente** |
-| R1.6 | Programas y auditoría reproducibles; solución local de 100 GB dimensionada | JSON histórico y nuevo, pruebas 14/14, evidencia V4-b, hash de captura intacto | Instalar/ampliar disco, comprobar ≥69 GB, V4-a y publicación de datos finales; **parcial** |
+| R1.6 | Programas y auditoría reproducibles; solución local de 100 GB dimensionada | JSON histórico y nuevo, pruebas 14/14, evidencia V4-b, hash de captura intacto; commit `a8179e0` desplegado y verificado por hash con respaldos | Instalar/ampliar disco, comprobar ≥69 GB, V4-a y publicación de datos finales; **parcial** |
 | R1.7 | Respuestas y clases de P1–P6 definidas | T1/T2, pruebas de generador y servidor, auditoría de anclas por nivel | Tráfico real integrado y carga larga; **parcial** |
 | R2.1 | Datos intactos y desarrollo separado | Extractor reproducible, sin entrenamiento nuevo | Captura, entrenamiento y ablación; **pendiente** |
 | R2.2 | Reglas de episodios e interrupciones definidas | Se conservan fallos previos, cuatro intentos técnicos y el piloto histórico inválido para E1 | Episodios de ataque y denominador final; **pendiente** |
