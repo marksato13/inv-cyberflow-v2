@@ -1,0 +1,47 @@
+inicio_utc=2026-11-28T21:09:28Z
+disco_b=193273528320 particion_b=82623577600 raiz=/dev/mapper/ubuntu--vg-ubuntu--lv fs=ext4
+NAME                              SIZE FSTYPE      MOUNTPOINT TYPE
+sda                       193273528320                        disk
+├─sda1                      1127219200 vfat        /boot/efi  part
+├─sda2                      2147483648 ext4        /boot      part
+└─sda3                     82623577600 LVM2_member            part
+  └─ubuntu--vg-ubuntu--lv  82619400192 ext4        /          lvm
+Filesystem                          1B-blocks        Used   Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 81133551616 61973200896 15646392320  80% /
+== Respaldo de tabla y estado LVM antes
+GPT PMBR size mismatch (167772159 != 377487359) will be corrected by write.
+The backup GPT table is not on the end of the device.
+  PV         VG        Fmt  Attr PSize   PFree
+  /dev/sda3  ubuntu-vg lvm2 a--  <76,95g    0 
+  VG        #PV #LV #SN Attr   VSize   VFree
+  ubuntu-vg   1   1   0 wz--n- <76,95g    0 
+  LV        VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  ubuntu-lv ubuntu-vg -wi-ao---- <76,95g                                                    
+== Ampliar última partición
+CHANGED: partition=3 start=6397952 old: size=161374175 end=167772126 new: size=371089375 end=377487326
+== Ampliar volumen físico y lógico
+  Physical volume "/dev/sda3" changed
+  1 physical volume(s) resized or updated / 0 physical volume(s) not resized
+  Size of logical volume ubuntu-vg/ubuntu-lv changed from <76,95 GiB (19698 extents) to <176,95 GiB (45298 extents).
+  Logical volume ubuntu-vg/ubuntu-lv successfully resized.
+== Ampliar ext4 en línea
+resize2fs 1.47.0 (5-Feb-2023)
+Filesystem at /dev/ubuntu-vg/ubuntu-lv is mounted on /; on-line resizing required
+old_desc_blocks = 10, new_desc_blocks = 23
+The filesystem on /dev/ubuntu-vg/ubuntu-lv is now 46385152 (4k) blocks long.
+
+  PV         VG        Fmt  Attr PSize    PFree
+  /dev/sda3  ubuntu-vg lvm2 a--  <176,95g    0 
+  VG        #PV #LV #SN Attr   VSize    VFree
+  ubuntu-vg   1   1   0 wz--n- <176,95g    0 
+  LV        VG        Attr       LSize    Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  ubuntu-lv ubuntu-vg -wi-ao---- <176,95g                                                    
+NAME                              SIZE FSTYPE      MOUNTPOINT TYPE
+sda                       193273528320                        disk
+├─sda1                      1127219200 vfat        /boot/efi  part
+├─sda2                      2147483648 ext4        /boot      part
+└─sda3                    189997760000 LVM2_member            part
+  └─ubuntu--vg-ubuntu--lv 189993582592 ext4        /          lvm
+Filesystem                           1B-blocks        Used    Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 186815037440 61973286912 117035282432  35% /
+aceptacion=ok libre_b=117035282432 fin_utc=2026-11-28T21:09:29Z

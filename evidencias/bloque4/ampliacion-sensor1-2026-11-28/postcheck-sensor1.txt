@@ -1,0 +1,14 @@
+2026-11-28T21:11:49Z
+NAME                              SIZE FSTYPE      MOUNTPOINT TYPE
+sda                       193273528320                        disk
+├─sda1                      1127219200 vfat        /boot/efi  part
+├─sda2                      2147483648 ext4        /boot      part
+└─sda3                    189997760000 LVM2_member            part
+  └─ubuntu--vg-ubuntu--lv 189993582592 ext4        /          lvm
+Filesystem                           1B-blocks        Used    Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 186815037440 61971742720 117036826624  35% /
+/dev/mapper/ubuntu--vg-ubuntu--lv ext4   rw,relatime
+841b7d4c6de97a721e8d2372c13d276e89b020a8b6f78d3f52aa14fc565924d3  /tmp/cf-ampliar-sensor1.log
+a1588249fe084ddf11376454b7d3fd9956691e9e3a9d51bb13bbc20840fa095a  /tmp/cf-ampliar-sda.before.sfdisk
+282ba90b85065d363f96bf160e996d6b66b6a60b18d33cb09e9bac368d4b9861  /tmp/cf-ampliar-sda.after.sfdisk
+capacidad_preparatoria=ok

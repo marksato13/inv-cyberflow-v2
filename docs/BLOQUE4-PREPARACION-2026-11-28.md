@@ -1,6 +1,6 @@
 # Bloque 4: despliegue y prueba técnica preparatoria (28-nov-2026)
 
-> Actualización posterior: `BLOQUE4-GUARDAS-ALMACENAMIENTO-2026-11-28.md` audita el piloto anterior contra E1, define el piloto integrado de 10 080 s, mide DC1 directamente, dimensiona el almacenamiento local y registra el despliegue `a8179e0`. Este documento conserva los resultados y hashes del despliegue `268083b` y V4-b anteriores; V4-a sigue pendiente.
+> Actualizaciones posteriores: `BLOQUE4-GUARDAS-ALMACENAMIENTO-2026-11-28.md` audita el piloto anterior contra E1 y `BLOQUE4-AMPLIACION-SENSOR1-2026-11-28.md` verifica la ampliación local a 117,04 GB libres. Este documento conserva los resultados y hashes históricos del despliegue `268083b` y V4-b; V4-a sigue pendiente.
 
 ## Alcance y estado por bloque
 
