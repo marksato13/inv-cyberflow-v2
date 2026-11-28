@@ -47,6 +47,8 @@ El primer intento de la auditoría nueva falló por un corchete omitido en el pr
 
 El commit `a8179e0` del piloto corregido quedó instalado con respaldo `codigo-268083b` y hash idéntico en bastión, Sensor1 y Clientes; `--comprobar` aprobó en los tres. El primer intento de instalación falló por ruta del paquete en el bastión y está conservado junto con el reintento correcto. Véase `BLOQUE4-GUARDAS-ALMACENAMIENTO-2026-11-28.md`. Esto verifica la **configuración desplegada**, no la ejecución del piloto.
 
+La revisión final desplegada es `1af31dd`; Sensor1 repitió la auditoría E1 con ese código y obtuvo un JSON idéntico al local. Los respaldos `codigo-268083b` y `codigo-a8179e0` permanecen.
+
 ## Discrepancias documentales corregidas y estado
 
 `PROTOCOLO.md`, README, comentario de `lanzar_v2.sh` y `PENDIENTES.md` aún mencionaban 42 h, jornadas de 6 h, fases/multiplicadores de V1, POST aleatorio de V1 y una guarda de 60 s. Se actualizaron hacia el contrato v3 y la guarda de estado de 230 s, conservando los informes históricos. La sección de criterios del piloto se adaptó a jornadas/niveles/semillas V3; los criterios de captura C7–C13 no se dan por superados.
