@@ -218,7 +218,7 @@ Programa `programas/piloto-integrado.json`: **10 080 s (2 h 48 min)**, siete jor
 ### Comprobaciones del piloto y criterio de aceptación (versión 3, actualizada el 28-nov antes del piloto final)
 
 Sustituye la tabla de fases de V1. Su actualización precede al piloto final V3, aún no iniciado. Se lanzará con
-`CF_TIPO_EJECUCION=piloto_final bash lanzar_v2.sh piloto-integrado.json PILOTO 2` y se cerrará con `bash cerrar_v2.sh <ID>`.
+`CF_TIPO_EJECUCION=piloto_final bash lanzar_v2.sh piloto-integrado.json PILOTO 6` y se cerrará con `bash cerrar_v2.sh <ID>`. El valor 6 exige 6 GB para la ejecución más la reserva fija de 4 GB en el preflight; deberá revisarse con la tasa medida antes de ejecutar.
 Un criterio que falle no se corrige repitiendo el piloto hasta que pase: se documenta la causa,
 se corrige y se registra el intento fallido. Ningún criterio mira resultados del detector.
 

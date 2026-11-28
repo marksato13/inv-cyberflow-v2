@@ -2,7 +2,7 @@
 # Lanza una ejecución V2 completa. Corre en el BASTIÓN como gadmin.
 #   bash lanzar_v2.sh <programa.json> <ETIQUETA> <gb_necesarios>
 # Ejemplos:
-#   CF_TIPO_EJECUCION=piloto_final bash lanzar_v2.sh piloto-integrado.json PILOTO 2
+#   CF_TIPO_EJECUCION=piloto_final bash lanzar_v2.sh piloto-integrado.json PILOTO 6
 #   CF_TIPO_EJECUCION=captura_definitiva bash lanzar_v2.sh captura-49h.json C49 <gb_necesarios>
 # Orden: identificador -> exclusión V1 -> preflight -> relojes -> registro DNS + PCAP (DC1) ->
 #        referencia del extremo (tcpdump en srv-dmz) -> sondeo del espejo (bastión) -> archivador (Sensor1) ->

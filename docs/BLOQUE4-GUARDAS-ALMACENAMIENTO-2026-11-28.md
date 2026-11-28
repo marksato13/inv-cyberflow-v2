@@ -8,6 +8,8 @@ El piloto de 1 800 s (`fa2e789e6e7ee0cf03bb9f32439cd80997f66bfc395a8f9bb5ab80fc4
 
 `piloto-integrado.json` dura 10 080 s: J1–J7 de 1 440 s, dos bloques de 720 s en cada jornada. En J4, J6 y J7 los pulsos abreviados se ubican a 360–540 s de **cada** bloque; dejan una franja previa y otra posterior tras la guarda. La prueba usa `extraer_v2.marcar()` con sus 230 s, anclas cada 10 s, fronteras reales y la asignación por centro de ventana; recorre las fases 0–9 s del reloj. Resultado: **114/114 combinaciones con al menos 17 anclas**; P6 tiene al menos cinco anclas ON por nivel. `tests/test_piloto_extraccion.py` confirma que el piloto anterior falla en esta propiedad y el nuevo la cumple, sin rebajar la guarda. El SHA-256 nuevo es `21bf149d784908a54b8d7538d912722658968710090fb4af79ae8f04bba03245`. `captura-49h.json` sigue en 176 400 s y SHA-256 `3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c`.
 
+El preflight del piloto integrado se invocará con `GB=6`: exige 6 GB para captura y cierre más los 4 GB de reserva de parada. La extrapolación corta T8 para 2,8 h es 2,18 GB de PCAP, 2,73 GB con 25 % de margen; los 6 GB dejan espacio de trabajo, pero son una cota preparatoria que se verificará en V4-a. El piloto no se inició.
+
 | Patrón | Evidencia dirigida ya disponible | Comprobación prevista en piloto integrado | Sigue pendiente |
 |---|---|---|---|
 | P1–P6: DNS, HTTP/HTTPS, respuestas, pausas y semillas | T1/T2, auditoría Excel y `test_generador_v3.py` | Seis perfiles en las siete jornadas con registro y conciliación | Tasas, cuerpos y continuidad observados durante el piloto y 49 h |
