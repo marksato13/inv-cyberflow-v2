@@ -126,6 +126,14 @@ class Prolongados(unittest.TestCase):
                         "lineas_perdidas_estimadas": 1}])
         self.assertIs(self.ver("C11")[0], False)
 
+    def test_programa_parcial_mal_formado_no_lanza_excepcion(self):
+        programa = rc.cargar(self.G / "programa.json")
+        programa["bloques"][4] = None
+        guardar(self.G / "programa.json", programa)
+        ok, d = self.ver("C7")
+        self.assertIs(ok, False)
+        self.assertTrue(d["falta"])
+
     def test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia(self):
         # C7: un perfil ausente y otra transacción con respuesta no vista.
         cob = rc.cargar(self.P / "cobertura" / "cobertura.json")

@@ -27,15 +27,18 @@ def comp(que, ok, valor=None, fuente=None):
 
 
 def datos(P, E, G, CAP, leer):
-    programa = leer(G / "programa.json") or {}
-    lz = leer(E / "lanzamiento.json") or {}
-    man = leer(CAP / "manifiesto.json") or {}
-    if max(programa.get("duracion_s") or 0, lz.get("duracion_s") or 0) < DURACION_49H_S and \
+    programa, lz, man = (leer(p) for p in (G / "programa.json", E / "lanzamiento.json",
+                                          CAP / "manifiesto.json"))
+    programa = programa if isinstance(programa, dict) else {}
+    lz = lz if isinstance(lz, dict) else {}
+    man = man if isinstance(man, dict) else {}
+    pd, ld = programa.get("duracion_s"), lz.get("duracion_s")
+    if max(pd if numero(pd) else 0, ld if numero(ld) else 0) < DURACION_49H_S and \
             lz.get("tipo_ejecucion") != "captura_definitiva":
         return None  # la ejecución corta no certifica una condición longitudinal
     faltan, comprobaciones = [], []
     bloques = programa.get("bloques")
-    dur = programa.get("duracion_s")
+    dur = pd
     if not numero(dur) or not isinstance(bloques, list):
         faltan.append("programa de 49 h con 14 bloques")
         bloques = []
@@ -47,6 +50,8 @@ def datos(P, E, G, CAP, leer):
                     all(x[1] == y[0] for x, y in zip(limites, limites[1:])))
         comprobaciones.append(comp("programa íntegro de 49 h y 14 bloques contiguos", correcto,
                                    {"duracion_s": dur, "bloques": len(bloques)}, "generador/programa.json"))
+        if not correcto:
+            bloques = []  # el resto de la auditoría no indexa bloques inválidos
     real = lz.get("real") or {}
     t0, t1 = real.get("generador_inicio_epoch"), real.get("generador_fin_epoch")
     if numero(t0) and numero(t1):
@@ -74,7 +79,15 @@ def cobertura(ctx, txs, cob):
     cs, falta = [], []
     if not isinstance(cob, dict):
         return cs, ["cobertura/cobertura.json"]
-    por_id = {r.get("transaccion_id"): r for r in cob.get("por_transaccion") or []}
+    filas = cob.get("por_transaccion")
+    if not isinstance(filas, list):
+        return cs, ["cobertura/por_transaccion"]
+    if any(not isinstance(r, dict) for r in filas):
+        falta.append("cobertura/por_transaccion contiene filas inválidas")
+    por_id = {r.get("transaccion_id"): r for r in filas if isinstance(r, dict)}
+    if any(not isinstance(t, dict) for t in txs):
+        falta.append("generador/transacciones contiene filas inválidas")
+    txs = [t for t in txs if isinstance(t, dict)]
     if not ctx["bloques"]:
         return cs, ["bloques de programa para cobertura"]
     if ctx["t0"] is None:
@@ -121,6 +134,9 @@ def supervision(ctx, filas, invalidaciones):
     cs, falta = [], []
     if filas is None:
         return cs, ["registros/supervision.jsonl"]
+    if any(not isinstance(r, dict) for r in filas):
+        falta.append("supervisión contiene filas inválidas")
+    filas = [r for r in filas if isinstance(r, dict)]
     inicio, fin = ctx["inicio"], ctx["fin"]
     if not numero(inicio) or not numero(fin):
         return cs, ["intervalo de captura para supervisión"]
@@ -238,6 +254,9 @@ def volumen(ctx, CAP, filas):
     man, inicio, fin = ctx["man"], ctx["inicio"], ctx["fin"]
     if filas is None:
         return cs, ["capturas/volumen.jsonl"]
+    if any(not isinstance(r, dict) for r in filas):
+        falta.append("volumen.jsonl contiene filas inválidas")
+    filas = [r for r in filas if isinstance(r, dict)]
     if not numero(inicio) or not numero(fin):
         return cs, ["intervalo de captura para volumen"]
     por_minuto = {r.get("minuto_epoch"): r for r in filas}
@@ -259,6 +278,9 @@ def aislamiento(ctx, filas):
     cs, falta = [], []
     if filas is None:
         return cs, ["registros/supervision.jsonl con aislamiento_v1"]
+    if any(not isinstance(r, dict) for r in filas):
+        falta.append("C13: supervisión contiene filas inválidas")
+    filas = [r for r in filas if isinstance(r, dict)]
     inicio, fin = ctx["inicio"], ctx["fin"]
     if not numero(inicio) or not numero(fin):
         return cs, ["intervalo de captura para aislamiento"]

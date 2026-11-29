@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera una nueva capa de referencias vigentes desde las entradas publicadas; conserva las anteriores.
 
-    python -X utf8 operacion/generar_referencias_c10.py --salida evidencias/bloque4/referencias-prolongadas-vigentes
+    python -X utf8 operacion/generar_referencias_c10.py --salida evidencias/bloque4/referencias-prolongadas-v2-vigentes
 
 La carpeta de salida debe estar vacía. No accede al laboratorio ni modifica fuentes.
 """
