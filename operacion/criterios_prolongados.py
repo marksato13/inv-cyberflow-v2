@@ -132,23 +132,33 @@ def cobertura(ctx, txs, cob):
 
 def supervision(ctx, filas, invalidaciones):
     cs, falta = [], []
+    suficiencia = {"cobertura_temporal": False, "espacio_completo": False}
+    if invalidaciones:
+        cs.append(comp("C9: sin invalidaciones", False, len(invalidaciones),
+                       "registros/invalidaciones.jsonl"))
     if filas is None:
-        return cs, ["registros/supervision.jsonl"]
+        return cs, ["registros/supervision.jsonl"], suficiencia
     if any(not isinstance(r, dict) for r in filas):
         falta.append("supervisión contiene filas inválidas")
     filas = [r for r in filas if isinstance(r, dict)]
     inicio, fin = ctx["inicio"], ctx["fin"]
     if not numero(inicio) or not numero(fin):
-        return cs, ["intervalo de captura para supervisión"]
+        return cs, ["intervalo de captura para supervisión"], suficiencia
+    sin_marca = any(not numero(r.get("hasta_epoch")) for r in filas)
+    if sin_marca:
+        falta.append("supervisión: hasta_epoch válido en cada muestra")
     filas = [r for r in filas if numero(r.get("hasta_epoch")) and
              inicio - PERIODO_SUPERVISION_MAX_S <= r["hasta_epoch"] <= fin + PERIODO_SUPERVISION_MAX_S]
     tiempos = [r["hasta_epoch"] for r in filas]
     if not tiempos:
-        return cs, ["muestras longitudinales de supervisión"]
+        return cs, falta + ["muestras longitudinales de supervisión"], suficiencia
     cobertura = (tiempos[0] <= inicio + PERIODO_SUPERVISION_MAX_S and
                  tiempos[-1] >= fin - PERIODO_SUPERVISION_MAX_S and
                  all(0 < b - a <= PERIODO_SUPERVISION_MAX_S for a, b in zip(tiempos, tiempos[1:])))
-    if not cobertura:
+    suficiencia["cobertura_temporal"] = cobertura and not sin_marca
+    suficiencia["espacio_completo"] = (not sin_marca and
+                                       all(numero(r.get("libre_gb")) for r in filas))
+    if not suficiencia["cobertura_temporal"]:
         falta.append("supervisión sin cobertura continua de captura (<=360 s)")
     cs.append(comp("C9: supervisión con marcas crecientes", all(a < b for a, b in zip(tiempos, tiempos[1:])),
                    len(filas), "registros/supervision.jsonl"))
@@ -157,19 +167,27 @@ def supervision(ctx, filas, invalidaciones):
         indices = [i for i, v in enumerate(valores) if numero(v)]
         if len(indices) != len(valores):
             falta.append("supervisión: %s conocido en todas las muestras" % campo)
-        pares = [(valores[i], valores[i + 1], tiempos[i], tiempos[i + 1]) for i in range(len(valores) - 1)
-                 if numero(valores[i]) and numero(valores[i + 1])]
+        pares = [(valores[i], valores[j], tiempos[i], tiempos[j])
+                 for i, j in zip(indices, indices[1:])]
+        internos = [(a, b, x, y) for a, b, x, y in pares if inicio <= x < y <= fin]
+        cruces = [(a, b, x, y) for a, b, x, y in pares
+                  if x < inicio <= y or x <= fin < y]
         if campo in ("output_drops", "kernel_drops", "eve_huecos", "pcap_huecos"):
-            fallo = any(b != a for a, b, _, _ in pares)
-            if campo in ("eve_huecos", "pcap_huecos") and indices:
-                fallo |= valores[indices[0]] > 0
+            if any(a != b for a, b, _, _ in cruces):
+                falta.append("supervisión: cambio de %s en intervalo que cruza límite de captura" % campo)
+            fallo = any(b != a for a, b, _, _ in internos)
+            if campo in ("eve_huecos", "pcap_huecos"):
+                fallo |= any(valores[i] > 0 for i in indices if inicio <= tiempos[i] <= fin)
             if indices:
                 cs.append(comp("C9: sin aumento de %s" % campo, not fallo,
                                {"muestras_conocidas": len(indices), "primero": valores[indices[0]],
                                 "ultimo": valores[indices[-1]]}, "registros/supervision.jsonl"))
         elif campo == "suricata_uptime_s":
+            if any(abs((b - a) - (y - x)) > suricata_stats.TOLERANCIA_UPTIME_S
+                   for a, b, x, y in cruces):
+                falta.append("supervisión: uptime incierto en intervalo que cruza límite de captura")
             fallo = any(abs((b - a) - (y - x)) > suricata_stats.TOLERANCIA_UPTIME_S
-                        for a, b, x, y in pares)
+                        for a, b, x, y in internos)
             if indices:
                 cs.append(comp("C9: uptime continuo", not fallo, len(indices),
                                "registros/supervision.jsonl"))
@@ -178,9 +196,6 @@ def supervision(ctx, filas, invalidaciones):
                 minimo = min(valores[i] for i in indices)
                 cs.append(comp("C12: espacio >=4 GB", minimo >= 4, minimo,
                                "registros/supervision.jsonl"))
-    if invalidaciones:
-        cs.append(comp("C9: sin invalidaciones", False, len(invalidaciones),
-                       "registros/invalidaciones.jsonl"))
     estados = [r.get("kernel_drops_estado") for r in filas]
     if any(x is None for x in estados):
         falta.append("supervisión: estado del contador Suricata en cada muestra")
@@ -195,7 +210,7 @@ def supervision(ctx, filas, invalidaciones):
         cs.append(comp("C9: stats recientes en cada muestra",
                        all(0 <= x <= suricata_stats.ANTIGUEDAD_MAXIMA_S for x in edades),
                        max(edades), "registros/supervision.jsonl"))
-    return cs, falta
+    return cs, falta, suficiencia
 
 
 def orden_eve(ctx, CAP, resumen):
@@ -308,15 +323,17 @@ def evaluar(P, E, G, CAP, txs, leer, leer_jsonl):
         return None
     sup = leer_jsonl(E / "supervision.jsonl")
     inv = leer_jsonl(E / "invalidaciones.jsonl")
-    sc, sf = supervision(ctx, sup, inv)
+    sc, sf, suficiencia = supervision(ctx, sup, inv)
     vc, vf = volumen(ctx, CAP, leer_jsonl(CAP / "volumen.jsonl"))
     mapas = {
         "C7": cobertura(ctx, txs, leer(P / "cobertura" / "cobertura.json")),
         "C9": ([x for x in sc if x["que"].startswith("C9:")], sf),
         "C11": orden_eve(ctx, CAP, leer(P / "extraccion" / "resumen.json")),
         "C12": (vc + [x for x in sc if x["que"].startswith("C12:")],
-                vf + (["supervisión de espacio durante captura"] if not sup else []) +
-                [x for x in sf if "libre_gb" in x or "cobertura continua" in x]),
+                vf + ([] if suficiencia["cobertura_temporal"] else
+                      ["supervisión de espacio sin cobertura temporal de captura"]) +
+                ([] if suficiencia["espacio_completo"] else
+                 ["supervisión: espacio medido en cada muestra"])),
         "C13": aislamiento(ctx, sup),
     }
     return {k: {"comprobaciones": ctx["comprobaciones"] + cs,

@@ -7,6 +7,7 @@ import json
 import sys
 import tempfile
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
@@ -92,6 +93,17 @@ class Prolongados(unittest.TestCase):
         d = self.evaluar()[clave]
         return rc.criterio(d["comprobaciones"], d["falta"])["ok"], d
 
+    def integrado(self):
+        guardar(self.P / "criterios.json", {k: {"ok": None if k in
+                ("C7", "C9", "C11", "C12", "C13") else True}
+                for k in [f"C{i}" for i in range(1, 14)] + ["C11b"]})
+        with ExitStack() as parches:
+            for nombre in ("c7", "c9", "c11", "c12", "c13"):
+                parches.enter_context(patch.object(rc, nombre, return_value=rc.criterio([rc.c("base", True)])))
+            rev = rc.revisar(self.P, self.CAP)
+        guardar(self.P / "criterios-revisados.json", rev)
+        return rev, eg.evaluar(ID, self.P, self.E, self.CAP)
+
     def test_completa_cinco_criterios(self):
         for clave in ("C7", "C9", "C11", "C12", "C13"):
             with self.subTest(clave=clave):
@@ -116,6 +128,79 @@ class Prolongados(unittest.TestCase):
         (self.CAP / "volumen.jsonl").unlink()
         for clave in ("C7", "C11", "C12"):
             self.assertIsNone(self.ver(clave)[0])
+
+    def test_c12_supervision_sin_tiempo_ni_espacio_no_aprueba(self):
+        lineas(self.E / "supervision.jsonl", [{"tipo": "supervision"}])
+        man = rc.cargar(self.CAP / "manifiesto.json")
+        man["estado"] = "completa"
+        guardar(self.CAP / "manifiesto.json", man)
+        ok, d = self.ver("C12")
+        self.assertIsNone(ok, d)
+        self.assertTrue(any("cobertura temporal" in x for x in d["falta"]), d["falta"])
+        self.assertTrue(any("espacio medido" in x for x in d["falta"]), d["falta"])
+        rev, global_ = self.integrado()
+        self.assertIsNone(rev["criterios"]["C12"]["ok"])
+        self.assertTrue(rev["criterios"]["C12"]["requiere_duracion_prolongada"])
+        self.assertIn("falta:prolongada:C12", global_["motivos"])
+        self.assertNotIn("criterio:C12", global_["motivos"])
+        self.assertEqual(global_["global"], "indeterminada")
+
+    def test_c9_aumento_tras_lectura_ausente_en_cada_contador(self):
+        for campo, inicial in (("kernel_drops", 0), ("output_drops", 10),
+                               ("eve_huecos", 0), ("pcap_huecos", 0)):
+            with self.subTest(campo=campo):
+                filas = [dict(r) for r in self.sup]
+                filas[1][campo] = None
+                if campo == "kernel_drops":
+                    filas[1]["kernel_drops_estado"] = "ausente"
+                for r in filas[2:]:
+                    r[campo] = inicial + 3
+                lineas(self.E / "supervision.jsonl", filas)
+                ok, d = self.ver("C9")
+                self.assertIs(ok, False, d)
+                self.assertTrue(any(c["ok"] is False and campo in c["que"]
+                                    for c in d["comprobaciones"]), d)
+                self.assertTrue(any(campo in x for x in d["falta"]), d["falta"])
+                rev, global_ = self.integrado()
+                self.assertIs(rev["criterios"]["C9"]["ok"], False)
+                self.assertIn("criterio:C9", global_["motivos"])
+                self.assertIn("falta:prolongada:C9", global_["motivos"])
+                self.assertEqual(global_["global"], "no_aprobada")
+
+    def test_c9_cambio_que_cruza_inicio_no_se_atribuye_al_intervalo(self):
+        filas = [dict(self.sup[0], hasta_epoch=self.sup[0]["hasta_epoch"] - 60,
+                      desde_epoch=self.sup[0]["desde_epoch"] - 60,
+                      suricata_uptime_s=self.sup[0]["suricata_uptime_s"] - 60,
+                      kernel_drops=0)]
+        filas += [dict(r, kernel_drops=3) for r in self.sup]
+        lineas(self.E / "supervision.jsonl", filas)
+        ok, d = self.ver("C9")
+        self.assertIsNone(ok, d)
+        self.assertFalse(any(c["ok"] is False and "kernel_drops" in c["que"]
+                             for c in d["comprobaciones"]), d)
+        despues = dict(self.sup[-1], hasta_epoch=self.sup[-1]["hasta_epoch"] + 300,
+                       desde_epoch=self.sup[-1]["desde_epoch"] + 300,
+                       suricata_uptime_s=self.sup[-1]["suricata_uptime_s"] + 300,
+                       kernel_drops=3)
+        lineas(self.E / "supervision.jsonl", self.sup + [despues])
+        ok, d = self.ver("C9")
+        self.assertIsNone(ok, d)
+        self.assertFalse(any(c["ok"] is False and "kernel_drops" in c["que"]
+                             for c in d["comprobaciones"]), d)
+
+    def test_c9_reinicio_tras_lectura_ausente_conserva_fallo_y_falta(self):
+        filas = [dict(r) for r in self.sup]
+        filas[1]["kernel_drops"] = None
+        filas[1]["kernel_drops_estado"] = "ausente"
+        filas[1]["suricata_uptime_s"] = None
+        for r in filas[2:]:
+            r["suricata_uptime_s"] -= 100
+        lineas(self.E / "supervision.jsonl", filas)
+        ok, d = self.ver("C9")
+        self.assertIs(ok, False, d)
+        self.assertTrue(any(c["ok"] is False and "uptime" in c["que"]
+                            for c in d["comprobaciones"]), d)
+        self.assertTrue(any("kernel_drops" in x for x in d["falta"]), d["falta"])
 
     def test_rotacion_inesperada_recuperada_y_perdida(self):
         ruta = self.CAP / "eve" / "huecos.jsonl"
