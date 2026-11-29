@@ -29,6 +29,7 @@ V2 vuelve a capturar los datos y vuelve a entrenar el escalador y el IF, a calib
   - `docs/BLOQUE2-REVISION-2026-11-28.md`: matriz del Excel frente a los seis perfiles y las siete jornadas de 7 h, T1/T2 y pruebas dirigidas; las jornadas reales siguen pendientes;
   - `docs/BLOQUE4-PREPARACION-2026-11-28.md`: despliegue `268083b` con respaldos y hashes y repetición técnica de V4-b; la ampliación posterior de Sensor1 está en `docs/BLOQUE4-AMPLIACION-SENSOR1-2026-11-28.md`. V4-a (cierre completo) sigue pendiente del piloto autorizado;
   - `docs/MATRIZ-UNICA-B1-B4-2026-11-28.md`: requisitos, evidencia, versión, estado y condiciones de cierre B1–B4, clasificados antes/durante piloto y 49 h; incluye la evaluación vigente de C10 sin trasladar automáticamente el hallazgo histórico de DC1;
+  - `docs/BLOQUE4-C10-PRECEDENCIA-REPRODUCCION-2026-11-29.md`: precedencia del fallo C10 sobre evidencia faltante, referencias actuales y reproducción histórica por versión; auditoría de la puerta anterior al piloto;
   - `docs/BLOQUE1-REVISION-6-2026-11-26.md`: suficiencia temporal de Suricata (el periodo debe quedar acotado), C9 sin depender de C7, `dictamen_casos` sin copia recursiva, qué valores publicados deciden el dictamen, y dependencias;
   - `docs/BLOQUE1-REVISION-5-2026-11-26.md`: reproducción limpia, Suricata `kernel_drops` (sí se mide),
     conciliación de pendientes y **matriz final del Bloque 1**;
@@ -63,7 +64,7 @@ python -X utf8 operacion/reproducir_dictamen.py
 python -X utf8 operacion/recalcular_desde_capturas.py evidencias/bloque1/entradas-r4 --p2 evidencias/bloque1/extractos-539c48e/p2-V2-VD2-20261126T090705Z
 ```
 
-Resultado esperado: cada guion termina en `GLOBAL SATISFACTORIO` (rc 0). `reproducir_dictamen.py` aplica por omisión `suricata-r5`, `suricata-r6`, `suricata-r7` y `evidencias/bloque3/deduplicacion/` (referencia integrada). Las 32 entradas de este último complemento y sus hashes están publicadas en `evidencias/bloque3/deduplicacion/`. La referencia histórica r4 se elige expresamente con `reproducir_dictamen.py --sin-complemento` o, para el recálculo de la extracción, `recalcular_desde_capturas.py ... --referencia-extraccion paquete`. Esos modos históricos se interpretan con los criterios de r4; el modo por omisión es el vigente.
+Resultado esperado: cada guion termina en `GLOBAL SATISFACTORIO` (rc 0). `reproducir_dictamen.py` aplica por omisión `suricata-r5`, `suricata-r6`, `suricata-r7`, `evidencias/bloque3/deduplicacion/` y las [referencias vigentes de C10](evidencias/bloque4/referencias-c10-vigentes/LEEME.md), con procedencia y SHA-256 de todas las entradas y salidas. Las referencias históricas permanecen en sus carpetas. Para reproducir sus **dictámenes** hay que usar también el código de su época: commit `906cf99` para B3 y `3755089` para r4, con el comando predeterminado de cada commit (véase el LEEME). En el código actual `--sin-complemento` selecciona las entradas r4, pero no reproduce sus criterios históricos. Para el recálculo histórico de la extracción desde paquetes filtrados se mantiene `recalcular_desde_capturas.py ... --referencia-extraccion paquete`.
 
 ### Pruebas
 

@@ -1,5 +1,7 @@
 # Preparación consolidada B1–B4 (28-nov-2026)
 
+> Revisión del 29-nov: `BLOQUE4-C10-PRECEDENCIA-REPRODUCCION-2026-11-29.md` corrige la precedencia C10, publica referencias de reproducción vigentes y audita la puerta anterior al piloto. Esta matriz conserva los resultados y originales del 28-nov.
+
 **Alcance.** Esta matriz distingue contrato, despliegue y prueba. Los resultados T1/T2 y VD2–VD6 conservan su versión y sus archivos originales; una reevaluación con código posterior se identifica como tal. El piloto de 10 080 s, V4-a y las 49 h **no se han ejecutado**. Ninguna observación R1.x/R2.x queda cerrada completa por esta preparación.
 
 **Versiones.** La integración B1–B3 y B2 se desplegó inicialmente como `268083b`; el programa de piloto con guardas se desplegó como `a8179e0`, la auditoría estática como `1af31dd` y el último preflight de capacidad como `c56d751`. La corrección C10 se desplegó desde el commit `996bed1edacf3aef76faf76a896eec4a18980138`; el paquete SHA-256 `0bf4b6978f023ce3542028405c8917b76004d6782b3db4ab810eee6d1421185d` figura en `evidencias/bloque4/c10-2026-11-28/despliegue-c10.txt`. El programa definitivo mantiene SHA-256 `3fc7b033…016652c`; el piloto, `21bf149d…03245`. En las filas siguientes «desplegado» significa código instalado y cotejado por hash, **no** que el requisito de captura se haya superado.
@@ -29,6 +31,8 @@
 | **Durante las 49 h** | Vigía cada 300 s, sondeo SPAN cada 2 s, stats Suricata cada ~8 s; volumen/espacio por minuto; continuidad y drops de tcpdump/Suricata, estado de srv-dmz/DC1 y NTP. C10: al cierre ≥30 pares DNS y mediana ≤5 ms en cada bloque, además de NTP inicio/fin. C7/C8/C9/C11/C12/C13 prolongados y rotación EVE se evalúan con sus registros. | Parada automática del vigía ante archivador no `ok`, latido >60 s, tres lecturas de estado fallidas, enlace inválido o espacio <4 GB. Una invalidación no se oculta: se conserva y el dictamen falla; si una jornada se interrumpe por causa técnica, solo una repetición completa con nuevo ID y mismas semillas, nunca por resultado (`PROTOCOLO.md` §8). |
 
 La cota de 69 GB es preparatoria; el presupuesto final y el consumo del cierre completo no están medidos. La prueba V4-b es técnica sintética y no pertenece al conjunto de investigación. El hallazgo de E3 de −6,5/−7 ms sigue en el informe histórico y no se borra ni se aplica de forma automática a ejecuciones distintas.
+
+**Estado de la puerta anterior al piloto (29-nov, solo lectura):** SPAN/MTU/velocidad, NIC y anillo, servicios permanentes, 117 GB libres frente a 10 GB del piloto, NTP en cuatro equipos, servidor V2 y sets, DC1 sin reglas, Clientes libre, DNS `portal.cf-v2.lab → 10.10.30.10`, paridad de hash del módulo de deduplicación y código/programas validados: comprobados en la revisión enlazada arriba. La regla V1 `*@` para el intervalo efectivo no existe aún; el lanzador la instala con respaldo antes del preflight. El preflight aislado con intervalo hipotético falló únicamente por esa regla y se conserva. La exclusión, hashes/espacio/relojes del **instante de inicio**, ausencia de copias grandes durante la captura y cierre V4-a se verificarán solo en el piloto autorizado. La prueba de 49 h permanece pendiente.
 
 ## Corrección C10, pruebas y despliegue
 

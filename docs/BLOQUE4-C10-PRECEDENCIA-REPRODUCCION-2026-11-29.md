@@ -1,0 +1,25 @@
+# B4: precedencia C10 y referencias de reproducción (29-nov-2026)
+
+No se inició el piloto ni las 49 h. Permanecen los originales VD2–VD6, las referencias r4/r5/r6/r7/B3, la matriz B1–B4 y las mediciones C10 publicadas el 28-nov.
+
+## Defecto y corrección
+
+Si `desfase_dc1_ejecucion()` encontraba un bloque con mediana DC1−Sensor1 superior a 5 ms y otro sin 30 transacciones/cobertura temporal, devolvía **comprobaciones y motivo de insuficiencia**. `c10()` añadía el motivo, pero descartaba las comprobaciones mediante un `else`. El criterio quedaba indeterminado y podía esconder el fallo demostrado. Ahora añade siempre las comprobaciones disponibles y, por separado, el motivo. La función `criterio()` mantiene su precedencia: un `False` demostrado prevalece sobre evidencia faltante, sin eliminar la falta.
+
+Dos pruebas nuevas construyen 14 bloques sintéticos: B01 con 8 ms y B02 sin pares, los demás con 4 ms. Una exige C10 `False`, la comprobación B01 `False` y B02 en `falta_evidencia`; la otra inserta ese C10 en un dictamen VD4 por lo demás aprobado y exige `no_aprobada` por `criterio:C10`. Los datos originales de VD4 solo se copian a un temporal. `pruebas-dirigidas-final.txt`: 84 pruebas y 29 subpruebas aprobadas. `suite-completa.txt`: 365 pruebas y 41 subpruebas aprobadas. Los intentos anteriores se conservan, incluidos los que pasaron antes de ampliar la cobertura de casos.
+
+## Referencias vigentes y versiones históricas
+
+La reproducción predeterminada con las referencias B3 antiguas terminó **`GLOBAL NO SATISFACTORIO`, rc 1**. `reproduccion-predeterminada-antes.txt` y su JSON conservan todas las diferencias: VD2/VD3 pasan a C10 falso y VD4/VD6 dejan de heredar el pendiente histórico, con cambios reales en motivos y casos. La comparación hizo lo correcto al rechazar referencias de otra versión.
+
+`evidencias/bloque4/referencias-c10-vigentes/` contiene doce referencias completas, tres por ejecución, generadas por `operacion/generar_referencias_c10.py` desde las capas públicas r4→r5→r6→r7→B3. `MANIFIESTO.json` identifica el commit de código `ca6951525fb651cba135d70cabd0243b94cdcdfd`, los SHA-256 de cinco programas, **440 entradas** con ruta/hash/tamaño, las referencias B3 previas con hash y las doce salidas con hash. Se usaron copias temporales; los originales no se modificaron. La reproducción predeterminada con esa capa nueva termina **`GLOBAL SATISFACTORIO`, rc 0**, sin suprimir diferencias: VD2/VD3 `no_aprobada`, VD4/VD6 `aprobada`, todos con alcance de verificación dirigida (`reproduccion-vigente.txt` y JSON). El LEEME del complemento explica los comandos.
+
+Se comprobó además la historia con su propio código: commit `906cf994fa283177e6cf555bd1c9d94f3ccb69ae` y comando predeterminado para B3; commit `3755089e7a8ce449c713ed9d5cf76551296763a7` y comando predeterminado para r4. Ambos dan `GLOBAL SATISFACTORIO`. El primer intento r4 con `--sin-complemento` dio rc 2 porque la opción no existía en ese commit; queda en `reproduccion-historica-r4.txt`, junto al reintento válido. Reproducir referencias históricas con código C10 vigente debe dar diferencias y no altera los dictámenes pasados.
+
+## Puerta previa al piloto revisada en solo lectura
+
+`preflight-solo-lectura.txt` consultó un intervalo futuro de 10 800 s y 6 GB de piloto más 4 GB de reserva. **17 comprobaciones pasaron**: sesión SPAN y puertos, 1000 Full, MTU 9198, vmnic2, ens37 UP/PROMISC, `ppi-motor-capture`/Suricata/limpieza activos y anillo reciente, 117 GB libres, NTP en cuatro equipos, dos servidores V2 con registro y límite, sets de srv-dmz vacíos, agente sin `--aplicar`, DC1 sin reglas y Clientes sin generadores. Una falló: no hay regla V1 `*@` que cubra ese intervalo hipotético. El lanzador instala esa regla con respaldo **antes** de ejecutar de nuevo el preflight (`lanzar_v2.sh` pasos 1 y 2). No se creó ahora porque hacerlo requiere fijar el intervalo real de un piloto aún no autorizado. El fallo de la consulta aislada no se oculta ni se trata como aprobación del arranque.
+
+La consulta DNS dirigida desde Clientes resolvió `portal.cf-v2.lab` en `10.10.30.10` (`dns-directo.txt`). El código fuente del motor contiene `--deduplicacion v2` y la copia de `deduplicar_v2.py` tiene el mismo SHA-256 que el extractor (`6ec71ab6…d04b2d`); mantener V1 en su modo actual es intencional. La versión y hashes desplegados, los respaldos y el `parado: si` final se registran en los archivos de despliegue de esta revisión. El preflight para el **intervalo efectivo**, la ausencia de transferencias grandes mientras capture, los relojes al inicio y todas las comprobaciones V4-a se mantienen pendientes hasta un piloto autorizado. Las tasas de 49 h y la deriva por bloque siguen pendientes de la ejecución prolongada.
+
+**Estado:** preparación técnica comprobada salvo la exclusión temporal que debe crear el lanzador justo antes del piloto; no hay impedimento de acceso para esa secuencia. El cierre completo V4-a, el presupuesto definitivo C12 y cualquier aprobación de la captura de 49 h continúan pendientes.
