@@ -455,7 +455,6 @@ class Archivador:
                    for (ep, n), (siguiente, _) in zip(nombres, nombres[1:]))
 
     def cerrar(self, motivo: str, incompleta: bool) -> None:
-        self.volumen(forzar=True)
         try:
             self.pasada_eve()
             for s in self.seguidores:
@@ -470,6 +469,9 @@ class Archivador:
         except Exception as e:
             incompleta = True
             motivo = "cierre_eve: %s" % e
+        # La última pasada puede añadir líneas EVE; incluirlas en la suma por minuto que C12
+        # reconcilia con el manifiesto. Una escritura anterior dejaba esos bytes sin registrar.
+        self.volumen(forzar=True)
         for s in self.seguidores:
             if s.fd:
                 s.fd.close()

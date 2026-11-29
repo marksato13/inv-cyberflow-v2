@@ -16,11 +16,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import suricata_stats  # noqa: E402
 
 CONDICIONES = {
-    "PARADA": ("archivador_no_ok", "latido_viejo", "estado_inaccesible", "enlace_invalido", "espacio"),
+    "PARADA": ("archivador_no_ok", "latido_viejo", "estado_inaccesible", "enlace_invalido", "espacio", "aislamiento_v1"),
     "INVALIDACION": {"output_drops": "perdida_antes_sensor",
                      "kernel_drops": "perdida_en_sensor", "reinicio_suricata": "perdida_en_sensor",
                      "hueco_eve": "perdida_en_sensor",
-                     "hueco_pcap": "perdida_en_sensor", "desfase_reloj": "desfase_reloj"},
+                     "hueco_pcap": "perdida_en_sensor", "desfase_reloj": "desfase_reloj",
+                     "aislamiento_v1": "contaminacion_v1"},
 }
 
 
@@ -61,6 +62,12 @@ def leer_stats(raw: str) -> dict:
 
 def ultimo_kernel_drops(raw: str) -> int | None:
     return leer_stats(raw)["kernel_drops"]
+
+
+def aislamiento(raw: str, campos: tuple[str, ...]) -> dict:
+    """Lectura estructurada: una salida parcial deja campos desconocidos, nunca los vuelve cero."""
+    return {k: (int(m.group(1)) if (m := re.search(r"^%s (\d+)$" % k, raw, re.M)) else None)
+            for k in campos}
 
 
 def enlace(raw: str) -> tuple[bool | None, int | None]:
@@ -208,7 +215,32 @@ class Vigia:
                 reg["reloj_" + host + "_error"] = str(e)
         reg["eve_huecos"] = estado.get("eve_huecos")
         reg["pcap_huecos"] = estado.get("pcap_huecos")
+        # C13 prolongado: las instantáneas inicial y final no detectan un cambio transitorio.
+        # Estas consultas son de solo lectura, pequeñas y se hacen con la supervisión de 300 s.
+        aislamiento_v1 = {}
+        try:
+            raw = self.ejecutor(["ssh", "srvdmz",
+                'for s in limitados bloqueados; do x=$(sudo -n nft list set inet cyberflow_dmz "$s") || exit 1; '
+                'echo "srvdmz_$s $(printf %s "$x" | grep -c elements)"; done; '
+                'x=$(systemctl cat ppi-enforce-agent-v2-dmz) || exit 1; '
+                'echo "agente_aplicar $(printf %s "$x" | grep "^ExecStart=/" | grep -c -- --aplicar)"'])
+            aislamiento_v1.update(aislamiento(raw, ("srvdmz_limitados", "srvdmz_bloqueados", "agente_aplicar")))
+        except Exception as e:
+            reg["aislamiento_srvdmz_error"] = str(e)
+        try:
+            raw = self.ejecutor(["ssh", "dcadmin@10.10.10.20",
+                                 'x=$(sudo -n nft list ruleset) || exit 1; '
+                                 'if [ -z "$x" ]; then echo "dc1_nft_lineas 0"; '
+                                 'else echo "dc1_nft_lineas $(printf "%s\n" "$x" | wc -l)"; fi'])
+            aislamiento_v1.update(aislamiento(raw, ("dc1_nft_lineas",)))
+        except Exception as e:
+            reg["aislamiento_dc1_error"] = str(e)
+        reg["aislamiento_v1"] = aislamiento_v1
         self.registrar_archivo("supervision.jsonl", **reg)
+        if any(isinstance(v, int) and v > 0 for v in aislamiento_v1.values()):
+            self.invalidar("aislamiento_v1", desde, ahora, valores=aislamiento_v1)
+            self.parar("aislamiento_v1")
+            return False
         for campo, condicion in (("output_drops", "output_drops"), ("kernel_drops", "kernel_drops"),
                                  ("eve_huecos", "hueco_eve"), ("pcap_huecos", "hueco_pcap")):
             valor, anterior = reg.get(campo), self.previos.get(campo)

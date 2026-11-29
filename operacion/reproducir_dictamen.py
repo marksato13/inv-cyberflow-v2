@@ -20,7 +20,7 @@ Una ejecución esperada ausente, un fichero de entrada o de referencia ausente, 
 o cualquier diferencia => NO SATISFACTORIO y rc 1. No escribe en el repositorio.
 
 Complementos (--complemento, repetible; por omisión evidencias/bloque1/suricata-r5, -r6, -r7,
-evidencias/bloque3/deduplicacion y evidencias/bloque4/referencias-c10-vigentes). r5: Añade, por
+evidencias/bloque3/deduplicacion y evidencias/bloque4/referencias-prolongadas-vigentes). r5: Añade, por
 ejecución, los eventos stats originales de Suricata (capturas/<ID>/eve/suricata-stats-<ID>.jsonl, que
 el EVE filtrado de r4 no lleva) y la referencia del laboratorio recalculada con el código que mide
 kernel_drops; esa referencia sustituye a la de r4. Se compara además el componente de Suricata de C9
@@ -32,7 +32,7 @@ que exige esa cobertura. r7: referencia recalculada con el código que evalúa S
 (pérdida atribuible / no localizada, continuidad con uptime). bloque3/deduplicacion: la extracción
 (pruebas/<ID>/extraccion/) y calidad-sonda.json repetidos en el laboratorio con deduplicar_v2, y la
 referencia recalculada con ellos. El último complemento aporta la referencia vigente completa
-de C10 (sin reemplazar las anteriores). La referencia es la del último complemento que la tenga.
+de C10 y de los criterios prolongados (sin reemplazar las anteriores). La referencia es la del último complemento que la tenga.
 --sin-complemento selecciona la referencia de r4, válida solo con el código histórico hasta 57b2293.
 """
 from __future__ import annotations
@@ -191,13 +191,13 @@ def main(argv=None):
     ap.add_argument("dir", nargs="?", type=Path, default=REPO / "evidencias" / "bloque1" / "entradas-r4")
     ap.add_argument("--salida", type=Path)
     ap.add_argument("--complemento", type=Path, action="append",
-                    help="carpeta de complemento (repetible, en orden); por omisión r5, r6, r7, B3 y referencias C10 vigentes")
+                    help="carpeta de complemento (repetible, en orden); por omisión r5, r6, r7, B3 y referencias vigentes")
     ap.add_argument("--sin-complemento", action="store_true")
     a = ap.parse_args(argv)
     if a.complemento is None:
         a.complemento = [REPO / "evidencias" / "bloque1" / x for x in ("suricata-r5", "suricata-r6", "suricata-r7")] + [
             REPO / "evidencias" / "bloque3" / "deduplicacion",
-            REPO / "evidencias" / "bloque4" / "referencias-c10-vigentes"]
+            REPO / "evidencias" / "bloque4" / "referencias-prolongadas-vigentes"]
     informe = {"version": 5, "complementos": [] if a.sin_complemento else [str(c) for c in a.complemento],
                "comprobacion": "dictamen desde resultados intermedios", "ejecuciones": []}
     for ID in ESPERADAS:

@@ -31,6 +31,7 @@ V2 vuelve a capturar los datos y vuelve a entrenar el escalador y el IF, a calib
   - `docs/MATRIZ-UNICA-B1-B4-2026-11-28.md`: requisitos, evidencia, versión, estado y condiciones de cierre B1–B4, clasificados antes/durante piloto y 49 h; incluye la evaluación vigente de C10 sin trasladar automáticamente el hallazgo histórico de DC1;
   - `docs/BLOQUE4-C10-PRECEDENCIA-REPRODUCCION-2026-11-29.md`: precedencia del fallo C10 sobre evidencia faltante, referencias actuales y reproducción histórica por versión; auditoría de la puerta anterior al piloto;
   - `docs/BLOQUE4-POLITICA-EVE-2026-11-29.md`: fila 77, EVE dedicada de V2 sin rotación automática, vigilancia de crecimiento/espacio/continuidad y estado final B1–B4; configuración original de solo lectura en `evidencias/bloque4/eve-politica-2026-11-29/`;
+  - `docs/BLOQUE4-CRITERIOS-PROLONGADOS-2026-11-29.md`: lógica basada en evidencia para C7/C9/C11/C12/C13 de 49 h, casos técnicos, referencias versionadas y despliegue, sin ejecutar la captura;
   - `docs/BLOQUE1-REVISION-6-2026-11-26.md`: suficiencia temporal de Suricata (el periodo debe quedar acotado), C9 sin depender de C7, `dictamen_casos` sin copia recursiva, qué valores publicados deciden el dictamen, y dependencias;
   - `docs/BLOQUE1-REVISION-5-2026-11-26.md`: reproducción limpia, Suricata `kernel_drops` (sí se mide),
     conciliación de pendientes y **matriz final del Bloque 1**;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Genera referencias C10 vigentes desde las entradas publicadas; conserva las históricas.
+"""Genera una nueva capa de referencias vigentes desde las entradas publicadas; conserva las anteriores.
 
-    python -X utf8 operacion/generar_referencias_c10.py --salida evidencias/bloque4/referencias-c10-vigentes
+    python -X utf8 operacion/generar_referencias_c10.py --salida evidencias/bloque4/referencias-prolongadas-vigentes
 
 La carpeta de salida debe estar vacía. No accede al laboratorio ni modifica fuentes.
 """
@@ -26,7 +26,8 @@ COMPLEMENTOS = [REPO / "evidencias" / "bloque1" / x for x in
 REFERENCIAS = ("criterios-revisados.json", "resultado-global.json", "dictamen-casos.json")
 CODIGO = ("operacion/revisar_criterios.py", "operacion/estado_global.py",
           "operacion/dictamen_casos.py", "operacion/suricata_stats.py",
-          "operacion/generar_referencias_c10.py")
+          "operacion/generar_referencias_c10.py", "operacion/criterios_prolongados.py",
+          "operacion/vigia_v2.py", "captura/archivar_v2.py", "operacion/reproducir_dictamen.py")
 
 
 def sha(path: Path) -> str:
@@ -59,7 +60,7 @@ def generar(salida: Path) -> dict:
     salida.mkdir(parents=True, exist_ok=True)
     version = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
     manifiesto = {
-        "esquema": 1, "tipo": "reevaluacion_c10_desde_entradas_publicadas",
+        "esquema": 1, "tipo": "reevaluacion_criterios_prolongados_desde_entradas_publicadas",
         "generado_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "codigo_commit": version, "codigo": [ficha(REPO / p) for p in CODIGO],
         "orden_capas": ["evidencias/bloque1/entradas-r4", *

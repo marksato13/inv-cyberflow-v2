@@ -9,8 +9,8 @@ las reglas de PROTOCOLO §10 y se separa, por criterio:
 
   comprobaciones                 lo que esta ejecución permite comprobar, con su valor y su fuente
   falta_evidencia                lo que debería estar registrado y no lo está (deja ok = None)
-  requiere_duracion_prolongada   lo que solo una captura larga puede comprobar (rotación del EVE,
-                                 deriva de relojes, volumen real de 49 h…): no cuenta en una corta
+  requiere_duracion_prolongada   lo que una captura corta no puede comprobar; en 49 h se resuelve
+                                 con registros longitudinales, nunca solo con la duración declarada
   pendiente_otra_comprobacion    defectos conocidos con su propio bloque (deduplicación)
 
 ok = False si alguna comprobación falla; None si falta evidencia; True si todo lo aplicable cumple.
@@ -29,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import suricata_stats  # noqa: E402
+import criterios_prolongados  # noqa: E402
 
 UMBRAL_BYTES = 0.95
 DESFASE_MAX_S = 0.005
@@ -105,7 +106,7 @@ def c7(P, txs):
             if v.get("fraccion") is not None:
                 comp.append(c("bytes vistos / esperados >= %.2f en %s %s" % (UMBRAL_BYTES, nombre, k),
                               v["fraccion"] >= UMBRAL_BYTES, round(v["fraccion"], 6)))
-    r = criterio(comp, prolongada=["cobertura a través de la rotación del EVE a las 00:00 UTC (bloque 4)"])
+    r = criterio(comp, prolongada=["cobertura de los 14 bloques y continuidad de la EVE dedicada durante 49 h"])
     # No decide C7 (el umbral es el agregado): las incompletas las excluye metadatos_v2 como E3.
     incompletas = [x["transaccion_id"] for x in aplica if x.get("transferencia") == "incompleta"]
     r["informativo"] = {"transferencias_incompletas": len(incompletas), "ejemplos": incompletas[:5]}
@@ -236,7 +237,7 @@ def c9(P, E, c7_ok=None, CAP=None):
     comp.append(perdida("tcpdump de srv-dmz: descartados por el núcleo", 0, ext.get("descartados_nucleo"),
                         c7_ok, "extremo-captura.json"))
     comp.append(suricata(CAP if CAP is not None else Path(P).parent.parent / "capturas" / Path(P).name, c7_ok, P))
-    return criterio(comp, prolongada=["contadores a lo largo de 49 h (supervisión prolongada, bloque 4)"])
+    return criterio(comp, prolongada=["contadores y uptime con supervisión continua durante 49 h"])
 
 
 # ---------------------------------------------------------------- C10 relojes
@@ -397,7 +398,7 @@ def c11(P, E):
     else:
         otra = ["paridad de la deduplicación: el motor de referencia usa %s; adoptar deduplicar_v2 en el "
                 "motor del producto antes de operar el modelo V2" % d.get("motor_referencia")]
-    return criterio(comp, falta, prolongada=["orden del EVE a través de su rotación a las 00:00 UTC (bloque 4)"],
+    return criterio(comp, falta, prolongada=["integridad y orden del EVE dedicado durante 49 h, incluidos truncados inesperados"],
                     otra=otra)
 
 
@@ -426,7 +427,7 @@ def c12(P, E, CAP):
     if dur:
         gbh = (man.get("pcap_bytes", 0) + man.get("eve_bytes", 0)) / 1e9 / (dur / 3600)
         comp.append(c("GB/h de PCAP comprimido + EVE de esta ejecución", True, round(gbh, 4), "manifiesto.json"))
-    return criterio(comp, prolongada=["volumen real de 49 h frente a la proyección (otro programa y carga nocturna)"])
+    return criterio(comp, prolongada=["volumen y espacio medidos durante los 2940 minutos de 49 h"])
 
 
 # ---------------------------------------------------------------- C13 aislamiento V1
@@ -448,8 +449,12 @@ def c13(P, E):
         for n in ("srvdmz_limitados", "srvdmz_bloqueados", "agente_aplicar", "dc1_nft_lineas"):
             m = re.search(r"^%s (\d+)" % n, b, re.M)
             comp.append(c("al final: %s = 0" % n, None if not m else int(m.group(1)) == 0, m and int(m.group(1))))
-    comp.append(c("la regla *@ cubre la ejecución real", ex.get("cubierto") is True, ex.get("regla"), "exclusion-v1.json"))
-    return criterio(comp, falta, prolongada=["aislamiento mantenido durante 49 h (supervisión prolongada)"])
+    if not ex:
+        falta.append("registros/exclusion-v1.json")
+    else:
+        comp.append(c("la regla *@ cubre la ejecución real", ex.get("cubierto") is True,
+                      ex.get("regla"), "exclusion-v1.json"))
+    return criterio(comp, falta, prolongada=["aislamiento muestreado y regla V1 vigente durante 49 h"])
 
 
 def revisar(P, CAP):
@@ -459,6 +464,16 @@ def revisar(P, CAP):
     txs = [t for f in sorted(glob.glob(str(G / "transacciones-*.jsonl"))) for t in (jsonl(f) or [])]
     r7 = c7(P, txs)
     R = {"C7": r7, "C9": c9(P, E, r7["ok"], CAP),"C10": c10(P, E, G, CAP), "C11": c11(P, E), "C12": c12(P, E, CAP), "C13": c13(P, E)}
+    longitudinal = criterios_prolongados.evaluar(P, E, G, CAP, txs, cargar, jsonl)
+    if longitudinal is not None:
+        for clave, datos in longitudinal.items():
+            r = R[clave]
+            r["comprobaciones"].extend(datos["comprobaciones"])
+            r["falta_evidencia"].extend(datos["falta"])
+            malos = [x for x in datos["comprobaciones"] if x["ok"] is False]
+            r["requiere_duracion_prolongada"] = ([] if not datos["falta"] and not malos and
+                datos["comprobaciones"] else ["evidencia longitudinal insuficiente o fallida; ver comprobaciones y falta_evidencia"])
+            r["ok"] = criterio(r["comprobaciones"], r["falta_evidencia"])["ok"]
     return {"version": 1, "ejecucion": ID,
             "generado_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
             "nota": ("evaluar_piloto.py deja estos criterios en revisión manual (ok None); aquí se revisan "

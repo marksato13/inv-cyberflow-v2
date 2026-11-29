@@ -223,6 +223,20 @@ class TestArchivado(unittest.TestCase):
         self.assertEqual((estado["estado"], estado["motivo"]), ("fallo", "espacio"))
         self.assertEqual(man["estado"], "incompleta")
 
+    def test_ultima_linea_eve_queda_en_volumen_y_manifiesto(self):
+        self.seguidores()
+        self.eve.write_bytes(b'{"n":1}\n')
+        self.arch.ini = {"utc": "2026-11-29T00:00:00Z", "nic_rx_dropped": 0, "nic_rx_packets": 0}
+        with patch.object(ar, "contadores", return_value={"utc": "2026-11-29T00:01:00Z",
+                                                         "nic_rx_dropped": 0, "nic_rx_packets": 0}), \
+             patch.object(ar, "relojes", return_value={}), \
+             patch.object(self.arch, "libre_gb", return_value=10):
+            self.arch.cerrar("fin_programado", False)
+        man = json.loads((self.arch.dir / "manifiesto.json").read_text())
+        vol = [json.loads(x) for x in (self.arch.dir / "volumen.jsonl").read_text().splitlines()]
+        self.assertEqual(sum(x["eve_bytes"] for x in vol), man["eve_bytes"])
+        self.assertEqual(man["eve_bytes"], len(b'{"n":1}\n'))
+
     def test_hasta_releido_solo_crece(self):
         ruta = self.arch.dir / "HASTA_EPOCH"
         ruta.write_text("2000")

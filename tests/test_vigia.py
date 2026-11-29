@@ -41,6 +41,25 @@ class TestVigia(unittest.TestCase):
     def paradas(self):
         return [x for x in self.ordenes if x[1] == "clientes" and " parar " in x[2]]
 
+    def test_aislamiento_periodico_positivo_invalida_y_para(self):
+        def comando(orden):
+            self.ordenes.append(orden)
+            if orden[1] == "srvdmz":
+                return "srvdmz_limitados 0\nsrvdmz_bloqueados 0\nagente_aplicar 1\n"
+            if orden[1] == "dcadmin@10.10.10.20":
+                return "dc1_nft_lineas 0\n"
+            return ""
+        v = vg.Vigia(self.a, ejecutor=comando, reloj=lambda: 1000.0)
+        self.assertFalse(v.supervision({"libre_gb": 10, "eve_huecos": 0, "pcap_huecos": 0}))
+        self.assertTrue(v.detenido)
+        reg = json.loads((self.tmp / "supervision.jsonl").read_text().splitlines()[0])
+        self.assertEqual(reg["aislamiento_v1"]["agente_aplicar"], 1)
+        self.assertIn('"condicion": "aislamiento_v1"', (self.tmp / "invalidaciones.jsonl").read_text())
+
+    def test_aislamiento_parcial_no_se_convierte_en_cero(self):
+        self.assertEqual(vg.aislamiento("srvdmz_limitados 0\n", ("srvdmz_limitados", "agente_aplicar")),
+                         {"srvdmz_limitados": 0, "agente_aplicar": None})
+
     def test_latido_viejo_para(self):
         v = self.vigia({"estado": "ok", "utc": "1970-01-01T00:15:00Z"})
         self.assertFalse(v.paso())

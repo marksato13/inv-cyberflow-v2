@@ -25,7 +25,7 @@ def lineas(ruta: Path):
 
 # Qué exige el dictamen a cada tipo de ejecución, además de lo común (generador, archivador, vigía,
 # supervisión, exclusión V1, espejo, calidad_*, referencias, transferencias, análisis y criterios):
-#  - prolongadas: comprobaciones que solo una captura larga puede hacer (rotación, deriva, 49 h…);
+#  - prolongadas: comprobaciones que solo evidencia longitudinal de una captura completa puede cerrar;
 #  - otra_comprobacion: dependencias abiertas (p. ej. paridad de deduplicación). El reloj de DC1
 #    y los descartes de Suricata se deciden con las mediciones de la ejecución. Pendiente =>
 #    indeterminada, nunca aprobada.
@@ -144,8 +144,8 @@ def evaluar(identificador: str, pruebas: Path, ejecucion: Path | None = None,
     criterios = leer(pruebas / "criterios.json")
     claves = [f"C{i}" for i in range(1, 14)] + ["C11b"]
     # C7 y C9–C13 los deja evaluar_piloto en revisión manual (ok None); revisar_criterios.py los
-    # revisa con evidencia. Lo que requiere duración prolongada se conserva APARTE: en una
-    # verificación corta no cuenta; en una ejecución de >= 24 h sigue pendiente (falta).
+    # revisa con evidencia. Lo longitudinal se conserva aparte en una verificación corta. En una
+    # captura definitiva solo se retira el pendiente si sus registros cubren y cumplen las 49 h.
     revisados = (leer(pruebas / "criterios-revisados.json") or {}).get("criterios") or {}
     prolongada, otra = {}, {}
     if criterios:
