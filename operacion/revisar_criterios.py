@@ -349,10 +349,10 @@ def c10(P, E, G, CAP=None):
     else:
         falta.append("desfase aparente: menos de 30 transacciones válidas en cobertura")
     dc1, motivo = desfase_dc1_ejecucion(P, E, G, CAP)
+    if dc1:
+        comp.extend(dc1)
     if motivo:
         falta.append("DC1-Sensor1: " + motivo)
-    else:
-        comp.extend(dc1)
     larga = ejecucion_larga(E, G)
     return criterio(comp, falta,
                     prolongada=[] if larga else ["deriva por bloque durante las 49 h (bloque 4)"])

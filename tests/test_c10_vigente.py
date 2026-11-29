@@ -17,6 +17,17 @@ def utc(epoch):
     return dt.datetime.fromtimestamp(epoch, dt.timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def desfase_y_bloque_insuficiente(P):
+    """B01 supera 5 ms; B02 carece de pares. Los demás bloques siguen comprobados."""
+    ruta = P / "calidad-contraste-dns.json"
+    dato = json.loads(ruta.read_text(encoding="utf-8"))
+    for fila in dato["por_transaccion"][40:80]:
+        fila["instantes"]["dc1_consulta"] -= .004
+        fila["instantes"]["dc1_respuesta"] -= .004
+    dato["por_transaccion"] = dato["por_transaccion"][:80] + dato["por_transaccion"][120:]
+    ruta.write_text(json.dumps(dato), encoding="utf-8")
+
+
 class C10Vigente(unittest.TestCase):
     def escenario(self, largo=False):
         temporal = tempfile.TemporaryDirectory()
@@ -128,6 +139,14 @@ class C10Vigente(unittest.TestCase):
         self.assertIs(r["ok"], False)
         self.assertFalse(next(c for c in r["comprobaciones"] if "bloque B01" in c["que"])["ok"])
 
+    def test_bloque_fuera_de_umbral_y_otro_insuficiente_conserva_ambos(self):
+        P, E, G, CAP = self.escenario(largo=True)
+        desfase_y_bloque_insuficiente(P)
+        r = rc.c10(P, E, G, CAP)
+        self.assertIs(r["ok"], False)
+        self.assertFalse(next(c for c in r["comprobaciones"] if "bloque B01" in c["que"])["ok"])
+        self.assertTrue(any("B02" in x for x in r["falta_evidencia"]))
+
 
 VD4 = "V2-VD4-20261126T141333Z"
 FUENTE = RAIZ / "evidencias" / "bloque1" / "entradas-r4" / VD4
@@ -190,6 +209,35 @@ class DictamenGlobalC10(unittest.TestCase):
         self.assertIs(c10["ok"], True)
         self.assertNotIn("C10", g["pendientes_otra_comprobacion"])
         self.assertNotIn("falta:otra:C10", g["motivos"])
+
+    def test_dictamen_global_prioriza_bloque_fallido_con_otro_insuficiente(self):
+        P, E, G, CAP = C10Vigente.escenario(self, largo=True)
+        desfase_y_bloque_insuficiente(P)
+        c10 = rc.c10(P, E, G, CAP)
+        self.assertIs(c10["ok"], False)
+        self.assertTrue(any("B02" in x for x in c10["falta_evidencia"]))
+
+        # Inserta el C10 de 49 h en el resto de un dictamen íntegro ya publicado.
+        # Así se prueba la precedencia del estado global sin inventar otros resultados.
+        temporal = tempfile.TemporaryDirectory()
+        self.addCleanup(temporal.cleanup)
+        base = Path(temporal.name)
+        P4, CAP4 = base / VD4, base / "capturas" / VD4
+        shutil.copytree(FUENTE / "pruebas" / VD4, P4)
+        shutil.copytree(FUENTE / "capturas" / VD4, CAP4)
+        for complemento in (COMP / "suricata-r5" / VD4, COMP / "suricata-r6" / VD4):
+            if (complemento / "pruebas" / VD4).is_dir():
+                shutil.copytree(complemento / "pruebas" / VD4, P4, dirs_exist_ok=True)
+            if (complemento / "capturas" / VD4).is_dir():
+                shutil.copytree(complemento / "capturas" / VD4, CAP4, dirs_exist_ok=True)
+        rev = rc.revisar(P4, CAP4)
+        (P4 / "criterios-revisados.json").write_text(json.dumps(rev), encoding="utf-8")
+        self.assertEqual(eg.evaluar(VD4, P4, P4 / "registros", CAP4)["global"], "aprobada")
+        rev["criterios"]["C10"] = c10
+        (P4 / "criterios-revisados.json").write_text(json.dumps(rev), encoding="utf-8")
+        g = eg.evaluar(VD4, P4, P4 / "registros", CAP4)
+        self.assertEqual(g["global"], "no_aprobada")
+        self.assertIn("criterio:C10", g["motivos"])
 
 
 if __name__ == "__main__":
