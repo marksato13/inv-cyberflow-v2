@@ -1,0 +1,19 @@
+338:      filename: v2/eve.json  # CyberFlow V2: copia completa, fuera del glob de logrotate
+339-      # Enable for multi-threaded eve.json output; output files are amended with
+340-      # an identifier, e.g., eve.9.json
+341-      #threaded: false
+342-      #prefix: "@cee: " # prefix to prepend to each log entry
+343-      # the following are valid when type: syslog above
+344-      #identity: "suricata"
+345-      #facility: local5
+346-      #level: Info ## possible levels: Emergency, Alert, Critical,
+347-                   ## Error, Warning, Notice, Info, Debug
+348-      #ethernet: no  # log ethernet header in events when available
+349-      #redis:
+350-      #  server: 127.0.0.1
+351-      #  port: 6379
+352-      #  async: true ## if redis replies are read asynchronously
+353-      #  mode: list ## possible values: list|lpush (default), rpush, channel|publish
+354-      #             ## lpush and rpush are using a Redis list. "list" is an alias for lpush
+355-      #             ## publish is using a Redis channel. "channel" is an alias for publish
+356-      #  key: suricata ## key or channel to use (default to suricata)

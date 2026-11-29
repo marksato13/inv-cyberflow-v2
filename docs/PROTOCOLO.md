@@ -55,7 +55,7 @@ Ver `programas/README.md` y el contrato §7. Los niveles son `reducido` (factor 
 - que no haya otro generador en marcha;
 - la sincronización NTP y el espacio libre;
 - una sonda de cada servicio: HTTP 200, HTTPS 200, 401, 404, 500, DNS existente con la IP correcta, NXDOMAIN, puerto cerrado e ICMP;
-- que la jornada no cruce las 00:00 UTC (rotación del EVE). *(Superado: en el `v2ctl.py` actual esta comprobación es informativa y cruzar las 00:00 UTC está permitido; ver `BLOQUE1-CIERRE.md` §12.)*
+- cruce de las 00:00 UTC como dato informativo, sin bloquear la jornada. El EVE principal de Suricata rota entonces; la salida dedicada de V2 no está cubierta por logrotate. Ver `BLOQUE4-POLITICA-EVE-2026-11-29.md`.
 
 **DNS.** Zona controlada `cf-v2.lab` en DC1, creada el 24-nov. Seis nombres (`portal`, `intranet`, `correo`, `wiki`, `erp`, `archivos`) con registro A a 10.10.30.10.
 
@@ -92,11 +92,13 @@ Ver `programas/README.md` y el contrato §7. Los niveles son `reducido` (factor 
 **`captura/archivar_v2.py`** (sin privilegios):
 
 - Copia cada PCAP cerrado a `~/cyberflow-v2/capturas/<ejecución>/pcap/` y guarda su sha256 en `inventario.jsonl`.
-- Sigue `eve.json` por desplazamiento y registra los truncados (copytruncate).
-- Detecta huecos de rotación de más de 6 s.
+- El lanzador le pasa explícitamente `/var/log/suricata/v2/eve.json`. Sigue esa salida dedicada desde el desplazamiento del arranque, la copia en `capturas/<ID>/eve/` y anota bytes/minuto en `volumen.jsonl`; el EVE principal `/var/log/suricata/eve.json` no es la entrada de V2.
+- La salida V2 no rota automáticamente con la configuración vigente (`logrotate.d/suricata` solo cubre el nivel superior). Si se sustituye o trunca inesperadamente, registra la transición y cualquier hueco; cero huecos y continuidad de stats son obligatorios. La prueba dirigida de rotación conserva su valor como recuperación ante incidente.
 - Anota los contadores de `ens37`, softnet, tcpdump, Suricata y el reloj al principio y al final.
 - Para si el espacio libre baja de 4 GB.
 - Al terminar escribe `manifiesto.json`.
+
+Antes de cada ejecución se cotejan ruta, configuración, regla de logrotate, inodo/tamaño de la EVE dedicada y espacio libre. Durante la captura, `volumen.jsonl` muestra bytes de EVE archivados por minuto; `estado.json` y el vigía (cada 300 s) muestran espacio y huecos, y el vigía exige stats recientes con `uptime` y contadores conocidos de esa misma EVE. Al cierre se cotejan inodo/tamaño final, bytes archivados, `eve/huecos.jsonl`, manifiesto y la ventana completa de stats. Se conserva el archivo fuente y la copia por ejecución. Si cambia la política o aparece una rotación inesperada, se investiga con esos registros; no se considera aprobada por el mero hecho de que el lector se recupere. C12 se decide con tasas reales del piloto y el pico temporal de V4-a, no con una extrapolación puntual. El detalle y la evidencia de configuración están en `BLOQUE4-POLITICA-EVE-2026-11-29.md`.
 
 **Márgenes:**
 
@@ -239,10 +241,12 @@ se corrige y se registra el intento fallido. Ningún criterio mira resultados de
 | C12 | Volumen | GB/h de PCAP comprimido, EVE y registros por nivel medidos; se recalcula el presupuesto de 49 h con estos valores y el destino disponible | `volumen.jsonl` |
 | C13 | Aislamiento de V1 | Regla `*@` que cubre la ejecución; sets de srv-dmz vacíos, DC1 sin reglas y agente sin `--aplicar` al principio y al final | `preflight-lab.jsonl`, `contadores-lab-*.txt` |
 
-Lo que el piloto no puede mostrar se prueba aparte: rotación y sustitución del EVE, PCAP borrado
-antes de copiarse y línea partida o corrupta (`captura/prueba_rotacion_lab.py`); parada por
-espacio y por caída del archivador (prueba de parada coordinada); cruce de las 00:00 UTC (la
-rotación real puede ocurrir durante las 49 h y se clasifica con `eve/huecos.jsonl`).
+Lo que el piloto no puede mostrar se prueba aparte: sustitución/truncado inesperado de la EVE,
+PCAP borrado antes de copiarse y línea partida o corrupta (`captura/prueba_rotacion_lab.py`);
+parada por espacio y por caída del archivador (prueba de parada coordinada). Cruzar las
+00:00 UTC no implica rotación de `/var/log/suricata/v2/eve.json` bajo la política vigente.
+La continuidad real durante 49 h se comprueba con el archivo fuente, el manifiesto y stats;
+si hay una transición, se clasifica con `eve/huecos.jsonl`.
 
 ## Tiempos, fin dinámico y condiciones de parada/invalidación
 

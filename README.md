@@ -30,6 +30,7 @@ V2 vuelve a capturar los datos y vuelve a entrenar el escalador y el IF, a calib
   - `docs/BLOQUE4-PREPARACION-2026-11-28.md`: despliegue `268083b` con respaldos y hashes y repetición técnica de V4-b; la ampliación posterior de Sensor1 está en `docs/BLOQUE4-AMPLIACION-SENSOR1-2026-11-28.md`. V4-a (cierre completo) sigue pendiente del piloto autorizado;
   - `docs/MATRIZ-UNICA-B1-B4-2026-11-28.md`: requisitos, evidencia, versión, estado y condiciones de cierre B1–B4, clasificados antes/durante piloto y 49 h; incluye la evaluación vigente de C10 sin trasladar automáticamente el hallazgo histórico de DC1;
   - `docs/BLOQUE4-C10-PRECEDENCIA-REPRODUCCION-2026-11-29.md`: precedencia del fallo C10 sobre evidencia faltante, referencias actuales y reproducción histórica por versión; auditoría de la puerta anterior al piloto;
+  - `docs/BLOQUE4-POLITICA-EVE-2026-11-29.md`: fila 77, EVE dedicada de V2 sin rotación automática, vigilancia de crecimiento/espacio/continuidad y estado final B1–B4; configuración original de solo lectura en `evidencias/bloque4/eve-politica-2026-11-29/`;
   - `docs/BLOQUE1-REVISION-6-2026-11-26.md`: suficiencia temporal de Suricata (el periodo debe quedar acotado), C9 sin depender de C7, `dictamen_casos` sin copia recursiva, qué valores publicados deciden el dictamen, y dependencias;
   - `docs/BLOQUE1-REVISION-5-2026-11-26.md`: reproducción limpia, Suricata `kernel_drops` (sí se mide),
     conciliación de pendientes y **matriz final del Bloque 1**;
@@ -43,7 +44,7 @@ V2 vuelve a capturar los datos y vuelve a entrenar el escalador y el IF, a calib
 - **Siguen abiertos:**
   - del propio bloque: la causa interna de la pérdida en el switch;
   - del bloque 3: comprobación integrada de la deduplicación en el cierre real;
-  - del bloque 4: cierre completo V4-a, tasas y pico temporal que permitan fijar la capacidad definitiva para 49 h, C10 de la ejecución piloto, rotación del EVE y supervisión prolongada.
+  - del bloque 4: preflight aprobado del intervalo efectivo **antes de generar tráfico**; después, cierre completo V4-a, tasas y pico temporal que permitan fijar la capacidad definitiva para 49 h, C10 de la ejecución piloto, continuidad del EVE dedicado y supervisión prolongada.
 
   Suricata `kernel_drops` se mide y vale 0: la afirmación anterior de «no medible» era falsa
   (REVISION-5 §2).
