@@ -29,7 +29,7 @@ RETRASO_PRUEBA_S=${RETRASO_PRUEBA_S:-0}
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
 
 ID="V2-${TAG}-$(date -u +%Y%m%dT%H%M%SZ)"
-E=$HOME/cyberflow-v2/ejecuciones/$ID; mkdir -p "$E"
+E=$HOME/cyberflow-v2/ejecuciones/$ID; mkdir "$E"  # nunca reutilizar un ID anterior
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/lanzamiento.jsonl"; }
 DUR=$(python3 -c "import json,sys;print(int(json.load(open(sys.argv[1]))['duracion_s']))" "$B/programas/$PROG")
 SHA=$(sha256sum "$B/programas/$PROG" | cut -c1-64)
@@ -127,6 +127,10 @@ $SSH sensor1 "printf '%s\n' $TOPE > $S1/capturas/$ID/HASTA_MAX_EPOCH.tmp; mv $S1
 r=$($SSH sensor1 "python3 $S1/codigo/operacion/exclusion_v1.py --desde $((T_ARCH - 600)) --hasta $((TOPE + 600))") \
   || deshacer "exclusion_v1 tras confirmacion: $r"
 log exclusion_v1_confirmada "$r"
+cp -p "$E/preflight-lab.jsonl" "$E/preflight-lab-inicial.jsonl"
+if ! bash "$B/operacion/preflight_lab.sh" "$T_ARCH" "$TOPE" "$GB" > "$E/preflight-lab.jsonl"; then
+  log preflight_efectivo fallo; cat "$E/preflight-lab.jsonl"; deshacer "preflight del intervalo efectivo con fallos"; fi
+log preflight_efectivo ok
 log archivador "ok confirmado=$T_CONF inicio=$INI tope=$TOPE"
 
 # 5c. Vigilancia de las referencias (srv-dmz y DC1): proceso vivo, progreso del fichero durante la

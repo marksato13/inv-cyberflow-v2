@@ -303,6 +303,21 @@ class Dictamen(unittest.TestCase):
 
 
 class Guiones(unittest.TestCase):
+    def test_preflight_del_intervalo_efectivo_impide_arranque_si_falla(self):
+        t = (RAIZ / "operacion" / "lanzar_v2.sh").read_text(encoding="utf-8")
+        fijar = t.index('TOPE=$((FIN + HOLGURA_S))')
+        excluir = t.index('log exclusion_v1_confirmada')
+        guardar = t.index('cp -p "$E/preflight-lab.jsonl" "$E/preflight-lab-inicial.jsonl"')
+        comprobar = t.index('preflight_lab.sh" "$T_ARCH" "$TOPE" "$GB"')
+        abortar = t.index('deshacer "preflight del intervalo efectivo con fallos"')
+        generar = t.index('v2ctl.py iniciar')
+        self.assertLess(fijar, excluir)
+        self.assertLess(excluir, guardar)
+        self.assertLess(guardar, comprobar)
+        self.assertLess(comprobar, abortar)
+        self.assertLess(abortar, generar)
+        self.assertIn('E=$HOME/cyberflow-v2/ejecuciones/$ID; mkdir "$E"', t)
+
     def test_lanzar_crea_candado_antes_de_todo_y_lo_quita_al_deshacer(self):
         t = (RAIZ / "operacion" / "lanzar_v2.sh").read_text(encoding="utf-8")
         crear = t.index("transferir.py\" candado crear")
