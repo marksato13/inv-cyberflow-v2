@@ -36,3 +36,5 @@ Las observaciones R1.x/R2.x siguen parciales cuando la última columna carece de
 `evidencias/bloque4/eve-politica-2026-11-29/` contiene la configuración Suricata, unidad, globs de logrotate y timer, listado de EVE principal/rotadas/V2, hashes de configuración, dos lecturas `stat`/`df`, nacimiento y salidas EVE, y `crecimiento-puntual.json`. `SHA256SUMS` fija estos originales. No se modificó ningún servicio ni se generó tráfico V2.
 
 El postcheck `parado-final.txt` dio `parado: si`, 0 fallos: sin procesos/candado V2 en bastión, Sensor1, Clientes, srv-dmz o DC1; `ppi-motor-capture`, Suricata y limpieza activos. El primer intento local de `ssh bastion` falló por alias DNS inexistente en Windows; se conserva en `parado-intento-alias.txt` y se repitió con la dirección del bastión indicada en `COMANDOS.md`. No se usó esa consulta fallida como evidencia de parada.
+
+**Actualización posterior:** la corrección del marcador longitudinal, pendiente al redactar este documento, se detalla y prueba en `BLOQUE4-CRITERIOS-PROLONGADOS-2026-11-29.md`. Esta auditoría de configuración y sus originales no se modificaron.

@@ -1,0 +1,28 @@
+test_ausencia_y_parcialidad_no_aprueban (tests.test_criterios_prolongados.Prolongados.test_ausencia_y_parcialidad_no_aprueban) ... ok
+test_completa_cinco_criterios (tests.test_criterios_prolongados.Prolongados.test_completa_cinco_criterios) ... ok
+test_corta_no_certifica_49h_aunque_los_registros_parezcan_completos (tests.test_criterios_prolongados.Prolongados.test_corta_no_certifica_49h_aunque_los_registros_parezcan_completos) ... ok
+test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia (tests.test_criterios_prolongados.Prolongados.test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia) ... FAIL
+test_global_fallo_y_falta_longitudinal (tests.test_criterios_prolongados.Prolongados.test_global_fallo_y_falta_longitudinal) ... FAIL
+
+======================================================================
+FAIL: test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia (tests.test_criterios_prolongados.Prolongados.test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\tests\test_criterios_prolongados.py", line 129, in test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia
+    self.assertIs(self.ver("C9")[0], False)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not False
+
+======================================================================
+FAIL: test_global_fallo_y_falta_longitudinal (tests.test_criterios_prolongados.Prolongados.test_global_fallo_y_falta_longitudinal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\tests\test_criterios_prolongados.py", line 178, in test_global_fallo_y_falta_longitudinal
+    self.assertIn("criterio:C9", g["motivos"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'criterio:C9' not found in ['archivador:incompleta', 'falta:paso:conciliar', 'falta:paso:extraer', 'falta:paso:verificar', 'falta:paso:metadatos', 'falta:generador', 'falta:vigia', 'falta:supervision', 'falta:espejo', 'falta:calidad_copias', 'falta:calidad_dns', 'falta:calidad_extremo', 'falta:calidad_sonda', 'falta:exclusion_v1', 'falta:analisis', 'falta:criterio:C9', 'falta:prolongada:C9']
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.521s
+
+FAILED (failures=2)

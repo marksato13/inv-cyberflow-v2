@@ -1,0 +1,30 @@
+test_ausencia_y_parcialidad_no_aprueban (tests.test_criterios_prolongados.Prolongados.test_ausencia_y_parcialidad_no_aprueban) ... ok
+test_completa_cinco_criterios (tests.test_criterios_prolongados.Prolongados.test_completa_cinco_criterios) ... ok
+test_corta_no_certifica_49h_aunque_los_registros_parezcan_completos (tests.test_criterios_prolongados.Prolongados.test_corta_no_certifica_49h_aunque_los_registros_parezcan_completos) ... ok
+test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia (tests.test_criterios_prolongados.Prolongados.test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia) ... FAIL
+test_global_fallo_y_falta_longitudinal (tests.test_criterios_prolongados.Prolongados.test_global_fallo_y_falta_longitudinal) ... FAIL
+
+======================================================================
+FAIL: test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia (tests.test_criterios_prolongados.Prolongados.test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\tests\test_criterios_prolongados.py", line 123, in test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia
+    self.assertIs(self.ver("C7")[0], False)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not False
+
+======================================================================
+FAIL: test_global_fallo_y_falta_longitudinal (tests.test_criterios_prolongados.Prolongados.test_global_fallo_y_falta_longitudinal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\tests\test_criterios_prolongados.py", line 159, in test_global_fallo_y_falta_longitudinal
+    self.assertTrue(all(rev["criterios"][k]["ok"] is True and not rev["criterios"][k]["requiere_duracion_prolongada"]
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        for k in ("C7", "C9", "C11", "C12", "C13")))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.462s
+
+FAILED (failures=2)

@@ -1,0 +1,36 @@
+test_cierre_espera_fichero_posterior (tests.test_archivado.TestArchivado.test_cierre_espera_fichero_posterior) ... ok
+test_copytruncate_recupera_copia_y_gzip (tests.test_archivado.TestArchivado.test_copytruncate_recupera_copia_y_gzip) ... ok
+test_espacio_bajo_falla_y_cierra_manifiesto (tests.test_archivado.TestArchivado.test_espacio_bajo_falla_y_cierra_manifiesto) ... ok
+test_gzip_a_medio_escribir_se_reintenta (tests.test_archivado.TestArchivado.test_gzip_a_medio_escribir_se_reintenta)
+logrotate comprime eve.json.1 sin delaycompress: el .gz puede estar incompleto. ... ok
+test_hasta_releido_solo_crece (tests.test_archivado.TestArchivado.test_hasta_releido_solo_crece) ... ok
+test_hueco_copytruncate_irrecuperable (tests.test_archivado.TestArchivado.test_hueco_copytruncate_irrecuperable) ... ok
+test_inodo_retirado_sigue_vaciandose (tests.test_archivado.TestArchivado.test_inodo_retirado_sigue_vaciandose)
+Prueba de rotaci�n en Sensor1: el escritor sigui� 1,5 s en el inodo viejo (388 l�neas). ... ok
+test_linea_corrupta_aparte (tests.test_archivado.TestArchivado.test_linea_corrupta_aparte) ... ok
+test_pcap_salto_nombres_y_borrado (tests.test_archivado.TestArchivado.test_pcap_salto_nombres_y_borrado) ... ok
+test_rename_create_vacia_descriptor_anterior (tests.test_archivado.TestArchivado.test_rename_create_vacia_descriptor_anterior) ... ok
+test_sustitucion_y_linea_incompleta (tests.test_archivado.TestArchivado.test_sustitucion_y_linea_incompleta) ... ok
+test_tope_se_ajusta_tras_confirmacion (tests.test_archivado.TestArchivado.test_tope_se_ajusta_tras_confirmacion) ... ok
+test_tope_sin_fin_generador_cierra_incompleta (tests.test_archivado.TestArchivado.test_tope_sin_fin_generador_cierra_incompleta) ... ok
+test_ultima_linea_eve_queda_en_volumen_y_manifiesto (tests.test_archivado.TestArchivado.test_ultima_linea_eve_queda_en_volumen_y_manifiesto) ... ok
+test_ausencia_y_parcialidad_no_aprueban (tests.test_criterios_prolongados.Prolongados.test_ausencia_y_parcialidad_no_aprueban) ... ok
+test_completa_cinco_criterios (tests.test_criterios_prolongados.Prolongados.test_completa_cinco_criterios) ... ok
+test_corta_no_certifica_49h_aunque_los_registros_parezcan_completos (tests.test_criterios_prolongados.Prolongados.test_corta_no_certifica_49h_aunque_los_registros_parezcan_completos) ... ok
+test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia (tests.test_criterios_prolongados.Prolongados.test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia) ... ok
+test_global_fallo_y_falta_longitudinal (tests.test_criterios_prolongados.Prolongados.test_global_fallo_y_falta_longitudinal) ... ok
+test_gracia_y_caducidad_con_reloj_inyectado (tests.test_vigia.TestHombreMuerto.test_gracia_y_caducidad_con_reloj_inyectado) ... ok
+test_aislamiento_parcial_no_se_convierte_en_cero (tests.test_vigia.TestVigia.test_aislamiento_parcial_no_se_convierte_en_cero) ... ok
+test_aislamiento_periodico_positivo_invalida_y_para (tests.test_vigia.TestVigia.test_aislamiento_periodico_positivo_invalida_y_para) ... ok
+test_drops_crecientes_invalidan_sin_parar (tests.test_vigia.TestVigia.test_drops_crecientes_invalidan_sin_parar) ... ok
+test_enlace_100_para (tests.test_vigia.TestVigia.test_enlace_100_para) ... ok
+test_estado_fallo_para (tests.test_vigia.TestVigia.test_estado_fallo_para) ... ok
+test_fin_real_escribe_hasta_y_sigue_hasta_archivador (tests.test_vigia.TestVigia.test_fin_real_escribe_hasta_y_sigue_hasta_archivador) ... ok
+test_latido_viejo_para (tests.test_vigia.TestVigia.test_latido_viejo_para) ... ok
+test_permiso_sano_se_renueva (tests.test_vigia.TestVigia.test_permiso_sano_se_renueva) ... ok
+test_tres_ssh_caidos_paran (tests.test_vigia.TestVigia.test_tres_ssh_caidos_paran) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.027s
+
+OK

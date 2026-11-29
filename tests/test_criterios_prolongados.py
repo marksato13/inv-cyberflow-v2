@@ -117,6 +117,15 @@ class Prolongados(unittest.TestCase):
         for clave in ("C7", "C11", "C12"):
             self.assertIsNone(self.ver(clave)[0])
 
+    def test_rotacion_inesperada_recuperada_y_perdida(self):
+        ruta = self.CAP / "eve" / "huecos.jsonl"
+        lineas(ruta, [{"tipo": "copytruncate_recuperado", "bytes_perdidos_estimados": 0,
+                        "lineas_perdidas_estimadas": 0}])
+        self.assertIs(self.ver("C11")[0], True)
+        lineas(ruta, [{"tipo": "copytruncate_irrecuperable", "bytes_perdidos_estimados": 10,
+                        "lineas_perdidas_estimadas": 1}])
+        self.assertIs(self.ver("C11")[0], False)
+
     def test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia(self):
         # C7: un perfil ausente y otra transacción con respuesta no vista.
         cob = rc.cargar(self.P / "cobertura" / "cobertura.json")
