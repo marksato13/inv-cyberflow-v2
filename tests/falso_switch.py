@@ -26,7 +26,9 @@ def main():
         if orden.startswith("show interfaces "):
             actual = pasos[min(indice, len(pasos) - 1)]
             indice += 1
-            estado.write_text(str(indice), encoding="ascii")
+            temporal = estado.with_name(estado.name + ".%d.tmp" % os.getpid())
+            temporal.write_text(str(indice), encoding="ascii")
+            os.replace(temporal, estado)
             if actual.get("accion") == "corte":
                 os._exit(0)
             if actual.get("accion") == "timeout":
