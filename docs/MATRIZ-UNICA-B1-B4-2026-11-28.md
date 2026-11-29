@@ -1,6 +1,6 @@
 # Preparación consolidada B1–B4 (28-nov-2026)
 
-> Revisión del 29-nov: `BLOQUE4-C10-PRECEDENCIA-REPRODUCCION-2026-11-29.md` corrige la precedencia C10, publica referencias de reproducción vigentes y audita la puerta anterior al piloto. Esta matriz conserva los resultados y originales del 28-nov.
+> Revisión del 29-nov: `BLOQUE4-C10-PRECEDENCIA-REPRODUCCION-2026-11-29.md` corrige la precedencia C10, publica referencias de reproducción vigentes y audita la puerta anterior al piloto. Código y referencias desplegados como `e5b5de0` con respaldo y hashes en los tres equipos. Esta matriz conserva los resultados y originales del 28-nov.
 
 **Alcance.** Esta matriz distingue contrato, despliegue y prueba. Los resultados T1/T2 y VD2–VD6 conservan su versión y sus archivos originales; una reevaluación con código posterior se identifica como tal. El piloto de 10 080 s, V4-a y las 49 h **no se han ejecutado**. Ninguna observación R1.x/R2.x queda cerrada completa por esta preparación.
 
