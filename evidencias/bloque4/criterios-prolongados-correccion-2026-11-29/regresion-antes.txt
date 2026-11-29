@@ -1,0 +1,118 @@
+F.F                                                                  [100%]
+================================== FAILURES ===================================
+______ Prolongados.test_c12_supervision_sin_tiempo_ni_espacio_no_aprueba ______
+
+self = <test_criterios_prolongados.Prolongados testMethod=test_c12_supervision_sin_tiempo_ni_espacio_no_aprueba>
+
+    def test_c12_supervision_sin_tiempo_ni_espacio_no_aprueba(self):
+        lineas(self.E / "supervision.jsonl", [{"tipo": "supervision"}])
+        ok, d = self.ver("C12")
+>       self.assertIsNone(ok, d)
+E       AssertionError: True is not None : {'comprobaciones': [{'que': 'programa �ntegro de 49 h y 14 bloques contiguos', 'ok': True, 'valor': {'duracion_s': 176400, 'bloques': 14}, 'fuente': 'generador/programa.json'}, {'que': 'generaci�n efectiva cubre 49 h', 'ok': True, 'valor': 176400, 'fuente': 'registros/lanzamiento.json'}, {'que': 'captura contiene la generaci�n completa', 'ok': True, 'valor': {'captura': [1799999880.0, 1800176520.0], 'generacion': [1800000000, 1800176400]}, 'fuente': 'capturas/manifiesto.json'}, {'que': 'C12: pcap_bytes conciliados con manifiesto', 'ok': True, 'valor': [0, 0], 'fuente': 'volumen.jsonl, manifiesto.json'}, {'que': 'C12: eve_bytes conciliados con manifiesto', 'ok': True, 'valor': [22, 22], 'fuente': 'volumen.jsonl, manifiesto.json'}], 'falta': []}
+
+tests\test_criterios_prolongados.py:135: AssertionError
+_ Prolongados.test_c9_aumento_tras_lectura_ausente_en_cada_contador (campo='kernel_drops') _
+
+self = <test_criterios_prolongados.Prolongados testMethod=test_c9_aumento_tras_lectura_ausente_en_cada_contador>
+
+    def test_c9_aumento_tras_lectura_ausente_en_cada_contador(self):
+        for campo, inicial in (("kernel_drops", 0), ("output_drops", 10),
+                               ("eve_huecos", 0), ("pcap_huecos", 0)):
+            with self.subTest(campo=campo):
+                filas = [dict(r) for r in self.sup]
+                filas[1][campo] = None
+                if campo == "kernel_drops":
+                    filas[1]["kernel_drops_estado"] = "ausente"
+                for r in filas[2:]:
+                    r[campo] = inicial + 3
+                lineas(self.E / "supervision.jsonl", filas)
+                ok, d = self.ver("C9")
+                self.assertIs(ok, False, d)
+>               self.assertTrue(any(c["ok"] is False and campo in c["que"]
+                                    for c in d["comprobaciones"]), d)
+E               AssertionError: False is not true : {'comprobaciones': [{'que': 'programa �ntegro de 49 h y 14 bloques contiguos', 'ok': True, 'valor': {'duracion_s': 176400, 'bloques': 14}, 'fuente': 'generador/programa.json'}, {'que': 'generaci�n efectiva cubre 49 h', 'ok': True, 'valor': 176400, 'fuente': 'registros/lanzamiento.json'}, {'que': 'captura contiene la generaci�n completa', 'ok': True, 'valor': {'captura': [1799999880.0, 1800176520.0], 'generacion': [1800000000, 1800176400]}, 'fuente': 'capturas/manifiesto.json'}, {'que': 'C9: supervisi�n con marcas crecientes', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de output_drops', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 10, 'ultimo': 10}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de kernel_drops', 'ok': True, 'valor': {'muestras_conocidas': 588, 'primero': 0, 'ultimo': 3}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: uptime continuo', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de eve_huecos', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de pcap_huecos', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: contador Suricata presente en cada muestra', 'ok': False, 'valor': 588, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: stats recientes en cada muestra', 'ok': True, 'valor': 2, 'fuente': 'registros/supervision.jsonl'}], 'falta': ['supervisi�n: kernel_drops conocido en todas las muestras']}
+
+tests\test_criterios_prolongados.py:157: AssertionError
+_ Prolongados.test_c9_aumento_tras_lectura_ausente_en_cada_contador (campo='output_drops') _
+
+self = <test_criterios_prolongados.Prolongados testMethod=test_c9_aumento_tras_lectura_ausente_en_cada_contador>
+
+    def test_c9_aumento_tras_lectura_ausente_en_cada_contador(self):
+        for campo, inicial in (("kernel_drops", 0), ("output_drops", 10),
+                               ("eve_huecos", 0), ("pcap_huecos", 0)):
+            with self.subTest(campo=campo):
+                filas = [dict(r) for r in self.sup]
+                filas[1][campo] = None
+                if campo == "kernel_drops":
+                    filas[1]["kernel_drops_estado"] = "ausente"
+                for r in filas[2:]:
+                    r[campo] = inicial + 3
+                lineas(self.E / "supervision.jsonl", filas)
+                ok, d = self.ver("C9")
+>               self.assertIs(ok, False, d)
+E               AssertionError: None is not False : {'comprobaciones': [{'que': 'programa �ntegro de 49 h y 14 bloques contiguos', 'ok': True, 'valor': {'duracion_s': 176400, 'bloques': 14}, 'fuente': 'generador/programa.json'}, {'que': 'generaci�n efectiva cubre 49 h', 'ok': True, 'valor': 176400, 'fuente': 'registros/lanzamiento.json'}, {'que': 'captura contiene la generaci�n completa', 'ok': True, 'valor': {'captura': [1799999880.0, 1800176520.0], 'generacion': [1800000000, 1800176400]}, 'fuente': 'capturas/manifiesto.json'}, {'que': 'C9: supervisi�n con marcas crecientes', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de output_drops', 'ok': True, 'valor': {'muestras_conocidas': 588, 'primero': 10, 'ultimo': 13}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de kernel_drops', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: uptime continuo', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de eve_huecos', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de pcap_huecos', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: contador Suricata presente en cada muestra', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: stats recientes en cada muestra', 'ok': True, 'valor': 2, 'fuente': 'registros/supervision.jsonl'}], 'falta': ['supervisi�n: output_drops conocido en todas las muestras']}
+
+tests\test_criterios_prolongados.py:156: AssertionError
+_ Prolongados.test_c9_aumento_tras_lectura_ausente_en_cada_contador (campo='eve_huecos') _
+
+self = <test_criterios_prolongados.Prolongados testMethod=test_c9_aumento_tras_lectura_ausente_en_cada_contador>
+
+    def test_c9_aumento_tras_lectura_ausente_en_cada_contador(self):
+        for campo, inicial in (("kernel_drops", 0), ("output_drops", 10),
+                               ("eve_huecos", 0), ("pcap_huecos", 0)):
+            with self.subTest(campo=campo):
+                filas = [dict(r) for r in self.sup]
+                filas[1][campo] = None
+                if campo == "kernel_drops":
+                    filas[1]["kernel_drops_estado"] = "ausente"
+                for r in filas[2:]:
+                    r[campo] = inicial + 3
+                lineas(self.E / "supervision.jsonl", filas)
+                ok, d = self.ver("C9")
+>               self.assertIs(ok, False, d)
+E               AssertionError: None is not False : {'comprobaciones': [{'que': 'programa �ntegro de 49 h y 14 bloques contiguos', 'ok': True, 'valor': {'duracion_s': 176400, 'bloques': 14}, 'fuente': 'generador/programa.json'}, {'que': 'generaci�n efectiva cubre 49 h', 'ok': True, 'valor': 176400, 'fuente': 'registros/lanzamiento.json'}, {'que': 'captura contiene la generaci�n completa', 'ok': True, 'valor': {'captura': [1799999880.0, 1800176520.0], 'generacion': [1800000000, 1800176400]}, 'fuente': 'capturas/manifiesto.json'}, {'que': 'C9: supervisi�n con marcas crecientes', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de output_drops', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 10, 'ultimo': 10}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de kernel_drops', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: uptime continuo', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de eve_huecos', 'ok': True, 'valor': {'muestras_conocidas': 588, 'primero': 0, 'ultimo': 3}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de pcap_huecos', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: contador Suricata presente en cada muestra', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: stats recientes en cada muestra', 'ok': True, 'valor': 2, 'fuente': 'registros/supervision.jsonl'}], 'falta': ['supervisi�n: eve_huecos conocido en todas las muestras']}
+
+tests\test_criterios_prolongados.py:156: AssertionError
+_ Prolongados.test_c9_aumento_tras_lectura_ausente_en_cada_contador (campo='pcap_huecos') _
+
+self = <test_criterios_prolongados.Prolongados testMethod=test_c9_aumento_tras_lectura_ausente_en_cada_contador>
+
+    def test_c9_aumento_tras_lectura_ausente_en_cada_contador(self):
+        for campo, inicial in (("kernel_drops", 0), ("output_drops", 10),
+                               ("eve_huecos", 0), ("pcap_huecos", 0)):
+            with self.subTest(campo=campo):
+                filas = [dict(r) for r in self.sup]
+                filas[1][campo] = None
+                if campo == "kernel_drops":
+                    filas[1]["kernel_drops_estado"] = "ausente"
+                for r in filas[2:]:
+                    r[campo] = inicial + 3
+                lineas(self.E / "supervision.jsonl", filas)
+                ok, d = self.ver("C9")
+>               self.assertIs(ok, False, d)
+E               AssertionError: None is not False : {'comprobaciones': [{'que': 'programa �ntegro de 49 h y 14 bloques contiguos', 'ok': True, 'valor': {'duracion_s': 176400, 'bloques': 14}, 'fuente': 'generador/programa.json'}, {'que': 'generaci�n efectiva cubre 49 h', 'ok': True, 'valor': 176400, 'fuente': 'registros/lanzamiento.json'}, {'que': 'captura contiene la generaci�n completa', 'ok': True, 'valor': {'captura': [1799999880.0, 1800176520.0], 'generacion': [1800000000, 1800176400]}, 'fuente': 'capturas/manifiesto.json'}, {'que': 'C9: supervisi�n con marcas crecientes', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de output_drops', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 10, 'ultimo': 10}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de kernel_drops', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: uptime continuo', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de eve_huecos', 'ok': True, 'valor': {'muestras_conocidas': 589, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de pcap_huecos', 'ok': True, 'valor': {'muestras_conocidas': 588, 'primero': 0, 'ultimo': 3}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: contador Suricata presente en cada muestra', 'ok': True, 'valor': 589, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: stats recientes en cada muestra', 'ok': True, 'valor': 2, 'fuente': 'registros/supervision.jsonl'}], 'falta': ['supervisi�n: pcap_huecos conocido en todas las muestras']}
+
+tests\test_criterios_prolongados.py:156: AssertionError
+___ Prolongados.test_c9_cambio_que_cruza_inicio_no_se_atribuye_al_intervalo ___
+
+self = <test_criterios_prolongados.Prolongados testMethod=test_c9_cambio_que_cruza_inicio_no_se_atribuye_al_intervalo>
+
+    def test_c9_cambio_que_cruza_inicio_no_se_atribuye_al_intervalo(self):
+        filas = [dict(self.sup[0], hasta_epoch=self.sup[0]["hasta_epoch"] - 60,
+                      desde_epoch=self.sup[0]["desde_epoch"] - 60, kernel_drops=0)]
+        filas += [dict(r, kernel_drops=3) for r in self.sup]
+        lineas(self.E / "supervision.jsonl", filas)
+        ok, d = self.ver("C9")
+>       self.assertIsNone(ok, d)
+E       AssertionError: False is not None : {'comprobaciones': [{'que': 'programa �ntegro de 49 h y 14 bloques contiguos', 'ok': True, 'valor': {'duracion_s': 176400, 'bloques': 14}, 'fuente': 'generador/programa.json'}, {'que': 'generaci�n efectiva cubre 49 h', 'ok': True, 'valor': 176400, 'fuente': 'registros/lanzamiento.json'}, {'que': 'captura contiene la generaci�n completa', 'ok': True, 'valor': {'captura': [1799999880.0, 1800176520.0], 'generacion': [1800000000, 1800176400]}, 'fuente': 'capturas/manifiesto.json'}, {'que': 'C9: supervisi�n con marcas crecientes', 'ok': True, 'valor': 590, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de output_drops', 'ok': True, 'valor': {'muestras_conocidas': 590, 'primero': 10, 'ultimo': 10}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de kernel_drops', 'ok': False, 'valor': {'muestras_conocidas': 590, 'primero': 0, 'ultimo': 3}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: uptime continuo', 'ok': False, 'valor': 590, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de eve_huecos', 'ok': True, 'valor': {'muestras_conocidas': 590, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: sin aumento de pcap_huecos', 'ok': True, 'valor': {'muestras_conocidas': 590, 'primero': 0, 'ultimo': 0}, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: contador Suricata presente en cada muestra', 'ok': True, 'valor': 590, 'fuente': 'registros/supervision.jsonl'}, {'que': 'C9: stats recientes en cada muestra', 'ok': True, 'valor': 2, 'fuente': 'registros/supervision.jsonl'}], 'falta': []}
+
+tests\test_criterios_prolongados.py:172: AssertionError
+registro completo de esta pasada: C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\tests\_registros_pytest\20261129T181106Z-44280
+=========================== short test summary info ===========================
+FAILED tests/test_criterios_prolongados.py::Prolongados::test_c12_supervision_sin_tiempo_ni_espacio_no_aprueba
+SUBFAILED(campo='kernel_drops') tests/test_criterios_prolongados.py::Prolongados::test_c9_aumento_tras_lectura_ausente_en_cada_contador
+SUBFAILED(campo='output_drops') tests/test_criterios_prolongados.py::Prolongados::test_c9_aumento_tras_lectura_ausente_en_cada_contador
+SUBFAILED(campo='eve_huecos') tests/test_criterios_prolongados.py::Prolongados::test_c9_aumento_tras_lectura_ausente_en_cada_contador
+SUBFAILED(campo='pcap_huecos') tests/test_criterios_prolongados.py::Prolongados::test_c9_aumento_tras_lectura_ausente_en_cada_contador
+FAILED tests/test_criterios_prolongados.py::Prolongados::test_c9_cambio_que_cruza_inicio_no_se_atribuye_al_intervalo
+6 failed, 1 passed, 7 deselected in 0.57s

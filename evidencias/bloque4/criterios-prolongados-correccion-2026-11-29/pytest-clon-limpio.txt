@@ -1,0 +1,34 @@
+................................................................... [ 17%]
+........................................................................ [ 36%]
+............................................................. [ 52%]
+................................................. [ 65%]
+..................................................................................F...............................................    [100%]
+================================== FAILURES ===================================
+___________________ test_timeout_reconecta_y_registra_hueco ___________________
+
+tmp_path = WindowsPath('C:/rprol-ed2dfbd/tests/_temporales_pytest/pytest-of-markp/pytest-0/test_timeout_reconecta_y_regis0')
+
+    def test_timeout_reconecta_y_registra_hueco(tmp_path):
+>       registro, eventos = ejecutar(tmp_path, [{"drops": 10}, {"accion": "timeout"}, {"drops": 10}],
+                                      duracion=4.6, tiempo_max=0.35)
+
+tests\test_sondeo_span.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_sondeo_span.py:62: in ejecutar
+    servidas = peticiones_servidas(guion)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+guion = WindowsPath('C:/rprol-ed2dfbd/tests/_temporales_pytest/pytest-of-markp/pytest-0/test_timeout_reconecta_y_regis0/intento-1/guion.json')
+
+    def peticiones_servidas(guion):
+        estado = Path(str(guion) + ".estado")
+>       return int(estado.read_text(encoding="ascii")) if estado.exists() else 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: ''
+
+tests\test_sondeo_span.py:29: ValueError
+registro completo de esta pasada: C:\rprol-ed2dfbd\tests\_registros_pytest\20261129T181839Z-27876
+=========================== short test summary info ===========================
+FAILED tests/test_sondeo_span.py::test_timeout_reconecta_y_registra_hueco - V...
+1 failed, 378 passed, 50 subtests passed in 55.96s
