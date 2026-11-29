@@ -26,8 +26,9 @@ def lineas(ruta: Path):
 # Qué exige el dictamen a cada tipo de ejecución, además de lo común (generador, archivador, vigía,
 # supervisión, exclusión V1, espejo, calidad_*, referencias, transferencias, análisis y criterios):
 #  - prolongadas: comprobaciones que solo una captura larga puede hacer (rotación, deriva, 49 h…);
-#  - otra_comprobacion: lo que depende de otro bloque aún abierto (deduplicación, relojes de DC1,
-#    kernel_drops de Suricata). Pendiente => indeterminada, nunca aprobada.
+#  - otra_comprobacion: dependencias abiertas (p. ej. paridad de deduplicación). El reloj de DC1
+#    y los descartes de Suricata se deciden con las mediciones de la ejecución. Pendiente =>
+#    indeterminada, nunca aprobada.
 REQUISITOS = {
     "verificacion_dirigida": {"prolongadas": False, "otra_comprobacion": False},
     "piloto_final": {"prolongadas": False, "otra_comprobacion": True},

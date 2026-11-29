@@ -59,3 +59,7 @@ La tabla siguiente precisa el estado de las observaciones; conserva el alcance h
 | R2.3 | Control sin respuesta previsto | Aislamiento/preflight histórico B1 | Campaña B; **pendiente** |
 | R2.4 | Comparación [11]/[26] prevista | Esta preparación no la verifica | Manuscrito; **pendiente** |
 | R2.5 | Siete patrones, P1–P6, niveles y pulsos con anclas utilizables | T1/T2 y auditoría E1 por 114 combinaciones; piloto no iniciado | Variación, carga, deriva y tasas observadas en piloto/49 h; **parcial** |
+
+### Consolidación B1–B4 y corrección C10
+
+La matriz única `MATRIZ-UNICA-B1-B4-2026-11-28.md` cruza cada requisito preparatorio con evidencia, versión desplegada, resultado, pendiente y condición de cierre, manteniendo los códigos R1.x/R2.x. Separa lo que corresponde comprobar antes del piloto, durante el piloto V4-a y durante las 49 h. La reevaluación C10 de VD2–VD6 está en `evidencias/bloque4/c10-2026-11-28/`: los desfases históricos VD2/VD3 fallan, VD4/VD6 cumplen; el hallazgo E3 original permanece. R1.4, R1.6 y R2.5 siguen **parciales** hasta medir la ejecución del piloto y la deriva prolongada. Ninguna observación completa se declara atendida por el cambio de código.

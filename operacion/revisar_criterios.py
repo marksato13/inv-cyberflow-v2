@@ -11,7 +11,7 @@ las reglas de PROTOCOLO §10 y se separa, por criterio:
   falta_evidencia                lo que debería estar registrado y no lo está (deja ok = None)
   requiere_duracion_prolongada   lo que solo una captura larga puede comprobar (rotación del EVE,
                                  deriva de relojes, volumen real de 49 h…): no cuenta en una corta
-  pendiente_otra_comprobacion    defectos conocidos con su propio bloque (deduplicación, DC1)
+  pendiente_otra_comprobacion    defectos conocidos con su propio bloque (deduplicación)
 
 ok = False si alguna comprobación falla; None si falta evidencia; True si todo lo aplicable cumple.
 """
@@ -21,6 +21,7 @@ import argparse
 import datetime as dt
 import glob
 import json
+import math
 import re
 import statistics
 import sys
@@ -31,6 +32,7 @@ import suricata_stats  # noqa: E402
 
 UMBRAL_BYTES = 0.95
 DESFASE_MAX_S = 0.005
+MUESTRAS_RELOJ_MIN = 30
 
 
 def cargar(p):
@@ -69,6 +71,13 @@ def criterio(comprobaciones, falta=(), prolongada=(), otra=()):
 
 def c(que, ok, valor=None, fuente=None):
     return {"que": que, "ok": ok, "valor": valor, "fuente": fuente}
+
+
+def ejecucion_larga(E, G):
+    """El programa congelado define la duración; el lanzamiento no puede acortarla al evaluar."""
+    programa = cargar(G / "programa.json") or {}
+    lanzamiento = cargar(E / "lanzamiento.json") or {}
+    return programa.get("duracion_s", lanzamiento.get("duracion_s", 0)) >= 86400
 
 
 # ---------------------------------------------------------------- C7 cobertura
@@ -238,12 +247,87 @@ def ntp_txt(t):
     return (m.group(1) == "yes") if m else None
 
 
-def c10(P, E, G):
+def desfase_dc1_ejecucion(P, E, G, CAP):
+    """Pares DNS comprobados de esta ejecución, con PCAP de DC1 y cobertura temporal."""
+    informe = cargar(P / "calidad-contraste-dns.json")
+    man = cargar(CAP / "manifiesto.json")
+    if not isinstance(informe, dict) or not isinstance(man, dict):
+        return None, "contraste DNS o manifiesto de captura ausente"
+    if man.get("ejecucion") != P.name:
+        return None, "manifiesto de captura de otra ejecución"
+    parametros = informe.get("parametros") or {}
+    filas = informe.get("por_transaccion")
+    if parametros.get("pcap_dc1") is not True or parametros.get("registro_v1") is not False or not isinstance(filas, list):
+        return None, "contraste DNS sin PCAP de DC1 o sin pares estructurados V2"
+    if not filas or any(r.get("ejecucion_id") != P.name for r in filas):
+        return None, "contraste DNS no corresponde íntegramente a esta ejecución"
+    try:
+        inicio, fin = (suricata_stats.epoch(man[k]) for k in ("inicio", "fin"))
+    except (KeyError, TypeError, ValueError):
+        return None, "periodo de captura sin marcas válidas"
+    if not math.isfinite(inicio) or not math.isfinite(fin) or fin <= inicio:
+        return None, "periodo de captura inválido"
+    pares, transacciones = [], []
+    for r in filas:
+        if r.get("estado") != "comprobado":
+            continue
+        i = r.get("instantes") or {}
+        valores = [i.get(k) for k in ("dc1_consulta", "sensor1_consulta_primera",
+                                     "dc1_respuesta", "sensor1_respuesta_primera")]
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and
+                   math.isfinite(v) and inicio <= v <= fin for v in valores):
+            continue
+        pares.extend((valores[0] - valores[1], valores[2] - valores[3]))
+        transacciones.append((valores[0], [valores[0] - valores[1], valores[2] - valores[3]]))
+    if len(transacciones) < MUESTRAS_RELOJ_MIN:
+        return None, "menos de 30 transacciones DNS con pares DC1/Sensor1 comprobados"
+    tiempos = [t for t, _ in transacciones]
+    if min(tiempos) > inicio + (fin - inicio) / 4 or max(tiempos) < inicio + 3 * (fin - inicio) / 4:
+        return None, "pares DNS sin cobertura del inicio y fin de la captura"
+    mediana = statistics.median(abs(v) for v in pares)
+    valor = {"transacciones": len(transacciones), "pares": len(pares),
+             "mediana_absoluta_s": round(mediana, 6),
+             "mediana_firmada_s": round(statistics.median(pares), 6),
+             "primer_par_epoch": min(tiempos), "ultimo_par_epoch": max(tiempos)}
+    comp = [c("DC1-Sensor1: |desfase aparente| mediano <= 5 ms", mediana <= DESFASE_MAX_S,
+              valor, "calidad-contraste-dns.json / capturas/manifiesto.json")]
+    if ejecucion_larga(E, G):
+        programa = cargar(G / "programa.json") or {}
+        real = (cargar(E / "lanzamiento.json") or {}).get("real") or {}
+        t0 = real.get("generador_inicio_epoch")
+        bloques = programa.get("bloques")
+        if not isinstance(t0, (int, float)) or not isinstance(bloques, list) or not bloques:
+            return None, "faltan inicio real o bloques de las 49 h para medir deriva"
+        insuficientes = []
+        for b in bloques:
+            grupo = [(t, vs) for t, vs in transacciones if t0 + b["inicio_s"] <= t < t0 + b["fin_s"]]
+            if len(grupo) < MUESTRAS_RELOJ_MIN:
+                insuficientes.append("bloque %s sin 30 transacciones DNS comprobadas" % b["id"])
+                continue
+            primero, ultimo = min(t for t, _ in grupo), max(t for t, _ in grupo)
+            dur = b["fin_s"] - b["inicio_s"]
+            if primero > t0 + b["inicio_s"] + dur / 4 or ultimo < t0 + b["inicio_s"] + 3 * dur / 4:
+                insuficientes.append("bloque %s sin pares al inicio y fin" % b["id"])
+                continue
+            med = statistics.median(abs(v) for _, vs in grupo for v in vs)
+            comp.append(c("DC1-Sensor1 bloque %s: mediana <= 5 ms" % b["id"], med <= DESFASE_MAX_S,
+                          {"transacciones": len(grupo), "mediana_absoluta_s": round(med, 6)},
+                          "calidad-contraste-dns.json / generador/programa.json"))
+        if insuficientes:
+            return comp, "; ".join(insuficientes)
+    return comp, None
+
+
+def c10(P, E, G, CAP=None):
+    P, E, G = Path(P), Path(E), Path(G)
+    CAP = Path(CAP) if CAP is not None else P.parent.parent / "capturas" / P.name
     comp, falta = [], []
     pre = {x.get("comprobacion"): x.get("resultado") for x in (jsonl(E / "preflight-lab.jsonl") or [])}
     for h in ("sensor1", "clientes", "srvdmz", "dc1"):
         v = pre.get("ntp_" + h)
         comp.append(c("NTP sincronizado al inicio en %s" % h, None if v is None else v == "ok", v, "preflight-lab.jsonl"))
+        if v is None:
+            falta.append("NTP al inicio en %s" % h)
     fin = {"srvdmz": ntp_txt(texto(E / "relojes-fin-srvdmz.txt")),
            "dc1": ntp_txt(texto(E / "relojes-fin-10.10.10.20.txt")),
            "sensor1": ntp_txt(texto(E / "relojes-fin-sensor1.txt"))}
@@ -256,14 +340,22 @@ def c10(P, E, G):
         else:
             comp.append(c("NTP sincronizado al final en %s" % h, v, v, "relojes-fin / manifiesto-fin"))
     cob = cargar(P / "cobertura" / "cobertura.json") or {}
-    d = [abs(r["desfase_aparente_s"]) for r in cob.get("por_transaccion", []) if r.get("desfase_aparente_s") is not None]
-    if d:
+    d = [abs(v) for r in cob.get("por_transaccion", []) for v in [r.get("desfase_aparente_s")]
+         if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)]
+    if len(d) >= MUESTRAS_RELOJ_MIN:
         med = statistics.median(d)
-        comp.append(c("|desfase aparente| mediano <= 5 ms", med <= DESFASE_MAX_S, round(med, 6), "cobertura.json"))
+        comp.append(c("|desfase aparente| mediano <= 5 ms", med <= DESFASE_MAX_S,
+                      {"transacciones": len(d), "mediana_absoluta_s": round(med, 6)}, "cobertura.json"))
     else:
-        falta.append("desfase aparente (cobertura)")
-    return criterio(comp, falta, prolongada=["deriva de los relojes a lo largo de 49 h (bloque 4)"],
-                    otra=["DC1 unos 6,5–7 ms por detrás (bloque 4)"])
+        falta.append("desfase aparente: menos de 30 transacciones válidas en cobertura")
+    dc1, motivo = desfase_dc1_ejecucion(P, E, G, CAP)
+    if motivo:
+        falta.append("DC1-Sensor1: " + motivo)
+    else:
+        comp.extend(dc1)
+    larga = ejecucion_larga(E, G)
+    return criterio(comp, falta,
+                    prolongada=[] if larga else ["deriva por bloque durante las 49 h (bloque 4)"])
 
 
 # ---------------------------------------------------------------- C11 extracción
@@ -366,7 +458,7 @@ def revisar(P, CAP):
     E, G = P / "registros", P / "generador" / ID
     txs = [t for f in sorted(glob.glob(str(G / "transacciones-*.jsonl"))) for t in (jsonl(f) or [])]
     r7 = c7(P, txs)
-    R = {"C7": r7, "C9": c9(P, E, r7["ok"], CAP),"C10": c10(P, E, G), "C11": c11(P, E), "C12": c12(P, E, CAP), "C13": c13(P, E)}
+    R = {"C7": r7, "C9": c9(P, E, r7["ok"], CAP),"C10": c10(P, E, G, CAP), "C11": c11(P, E), "C12": c12(P, E, CAP), "C13": c13(P, E)}
     return {"version": 1, "ejecucion": ID,
             "generado_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
             "nota": ("evaluar_piloto.py deja estos criterios en revisión manual (ok None); aquí se revisan "
