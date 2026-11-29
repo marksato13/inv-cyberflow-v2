@@ -1,0 +1,86 @@
+{
+  "V2-VD2-20261126T090705Z": {
+    "dc1": [
+      {
+        "fuente": "calidad-contraste-dns.json / capturas/manifiesto.json",
+        "ok": false,
+        "que": "DC1-Sensor1: |desfase aparente| mediano <= 5 ms",
+        "valor": {
+          "mediana_absoluta_s": 0.006993,
+          "mediana_firmada_s": -0.006993,
+          "pares": 364,
+          "primer_par_epoch": 1795684323.316948,
+          "transacciones": 182,
+          "ultimo_par_epoch": 1795685735.4219303
+        }
+      }
+    ],
+    "falta_evidencia": [
+      "NTP al final en sensor1 (no registrado)"
+    ],
+    "ok": false,
+    "pendiente_otra_comprobacion": []
+  },
+  "V2-VD3-20261126T104230Z": {
+    "dc1": [
+      {
+        "fuente": "calidad-contraste-dns.json / capturas/manifiesto.json",
+        "ok": false,
+        "que": "DC1-Sensor1: |desfase aparente| mediano <= 5 ms",
+        "valor": {
+          "mediana_absoluta_s": 0.007158,
+          "mediana_firmada_s": -0.007158,
+          "pares": 364,
+          "primer_par_epoch": 1795690088.4992797,
+          "transacciones": 182,
+          "ultimo_par_epoch": 1795691500.57954
+        }
+      }
+    ],
+    "falta_evidencia": [
+      "NTP al final en sensor1 (no registrado)"
+    ],
+    "ok": false,
+    "pendiente_otra_comprobacion": []
+  },
+  "V2-VD4-20261126T141333Z": {
+    "dc1": [
+      {
+        "fuente": "calidad-contraste-dns.json / capturas/manifiesto.json",
+        "ok": true,
+        "que": "DC1-Sensor1: |desfase aparente| mediano <= 5 ms",
+        "valor": {
+          "mediana_absoluta_s": 0.004079,
+          "mediana_firmada_s": -0.004079,
+          "pares": 364,
+          "primer_par_epoch": 1795702749.526851,
+          "transacciones": 182,
+          "ultimo_par_epoch": 1795704161.6423585
+        }
+      }
+    ],
+    "falta_evidencia": [],
+    "ok": true,
+    "pendiente_otra_comprobacion": []
+  },
+  "V2-VD6-20261126T151456Z": {
+    "dc1": [
+      {
+        "fuente": "calidad-contraste-dns.json / capturas/manifiesto.json",
+        "ok": true,
+        "que": "DC1-Sensor1: |desfase aparente| mediano <= 5 ms",
+        "valor": {
+          "mediana_absoluta_s": 0.004678,
+          "mediana_firmada_s": -0.004678,
+          "pares": 364,
+          "primer_par_epoch": 1795706436.8087564,
+          "transacciones": 182,
+          "ultimo_par_epoch": 1795707848.8734012
+        }
+      }
+    ],
+    "falta_evidencia": [],
+    "ok": true,
+    "pendiente_otra_comprobacion": []
+  }
+}

@@ -135,7 +135,7 @@ COMP = RAIZ / "evidencias" / "bloque1"
 
 
 class DictamenGlobalC10(unittest.TestCase):
-    def evaluar(self, cambio):
+    def evaluar(self, cambio, tipo=None):
         temporal = tempfile.TemporaryDirectory()
         self.addCleanup(temporal.cleanup)
         raiz = Path(temporal.name)
@@ -148,6 +148,11 @@ class DictamenGlobalC10(unittest.TestCase):
             if (complemento / "capturas" / VD4).is_dir():
                 shutil.copytree(complemento / "capturas" / VD4, CAP, dirs_exist_ok=True)
         ruta = P / "calidad-contraste-dns.json"
+        if tipo:
+            lanzamiento = P / "registros" / "lanzamiento.json"
+            datos = json.loads(lanzamiento.read_text(encoding="utf-8"))
+            datos["tipo_ejecucion"] = tipo
+            lanzamiento.write_text(json.dumps(datos), encoding="utf-8")
         if cambio:
             dato = json.loads(ruta.read_text(encoding="utf-8"))
             if cambio == "desfase":
@@ -179,6 +184,12 @@ class DictamenGlobalC10(unittest.TestCase):
         self.assertIsNone(c10["ok"])
         self.assertEqual(g["global"], "indeterminada")
         self.assertIn("falta:criterio:C10", g["motivos"])
+
+    def test_piloto_final_no_hereda_el_pendiente_historico_de_c10(self):
+        c10, g = self.evaluar(None, tipo="piloto_final")
+        self.assertIs(c10["ok"], True)
+        self.assertNotIn("C10", g["pendientes_otra_comprobacion"])
+        self.assertNotIn("falta:otra:C10", g["motivos"])
 
 
 if __name__ == "__main__":
