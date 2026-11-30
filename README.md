@@ -19,6 +19,13 @@ La [matriz B1–B4 vigente](docs/MATRIZ-B1-B4-V4A-2026-11-30.md) distingue lo
 comprobado de lo que solo se podrá medir en 49 h. La captura definitiva, ataques
 y campañas A/B **no se iniciaron**. El laboratorio quedó detenido para V2.
 
+La [revisión posterior del piloto](docs/BLOQUE4-REVISION-POSPILOTO-2026-11-30.md)
+reproduce cuatro medianas C10 abreviadas >5 ms sin cambiar el dictamen formal,
+explica cada discrepancia de anclas y detecta **capacidad local insuficiente en
+srv-dmz** bajo máximos por minuto. Propone una prueba temporal dirigida, todavía
+sin ejecutar, antes de decidir las 49 h. Los [comandos para repetir el análisis](evidencias/bloque4/piloto-integrado-2026-11-29/REPRODUCCION-POSPILOTO.md)
+usan solo el clon y la release saneada.
+
 El extracto técnico del piloto está en la release
 [`piloto-v4a-2026-11-29`](https://github.com/marksato13/inv-cyberflow-v2/releases/tag/piloto-v4a-2026-11-29).
 Incluye PCAP/EVE filtrados, textos saneados, hashes y procedencia; los originales

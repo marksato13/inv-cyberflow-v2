@@ -1,0 +1,106 @@
+{
+  "tipo": "sensibilidad_tecnica_sin_captura_49h",
+  "fuentes": [
+    "volumen/volumen.jsonl",
+    "volumen/proyeccion-49h.json",
+    "presupuesto-49h-postdespliegue.json",
+    "capacidad-equipos-pospiloto.json",
+    "referencias PCAP/JSONL saneadas de la release"
+  ],
+  "metodo": "Máximo de bytes en cada minuto UTC observado. PCAP: cabecera y longitud de registros por timestamp; DC1: PCAP + líneas JSONL por utc. Se supone el máximo sostenido los 2940 minutos; es sensibilidad, no pronóstico. Márgenes 270 s, 25 % variable y reservas explícitas. Se conserva la proyección anterior por P95/media.",
+  "maximos_observados": {
+    "sensor1_pcap": {
+      "max_b_min": 15433999,
+      "minuto_epoch": 1795989300,
+      "minuto_utc": "2026-11-29T21:55:00+00:00",
+      "minutos_con_bytes": 175,
+      "bytes_total": 950747592
+    },
+    "sensor1_eve": {
+      "max_b_min": 326660,
+      "minuto_epoch": 1795988700,
+      "minuto_utc": "2026-11-29T21:45:00+00:00",
+      "minutos_con_bytes": 175,
+      "bytes_total": 39005866
+    },
+    "srvdmz_pcap": {
+      "max_b_min": 5504090,
+      "minuto_epoch": 1795989300,
+      "minuto_utc": "2026-11-29T21:55:00+00:00",
+      "minutos_con_bytes": 170,
+      "bytes_total": 133454453
+    },
+    "dc1_pcap_jsonl": {
+      "max_b_min": 19969,
+      "minuto_epoch": 1795988340,
+      "minuto_utc": "2026-11-29T21:39:00+00:00",
+      "minutos_con_bytes": 179,
+      "bytes_total": 1520916
+    }
+  },
+  "referencia_original_por_patrones": {
+    "requerido_b": 61323636278,
+    "proyeccion_pcap_b": 29212925581,
+    "proyeccion_eve_b": 817669933
+  },
+  "sensor1": {
+    "maximos_por_patron": {
+      "libre_b": 113867849728,
+      "componentes_b": {
+        "pcap_sin_comprimir_b": 35105920484,
+        "eve_fuente_crecimiento_b": 868577226,
+        "eve_copia_archivada_b": 868577226,
+        "referencia_srvdmz_copia_b": 16182024600,
+        "referencia_dc1_copia_b": 58708860,
+        "generador_y_registros_b": 148375302,
+        "margenes_270_s_b": 81250728
+      },
+      "margen_variable_25_pct_b": 13328358607,
+      "temporal_cierre_b": 15000000000,
+      "reserva_parada_b": 4000000000,
+      "requerido_b": 85641793033,
+      "holgura_b": 28226056695,
+      "cabe": true
+    },
+    "maximo_global_sostenido": {
+      "libre_b": 113867849728,
+      "componentes_b": {
+        "pcap_sin_comprimir_b": 45375957060,
+        "eve_fuente_crecimiento_b": 960380400,
+        "eve_copia_archivada_b": 960380400,
+        "referencia_srvdmz_copia_b": 16182024600,
+        "referencia_dc1_copia_b": 58708860,
+        "generador_y_registros_b": 148375302,
+        "margenes_270_s_b": 97251201
+      },
+      "margen_variable_25_pct_b": 15945769456,
+      "temporal_cierre_b": 15000000000,
+      "reserva_parada_b": 4000000000,
+      "requerido_b": 98728847279,
+      "holgura_b": 15139002449,
+      "cabe": true
+    }
+  },
+  "srvdmz": {
+    "equipo": "srvdmz",
+    "libre_b": 10061393920,
+    "pico_observado_b_min": 5504090,
+    "crecimiento_49h_y_margenes_b": 16206793005,
+    "margen_variable_25_pct_b": 4051698252,
+    "reserva_b": 1000000000,
+    "requerido_b": 21258491257,
+    "holgura_b": -11197097337,
+    "cabe": false
+  },
+  "dc1": {
+    "equipo": "dc1",
+    "libre_b": 35033346048,
+    "pico_observado_b_min": 19969,
+    "crecimiento_49h_y_margenes_b": 58798721,
+    "margen_variable_25_pct_b": 14699681,
+    "reserva_b": 1000000000,
+    "requerido_b": 1073498402,
+    "holgura_b": 33959847646,
+    "cabe": true
+  }
+}

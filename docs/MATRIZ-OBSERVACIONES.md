@@ -88,3 +88,15 @@ inferencia, comparación A/B o evidencia por jornada siguen **parciales o
 pendientes**. La auditoría adicional de anclas obtuvo 106/114 mínimos
 observados frente a 114/114 posiciones posibles en el programa; se documenta
 como límite de representatividad, sin convertir la observación en atendida.
+
+## Revisión posterior del piloto (30-nov-2026)
+
+La [auditoría por caso](BLOQUE4-REVISION-POSPILOTO-2026-11-30.md) actualiza la
+correspondencia: **R1.2/R1.6/R2.5** tienen extracción y cobertura del piloto
+comprobadas, pero actividad por condición y continuidad de 49 h pendientes;
+**R1.4/R1.6/R2.5** conservan C10 global del piloto aprobado, con cuatro
+bloques abreviados diagnósticos >5 ms y causa temporal aún no aislada;
+**R1.6/R2.5** tienen presupuesto de Sensor1/DC1 con sensibilidad, pero
+**srv-dmz no cumple** la capacidad local bajo máximos observados. La prueba
+dirigida temporal está propuesta, no ejecutada. Ninguna de estas observaciones
+completas queda declarada atendida por esta revisión.

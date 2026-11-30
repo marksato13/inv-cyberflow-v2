@@ -1,0 +1,34 @@
+NAME                             SIZE FSTYPE      MOUNTPOINT TYPE
+sda                       21474836480                        disk
+├─sda1                      999292928 vfat        /boot/efi  part
+├─sda2                     1879048192 ext4        /boot      part
+└─sda3                    18594398208 LVM2_member            part
+  └─ubuntu--vg-ubuntu--lv 18593349632 ext4        /          lvm
+sr0                        1073741312                        rom
+Filesystem                          1B-blocks       Used       Avail Mounted on
+sysfs                                       0          0           0 /sys
+proc                                        0          0           0 /proc
+udev                                972500992          0   972500992 /dev
+devpts                                      0          0           0 /dev/pts
+tmpfs                               206307328    1122304   205185024 /run
+efivarfs                               262128      65526      191482 /sys/firmware/efi/efivars
+/dev/mapper/ubuntu--vg-ubuntu--lv 18187325440 7236591616 10061381632 /
+securityfs                                  0          0           0 /sys/kernel/security
+tmpfs                              1031524352          0  1031524352 /dev/shm
+tmpfs                                 5242880          0     5242880 /run/lock
+cgroup2                                     0          0           0 /sys/fs/cgroup
+pstore                                      0          0           0 /sys/fs/pstore
+bpf                                         0          0           0 /sys/fs/bpf
+systemd-1                                   -          -           - /proc/sys/fs/binfmt_misc
+hugetlbfs                                   0          0           0 /dev/hugepages
+mqueue                                      0          0           0 /dev/mqueue
+debugfs                                     0          0           0 /sys/kernel/debug
+tracefs                                     0          0           0 /sys/kernel/tracing
+fusectl                                     0          0           0 /sys/fs/fuse/connections
+configfs                                    0          0           0 /sys/kernel/config
+/dev/sda2                          1810489344  109572096  1590190080 /boot
+/dev/sda1                           997326848    6438912   990887936 /boot/efi
+binfmt_misc                                 0          0           0 /proc/sys/fs/binfmt_misc
+tmpfs                               206303232      12288   206290944 /run/user/999
+tmpfs                               206303232      12288   206290944 /run/user/1000
+178M	/home/adminsrvdmz/cyberflow-v2/extremo

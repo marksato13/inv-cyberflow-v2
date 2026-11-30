@@ -1,0 +1,15 @@
+2026-11-30T05:46:32Z
+Filesystem                           1B-blocks        Used        Avail Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 186815037440 65151942656 113856626688 /
+902464225:1966371
+Filesystem                          1B-blocks       Used       Avail Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 18187325440 7236657152 10061316096 /
+NAME                             SIZE FSTYPE      MOUNTPOINT TYPE
+sda                       21474836480                        disk
+├─sda1                      999292928 vfat        /boot/efi  part
+├─sda2                     1879048192 ext4        /boot      part
+└─sda3                    18594398208 LVM2_member            part
+  └─ubuntu--vg-ubuntu--lv 18593349632 ext4        /          lvm
+sr0                        1073741312                        rom
+Filesystem       1B-blocks       Used       Avail Mounted on
+/dev/sda1      39749976064 2663145472 35034664960 /

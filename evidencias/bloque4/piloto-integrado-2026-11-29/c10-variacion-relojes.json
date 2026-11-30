@@ -1,0 +1,46 @@
+{
+  "id": "V2-PILOTO-20261129T204311Z",
+  "nota": "Instantáneas NTP no simultáneas y de referencias distintas; no identifican por sí solas el origen del desfase aparente ni permiten restar un offset.",
+  "relojes_inicio": {
+    "sensor1": {
+      "fuente": "relojes-inicio-sensor1.txt",
+      "sincronizado": true,
+      "referencia": "10.10.60.1 (10.10.60.1)",
+      "offset_informado_us": -189
+    },
+    "10.10.10.20": {
+      "fuente": "relojes-inicio-10.10.10.20.txt",
+      "sincronizado": true,
+      "referencia": "C8A00008 (a.ntp.br)",
+      "system_time_vs_ntp_us": -1139.179
+    }
+  },
+  "relojes_fin": {
+    "sensor1": {
+      "fuente": "relojes-fin-sensor1.txt",
+      "sincronizado": true,
+      "referencia": "10.10.60.1 (10.10.60.1)",
+      "offset_informado_us": -36
+    },
+    "10.10.10.20": {
+      "fuente": "relojes-fin-10.10.10.20.txt",
+      "sincronizado": true,
+      "referencia": "C8A00008 (a.ntp.br)",
+      "system_time_vs_ntp_us": -978.034
+    }
+  },
+  "cambio_instantaneas_us": {
+    "sensor1_offset_informado": 153,
+    "dc1_system_time_vs_ntp": 161.145
+  },
+  "desplazamiento_mediana_firmada_ms": {
+    "consulta_j1b1": -5.021811,
+    "consulta_j7b2": -4.331231,
+    "consulta_cambio": 0.69058,
+    "respuesta_j1b1": -5.390406,
+    "respuesta_j7b2": -4.675746,
+    "respuesta_cambio": 0.71466,
+    "respuesta_menos_consulta_j1b1": -0.368595,
+    "respuesta_menos_consulta_j7b2": -0.344515
+  }
+}

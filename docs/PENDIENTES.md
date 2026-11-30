@@ -7,6 +7,15 @@
 > comprobaron. La auditoría de anclas observadas encontró 106/114 mínimos;
 > las 49 h, el análisis de episodios y las campañas A/B siguen pendientes.
 
+> **Revisión posterior (30-nov):** [anclas/C10/capacidad](BLOQUE4-REVISION-POSPILOTO-2026-11-30.md).
+> La comparación estática de anclas ya está explicada por caso, pero la actividad
+> real del definitivo sigue pendiente. Cuatro bloques abreviados del piloto
+> muestran medianas DNS diagnósticas >5 ms aunque su C10 global formal aprobó;
+> se propone una prueba temporal dirigida antes de 49 h, sin ejecutarla.
+> **srv-dmz requiere más almacenamiento local:** faltan 4,05 GB netos bajo
+> máximos por patrón y 11,20 GB bajo máximo global sostenido, con reserva.
+> Sensor1 y DC1 caben en ambos escenarios según la lectura publicada.
+
 Las filas conservan el hallazgo original. Las actualizaciones de B1–B4 y su procedencia están al final; «comprobado» se limita a la prueba citada, no al piloto ni a las 49 h.
 
 ## Estado vigente de las filas que cambió V4-a
