@@ -53,17 +53,50 @@ def denominador(expr):
     return "según expresión"
 
 
+def indexar_pcap(archivo):
+    """Indexa los límites REALES de cada PCAP una vez; ante tardías, usa la lectura original.
+
+    No se confía en el nombre ni en el inventario para omitir tramas. El barrido también
+    conserva la detección de PCAP truncados que daba la lectura desde el inicio.
+    """
+    rutas = ex.rutas_pcap(archivo)
+    indice = []
+    maximo = float("-inf")
+    tardia = False
+    for ruta in rutas:
+        menor, mayor = float("inf"), float("-inf")
+        for ts, _ in ex.iter_tramas(ruta):
+            menor, mayor = min(menor, ts), max(mayor, ts)
+            if ts < maximo - ex.VENTANA_ORDEN_PCAP_S:
+                tardia = True
+            maximo = max(maximo, ts)
+        indice.append((ruta, menor, mayor))
+    return None if tardia else indice
+
+
+def rutas_en_historia(indice, piso, anchor):
+    """Incluye todos los PCAP con tramas en la historia y uno a cada lado del borde."""
+    posiciones = [i for i, (_, menor, mayor) in enumerate(indice)
+                  if mayor >= piso and menor <= anchor]
+    if not posiciones:
+        return [ruta for ruta, _, _ in indice]
+    primero = max(0, posiciones[0] - 1)
+    ultimo = min(len(indice), posiciones[-1] + 2)
+    return [ruta for ruta, _, _ in indice[primero:ultimo]]
+
+
 def referencia(archivo, ip, anchor, poblacion, fronteras, temp_dir=None,
-               historia_s=ex.HORIZONTE_MOTOR_S, estado="continuo"):
+               historia_s=ex.HORIZONTE_MOTOR_S, estado="continuo", indice_pcap=None):
     """Prefijo PCAP/EVE hasta t_fin; camino de funciones usado por motor_decision.
 
     Con historia_s (el motor V1 usa --history-seconds 230) solo se usa [t_fin − historia, t_fin]
     sin recortar el contexto por fronteras ni por nombres de PCAP.
     """
     piso = max((f for f in fronteras if f <= anchor), default=float("-inf")) if estado == "por-bloque" else float("-inf")
-    rutas = ex.rutas_pcap(archivo)
     if historia_s is not None:
         piso = max(piso, anchor - historia_s)
+    rutas = (rutas_en_historia(indice_pcap, piso, anchor)
+             if indice_pcap is not None and math.isfinite(piso) else ex.rutas_pcap(archivo))
     inv = {}
     contextos = []
     for ctx in ex.leer_contextos_crudos(rutas, inv):
@@ -129,9 +162,11 @@ def verificar(archivo: Path, salida: Path, poblacion: set[str], fronteras: list[
     conteos = Counter((r["ip"], r["bloque"]) for r in filas)
     errores = []
     verificadas = 0
+    indice_pcap = indexar_pcap(archivo) if historia_s is not None else None
     for row in muestra(filas, max_filas):
         anchor = v2.parse_eve_timestamp(row["ventana_fin"])
-        esperado = referencia(archivo, row["ip"], anchor, poblacion, fronteras, salida, historia_s, estado)
+        esperado = referencia(archivo, row["ip"], anchor, poblacion, fronteras, salida, historia_s, estado,
+                              indice_pcap)
         diferentes = [n for n in nombres if float(row[n]) != float(esperado[n])]
         verificadas += 1
         if diferentes:

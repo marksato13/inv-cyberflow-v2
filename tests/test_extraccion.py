@@ -221,6 +221,25 @@ class ExtraccionTest(unittest.TestCase):
         # A los 410 s el motor ya no tiene el SYN de 100,1 s: el flujo empieza en 300,1 s.
         self.assertAlmostEqual(float(f["flow_duration_mean_30s"]), 100.0, places=3)
 
+    def test_indice_del_verificador_conserva_las_28_caracteristicas(self):
+        self.preparar(doble=True)
+        c, s = "10.10.20.21", "10.10.30.10"
+        pcap(self.archivo / "pcap" / "live-0003.pcap", [trama(500.1, c, s, 50002, 443, 8,
+                                                                flags=24, payload=b"dato")])
+        indice = ver.indexar_pcap(self.archivo)
+        self.assertIsNotNone(indice)
+        self.assertEqual([p.name for p in ver.rutas_en_historia(indice, 280, 510)],
+                         ["live-0002.pcap", "live-0003.pcap"])
+        for anchor in (110.0, 180.0, 510.0):
+            anterior = ver.referencia(self.archivo, c, anchor, self.pop, [], historia_s=230)
+            indexada = ver.referencia(self.archivo, c, anchor, self.pop, [], historia_s=230,
+                                     indice_pcap=indice)
+            for nombre in ex.v2.FEATURE_NAMES:
+                self.assertEqual(anterior[nombre], indexada[nombre], (anchor, nombre))
+        # Una trama tardía que supera la ventana de orden obliga a usar la ruta original.
+        pcap(self.archivo / "pcap" / "live-0004.pcap", [trama(400.0, c, s, 50002, 443, 9)])
+        self.assertIsNone(ver.indexar_pcap(self.archivo))
+
     def test_tramos_igual_a_procesado_completo(self):
         self.preparar()
         _, _, filas = self.extraer("tramos")
