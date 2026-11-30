@@ -1,0 +1,81 @@
+{
+  "pasos": [
+    {
+      "paso": "conciliar",
+      "rc": 0,
+      "duracion_s": 0.489,
+      "obligatorio": true
+    },
+    {
+      "paso": "cobertura",
+      "rc": 0,
+      "duracion_s": 60.455,
+      "obligatorio": true
+    },
+    {
+      "paso": "fronteras",
+      "rc": 0,
+      "duracion_s": 0.175,
+      "obligatorio": true
+    },
+    {
+      "paso": "extraer",
+      "rc": 0,
+      "duracion_s": 727.049,
+      "obligatorio": true
+    },
+    {
+      "paso": "verificar",
+      "rc": 0,
+      "duracion_s": 3951.791,
+      "obligatorio": true
+    },
+    {
+      "paso": "calidad_copias",
+      "rc": 0,
+      "duracion_s": 151.379,
+      "obligatorio": false
+    },
+    {
+      "paso": "calidad_dns",
+      "rc": 0,
+      "duracion_s": 27.858,
+      "obligatorio": false
+    },
+    {
+      "paso": "calidad_extremo",
+      "rc": 0,
+      "duracion_s": 83.78,
+      "obligatorio": false
+    },
+    {
+      "paso": "metadatos",
+      "rc": 0,
+      "duracion_s": 2.093,
+      "obligatorio": true
+    },
+    {
+      "paso": "calidad_sonda",
+      "rc": 0,
+      "duracion_s": 0.282,
+      "obligatorio": false
+    }
+  ],
+  "espacio": {
+    "muestras": 1507,
+    "inicio_libre_b": 115317846016,
+    "min_libre_b": 114807353344,
+    "fin_libre_b": 115388559360,
+    "max_descenso_desde_inicio_b": 510492672,
+    "min_epoch": 1795995897.379
+  },
+  "cierre": {
+    "intento_previo_rc": 127,
+    "causa_intento_previo": "/usr/bin/time ausente en bastion",
+    "inicio_utc": "2026-11-29T23:40:54.877410+00:00",
+    "fin_utc": "2026-11-30T01:05:18.050794+00:00",
+    "duracion_s": 5063.173,
+    "rss_max_hijo_bastion_kib": 23188,
+    "codigo_salida_cierre": 0
+  }
+}

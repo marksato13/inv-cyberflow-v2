@@ -1,0 +1,76 @@
+{
+  "tipo": "relectura_tecnica_posterior_al_cierre",
+  "id": "V2-PILOTO-20261129T204311Z",
+  "inicio_utc": "2026-11-30T01:27:54.532217+00:00",
+  "fin_utc": "2026-11-30T01:28:09.567328+00:00",
+  "duracion_s": 15.035,
+  "rc": 0,
+  "fuente_eve_bytes": 874358658,
+  "fuente_eve_inodo": 1966371,
+  "perfiles": [
+    {
+      "intento": 1,
+      "lectura_s": 14.948,
+      "escritura_s": 0.074,
+      "rss_tras_lectura_escritura_kb": {
+        "VmHWM": 17792,
+        "VmRSS": 17792
+      },
+      "retroceso_por_desorden": false,
+      "evaluacion_s": 0.012,
+      "rss_tras_evaluacion_kb": {
+        "VmHWM": 17920,
+        "VmRSS": 17920
+      }
+    }
+  ],
+  "hash_original": "532edf62fd6f73c3f37915489a1387bb9699ff1f43d85608950a1a445b53be85",
+  "hash_relectura": "532edf62fd6f73c3f37915489a1387bb9699ff1f43d85608950a1a445b53be85",
+  "hash_igual": true,
+  "intentos": [
+    {
+      "intento": 1,
+      "estado": "presente",
+      "eventos": 1315,
+      "muestra_despues_s": 7.413
+    }
+  ],
+  "evaluacion": {
+    "eventos": 1315,
+    "intervalo_stats_s": 8,
+    "hueco_maximo_admitido_s": 16,
+    "periodo": [
+      1795985060.241802,
+      1795995524.52059
+    ],
+    "muestra_antes_s": 2.056,
+    "muestra_despues_s": 7.413,
+    "eventos_usados": 1310,
+    "primero": "2026-11-29T20:44:18.185940+0000",
+    "ultimo": "2026-11-29T23:38:51.933396+0000",
+    "hueco_maximo_s": 8.004,
+    "delta_kernel_drops_atribuible": 0,
+    "delta_kernel_drops_ampliado": 0,
+    "intervalos_con_perdida": [],
+    "kernel_drops": [
+      0,
+      0
+    ],
+    "kernel_packets": [
+      15271349,
+      20457010
+    ],
+    "uptime": [
+      93472,
+      103945
+    ],
+    "errors": [
+      0,
+      0
+    ],
+    "delta_kernel_packets": 5185661,
+    "falta_evidencia": [],
+    "estado": "presente",
+    "delta_kernel_drops": 0
+  }
+}

@@ -11,6 +11,22 @@ V2 vuelve a capturar los datos y vuelve a entrenar el escalador y el IF, a calib
 
 **Repositorio:** https://github.com/marksato13/inv-cyberflow-v2
 
+**Estado al 30-nov-2026:** se ejecutó **un solo piloto integrado** de 10 080 s
+programados y se completó V4-a. El dictamen formal `piloto_final` fue aprobado;
+la [auditoría adicional de anclas](docs/BLOQUE4-PILOTO-V4A-RESULTADO-2026-11-30.md)
+observó 106/114 mínimos previstos y limita la representatividad por combinación.
+La [matriz B1–B4 vigente](docs/MATRIZ-B1-B4-V4A-2026-11-30.md) distingue lo
+comprobado de lo que solo se podrá medir en 49 h. La captura definitiva, ataques
+y campañas A/B **no se iniciaron**. El laboratorio quedó detenido para V2.
+
+El extracto técnico del piloto está en la release
+[`piloto-v4a-2026-11-29`](https://github.com/marksato13/inv-cyberflow-v2/releases/tag/piloto-v4a-2026-11-29).
+Incluye PCAP/EVE filtrados, textos saneados, hashes y procedencia; los originales
+completos permanecen privados. La [guía de reproducción](evidencias/bloque4/piloto-integrado-2026-11-29/publicacion-v2/REPRODUCCION.md)
+explica los comandos probados desde un clon limpio, el primer intento fallido
+y los dos redondeos numéricos visibles. El código operativo del piloto fue
+`9232741`; `4ec2aee` y `078d3bf` son correcciones posteriores verificadas.
+
 **Paquetes reproducibles del Bloque 1:**
 
 - revisión 4 (vigente):

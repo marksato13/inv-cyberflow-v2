@@ -1,5 +1,10 @@
 # Matriz: cambios de V2 frente a las observaciones de los revisores
 
+> **Estado vigente tras V4-a:** ver la [matriz B1–B4 del piloto](MATRIZ-B1-B4-V4A-2026-11-30.md)
+> y la actualización al final de esta página. Las filas originales conservan
+> sus estados históricos y códigos R1.x/R2.x; ninguna observación completa se
+> declara atendida solo por el piloto.
+
 Los identificadores siguen el orden de los puntos de `comment-review-481.docx`: el revisor 1 tiene 7 y el revisor 2 tiene 5. Coinciden con la hoja «Revisores» del plan.
 
 **Ninguna observación queda cerrada con esta preparación.** Una observación solo se cierra cuando la prueba nueva se ejecuta, se analiza y se responde en la carta.
@@ -73,3 +78,13 @@ La matriz única `MATRIZ-UNICA-B1-B4-2026-11-28.md` cruza cada requisito prepara
 El primer despliegue `586ce96` quedó respaldado y conserva sus registros: clon limpio 374 pruebas/46 subpruebas, 473 hashes y reproducción satisfactoria. La corrección posterior de entrada parcial quedó publicada y desplegada como **`b29f777`** en los tres equipos, con un segundo respaldo y nueve hashes coincidentes por equipo; su clon limpio pasó 375 pruebas/46 subpruebas, 473 hashes y reproducción satisfactoria. La consulta puntual de aislamiento dio cuatro ceros y V2 quedó detenido. Estos resultados son **preparación comprobada**, no evidencia del piloto ni de las 49 h. R1.1, R1.2, R1.4, R1.6, R2.1, R2.3 y R2.5 siguen parciales en su componente longitudinal o integrado. Se mantiene como puerta el preflight aprobado del intervalo efectivo antes de generar tráfico.
 
 **Corrección C9/C12 posterior:** `BLOQUE4-C9-C12-CORRECCION-2026-11-29.md` y la matriz única actualizan R1.2/R1.6/R2.5. La versión operativa `8c1dc95` está desplegada en los tres equipos con respaldo `codigo-b29f777-c9c12-20261129` y hashes iguales. C12 exige cobertura temporal y espacio medido estructurados; C9 detecta aumentos separados por lectura ausente y conserva la insuficiencia. Clon limpio: 379 pruebas/50 subpruebas, reproducción satisfactoria, 473 hashes. El primer intento fallido del sondeo se conserva y su causa está corregida en el switch falso sin debilitar aserciones. Estas observaciones siguen **parciales** hasta V4-a, piloto y 49 h reales; `parado: si` final, preflight efectivo obligatorio antes de tráfico.
+
+## Actualización V4-a (30-nov-2026)
+
+La [matriz única posterior al piloto](MATRIZ-B1-B4-V4A-2026-11-30.md) conserva
+los códigos R1.x/R2.x de las filas de abajo. V4-a y la reproducción pública
+del piloto se comprobaron; las observaciones que exigen continuidad de 49 h,
+inferencia, comparación A/B o evidencia por jornada siguen **parciales o
+pendientes**. La auditoría adicional de anclas obtuvo 106/114 mínimos
+observados frente a 114/114 posiciones posibles en el programa; se documenta
+como límite de representatividad, sin convertir la observación en atendida.

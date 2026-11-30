@@ -1,0 +1,42 @@
+{
+  "tipo": "proyeccion_tecnica_no_captura_49h",
+  "fuentes": [
+    "volumen/proyeccion-49h.json",
+    "volumen/manifiesto.json",
+    "volumen/lanzamiento.json",
+    "operacion/resumen-sondeo-referencias.json",
+    "operacion/resumen-cierre.json"
+  ],
+  "duracion_49h_s": 176400,
+  "observado": {
+    "captura_s": 10491.42,
+    "generacion_s": 10081.314,
+    "pcap_sin_comprimir_b": 950747592,
+    "eve_archivada_b": 39005866,
+    "pico_descenso_libre_cierre_b": 510492672,
+    "eve_fuente_actual_b": 873770247,
+    "eve_fuente_inodo": 1966371,
+    "libre_actual_b": 114068381696
+  },
+  "partidas_adicionales_requeridas_b": {
+    "pcap_cota_sin_comprimir": 29212925581,
+    "eve_fuente_crecimiento": 817669933,
+    "eve_copia_archivada": 817669933,
+    "referencia_srvdmz": 2804835563,
+    "referencia_dc1": 31961091,
+    "generador_y_registros": 148375302,
+    "margenes_captura_270_s": 25471619,
+    "margen_variable_25_pct": 8464727256,
+    "trabajo_temporal_cierre": 15000000000,
+    "reserva_parada": 4000000000
+  },
+  "requerido_b": 61323636278,
+  "holgura_b": 52744745418,
+  "cabe_en_capacidad_observada": true,
+  "limites": [
+    "Tasas por patrón medidas solo durante 2 h 48 min; el patrón más corto tiene cuatro minutos puros.",
+    "La EVE fuente existente ya consume espacio y no se suma otra vez al libre actual; se reserva su crecimiento.",
+    "El trabajo temporal conserva la cota previa de 15 GB, aunque el descenso máximo observado fue menor.",
+    "El espacio, la continuidad y las tasas de 49 h se deben comprobar durante esa ejecución; requiere otra autorización."
+  ]
+}

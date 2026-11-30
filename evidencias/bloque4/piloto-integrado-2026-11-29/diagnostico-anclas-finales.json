@@ -1,0 +1,237 @@
+{
+  "id": "V2-PILOTO-20261129T204311Z",
+  "bloque": "J7-B2",
+  "fases": [
+    {
+      "fase": "N017",
+      "perfil": "P1",
+      "nivel": "reducido",
+      "transacciones": 12,
+      "ventanas_observadas": 36,
+      "anclas_utiles": 13,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 2
+    },
+    {
+      "fase": "N018",
+      "perfil": "P1",
+      "nivel": "base",
+      "transacciones": 20,
+      "ventanas_observadas": 18,
+      "anclas_utiles": 17,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 8
+    },
+    {
+      "fase": "N019",
+      "perfil": "P1",
+      "nivel": "reducido",
+      "transacciones": 4,
+      "ventanas_observadas": 16,
+      "anclas_utiles": 15,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 2
+    },
+    {
+      "fase": "N017",
+      "perfil": "P2",
+      "nivel": "reducido",
+      "transacciones": 19,
+      "ventanas_observadas": 36,
+      "anclas_utiles": 13,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 1
+    },
+    {
+      "fase": "N018",
+      "perfil": "P2",
+      "nivel": "base",
+      "transacciones": 34,
+      "ventanas_observadas": 13,
+      "anclas_utiles": 12,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 5
+    },
+    {
+      "fase": "N019",
+      "perfil": "P2",
+      "nivel": "reducido",
+      "transacciones": 0,
+      "ventanas_observadas": 0,
+      "anclas_utiles": 0,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 0
+    },
+    {
+      "fase": "N017",
+      "perfil": "P3",
+      "nivel": "reducido",
+      "transacciones": 4,
+      "ventanas_observadas": 36,
+      "anclas_utiles": 13,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 0
+    },
+    {
+      "fase": "N018",
+      "perfil": "P3",
+      "nivel": "base",
+      "transacciones": 0,
+      "ventanas_observadas": 18,
+      "anclas_utiles": 17,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 0
+    },
+    {
+      "fase": "N019",
+      "perfil": "P3",
+      "nivel": "reducido",
+      "transacciones": 2,
+      "ventanas_observadas": 5,
+      "anclas_utiles": 4,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 1
+    },
+    {
+      "fase": "N017",
+      "perfil": "P4",
+      "nivel": "reducido",
+      "transacciones": 15,
+      "ventanas_observadas": 36,
+      "anclas_utiles": 13,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 2
+    },
+    {
+      "fase": "N018",
+      "perfil": "P4",
+      "nivel": "base",
+      "transacciones": 28,
+      "ventanas_observadas": 18,
+      "anclas_utiles": 17,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 10
+    },
+    {
+      "fase": "N019",
+      "perfil": "P4",
+      "nivel": "reducido",
+      "transacciones": 11,
+      "ventanas_observadas": 18,
+      "anclas_utiles": 17,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 6
+    },
+    {
+      "fase": "N017",
+      "perfil": "P5",
+      "nivel": "reducido",
+      "transacciones": 8,
+      "ventanas_observadas": 36,
+      "anclas_utiles": 13,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 2
+    },
+    {
+      "fase": "N018",
+      "perfil": "P5",
+      "nivel": "base",
+      "transacciones": 2,
+      "ventanas_observadas": 18,
+      "anclas_utiles": 17,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 1
+    },
+    {
+      "fase": "N019",
+      "perfil": "P5",
+      "nivel": "reducido",
+      "transacciones": 2,
+      "ventanas_observadas": 4,
+      "anclas_utiles": 3,
+      "anclas_on_p6": null,
+      "anclas_con_tx": 1
+    },
+    {
+      "fase": "N017",
+      "perfil": "P6",
+      "nivel": "reducido",
+      "transacciones": 8,
+      "ventanas_observadas": 36,
+      "anclas_utiles": 13,
+      "anclas_on_p6": 1,
+      "anclas_con_tx": 0
+    },
+    {
+      "fase": "N018",
+      "perfil": "P6",
+      "nivel": "base",
+      "transacciones": 14,
+      "ventanas_observadas": 6,
+      "anclas_utiles": 5,
+      "anclas_on_p6": 5,
+      "anclas_con_tx": 3
+    },
+    {
+      "fase": "N019",
+      "perfil": "P6",
+      "nivel": "reducido",
+      "transacciones": 0,
+      "ventanas_observadas": 0,
+      "anclas_utiles": 0,
+      "anclas_on_p6": 0,
+      "anclas_con_tx": 0
+    }
+  ],
+  "p6_final": [
+    {
+      "ejecucion_id": "V2-PILOTO-20261129T204311Z",
+      "factor": 0.3333333333333333,
+      "nivel": "reducido",
+      "perfil": "P6",
+      "pid": 208392,
+      "t_s": 9900.000475,
+      "tipo": "nivel",
+      "utc": "2026-11-29T23:33:24.598236Z"
+    },
+    {
+      "ejecucion_id": "V2-PILOTO-20261129T204311Z",
+      "perfil": "P6",
+      "pid": 208392,
+      "t_s": 9900.000475,
+      "tipo": "on",
+      "utc": "2026-11-29T23:33:24.598367Z"
+    },
+    {
+      "borde_s": 9960,
+      "desde_s": 9900.000475188019,
+      "ejecucion_id": "V2-PILOTO-20261129T204311Z",
+      "espera_s": 93.62994220044907,
+      "perfil": "P6",
+      "pid": 208392,
+      "t_s": 9960,
+      "tipo": "pausa_cortada",
+      "utc": "2026-11-29T23:34:24.598153Z"
+    },
+    {
+      "ejecucion_id": "V2-PILOTO-20261129T204311Z",
+      "perfil": "P6",
+      "pid": 208392,
+      "t_s": 9960.000796,
+      "tipo": "off",
+      "utc": "2026-11-29T23:34:24.598406Z"
+    },
+    {
+      "ejecucion_id": "V2-PILOTO-20261129T204311Z",
+      "estado": "completa",
+      "motivo": null,
+      "perfil": "P6",
+      "pid": 208392,
+      "t_s": 10080.00469,
+      "tipo": "fin",
+      "transacciones": 532,
+      "utc": "2026-11-29T23:36:24.602290Z"
+    }
+  ],
+  "interpretacion": "La auditoría estática cuenta posiciones de reloj posibles; el extractor emite filas solo con actividad observada. En N019/P6 la pausa reducida supera los 60 s ON, se corta en el borde y luego hay 120 s OFF: cero transacciones y cero filas de esa fase."
+}

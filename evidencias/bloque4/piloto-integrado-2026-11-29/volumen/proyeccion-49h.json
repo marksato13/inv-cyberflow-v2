@@ -1,0 +1,133 @@
+{
+  "procedencia": {
+    "volumen": "evidencias\\bloque4\\piloto-integrado-2026-11-29\\volumen\\volumen.jsonl",
+    "manifiesto": "evidencias\\bloque4\\piloto-integrado-2026-11-29\\volumen\\manifiesto.json",
+    "lanzamiento": "evidencias\\bloque4\\piloto-integrado-2026-11-29\\volumen\\lanzamiento.json",
+    "piloto": "programas\\piloto-integrado.json",
+    "definitivo": "programas\\captura-49h.json"
+  },
+  "inicio_generador_epoch": 1795985304.320076,
+  "minutos_registrados": 175,
+  "minutos_mixtos_o_margenes": 26,
+  "minutos_faltantes": [],
+  "minutos_duplicados": [],
+  "conciliacion": {
+    "pcap_bytes": {
+      "volumen_b": 950747592,
+      "manifiesto_b": 950747592,
+      "coincide": true
+    },
+    "eve_bytes": {
+      "volumen_b": 39005866,
+      "manifiesto_b": 39005866,
+      "coincide": true
+    }
+  },
+  "patrones": [
+    {
+      "patron": "P1:aumentado,P2:aumentado,P3:base,P4:aumentado,P5:base,P6:base",
+      "duracion_49h_s": 2100,
+      "minutos_puros_piloto": 4,
+      "muestra_corta": true,
+      "tasas": {
+        "pcap_bytes": {
+          "media_b_min": 4343209.5,
+          "p95_b_min": 4602720,
+          "max_b_min": 4602720,
+          "cota_b_min": 5429012
+        },
+        "eve_bytes": {
+          "media_b_min": 271165.5,
+          "p95_b_min": 295213,
+          "max_b_min": 295213,
+          "cota_b_min": 338957
+        }
+      }
+    },
+    {
+      "patron": "P1:aumentado,P2:aumentado,P3:base,P4:base,P5:base,P6:base",
+      "duracion_49h_s": 25200,
+      "minutos_puros_piloto": 23,
+      "muestra_corta": false,
+      "tasas": {
+        "pcap_bytes": {
+          "media_b_min": 6067945.0,
+          "p95_b_min": 11505031,
+          "max_b_min": 13585426,
+          "cota_b_min": 11505031
+        },
+        "eve_bytes": {
+          "media_b_min": 258408.7,
+          "p95_b_min": 325964,
+          "max_b_min": 326112,
+          "cota_b_min": 325964
+        }
+      }
+    },
+    {
+      "patron": "P1:base,P2:base,P3:aumentado,P4:aumentado,P5:base,P6:base",
+      "duracion_49h_s": 25200,
+      "minutos_puros_piloto": 23,
+      "muestra_corta": false,
+      "tasas": {
+        "pcap_bytes": {
+          "media_b_min": 7076974.3,
+          "p95_b_min": 11241975,
+          "max_b_min": 15433999,
+          "cota_b_min": 11241975
+        },
+        "eve_bytes": {
+          "media_b_min": 257083.7,
+          "p95_b_min": 320204,
+          "max_b_min": 326660,
+          "cota_b_min": 321355
+        }
+      }
+    },
+    {
+      "patron": "P1:base,P2:base,P3:base,P4:base,P5:base,P6:base",
+      "duracion_49h_s": 78180,
+      "minutos_puros_piloto": 69,
+      "muestra_corta": false,
+      "tasas": {
+        "pcap_bytes": {
+          "media_b_min": 5135521.5,
+          "p95_b_min": 9540327,
+          "max_b_min": 11726228,
+          "cota_b_min": 9540327
+        },
+        "eve_bytes": {
+          "media_b_min": 222997.9,
+          "p95_b_min": 267796,
+          "max_b_min": 311917,
+          "cota_b_min": 278748
+        }
+      }
+    },
+    {
+      "patron": "P1:reducido,P2:reducido,P3:reducido,P4:reducido,P5:reducido,P6:reducido",
+      "duracion_49h_s": 45720,
+      "minutos_puros_piloto": 30,
+      "muestra_corta": false,
+      "tasas": {
+        "pcap_bytes": {
+          "media_b_min": 4713436.5,
+          "p95_b_min": 9236380,
+          "max_b_min": 9812850,
+          "cota_b_min": 9236380
+        },
+        "eve_bytes": {
+          "media_b_min": 179237.1,
+          "p95_b_min": 217030,
+          "max_b_min": 233140,
+          "cota_b_min": 224047
+        }
+      }
+    }
+  ],
+  "proyeccion_49h_b": {
+    "pcap_bytes": 29212925581,
+    "eve_bytes": 817669933
+  },
+  "metodo": "Minutos enteros por patrón; cota por minuto=max(P95, 1,25×media), ponderada por duración definitiva. Es una proyección técnica, no continuidad de 49 h."
+}

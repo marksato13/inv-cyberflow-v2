@@ -1,6 +1,25 @@
-# Estado de cada elemento (base 24-nov-2026; revisión vigente 29-nov)
+# Estado de cada elemento (base 24-nov-2026; actualización 30-nov)
+
+> **Actualización V4-a:** el [informe del piloto](BLOQUE4-PILOTO-V4A-RESULTADO-2026-11-30.md)
+> y la [matriz B1–B4 vigente](MATRIZ-B1-B4-V4A-2026-11-30.md) sustituyen los
+> estados «piloto pendiente» de las filas históricas de esta tabla. El preflight
+> efectivo pasó, el cierre completo rc 0 y la deduplicación/paridad 40/40 se
+> comprobaron. La auditoría de anclas observadas encontró 106/114 mínimos;
+> las 49 h, el análisis de episodios y las campañas A/B siguen pendientes.
 
 Las filas conservan el hallazgo original. Las actualizaciones de B1–B4 y su procedencia están al final; «comprobado» se limita a la prueba citada, no al piloto ni a las 49 h.
+
+## Estado vigente de las filas que cambió V4-a
+
+| Fila histórica | Estado vigente comprobado | Lo que aún falta |
+|---|---|---|
+| 7, 23, 25 | Piloto único ejecutado: 10 081,314 s reales de generación, P1–P6 rc 0, 14 bloques y niveles observados. Los multiplicadores y pausas no se cambiaron. | Siete jornadas de 7 h sin ejecutar; ocho de 114 combinaciones no alcanzaron el mínimo de anclas previsto estáticamente, lo que debe revisarse antes de las 49 h. |
+| 16, 44, 59, 77 | V4-a midió espacio, tasas, EVE dedicada de inodo estable, 1 315 stats, cero huecos/reinicios; presupuesto **proyectado** 61 323 636 278 B con 15 GB temporales y 4 GB reserva. | Comprobar capacidad actual antes de una captura autorizada y C7/C9/C10/C11/C12/C13 longitudinales durante las 49 h; no se certifican por el piloto. |
+| 21, 22, 37 | Extracción integrada de 5 956 ventanas, 28 características trazables, 40/40 idénticas, 156 IP con regla y 2 415 677 copias deduplicadas. | Integridad, orden y paridad del futuro intervalo de 49 h. |
+| 38 | C10 del piloto verdadero: 1 435 transacciones DNS, 2 870 pares, mediana absoluta DC1–Sensor1 4,906 ms y NTP inicial/final. | Deriva por cada bloque de 49 h; el hallazgo E3 histórico permanece. |
+| 63, 73 | Dictamen `piloto_final` aprobado y cierre V4-a rc 0 en un intento real; se conserva el fallo previo rc127 de la envoltura de medición. Relectura stats hash idéntico; verificador original 3 951,791 s, optimizado después 286,03 s con salida idéntica. | Revisar V4-a antes de autorizar 49 h y medir el cierre de esa futura ejecución. |
+
+Las demás filas permanecen como antecedentes y no se reinterpretan por el resultado del piloto.
 
 **Leyenda:**
 

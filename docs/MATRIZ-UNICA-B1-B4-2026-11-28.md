@@ -1,5 +1,9 @@
 # Preparación consolidada B1–B4 (28-nov-2026)
 
+> **Estado posterior al piloto:** esta es la matriz histórica preparatoria. La
+> [matriz única vigente tras V4-a](MATRIZ-B1-B4-V4A-2026-11-30.md) conserva
+> su correspondencia R1.x/R2.x y distingue resultado real de los pendientes de 49 h.
+
 > Revisión del 29-nov: `BLOQUE4-C10-PRECEDENCIA-REPRODUCCION-2026-11-29.md` corrige la precedencia C10, publica referencias de reproducción vigentes y audita la puerta anterior al piloto. Código y referencias desplegados como `e5b5de0` con respaldo y hashes en los tres equipos. Esta matriz conserva los resultados y originales del 28-nov.
 
 > Política EVE (29-nov): `BLOQUE4-POLITICA-EVE-2026-11-29.md` identifica la salida V2 y prueba en solo lectura que su ruta no está cubierta por logrotate. Las filas C7/C8/C12 y las puertas posteriores se interpretan con esa política; la continuidad real sigue pendiente.

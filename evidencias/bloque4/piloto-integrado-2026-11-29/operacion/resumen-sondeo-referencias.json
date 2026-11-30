@@ -1,0 +1,46 @@
+{
+  "sondeo": {
+    "desde": 1795985027.821302,
+    "hasta": 1795995519.240933,
+    "segundos_por_clase": {
+      "sin_descartes": 10491.419631004333,
+      "con_descartes": 0.0,
+      "indeterminado": 0.0
+    },
+    "numero_muestras": 4856,
+    "latencias_s": {
+      "p50": 0.16015183925628662,
+      "p95": 0.1827278733253479,
+      "max": 0.44060587882995605
+    },
+    "intervalos_reales_s": {
+      "p50": 2.1611673831939697,
+      "p95": 2.1838197112083435,
+      "max": 2.4416325092315674
+    }
+  },
+  "referencias": {
+    "version": 1,
+    "estado": "completo",
+    "motivos": [],
+    "por_equipo": {
+      "srvdmz": {
+        "muestras": 504,
+        "en_generacion": 480,
+        "libre_min_gb": 10.063,
+        "bytes_fin": 133454453,
+        "proceso_vivo_en_todas": true
+      },
+      "dc1": {
+        "muestras": 504,
+        "en_generacion": 480,
+        "libre_min_gb": 35.043,
+        "bytes_fin": 1520713,
+        "proceso_vivo_en_todas": true
+      }
+    },
+    "incidentes": [],
+    "fin": "parado_por_cierre",
+    "parada_cierre_epoch": 1795995660.0
+  }
+}
