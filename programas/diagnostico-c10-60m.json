@@ -1,0 +1,204 @@
+{
+  "analisis_c10": [
+    {
+      "fin_s": 720,
+      "id": "T1",
+      "inicio_s": 0
+    },
+    {
+      "fin_s": 1440,
+      "id": "T2",
+      "inicio_s": 720
+    },
+    {
+      "fin_s": 2160,
+      "id": "T3",
+      "inicio_s": 1440
+    },
+    {
+      "fin_s": 2880,
+      "id": "T4",
+      "inicio_s": 2160
+    },
+    {
+      "fin_s": 3600,
+      "id": "T5",
+      "inicio_s": 2880
+    }
+  ],
+  "bloques": [
+    {
+      "fin_s": 3600,
+      "id": "D-B1",
+      "inicio_s": 0,
+      "jornada": "D",
+      "particion": "prueba",
+      "semillas": {
+        "P1": {
+          "contenido": 19144554050836,
+          "espera": 47776576718429,
+          "red": 41300216457952
+        },
+        "P2": {
+          "contenido": 274915169574574,
+          "espera": 2808093103781,
+          "red": 210505889383675
+        },
+        "P3": {
+          "contenido": 5794347203765,
+          "espera": 74186191858123,
+          "red": 101415266293666
+        },
+        "P4": {
+          "contenido": 192139359386860,
+          "espera": 116107719336755,
+          "red": 200064838847907
+        },
+        "P5": {
+          "contenido": 106849723536601,
+          "espera": 214004192583598,
+          "red": 224037686148556
+        },
+        "P6": {
+          "contenido": 204576228032136,
+          "espera": 206524370682868,
+          "red": 166053153536677
+        }
+      }
+    }
+  ],
+  "destinos": {
+    "dns_ip_esperada": "10.10.30.10",
+    "dns_nombres": [
+      "portal",
+      "intranet",
+      "correo",
+      "wiki",
+      "erp",
+      "archivos"
+    ],
+    "dns_servidor": "10.10.10.20",
+    "dns_zona": "cf-v2.lab",
+    "puerto_http": 80,
+    "puerto_https": 443,
+    "servidor": "10.10.30.10"
+  },
+  "distribuciones": {
+    "F1": {
+      "maximo_exclusivo": 5000000,
+      "mu": 14.45,
+      "sigma": 0.35
+    },
+    "H1": {
+      "desviacion": 25032,
+      "maximo_exclusivo": 2000000,
+      "media": 10710,
+      "minimo": 100
+    },
+    "H2": {
+      "desviacion": 126168,
+      "maximo_exclusivo": 2000000,
+      "media": 7758,
+      "minimo": 50
+    },
+    "H3": {
+      "escala": 2,
+      "forma": 1.1,
+      "maximo_exclusivo": 55,
+      "restar": 2
+    }
+  },
+  "duracion_s": 3600,
+  "equivalencia": {
+    "D": {
+      "programa_definitivo": "V2-C49",
+      "referencia": "J1-B1 base; no sustituye bloques de 3,5 h",
+      "tipo": "prueba dirigida"
+    }
+  },
+  "factores": {
+    "aumentado": 2,
+    "base": 1,
+    "inactivo": 0,
+    "reducido": 0.3333333333333333
+  },
+  "jornadas": [
+    {
+      "fin_s": 3600,
+      "id": "D",
+      "inicio_s": 0,
+      "patron": "base_c10",
+      "titulo": "Diagnostico C10: seis perfiles base"
+    }
+  ],
+  "niveles": [
+    {
+      "fin_s": 3600,
+      "id": "N001",
+      "inicio_s": 0,
+      "perfiles": {
+        "P1": "base",
+        "P2": "base",
+        "P3": "base",
+        "P4": "base",
+        "P5": "base",
+        "P6": "base"
+      }
+    }
+  ],
+  "perfiles": {
+    "P1": {
+      "media_espera_s": 30,
+      "modelo": "consulta",
+      "origen": "10.10.20.21"
+    },
+    "P2": {
+      "alternancia": [
+        "http",
+        "https"
+      ],
+      "media_espera_s": 30,
+      "modelo": "navegacion",
+      "origen": "10.10.20.22",
+      "parsing_media_s": 0.13
+    },
+    "P3": {
+      "media_espera_s": 180,
+      "modelo": "archivo",
+      "origen": "10.10.20.23"
+    },
+    "P4": {
+      "media_espera_s": 10,
+      "modelo": "transaccional",
+      "origen": "10.10.20.24"
+    },
+    "P5": {
+      "media_espera_s": 90,
+      "modelo": "consulta",
+      "origen": "10.10.20.25"
+    },
+    "P6": {
+      "media_espera_s": 10,
+      "modelo": "intermitente",
+      "off_s": 120,
+      "on_s": 60,
+      "origen": "10.10.20.26"
+    }
+  },
+  "procedencia": {
+    "contrato": "docs/CONTRATO-GENERADOR-49H.md v3.0.0",
+    "destinos.dns_nombres/zona": "NUEVA: seis nombres en cf-v2.lab",
+    "destinos.endpoints": "NUEVA: /contenido/<n>, /app/consulta, /app/envio",
+    "factores/jornadas/bloques/niveles": "D1 y NUEVA: calendario §7",
+    "perfiles.*.origen": "V1: alias de cliente; P1–P6 10.10.20.21–26",
+    "perfiles.P1/P2.H1/H2/H3/parsing": "PUB S2 (ns-3)",
+    "perfiles.P3.F1/pausa": "PUB S3/S6 (MathWorks/IEEE); HTTP ADAP",
+    "perfiles.P4.media_espera_s": "PUB S5 (SPECweb2009); exponencial ADAP S4",
+    "perfiles.P5/P6/on_off": "D1 (diseño experimental)",
+    "post_bytes": "V1: U{200,…,8000}",
+    "semillas": "NUEVA: sha256(cyberflow-v2|49h|2026-11-25|programa_id|bloque|perfil|flujo)"
+  },
+  "programa_id": "V2-DIAG-C10-60",
+  "tipo": "prueba",
+  "version": "3.0.0"
+}

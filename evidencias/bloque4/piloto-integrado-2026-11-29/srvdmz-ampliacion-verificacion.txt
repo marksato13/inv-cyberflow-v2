@@ -1,0 +1,28 @@
+==ESXI
+2026-11-30T06:37:23Z
+            fileName = "[datastore1] SRV-DMZ-CYBERFLOW/SRV-DMZ-CYBERFLOW.vmdk", 
+         capacityInBytes = 38654705664, 
+Retrieved runtime info
+Powered on
+==GUEST
+2026-11-30T06:41:38Z
+NAME                             SIZE FSTYPE      MOUNTPOINT TYPE
+sda                       38654705664                        disk
+├─sda1                      999292928 vfat        /boot/efi  part
+├─sda2                     1879048192 ext4        /boot      part
+└─sda3                    35775299072 LVM2_member            part
+  └─ubuntu--vg-ubuntu--lv 35773218816 ext4        /          lvm
+sr0                        1073741312                        rom
+Filesystem                          1B-blocks       Used   Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 35093504000 7236935680 26282557440  22% /
+/dev/mapper/ubuntu--vg-ubuntu--lv ext4
+  PV         VG        Fmt  Attr PSize   PFree
+  /dev/sda3  ubuntu-vg lvm2 a--  <33,32g    0 
+  VG        #PV #LV #SN Attr   VSize   VFree
+  ubuntu-vg   1   1   0 wz--n- <33,32g    0 
+  LV        VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  ubuntu-lv ubuntu-vg -wi-ao---- <33,32g                                                    
+8fa9308d27e84f7926f7c90fc97aed8bdd3f16c6bf6d4c473bf5839c87d937f2  /home/adminsrvdmz/cyberflow-v2/extremo/V2-PILOTO-20261129T204311Z.pcap
+133454453:398809:2026-11-29 23:36:18.074443766 +0000
+respaldo_gpt_ok
+respaldo_lvm_ok

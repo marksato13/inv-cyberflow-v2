@@ -1,0 +1,39 @@
+/home/adminsrvdmz/cyberflow-v2/extremo/V2-PILOTO-20261129T204311Z.pcap: OK
+2026-11-30T06:41:07Z
+The operation has completed successfully.
+  Volume group "ubuntu-vg" successfully backed up.
+NAME                             SIZE FSTYPE      MOUNTPOINT TYPE
+sda                       38654705664                        disk
+├─sda1                      999292928 vfat        /boot/efi  part
+├─sda2                     1879048192 ext4        /boot      part
+└─sda3                    18594398208 LVM2_member            part
+  └─ubuntu--vg-ubuntu--lv 18593349632 ext4        /          lvm
+sr0                        1073741312                        rom
+Filesystem                          1B-blocks       Used   Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 18187325440 7236886528 10061086720  42% /
+8fa9308d27e84f7926f7c90fc97aed8bdd3f16c6bf6d4c473bf5839c87d937f2  /home/adminsrvdmz/cyberflow-v2/extremo/V2-PILOTO-20261129T204311Z.pcap
+CHANGED: partition=3 start=5623808 old: size=36317184 end=41940991 new: size=69873631 end=75497438
+  Physical volume "/dev/sda3" changed
+  1 physical volume(s) resized or updated / 0 physical volume(s) not resized
+  Size of logical volume ubuntu-vg/ubuntu-lv changed from <17,32 GiB (4433 extents) to <33,32 GiB (8529 extents).
+  Logical volume ubuntu-vg/ubuntu-lv successfully resized.
+Filesystem at /dev/ubuntu-vg/ubuntu-lv is mounted on /; on-line resizing required
+old_desc_blocks = 3, new_desc_blocks = 5
+The filesystem on /dev/ubuntu-vg/ubuntu-lv is now 8733696 (4k) blocks long.
+
+2026-11-30T06:41:08Z
+NAME                             SIZE FSTYPE      MOUNTPOINT TYPE
+sda                       38654705664                        disk
+├─sda1                      999292928 vfat        /boot/efi  part
+├─sda2                     1879048192 ext4        /boot      part
+└─sda3                    35775299072 LVM2_member            part
+  └─ubuntu--vg-ubuntu--lv 35773218816 ext4        /          lvm
+sr0                        1073741312                        rom
+Filesystem                          1B-blocks       Used   Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 35093504000 7236915200 26282577920  22% /
+8fa9308d27e84f7926f7c90fc97aed8bdd3f16c6bf6d4c473bf5839c87d937f2  /home/adminsrvdmz/cyberflow-v2/extremo/V2-PILOTO-20261129T204311Z.pcap
+/home/adminsrvdmz/cyberflow-v2/extremo/V2-PILOTO-20261129T204311Z.pcap: OK
+libre_b=26282569728
+holgura_patron_b=12171496341
+holgura_global_b=5024078471
+respaldo=/home/adminsrvdmz/cyberflow-v2/resguardos/ampliacion-srvdmz-20261130T064107Z

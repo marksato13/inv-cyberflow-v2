@@ -84,3 +84,14 @@ Quedaron demostrados el dictamen formal aprobado del piloto, las 14 medianas dia
 **Prueba dirigida propuesta, aún sin ejecutar:** 60 min de tráfico legítimo representativo de los seis perfiles, con ID propio y programa técnico derivado de las primeras condiciones del definitivo, sin repetir los 14 bloques del piloto ni alterar `captura-49h.json`. Incluiría los márgenes y guardas vigentes, PCAP Sensor1 y DC1, referencia srv-dmz, stats y sondeo SPAN. Se dividiría en cinco tramos contiguos de 12 min para observar el descenso inicial. Cada minuto se guardarían los estados `timesyncd`/`chrony` **y una estimación de ambos relojes frente a la misma referencia NTP alcanzable, con RTT e incertidumbre**; la disponibilidad de esa consulta se comprobaría antes del tráfico, sin cambiar la sincronización configurada. Así se contrastaría la serie de offset relativo con las medianas de consulta y respuesta; si la incertidumbre impide separar reloj de camino de captura, la causa seguirá indeterminada.
 
 **Aceptación de esta prueba técnica:** ≥30 DNS comprobadas con pares y cobertura de primer/último cuarto en cada tramo, mediana absoluta ≤5 ms en cada tramo y en total, cero descartes/huecos/reinicios, y estimación común de reloj con incertidumbre documentada menor de 0,25 ms para poder interpretar el desplazamiento de ~0,7 ms. La exigencia por tramo es una puerta **diagnóstica**, no un cambio del C10 formal de 49 h, que continúa por bloque de 3,5 h. Si falla o queda indeterminada, conservar el intento, localizar la causa y plantear la corrección antes de otra ejecución con nuevo ID. Superarla no certifica los 14 bloques futuros; C10 se volverá a medir por bloque durante las 49 h. Esta propuesta **requiere revisión y autorización** antes de generar tráfico y antes debe resolverse la capacidad local de srv-dmz.
+
+## Actualización posterior, sin modificar esta revisión histórica
+
+La [preparación documentada](BLOQUE4-PREPARACION-DIAGNOSTICO-C10-2026-11-30.md)
+registra la ampliación ya instalada de srv-dmz a 36 GiB, la integridad de su
+referencia y holgura positiva bajo ambas sensibilidades. Publica además el
+programa de 60 min, el registro por intervalos/entidad y un preflight NTP
+común que **no alcanza todavía** la resolución diagnóstica de 0,25 ms. Las
+carencias de espacio de la tabla anterior son la lectura previa conservada.
+El piloto, su dictamen y el programa de 49 h permanecen intactos. No se
+ejecutó la prueba dirigida ni las 49 h.

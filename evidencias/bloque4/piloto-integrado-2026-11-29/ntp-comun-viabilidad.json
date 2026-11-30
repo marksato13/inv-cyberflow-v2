@@ -1,0 +1,23 @@
+{
+  "referencia": "10.10.60.1",
+  "pares": 20,
+  "muestras_validas": {
+    "sensor1": 6,
+    "dc1": 6
+  },
+  "par_elegido": {
+    "sensor1_i": 3,
+    "dc1_i": 2,
+    "separacion_s": 1.4151544570922852
+  },
+  "dc1_menos_sensor_aprox_ms": -4.4852495193481445,
+  "intervalo_sin_deriva_ms": [
+    -4.938840866088867,
+    -4.031658172607422
+  ],
+  "incertidumbre_red_minima_ms": 0.45359134674072266,
+  "incertidumbre_separacion_temporal_ms": null,
+  "objetivo_diagnostico_ms": 0.25,
+  "estado": "no_viable",
+  "motivo": "cota de red sola excede 0,25 ms"
+}

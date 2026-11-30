@@ -16,6 +16,16 @@
 > máximos por patrón y 11,20 GB bajo máximo global sostenido, con reserva.
 > Sensor1 y DC1 caben en ambos escenarios según la lectura publicada.
 
+> **Estado vigente tras ampliación (30-nov):** [preparación y protocolo C10](BLOQUE4-PREPARACION-DIAGNOSTICO-C10-2026-11-30.md).
+> Mark amplió el VMDK de srv-dmz de 20 a 36 GiB; `sda3`, LVM y ext4 se
+> ampliaron con respaldos y referencia original verificada. Quedaron
+> 26 282 557 440 B libres: holgura de 12 171 484 053 B por máximos de patrón
+> y 5 024 066 183 B por máximo global. El déficit anterior queda como
+> antecedente, no como estado vigente. La prueba dirigida de 60 min sigue sin
+> ejecutar: el programa está preparado, pero la cota NTP común mínima observada
+> de 0,454 ms excede el objetivo diagnóstico de 0,25 ms. Falta mejorar la
+> medición y recibir autorización separada; las 49 h tampoco están autorizadas.
+
 Las filas conservan el hallazgo original. Las actualizaciones de B1–B4 y su procedencia están al final; «comprobado» se limita a la prueba citada, no al piloto ni a las 49 h.
 
 ## Estado vigente de las filas que cambió V4-a
@@ -135,6 +145,19 @@ Preparar una prueba no es pasarla, y pasarla no cierra una observación de los r
 - **Despliegue y reproducción:** el código/referencias C10 vigente `e5b5de0` está desplegado y cotejado en los tres equipos, con respaldos; clon limpio: 365 pruebas y 41 subpruebas, 469 hashes sin diferencias y `GLOBAL SATISFACTORIO`. `BLOQUE4-C10-PRECEDENCIA-REPRODUCCION-2026-11-29.md`. La consulta EVE de esta fecha fue de solo lectura; no cambia el código operativo ni requiere redepliegue.
 - **Filas 7, 25:** los factores V3 y las siete jornadas están definidos y contrastados; sus tasas, niveles y transiciones observadas siguen pendientes del piloto y de las 49 h. Los factores de la propuesta anterior quedan como antecedente, no como configuración vigente.
 - **Filas 15, 44, 59, 77:** V2 lee su EVE dedicada sin rotación programada. La continuidad y capacidad se decidirán por los registros de cada ejecución. Las frases históricas sobre rotación de V2 a medianoche no describen la configuración actual.
+
+## Preparación posterior del diagnóstico (30-nov; sin prueba dirigida ni 49 h)
+
+La [matriz vigente](MATRIZ-B1-B4-V4A-2026-11-30.md) y el
+[protocolo/registro](BLOQUE4-PREPARACION-DIAGNOSTICO-C10-2026-11-30.md)
+actualizan R1.2, R1.4, R1.6 y R2.5. El almacenamiento local de srv-dmz es
+**preparación comprobada**; el espacio de los tres equipos y el consumo real
+deberán revalidarse en un futuro preflight y durante las 49 h. El diagnóstico
+C10 por cinco tramos tiene **programa y semillas definidos**, pero su medida
+NTP común no pasa la puerta de precisión y la ejecución requiere autorización
+separada. El registro de intervalos y conteos del piloto está publicado;
+entrenamiento/calibración/desarrollo reales, ataques y A/B siguen pendientes.
+El dictamen histórico del piloto no cambió.
 
 ## Corrección longitudinal posterior (29-nov; sin piloto ni 49 h)
 

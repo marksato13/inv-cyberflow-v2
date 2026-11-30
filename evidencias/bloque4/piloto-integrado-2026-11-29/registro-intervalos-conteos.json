@@ -1,0 +1,6467 @@
+{
+  "ejecucion": "V2-PILOTO-20261129T204311Z",
+  "tipo": "validacion_tecnica_piloto",
+  "t0_utc": "2026-11-29T20:48:24.320076+00:00",
+  "fuentes_sha256": {
+    "ventanas_meta.csv": "c2cf32c464e99644ea1b1f0ee3da9efa4bc5e64adc18b70f9a560357316f5ff3",
+    "programa.json": "21bf149d784908a54b8d7538d912722658968710090fb4af79ae8f04bba03245",
+    "lanzamiento.json": "7214288b66a01bb9bc92a298ce01602453b835fbc8aed4009b4b1cc32f7bb02f",
+    "inventario_ips.json": "4685078a487e1bec2215a98b81d19360382010d19c8c7538b418247f1861b4fb",
+    "transacciones-P1.jsonl": "4e46dacc34d8158b202e7d3157ceb9d88eaac746cb5e9c67fcba58d39f7c4973",
+    "transacciones-P2.jsonl": "fb6f59ccd6ef400cf48fe3054783fcd631298779219b260cc6036862fda41e4b",
+    "transacciones-P3.jsonl": "c4973099f9ade44cd0c8e7d79545417b214a76f794cf7dbe7de6709ecca9317d",
+    "transacciones-P4.jsonl": "43e7085574fc549d87a377cf694a7a7cba6e00d6fa9bc9a345e362ac7bb17585",
+    "transacciones-P5.jsonl": "b4c5846e4bc297c61af3a58c7a13ec296796d57065ad4afcaf38038b119943ef",
+    "transacciones-P6.jsonl": "760ba5e1322d21828c1406ecafc3aaad7b77cc244beec4cd367b8b1fc45d7cd6"
+  },
+  "bloques": [
+    {
+      "id": "J1-B1",
+      "particion": "piloto",
+      "inicio_s": 0,
+      "fin_s": 720
+    },
+    {
+      "id": "J1-B2",
+      "particion": "piloto",
+      "inicio_s": 720,
+      "fin_s": 1440
+    },
+    {
+      "id": "J2-B1",
+      "particion": "piloto",
+      "inicio_s": 1440,
+      "fin_s": 2160
+    },
+    {
+      "id": "J2-B2",
+      "particion": "piloto",
+      "inicio_s": 2160,
+      "fin_s": 2880
+    },
+    {
+      "id": "J3-B1",
+      "particion": "piloto",
+      "inicio_s": 2880,
+      "fin_s": 3600
+    },
+    {
+      "id": "J3-B2",
+      "particion": "piloto",
+      "inicio_s": 3600,
+      "fin_s": 4320
+    },
+    {
+      "id": "J4-B1",
+      "particion": "piloto",
+      "inicio_s": 4320,
+      "fin_s": 5040
+    },
+    {
+      "id": "J4-B2",
+      "particion": "piloto",
+      "inicio_s": 5040,
+      "fin_s": 5760
+    },
+    {
+      "id": "J5-B1",
+      "particion": "piloto",
+      "inicio_s": 5760,
+      "fin_s": 6480
+    },
+    {
+      "id": "J5-B2",
+      "particion": "piloto",
+      "inicio_s": 6480,
+      "fin_s": 7200
+    },
+    {
+      "id": "J6-B1",
+      "particion": "piloto",
+      "inicio_s": 7200,
+      "fin_s": 7920
+    },
+    {
+      "id": "J6-B2",
+      "particion": "piloto",
+      "inicio_s": 7920,
+      "fin_s": 8640
+    },
+    {
+      "id": "J7-B1",
+      "particion": "piloto",
+      "inicio_s": 8640,
+      "fin_s": 9360
+    },
+    {
+      "id": "J7-B2",
+      "particion": "piloto",
+      "inicio_s": 9360,
+      "fin_s": 10080
+    }
+  ],
+  "filas_por_entidad_perfil_bloque_particion_nivel_exclusion": [
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E5:fuera_del_programa",
+      "intervalo_bloque_utc": [
+        "2026-11-29T20:48:24.320076+00:00",
+        "2026-11-29T21:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T20:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T20:48:30+00:00",
+      "filas": 1,
+      "filas_excluidas": 1,
+      "paquetes": 14,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T20:48:24.320076+00:00",
+        "2026-11-29T21:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T20:48:30+00:00",
+      "ultima_fila_utc": "2026-11-29T21:00:20+00:00",
+      "filas": 71,
+      "filas_utiles": 71,
+      "paquetes": 505,
+      "eventos_l7": 85,
+      "ventanas_con_tx": 20,
+      "tx_en_ventana": 44
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 121,
+      "eventos_l7": 23,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 10
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:12:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 310,
+      "eventos_l7": 50,
+      "ventanas_con_tx": 12,
+      "tx_en_ventana": 26
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 261,
+      "eventos_l7": 43,
+      "ventanas_con_tx": 8,
+      "tx_en_ventana": 22
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:24:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 1133,
+      "eventos_l7": 164,
+      "ventanas_con_tx": 29,
+      "tx_en_ventana": 84
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 709,
+      "eventos_l7": 94,
+      "ventanas_con_tx": 13,
+      "tx_en_ventana": 50
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 1012,
+      "eventos_l7": 154,
+      "ventanas_con_tx": 24,
+      "tx_en_ventana": 74
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 223,
+      "eventos_l7": 45,
+      "ventanas_con_tx": 10,
+      "tx_en_ventana": 22
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 290,
+      "eventos_l7": 64,
+      "ventanas_con_tx": 16,
+      "tx_en_ventana": 32
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 399,
+      "eventos_l7": 56,
+      "ventanas_con_tx": 10,
+      "tx_en_ventana": 28
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:00:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 365,
+      "eventos_l7": 70,
+      "ventanas_con_tx": 16,
+      "tx_en_ventana": 34
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:06:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:09:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 481,
+      "eventos_l7": 60,
+      "ventanas_con_tx": 11,
+      "tx_en_ventana": 30
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 172,
+      "eventos_l7": 32,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 16
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:12:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 372,
+      "eventos_l7": 40,
+      "ventanas_con_tx": 10,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:18:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:21:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 249,
+      "eventos_l7": 44,
+      "ventanas_con_tx": 8,
+      "tx_en_ventana": 22
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 332,
+      "eventos_l7": 39,
+      "ventanas_con_tx": 9,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:24:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 170,
+      "eventos_l7": 26,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 14
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 73,
+      "eventos_l7": 13,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 431,
+      "eventos_l7": 62,
+      "ventanas_con_tx": 14,
+      "tx_en_ventana": 32
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 57,
+      "eventos_l7": 18,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 336,
+      "eventos_l7": 67,
+      "ventanas_con_tx": 15,
+      "tx_en_ventana": 34
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:54:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:57:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 169,
+      "eventos_l7": 28,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 14
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 44,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:00:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 115,
+      "eventos_l7": 22,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 10
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:06:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:09:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 76,
+      "eventos_l7": 12,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 35,
+      "eventos_l7": 6,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:12:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 53,
+      "eventos_l7": 12,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:18:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:21:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 68,
+      "eventos_l7": 12,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 16,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:24:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 69,
+      "eventos_l7": 16,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:30:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:33:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 231,
+      "eventos_l7": 38,
+      "ventanas_con_tx": 8,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 74,
+      "eventos_l7": 16,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:36:00+00:00",
+      "filas": 29,
+      "filas_utiles": 29,
+      "paquetes": 206,
+      "eventos_l7": 18,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "fuera",
+      "particion": "fuera",
+      "nivel": "fuera",
+      "exclusion": "E1:arranque;E5:fuera_del_programa",
+      "intervalo_bloque_utc": null,
+      "primera_fila_utc": "2026-11-29T20:44:20+00:00",
+      "ultima_fila_utc": "2026-11-29T20:47:30+00:00",
+      "filas": 19,
+      "filas_excluidas": 19,
+      "paquetes": 50,
+      "eventos_l7": 9,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "fuera",
+      "particion": "fuera",
+      "nivel": "fuera",
+      "exclusion": "E5:fuera_del_programa",
+      "intervalo_bloque_utc": null,
+      "primera_fila_utc": "2026-11-29T20:47:30+00:00",
+      "ultima_fila_utc": "2026-11-29T20:48:20+00:00",
+      "filas": 5,
+      "filas_excluidas": 5,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T20:48:24.320076+00:00",
+        "2026-11-29T21:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T20:49:00+00:00",
+      "ultima_fila_utc": "2026-11-29T21:00:20+00:00",
+      "filas": 68,
+      "filas_utiles": 68,
+      "paquetes": 1889,
+      "eventos_l7": 241,
+      "ventanas_con_tx": 20,
+      "tx_en_ventana": 192
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 330,
+      "eventos_l7": 48,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 34
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:12:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 391,
+      "eventos_l7": 64,
+      "ventanas_con_tx": 8,
+      "tx_en_ventana": 46
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 859,
+      "eventos_l7": 112,
+      "ventanas_con_tx": 12,
+      "tx_en_ventana": 82
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:24:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 1671,
+      "eventos_l7": 200,
+      "ventanas_con_tx": 22,
+      "tx_en_ventana": 151
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 1316,
+      "eventos_l7": 174,
+      "ventanas_con_tx": 11,
+      "tx_en_ventana": 105
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 2383,
+      "eventos_l7": 174,
+      "ventanas_con_tx": 21,
+      "tx_en_ventana": 148
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 658,
+      "eventos_l7": 82,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 77
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 714,
+      "eventos_l7": 92,
+      "ventanas_con_tx": 16,
+      "tx_en_ventana": 56
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 483,
+      "eventos_l7": 38,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 35
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:00:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 1016,
+      "eventos_l7": 122,
+      "ventanas_con_tx": 18,
+      "tx_en_ventana": 66
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:06:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:09:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 332,
+      "eventos_l7": 46,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 31
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 397,
+      "eventos_l7": 40,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 22
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:12:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 563,
+      "eventos_l7": 48,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 34
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:18:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:21:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 694,
+      "eventos_l7": 72,
+      "ventanas_con_tx": 8,
+      "tx_en_ventana": 69
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 244,
+      "eventos_l7": 54,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 32
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:24:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 784,
+      "eventos_l7": 71,
+      "ventanas_con_tx": 11,
+      "tx_en_ventana": 73
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 681,
+      "eventos_l7": 104,
+      "ventanas_con_tx": 10,
+      "tx_en_ventana": 60
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 859,
+      "eventos_l7": 82,
+      "ventanas_con_tx": 13,
+      "tx_en_ventana": 71
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 1389,
+      "eventos_l7": 94,
+      "ventanas_con_tx": 9,
+      "tx_en_ventana": 104
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 1746,
+      "eventos_l7": 90,
+      "ventanas_con_tx": 14,
+      "tx_en_ventana": 72
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:54:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:57:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 291,
+      "eventos_l7": 66,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 39
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 14,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:00:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 46,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:06:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:09:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 211,
+      "eventos_l7": 36,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 22
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:12:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 677,
+      "eventos_l7": 66,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 33
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:18:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:21:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 860,
+      "eventos_l7": 62,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 76
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 285,
+      "eventos_l7": 56,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 28
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:24:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 358,
+      "eventos_l7": 32,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 22
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:30:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:32:30+00:00",
+      "filas": 13,
+      "filas_utiles": 13,
+      "paquetes": 317,
+      "eventos_l7": 44,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 41
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 131,
+      "eventos_l7": 14,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:30:20+00:00",
+      "filas": 13,
+      "filas_utiles": 13,
+      "paquetes": 161,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T20:48:24.320076+00:00",
+        "2026-11-29T21:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T20:52:40+00:00",
+      "ultima_fila_utc": "2026-11-29T21:00:20+00:00",
+      "filas": 46,
+      "filas_utiles": 46,
+      "paquetes": 10003,
+      "eventos_l7": 24,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 12
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:12:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 4460,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 1085,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:24:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 9318,
+      "eventos_l7": 20,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 10
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 6883,
+      "eventos_l7": 16,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 2271,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 11527,
+      "eventos_l7": 20,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 11
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 5151,
+      "eventos_l7": 16,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:00:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 9394,
+      "eventos_l7": 20,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 10
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 4043,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:12:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 2141,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 1671,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:24:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 4222,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 1032,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 4886,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 3188,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 2024,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:54:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:57:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:00:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:06:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:09:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:12:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 1297,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:18:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:21:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 2170,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:24:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 3901,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:30:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:33:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 4919,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:34:10+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 1827,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T20:48:24.320076+00:00",
+        "2026-11-29T21:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T20:48:30+00:00",
+      "ultima_fila_utc": "2026-11-29T21:00:20+00:00",
+      "filas": 71,
+      "filas_utiles": 71,
+      "paquetes": 888,
+      "eventos_l7": 191,
+      "ventanas_con_tx": 45,
+      "tx_en_ventana": 96
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 227,
+      "eventos_l7": 47,
+      "ventanas_con_tx": 12,
+      "tx_en_ventana": 23
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:12:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 675,
+      "eventos_l7": 140,
+      "ventanas_con_tx": 33,
+      "tx_en_ventana": 72
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 235,
+      "eventos_l7": 52,
+      "ventanas_con_tx": 13,
+      "tx_en_ventana": 25
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:24:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 520,
+      "eventos_l7": 109,
+      "ventanas_con_tx": 25,
+      "tx_en_ventana": 55
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 183,
+      "eventos_l7": 39,
+      "ventanas_con_tx": 11,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 559,
+      "eventos_l7": 120,
+      "ventanas_con_tx": 29,
+      "tx_en_ventana": 59
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 557,
+      "eventos_l7": 118,
+      "ventanas_con_tx": 19,
+      "tx_en_ventana": 60
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 1174,
+      "eventos_l7": 246,
+      "ventanas_con_tx": 44,
+      "tx_en_ventana": 125
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 420,
+      "eventos_l7": 91,
+      "ventanas_con_tx": 17,
+      "tx_en_ventana": 47
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:00:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 1282,
+      "eventos_l7": 271,
+      "ventanas_con_tx": 44,
+      "tx_en_ventana": 136
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:06:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:09:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 418,
+      "eventos_l7": 92,
+      "ventanas_con_tx": 15,
+      "tx_en_ventana": 46
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 164,
+      "eventos_l7": 38,
+      "ventanas_con_tx": 8,
+      "tx_en_ventana": 18
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:12:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 584,
+      "eventos_l7": 123,
+      "ventanas_con_tx": 19,
+      "tx_en_ventana": 62
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:18:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:21:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 377,
+      "eventos_l7": 76,
+      "ventanas_con_tx": 13,
+      "tx_en_ventana": 40
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 401,
+      "eventos_l7": 84,
+      "ventanas_con_tx": 17,
+      "tx_en_ventana": 43
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:24:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 343,
+      "eventos_l7": 73,
+      "ventanas_con_tx": 17,
+      "tx_en_ventana": 37
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 295,
+      "eventos_l7": 62,
+      "ventanas_con_tx": 16,
+      "tx_en_ventana": 31
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 690,
+      "eventos_l7": 148,
+      "ventanas_con_tx": 37,
+      "tx_en_ventana": 73
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 390,
+      "eventos_l7": 86,
+      "ventanas_con_tx": 16,
+      "tx_en_ventana": 43
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 569,
+      "eventos_l7": 119,
+      "ventanas_con_tx": 31,
+      "tx_en_ventana": 62
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:54:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:57:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 226,
+      "eventos_l7": 46,
+      "ventanas_con_tx": 9,
+      "tx_en_ventana": 22
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 109,
+      "eventos_l7": 24,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 12
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:00:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 132,
+      "eventos_l7": 35,
+      "ventanas_con_tx": 8,
+      "tx_en_ventana": 16
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:06:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:09:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 225,
+      "eventos_l7": 46,
+      "ventanas_con_tx": 12,
+      "tx_en_ventana": 23
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 89,
+      "eventos_l7": 18,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 9
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:12:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 110,
+      "eventos_l7": 24,
+      "ventanas_con_tx": 9,
+      "tx_en_ventana": 12
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:18:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:21:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 184,
+      "eventos_l7": 42,
+      "ventanas_con_tx": 13,
+      "tx_en_ventana": 22
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 103,
+      "eventos_l7": 24,
+      "ventanas_con_tx": 8,
+      "tx_en_ventana": 12
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:24:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 165,
+      "eventos_l7": 32,
+      "ventanas_con_tx": 11,
+      "tx_en_ventana": 16
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:30:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:33:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 248,
+      "eventos_l7": 48,
+      "ventanas_con_tx": 11,
+      "tx_en_ventana": 26
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 94,
+      "eventos_l7": 22,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 11
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:36:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 142,
+      "eventos_l7": 34,
+      "ventanas_con_tx": 9,
+      "tx_en_ventana": 17
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T20:48:24.320076+00:00",
+        "2026-11-29T21:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T20:48:40+00:00",
+      "ultima_fila_utc": "2026-11-29T21:00:20+00:00",
+      "filas": 70,
+      "filas_utiles": 70,
+      "paquetes": 99,
+      "eventos_l7": 20,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 10
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 334,
+      "eventos_l7": 12,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:12:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 107,
+      "eventos_l7": 20,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 10
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:24:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 200,
+      "eventos_l7": 20,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 10
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 54,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 181,
+      "eventos_l7": 34,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 18
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 33,
+      "eventos_l7": 9,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 194,
+      "eventos_l7": 13,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 54,
+      "eventos_l7": 12,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:00:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 84,
+      "eventos_l7": 14,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 66,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:12:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 206,
+      "eventos_l7": 37,
+      "ventanas_con_tx": 8,
+      "tx_en_ventana": 18
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 147,
+      "eventos_l7": 20,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 10
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:24:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 139,
+      "eventos_l7": 20,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 10
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 93,
+      "eventos_l7": 12,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 45,
+      "eventos_l7": 11,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 35,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 63,
+      "eventos_l7": 13,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:54:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:57:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 16,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:00:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 48,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:06:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:09:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 97,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 0,
+      "eventos_l7": 0,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:12:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 82,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:18:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:21:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 14,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 14,
+      "eventos_l7": 2,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:24:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 29,
+      "eventos_l7": 6,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:30:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:33:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 23,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 34,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:34:00+00:00",
+      "filas": 17,
+      "filas_utiles": 17,
+      "paquetes": 85,
+      "eventos_l7": 16,
+      "ventanas_con_tx": 3,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T20:48:24.320076+00:00",
+        "2026-11-29T21:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T20:48:30+00:00",
+      "ultima_fila_utc": "2026-11-29T21:00:20+00:00",
+      "filas": 71,
+      "filas_utiles": 71,
+      "paquetes": 674,
+      "eventos_l7": 111,
+      "ventanas_con_tx": 18,
+      "tx_en_ventana": 58
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 260,
+      "eventos_l7": 42,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:00:24.320076+00:00",
+        "2026-11-29T21:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:12:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 177,
+      "eventos_l7": 30,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 14
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 322,
+      "eventos_l7": 40,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:12:24.320076+00:00",
+        "2026-11-29T21:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:24:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 385,
+      "eventos_l7": 66,
+      "ventanas_con_tx": 11,
+      "tx_en_ventana": 34
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 222,
+      "eventos_l7": 40,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:24:24.320076+00:00",
+        "2026-11-29T21:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 294,
+      "eventos_l7": 48,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 24
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 320,
+      "eventos_l7": 52,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 26
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:36:24.320076+00:00",
+        "2026-11-29T21:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T21:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 353,
+      "eventos_l7": 60,
+      "ventanas_con_tx": 9,
+      "tx_en_ventana": 30
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T21:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 212,
+      "eventos_l7": 40,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T21:48:24.320076+00:00",
+        "2026-11-29T22:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T21:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:00:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 150,
+      "eventos_l7": 31,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 16
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 223,
+      "eventos_l7": 32,
+      "ventanas_con_tx": 6,
+      "tx_en_ventana": 16
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:00:24.320076+00:00",
+        "2026-11-29T22:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:12:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 352,
+      "eventos_l7": 52,
+      "ventanas_con_tx": 10,
+      "tx_en_ventana": 26
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 299,
+      "eventos_l7": 40,
+      "ventanas_con_tx": 7,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:12:24.320076+00:00",
+        "2026-11-29T22:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:24:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 336,
+      "eventos_l7": 62,
+      "ventanas_con_tx": 9,
+      "tx_en_ventana": 32
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 166,
+      "eventos_l7": 21,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 12
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:24:24.320076+00:00",
+        "2026-11-29T22:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:36:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 188,
+      "eventos_l7": 30,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 14
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:36:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:40:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 238,
+      "eventos_l7": 25,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 12
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:36:24.320076+00:00",
+        "2026-11-29T22:48:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:40:10+00:00",
+      "ultima_fila_utc": "2026-11-29T22:48:20+00:00",
+      "filas": 49,
+      "filas_utiles": 49,
+      "paquetes": 279,
+      "eventos_l7": 44,
+      "ventanas_con_tx": 11,
+      "tx_en_ventana": 24
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:54:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:57:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 368,
+      "eventos_l7": 36,
+      "ventanas_con_tx": 5,
+      "tx_en_ventana": 18
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:48:20+00:00",
+      "ultima_fila_utc": "2026-11-29T22:52:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 41,
+      "eventos_l7": 8,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T22:48:24.320076+00:00",
+        "2026-11-29T23:00:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T22:52:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:00:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 58,
+      "eventos_l7": 18,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:06:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:09:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 151,
+      "eventos_l7": 24,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 12
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:00:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:04:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 134,
+      "eventos_l7": 6,
+      "ventanas_con_tx": 2,
+      "tx_en_ventana": 4
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:00:24.320076+00:00",
+        "2026-11-29T23:12:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:04:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:12:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 16,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:18:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:21:20+00:00",
+      "filas": 18,
+      "filas_utiles": 18,
+      "paquetes": 189,
+      "eventos_l7": 36,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:12:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:16:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 18,
+      "eventos_l7": 6,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:12:24.320076+00:00",
+        "2026-11-29T23:24:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:16:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:24:20+00:00",
+      "filas": 31,
+      "filas_utiles": 31,
+      "paquetes": 21,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 1,
+      "tx_en_ventana": 2
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:30:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:31:20+00:00",
+      "filas": 6,
+      "filas_utiles": 6,
+      "paquetes": 140,
+      "eventos_l7": 28,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 14
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "E1:frontera",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:24:20+00:00",
+      "ultima_fila_utc": "2026-11-29T23:28:10+00:00",
+      "filas": 23,
+      "filas_excluidas": 23,
+      "paquetes": 68,
+      "eventos_l7": 16,
+      "ventanas_con_tx": 4,
+      "tx_en_ventana": 8
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "exclusion": "ninguna",
+      "intervalo_bloque_utc": [
+        "2026-11-29T23:24:24.320076+00:00",
+        "2026-11-29T23:36:24.320076+00:00"
+      ],
+      "primera_fila_utc": "2026-11-29T23:28:10+00:00",
+      "ultima_fila_utc": "2026-11-29T23:30:20+00:00",
+      "filas": 13,
+      "filas_utiles": 13,
+      "paquetes": 0,
+      "eventos_l7": 4,
+      "ventanas_con_tx": 0,
+      "tx_en_ventana": 0
+    }
+  ],
+  "transacciones_por_entidad_perfil_bloque_particion_nivel": [
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 46,
+      "correctas": 46,
+      "dns": 23,
+      "en_guarda_e1": 14
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 38,
+      "correctas": 38,
+      "dns": 19,
+      "en_guarda_e1": 10
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 106,
+      "correctas": 106,
+      "dns": 53,
+      "en_guarda_e1": 20
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 122,
+      "correctas": 122,
+      "dns": 61,
+      "en_guarda_e1": 48
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 54,
+      "correctas": 54,
+      "dns": 27,
+      "en_guarda_e1": 22
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 62,
+      "correctas": 62,
+      "dns": 31,
+      "en_guarda_e1": 28
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 30,
+      "correctas": 30,
+      "dns": 15,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 38,
+      "correctas": 38,
+      "dns": 19,
+      "en_guarda_e1": 16
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 22,
+      "correctas": 22,
+      "dns": 11,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 32,
+      "correctas": 32,
+      "dns": 16,
+      "en_guarda_e1": 18
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 38,
+      "correctas": 38,
+      "dns": 19,
+      "en_guarda_e1": 6
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 42,
+      "correctas": 42,
+      "dns": 21,
+      "en_guarda_e1": 8
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 14,
+      "correctas": 14,
+      "dns": 7,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 14,
+      "correctas": 14,
+      "dns": 7,
+      "en_guarda_e1": 4
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 6,
+      "correctas": 6,
+      "dns": 3,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 10,
+      "correctas": 10,
+      "dns": 5,
+      "en_guarda_e1": 4
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 8,
+      "correctas": 8,
+      "dns": 4,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 8,
+      "correctas": 8,
+      "dns": 4,
+      "en_guarda_e1": 2
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 20,
+      "correctas": 20,
+      "dns": 10,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.21",
+      "perfil": "P1",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 16,
+      "correctas": 16,
+      "dns": 8,
+      "en_guarda_e1": 8
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 191,
+      "correctas": 191,
+      "dns": 24,
+      "en_guarda_e1": 56
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 80,
+      "correctas": 80,
+      "dns": 20,
+      "en_guarda_e1": 34
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 232,
+      "correctas": 232,
+      "dns": 43,
+      "en_guarda_e1": 81
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 253,
+      "correctas": 253,
+      "dns": 40,
+      "en_guarda_e1": 105
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 133,
+      "correctas": 133,
+      "dns": 23,
+      "en_guarda_e1": 77
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 101,
+      "correctas": 101,
+      "dns": 30,
+      "en_guarda_e1": 35
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 31,
+      "correctas": 31,
+      "dns": 8,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 54,
+      "correctas": 54,
+      "dns": 9,
+      "en_guarda_e1": 24
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 70,
+      "correctas": 70,
+      "dns": 12,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 106,
+      "correctas": 106,
+      "dns": 21,
+      "en_guarda_e1": 49
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 129,
+      "correctas": 129,
+      "dns": 25,
+      "en_guarda_e1": 58
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 176,
+      "correctas": 176,
+      "dns": 26,
+      "en_guarda_e1": 104
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 45,
+      "correctas": 45,
+      "dns": 7,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 2,
+      "correctas": 2,
+      "dns": 1,
+      "en_guarda_e1": 2
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 22,
+      "correctas": 22,
+      "dns": 5,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 33,
+      "correctas": 33,
+      "dns": 3,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 74,
+      "correctas": 74,
+      "dns": 4,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 50,
+      "correctas": 50,
+      "dns": 10,
+      "en_guarda_e1": 28
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 34,
+      "correctas": 34,
+      "dns": 7,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.22",
+      "perfil": "P2",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 19,
+      "correctas": 19,
+      "dns": 5,
+      "en_guarda_e1": 8
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 12,
+      "correctas": 12,
+      "dns": 6,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 6,
+      "correctas": 6,
+      "dns": 3,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 10,
+      "correctas": 10,
+      "dns": 5,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 8,
+      "correctas": 8,
+      "dns": 4,
+      "en_guarda_e1": 8
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 12,
+      "correctas": 12,
+      "dns": 6,
+      "en_guarda_e1": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 20,
+      "correctas": 20,
+      "dns": 10,
+      "en_guarda_e1": 8
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 4,
+      "correctas": 4,
+      "dns": 2,
+      "en_guarda_e1": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 6,
+      "correctas": 6,
+      "dns": 3,
+      "en_guarda_e1": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 6,
+      "correctas": 6,
+      "dns": 3,
+      "en_guarda_e1": 2
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 6,
+      "correctas": 6,
+      "dns": 3,
+      "en_guarda_e1": 4
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 2,
+      "correctas": 2,
+      "dns": 1,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 2,
+      "correctas": 2,
+      "dns": 1,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 4,
+      "correctas": 4,
+      "dns": 2,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.23",
+      "perfil": "P3",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 6,
+      "correctas": 6,
+      "dns": 3,
+      "en_guarda_e1": 4
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 96,
+      "correctas": 96,
+      "dns": 24,
+      "en_guarda_e1": 36
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 98,
+      "correctas": 98,
+      "dns": 25,
+      "en_guarda_e1": 26
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 77,
+      "correctas": 77,
+      "dns": 19,
+      "en_guarda_e1": 25
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 80,
+      "correctas": 80,
+      "dns": 20,
+      "en_guarda_e1": 21
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 184,
+      "correctas": 184,
+      "dns": 46,
+      "en_guarda_e1": 60
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 183,
+      "correctas": 183,
+      "dns": 46,
+      "en_guarda_e1": 48
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 46,
+      "correctas": 46,
+      "dns": 12,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 80,
+      "correctas": 80,
+      "dns": 19,
+      "en_guarda_e1": 20
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "aumentado",
+      "iniciadas": 41,
+      "correctas": 41,
+      "dns": 10,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 79,
+      "correctas": 79,
+      "dns": 20,
+      "en_guarda_e1": 43
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 104,
+      "correctas": 104,
+      "dns": 26,
+      "en_guarda_e1": 32
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 104,
+      "correctas": 104,
+      "dns": 26,
+      "en_guarda_e1": 43
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 23,
+      "correctas": 23,
+      "dns": 6,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 27,
+      "correctas": 27,
+      "dns": 7,
+      "en_guarda_e1": 14
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 23,
+      "correctas": 23,
+      "dns": 6,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 21,
+      "correctas": 21,
+      "dns": 5,
+      "en_guarda_e1": 10
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 22,
+      "correctas": 22,
+      "dns": 6,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 28,
+      "correctas": 28,
+      "dns": 6,
+      "en_guarda_e1": 12
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 28,
+      "correctas": 28,
+      "dns": 7,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.24",
+      "perfil": "P4",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 26,
+      "correctas": 26,
+      "dns": 7,
+      "en_guarda_e1": 11
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 10,
+      "correctas": 10,
+      "dns": 5,
+      "en_guarda_e1": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 16,
+      "correctas": 16,
+      "dns": 8,
+      "en_guarda_e1": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 10,
+      "correctas": 10,
+      "dns": 5,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 22,
+      "correctas": 22,
+      "dns": 11,
+      "en_guarda_e1": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 10,
+      "correctas": 10,
+      "dns": 5,
+      "en_guarda_e1": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 14,
+      "correctas": 14,
+      "dns": 7,
+      "en_guarda_e1": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 22,
+      "correctas": 22,
+      "dns": 11,
+      "en_guarda_e1": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 20,
+      "correctas": 20,
+      "dns": 10,
+      "en_guarda_e1": 10
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 12,
+      "correctas": 12,
+      "dns": 6,
+      "en_guarda_e1": 6
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 10,
+      "correctas": 10,
+      "dns": 5,
+      "en_guarda_e1": 4
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 2,
+      "correctas": 2,
+      "dns": 1,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 4,
+      "correctas": 4,
+      "dns": 2,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 4,
+      "correctas": 4,
+      "dns": 2,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 2,
+      "correctas": 2,
+      "dns": 1,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 2,
+      "correctas": 2,
+      "dns": 1,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 4,
+      "correctas": 4,
+      "dns": 2,
+      "en_guarda_e1": 2
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 2,
+      "correctas": 2,
+      "dns": 1,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.25",
+      "perfil": "P5",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 10,
+      "correctas": 10,
+      "dns": 5,
+      "en_guarda_e1": 2
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J1-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 58,
+      "correctas": 58,
+      "dns": 29,
+      "en_guarda_e1": 24
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J1-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 34,
+      "correctas": 34,
+      "dns": 17,
+      "en_guarda_e1": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J2-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 54,
+      "correctas": 54,
+      "dns": 27,
+      "en_guarda_e1": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J2-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 44,
+      "correctas": 44,
+      "dns": 22,
+      "en_guarda_e1": 22
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J3-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 56,
+      "correctas": 56,
+      "dns": 28,
+      "en_guarda_e1": 26
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J3-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 36,
+      "correctas": 36,
+      "dns": 18,
+      "en_guarda_e1": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J4-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 42,
+      "correctas": 42,
+      "dns": 21,
+      "en_guarda_e1": 16
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J4-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 52,
+      "correctas": 52,
+      "dns": 26,
+      "en_guarda_e1": 20
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J5-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 26,
+      "correctas": 26,
+      "dns": 13,
+      "en_guarda_e1": 14
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J5-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 36,
+      "correctas": 36,
+      "dns": 18,
+      "en_guarda_e1": 12
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 18,
+      "correctas": 18,
+      "dns": 9,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 12,
+      "correctas": 12,
+      "dns": 6,
+      "en_guarda_e1": 6
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 12,
+      "correctas": 12,
+      "dns": 6,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J6-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 6,
+      "correctas": 6,
+      "dns": 3,
+      "en_guarda_e1": 4
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 20,
+      "correctas": 20,
+      "dns": 10,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B1",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 4,
+      "correctas": 4,
+      "dns": 2,
+      "en_guarda_e1": 2
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "base",
+      "iniciadas": 14,
+      "correctas": 14,
+      "dns": 7,
+      "en_guarda_e1": 0
+    },
+    {
+      "entidad_ip": "10.10.20.26",
+      "perfil": "P6",
+      "bloque": "J7-B2",
+      "particion": "piloto",
+      "nivel": "reducido",
+      "iniciadas": 8,
+      "correctas": 8,
+      "dns": 4,
+      "en_guarda_e1": 8
+    }
+  ],
+  "inventario_entidades": [
+    {
+      "ip": "198.51.100.1",
+      "regla": "otra_excluida",
+      "paquetes": 13994,
+      "bytes_ip": 841272,
+      "primero_utc": "2026-11-29T20:43:48.225157+00:00",
+      "ultimo_utc": "2026-11-29T23:38:36.628393+00:00"
+    },
+    {
+      "ip": "10.10.10.1",
+      "regla": "otra_excluida",
+      "paquetes": 1344,
+      "bytes_ip": 76956,
+      "primero_utc": "2026-11-29T20:43:48.882841+00:00",
+      "ultimo_utc": "2026-11-29T23:37:24.277227+00:00"
+    },
+    {
+      "ip": "198.51.100.5",
+      "regla": "otra_excluida",
+      "paquetes": 51944,
+      "bytes_ip": 3314678,
+      "primero_utc": "2026-11-29T20:43:47.874316+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743856+00:00"
+    },
+    {
+      "ip": "198.51.100.6",
+      "regla": "otra_excluida",
+      "paquetes": 28307,
+      "bytes_ip": 1899398,
+      "primero_utc": "2026-11-29T20:43:47.892052+00:00",
+      "ultimo_utc": "2026-11-29T23:38:37.509441+00:00"
+    },
+    {
+      "ip": "10.10.10.20",
+      "regla": "respuesta_servicio_a_poblacion",
+      "paquetes": 19836,
+      "bytes_ip": 3471770,
+      "primero_utc": "2026-11-29T20:43:50.006812+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.208329+00:00"
+    },
+    {
+      "ip": "198.51.100.12",
+      "regla": "otra_excluida",
+      "paquetes": 146,
+      "bytes_ip": 10871,
+      "primero_utc": "2026-11-29T20:44:15.254904+00:00",
+      "ultimo_utc": "2026-11-29T23:38:33.253776+00:00"
+    },
+    {
+      "ip": "198.51.100.4",
+      "regla": "gestion_excluida",
+      "paquetes": 3856648,
+      "bytes_ip": 347813851,
+      "primero_utc": "2026-11-29T20:43:47.821302+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.915557+00:00"
+    },
+    {
+      "ip": "198.51.100.17",
+      "regla": "otra_excluida",
+      "paquetes": 12,
+      "bytes_ip": 1152,
+      "primero_utc": "2026-11-29T22:19:55.906439+00:00",
+      "ultimo_utc": "2026-11-29T22:19:55.906652+00:00"
+    },
+    {
+      "ip": "198.51.100.18",
+      "regla": "otra_excluida",
+      "paquetes": 48783,
+      "bytes_ip": 2789968,
+      "primero_utc": "2026-11-29T20:43:47.874278+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743794+00:00"
+    },
+    {
+      "ip": "198.51.100.19",
+      "regla": "otra_excluida",
+      "paquetes": 28091,
+      "bytes_ip": 1632896,
+      "primero_utc": "2026-11-29T20:43:50.221214+00:00",
+      "ultimo_utc": "2026-11-29T23:38:37.444167+00:00"
+    },
+    {
+      "ip": "198.51.100.25",
+      "regla": "otra_excluida",
+      "paquetes": 560,
+      "bytes_ip": 42560,
+      "primero_utc": "2026-11-29T20:54:06.996150+00:00",
+      "ultimo_utc": "2026-11-29T23:27:20.026216+00:00"
+    },
+    {
+      "ip": "198.51.100.15",
+      "regla": "gestion_excluida",
+      "paquetes": 169872,
+      "bytes_ip": 41744125,
+      "primero_utc": "2026-11-29T20:44:20.499082+00:00",
+      "ultimo_utc": "2026-11-29T23:37:42.503926+00:00"
+    },
+    {
+      "ip": "10.10.20.21",
+      "regla": "poblacion",
+      "paquetes": 18442,
+      "bytes_ip": 8684786,
+      "primero_utc": "2026-11-29T20:44:21.775329+00:00",
+      "ultimo_utc": "2026-11-29T23:35:56.586476+00:00"
+    },
+    {
+      "ip": "10.10.20.22",
+      "regla": "poblacion",
+      "paquetes": 45500,
+      "bytes_ip": 29851158,
+      "primero_utc": "2026-11-29T20:49:01.291530+00:00",
+      "ultimo_utc": "2026-11-29T23:32:28.894315+00:00"
+    },
+    {
+      "ip": "10.10.20.23",
+      "regla": "poblacion",
+      "paquetes": 194826,
+      "bytes_ip": 218944254,
+      "primero_utc": "2026-11-29T20:52:41.871042+00:00",
+      "ultimo_utc": "2026-11-29T23:34:05.955089+00:00"
+    },
+    {
+      "ip": "10.10.20.24",
+      "regla": "poblacion",
+      "paquetes": 25556,
+      "bytes_ip": 5372668,
+      "primero_utc": "2026-11-29T20:48:31.010094+00:00",
+      "ultimo_utc": "2026-11-29T23:36:18.027969+00:00"
+    },
+    {
+      "ip": "10.10.20.25",
+      "regla": "poblacion",
+      "paquetes": 5152,
+      "bytes_ip": 2856946,
+      "primero_utc": "2026-11-29T20:48:47.146699+00:00",
+      "ultimo_utc": "2026-11-29T23:33:54.927928+00:00"
+    },
+    {
+      "ip": "10.10.20.26",
+      "regla": "poblacion",
+      "paquetes": 13308,
+      "bytes_ip": 6187042,
+      "primero_utc": "2026-11-29T20:48:35.539324+00:00",
+      "ultimo_utc": "2026-11-29T23:31:15.171239+00:00"
+    },
+    {
+      "ip": "198.51.100.31",
+      "regla": "gestion_excluida",
+      "paquetes": 10,
+      "bytes_ip": 760,
+      "primero_utc": "2026-11-29T21:08:46.832944+00:00",
+      "ultimo_utc": "2026-11-29T23:25:19.844572+00:00"
+    },
+    {
+      "ip": "198.51.100.20",
+      "regla": "otra_excluida",
+      "paquetes": 358,
+      "bytes_ip": 45616,
+      "primero_utc": "2026-11-29T20:44:22.642789+00:00",
+      "ultimo_utc": "2026-11-29T23:38:30.204023+00:00"
+    },
+    {
+      "ip": "198.51.100.33",
+      "regla": "otra_excluida",
+      "paquetes": 20776,
+      "bytes_ip": 1163456,
+      "primero_utc": "2026-11-29T20:43:47.874209+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743856+00:00"
+    },
+    {
+      "ip": "10.10.30.10",
+      "regla": "respuesta_servicio_a_poblacion",
+      "paquetes": 373870,
+      "bytes_ip": 286165366,
+      "primero_utc": "2026-11-29T20:43:49.951623+00:00",
+      "ultimo_utc": "2026-11-29T23:38:34.696650+00:00"
+    },
+    {
+      "ip": "198.51.100.34",
+      "regla": "otra_excluida",
+      "paquetes": 22202,
+      "bytes_ip": 1288944,
+      "primero_utc": "2026-11-29T20:43:47.874185+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743934+00:00"
+    },
+    {
+      "ip": "198.51.100.35",
+      "regla": "otra_excluida",
+      "paquetes": 3764,
+      "bytes_ip": 287160,
+      "primero_utc": "2026-11-29T20:43:49.162653+00:00",
+      "ultimo_utc": "2026-11-29T23:38:33.253776+00:00"
+    },
+    {
+      "ip": "198.51.100.39",
+      "regla": "otra_excluida",
+      "paquetes": 22207,
+      "bytes_ip": 1289384,
+      "primero_utc": "2026-11-29T20:43:47.874224+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743856+00:00"
+    },
+    {
+      "ip": "198.51.100.11",
+      "regla": "otra_excluida",
+      "paquetes": 5002,
+      "bytes_ip": 652308,
+      "primero_utc": "2026-11-29T20:43:50.043442+00:00",
+      "ultimo_utc": "2026-11-29T23:38:36.856485+00:00"
+    },
+    {
+      "ip": "10.10.60.1",
+      "regla": "otra_excluida",
+      "paquetes": 10,
+      "bytes_ip": 760,
+      "primero_utc": "2026-11-29T20:54:14.569686+00:00",
+      "ultimo_utc": "2026-11-29T23:10:47.569717+00:00"
+    },
+    {
+      "ip": "198.51.100.40",
+      "regla": "otra_excluida",
+      "paquetes": 20789,
+      "bytes_ip": 1164648,
+      "primero_utc": "2026-11-29T20:43:47.874200+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743934+00:00"
+    },
+    {
+      "ip": "198.51.100.36",
+      "regla": "otra_excluida",
+      "paquetes": 5170,
+      "bytes_ip": 330589,
+      "primero_utc": "2026-11-29T20:43:49.496501+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.208170+00:00"
+    },
+    {
+      "ip": "198.51.100.14",
+      "regla": "otra_excluida",
+      "paquetes": 753654,
+      "bytes_ip": 96651896,
+      "primero_utc": "2026-11-29T20:43:47.844340+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.915557+00:00"
+    },
+    {
+      "ip": "198.51.100.7",
+      "regla": "otra_excluida",
+      "paquetes": 2841,
+      "bytes_ip": 709787,
+      "primero_utc": "2026-11-29T20:45:51.959553+00:00",
+      "ultimo_utc": "2026-11-29T23:38:32.821606+00:00"
+    },
+    {
+      "ip": "198.51.100.9",
+      "regla": "otra_excluida",
+      "paquetes": 1665,
+      "bytes_ip": 408468,
+      "primero_utc": "2026-11-29T20:45:51.281590+00:00",
+      "ultimo_utc": "2026-11-29T23:38:07.467655+00:00"
+    },
+    {
+      "ip": "198.51.100.10",
+      "regla": "otra_excluida",
+      "paquetes": 1661,
+      "bytes_ip": 407616,
+      "primero_utc": "2026-11-29T20:45:32.009009+00:00",
+      "ultimo_utc": "2026-11-29T23:31:52.591604+00:00"
+    },
+    {
+      "ip": "198.51.100.8",
+      "regla": "otra_excluida",
+      "paquetes": 1804,
+      "bytes_ip": 441236,
+      "primero_utc": "2026-11-29T20:45:47.014018+00:00",
+      "ultimo_utc": "2026-11-29T23:35:38.441840+00:00"
+    },
+    {
+      "ip": "198.51.100.37",
+      "regla": "otra_excluida",
+      "paquetes": 3006,
+      "bytes_ip": 180360,
+      "primero_utc": "2026-11-29T20:43:49.162653+00:00",
+      "ultimo_utc": "2026-11-29T23:38:12.019126+00:00"
+    },
+    {
+      "ip": "198.51.100.41",
+      "regla": "otra_excluida",
+      "paquetes": 1571,
+      "bytes_ip": 396030,
+      "primero_utc": "2026-11-29T20:48:47.983571+00:00",
+      "ultimo_utc": "2026-11-29T23:34:49.116883+00:00"
+    },
+    {
+      "ip": "198.51.100.42",
+      "regla": "otra_excluida",
+      "paquetes": 48752,
+      "bytes_ip": 2786064,
+      "primero_utc": "2026-11-29T20:43:47.874208+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743915+00:00"
+    },
+    {
+      "ip": "198.51.100.43",
+      "regla": "otra_excluida",
+      "paquetes": 27976,
+      "bytes_ip": 1622608,
+      "primero_utc": "2026-11-29T20:43:47.891923+00:00",
+      "ultimo_utc": "2026-11-29T23:38:37.509102+00:00"
+    },
+    {
+      "ip": "198.51.100.44",
+      "regla": "otra_excluida",
+      "paquetes": 20776,
+      "bytes_ip": 1163456,
+      "primero_utc": "2026-11-29T20:43:47.874209+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743914+00:00"
+    },
+    {
+      "ip": "198.51.100.45",
+      "regla": "otra_excluida",
+      "paquetes": 20776,
+      "bytes_ip": 1163456,
+      "primero_utc": "2026-11-29T20:43:47.874185+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743934+00:00"
+    },
+    {
+      "ip": "198.51.100.46",
+      "regla": "otra_excluida",
+      "paquetes": 20776,
+      "bytes_ip": 1163456,
+      "primero_utc": "2026-11-29T20:43:47.874248+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743843+00:00"
+    },
+    {
+      "ip": "198.51.100.47",
+      "regla": "otra_excluida",
+      "paquetes": 20794,
+      "bytes_ip": 1166330,
+      "primero_utc": "2026-11-29T20:43:47.874248+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743795+00:00"
+    },
+    {
+      "ip": "198.51.100.48",
+      "regla": "otra_excluida",
+      "paquetes": 36,
+      "bytes_ip": 5244,
+      "primero_utc": "2026-11-29T21:17:32.815299+00:00",
+      "ultimo_utc": "2026-11-29T23:17:32.994703+00:00"
+    },
+    {
+      "ip": "198.51.100.49",
+      "regla": "otra_excluida",
+      "paquetes": 48752,
+      "bytes_ip": 2786064,
+      "primero_utc": "2026-11-29T20:43:47.874146+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743918+00:00"
+    },
+    {
+      "ip": "198.51.100.50",
+      "regla": "otra_excluida",
+      "paquetes": 27976,
+      "bytes_ip": 1622608,
+      "primero_utc": "2026-11-29T20:43:47.891903+00:00",
+      "ultimo_utc": "2026-11-29T23:38:37.509164+00:00"
+    },
+    {
+      "ip": "198.51.100.51",
+      "regla": "otra_excluida",
+      "paquetes": 5,
+      "bytes_ip": 260,
+      "primero_utc": "2026-11-29T23:18:04.310212+00:00",
+      "ultimo_utc": "2026-11-29T23:18:04.312979+00:00"
+    },
+    {
+      "ip": "198.51.100.52",
+      "regla": "otra_excluida",
+      "paquetes": 201,
+      "bytes_ip": 45149,
+      "primero_utc": "2026-11-29T23:18:04.335270+00:00",
+      "ultimo_utc": "2026-11-29T23:18:07.404597+00:00"
+    },
+    {
+      "ip": "198.51.100.54",
+      "regla": "otra_excluida",
+      "paquetes": 189,
+      "bytes_ip": 44541,
+      "primero_utc": "2026-11-29T23:18:06.527268+00:00",
+      "ultimo_utc": "2026-11-29T23:18:09.581566+00:00"
+    },
+    {
+      "ip": "198.51.100.55",
+      "regla": "otra_excluida",
+      "paquetes": 182,
+      "bytes_ip": 42591,
+      "primero_utc": "2026-11-29T23:18:08.705752+00:00",
+      "ultimo_utc": "2026-11-29T23:18:11.716843+00:00"
+    },
+    {
+      "ip": "198.51.100.13",
+      "regla": "otra_excluida",
+      "paquetes": 2824596,
+      "bytes_ip": 189686406,
+      "primero_utc": "2026-11-29T20:43:47.821302+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.236078+00:00"
+    },
+    {
+      "ip": "198.51.100.56",
+      "regla": "otra_excluida",
+      "paquetes": 9792,
+      "bytes_ip": 822528,
+      "primero_utc": "2026-11-29T20:43:49.434774+00:00",
+      "ultimo_utc": "2026-11-29T23:38:37.586815+00:00"
+    },
+    {
+      "ip": "198.51.100.53",
+      "regla": "otra_excluida",
+      "paquetes": 30686,
+      "bytes_ip": 2007190,
+      "primero_utc": "2026-11-29T20:43:47.874248+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743903+00:00"
+    },
+    {
+      "ip": "198.51.100.57",
+      "regla": "otra_excluida",
+      "paquetes": 316038,
+      "bytes_ip": 104778720,
+      "primero_utc": "2026-11-29T20:43:47.857609+00:00",
+      "ultimo_utc": "2026-11-29T23:38:39.240933+00:00"
+    },
+    {
+      "ip": "198.51.100.58",
+      "regla": "otra_excluida",
+      "paquetes": 316038,
+      "bytes_ip": 104778720,
+      "primero_utc": "2026-11-29T20:43:47.857609+00:00",
+      "ultimo_utc": "2026-11-29T23:38:39.240933+00:00"
+    },
+    {
+      "ip": "198.51.100.59",
+      "regla": "otra_excluida",
+      "paquetes": 1896,
+      "bytes_ip": 306140,
+      "primero_utc": "2026-11-29T20:43:49.123892+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.074332+00:00"
+    },
+    {
+      "ip": "198.51.100.60",
+      "regla": "otra_excluida",
+      "paquetes": 2016,
+      "bytes_ip": 327740,
+      "primero_utc": "2026-11-29T20:43:49.124062+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.074167+00:00"
+    },
+    {
+      "ip": "198.51.100.61",
+      "regla": "otra_excluida",
+      "paquetes": 2094,
+      "bytes_ip": 341780,
+      "primero_utc": "2026-11-29T20:43:49.123941+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.074222+00:00"
+    },
+    {
+      "ip": "198.51.100.62",
+      "regla": "otra_excluida",
+      "paquetes": 1996,
+      "bytes_ip": 324140,
+      "primero_utc": "2026-11-29T20:43:49.123780+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.072184+00:00"
+    },
+    {
+      "ip": "198.51.100.63",
+      "regla": "otra_excluida",
+      "paquetes": 2055,
+      "bytes_ip": 334760,
+      "primero_utc": "2026-11-29T20:43:49.123892+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.074312+00:00"
+    },
+    {
+      "ip": "198.51.100.64",
+      "regla": "otra_excluida",
+      "paquetes": 1941,
+      "bytes_ip": 314240,
+      "primero_utc": "2026-11-29T20:43:49.123848+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.072280+00:00"
+    },
+    {
+      "ip": "198.51.100.65",
+      "regla": "otra_excluida",
+      "paquetes": 2053,
+      "bytes_ip": 334400,
+      "primero_utc": "2026-11-29T20:43:49.124103+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.074085+00:00"
+    },
+    {
+      "ip": "198.51.100.66",
+      "regla": "otra_excluida",
+      "paquetes": 2107,
+      "bytes_ip": 344120,
+      "primero_utc": "2026-11-29T20:43:49.123847+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.074332+00:00"
+    },
+    {
+      "ip": "198.51.100.67",
+      "regla": "otra_excluida",
+      "paquetes": 120,
+      "bytes_ip": 9846,
+      "primero_utc": "2026-11-29T20:47:21.084551+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.817759+00:00"
+    },
+    {
+      "ip": "198.51.100.68",
+      "regla": "otra_excluida",
+      "paquetes": 120,
+      "bytes_ip": 9846,
+      "primero_utc": "2026-11-29T20:47:20.984476+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.717548+00:00"
+    },
+    {
+      "ip": "198.51.100.69",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:20.983770+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.720115+00:00"
+    },
+    {
+      "ip": "198.51.100.70",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:21.084224+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.819396+00:00"
+    },
+    {
+      "ip": "198.51.100.71",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 6006,
+      "primero_utc": "2026-11-29T21:29:11.964053+00:00",
+      "ultimo_utc": "2026-11-29T22:14:07.619842+00:00"
+    },
+    {
+      "ip": "198.51.100.72",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5836,
+      "primero_utc": "2026-11-29T20:47:21.084454+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.816867+00:00"
+    },
+    {
+      "ip": "198.51.100.73",
+      "regla": "otra_excluida",
+      "paquetes": 2,
+      "bytes_ip": 128,
+      "primero_utc": "2026-11-29T23:16:55.391450+00:00",
+      "ultimo_utc": "2026-11-29T23:16:55.588954+00:00"
+    },
+    {
+      "ip": "198.51.100.74",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:20.984075+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.701710+00:00"
+    },
+    {
+      "ip": "198.51.100.75",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:20.984659+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.842372+00:00"
+    },
+    {
+      "ip": "198.51.100.76",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:21.084454+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.940162+00:00"
+    },
+    {
+      "ip": "198.51.100.77",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.183775+00:00",
+      "ultimo_utc": "2026-11-29T23:35:26.042178+00:00"
+    },
+    {
+      "ip": "198.51.100.78",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.183836+00:00",
+      "ultimo_utc": "2026-11-29T23:35:26.048581+00:00"
+    },
+    {
+      "ip": "198.51.100.79",
+      "regla": "otra_excluida",
+      "paquetes": 100,
+      "bytes_ip": 7856,
+      "primero_utc": "2026-11-29T20:47:20.984044+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.846985+00:00"
+    },
+    {
+      "ip": "198.51.100.80",
+      "regla": "otra_excluida",
+      "paquetes": 100,
+      "bytes_ip": 7856,
+      "primero_utc": "2026-11-29T20:47:21.084298+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.948062+00:00"
+    },
+    {
+      "ip": "198.51.100.81",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.084321+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.910869+00:00"
+    },
+    {
+      "ip": "198.51.100.26",
+      "regla": "otra_excluida",
+      "paquetes": 252,
+      "bytes_ip": 19152,
+      "primero_utc": "2026-11-29T20:46:49.006996+00:00",
+      "ultimo_utc": "2026-11-29T23:26:32.132746+00:00"
+    },
+    {
+      "ip": "198.51.100.29",
+      "regla": "otra_excluida",
+      "paquetes": 1742,
+      "bytes_ip": 2145409,
+      "primero_utc": "2026-11-29T21:01:30.330710+00:00",
+      "ultimo_utc": "2026-11-29T23:13:00.713792+00:00"
+    },
+    {
+      "ip": "198.51.100.82",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:20.984659+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.717293+00:00"
+    },
+    {
+      "ip": "198.51.100.27",
+      "regla": "otra_excluida",
+      "paquetes": 192,
+      "bytes_ip": 14592,
+      "primero_utc": "2026-11-29T20:56:30.994097+00:00",
+      "ultimo_utc": "2026-11-29T23:27:20.026216+00:00"
+    },
+    {
+      "ip": "198.51.100.83",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5854,
+      "primero_utc": "2026-11-29T20:47:21.084244+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.737321+00:00"
+    },
+    {
+      "ip": "198.51.100.84",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5854,
+      "primero_utc": "2026-11-29T20:47:20.984659+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.638994+00:00"
+    },
+    {
+      "ip": "198.51.100.85",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5848,
+      "primero_utc": "2026-11-29T20:47:21.084340+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.811607+00:00"
+    },
+    {
+      "ip": "198.51.100.86",
+      "regla": "otra_excluida",
+      "paquetes": 2,
+      "bytes_ip": 152,
+      "primero_utc": "2026-11-29T22:46:20.463640+00:00",
+      "ultimo_utc": "2026-11-29T22:46:20.463640+00:00"
+    },
+    {
+      "ip": "198.51.100.87",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.184072+00:00",
+      "ultimo_utc": "2026-11-29T23:35:26.002325+00:00"
+    },
+    {
+      "ip": "198.51.100.88",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:20.984701+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.806759+00:00"
+    },
+    {
+      "ip": "198.51.100.89",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.084617+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.905278+00:00"
+    },
+    {
+      "ip": "198.51.100.90",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.084340+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.940540+00:00"
+    },
+    {
+      "ip": "198.51.100.91",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.184125+00:00",
+      "ultimo_utc": "2026-11-29T23:35:26.032218+00:00"
+    },
+    {
+      "ip": "198.51.100.92",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:20.984217+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.840718+00:00"
+    },
+    {
+      "ip": "198.51.100.93",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5848,
+      "primero_utc": "2026-11-29T20:47:21.084606+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.842412+00:00"
+    },
+    {
+      "ip": "198.51.100.94",
+      "regla": "otra_excluida",
+      "paquetes": 566,
+      "bytes_ip": 38408,
+      "primero_utc": "2026-11-29T20:43:48.883199+00:00",
+      "ultimo_utc": "2026-11-29T23:37:24.355478+00:00"
+    },
+    {
+      "ip": "198.51.100.95",
+      "regla": "otra_excluida",
+      "paquetes": 62,
+      "bytes_ip": 6140,
+      "primero_utc": "2026-11-29T21:24:10.824552+00:00",
+      "ultimo_utc": "2026-11-29T23:16:55.830953+00:00"
+    },
+    {
+      "ip": "198.51.100.96",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.084243+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.892386+00:00"
+    },
+    {
+      "ip": "198.51.100.97",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.184082+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.994446+00:00"
+    },
+    {
+      "ip": "198.51.100.98",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:20.983780+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.795096+00:00"
+    },
+    {
+      "ip": "198.51.100.99",
+      "regla": "otra_excluida",
+      "paquetes": 54,
+      "bytes_ip": 3456,
+      "primero_utc": "2026-11-29T20:47:21.183806+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.929547+00:00"
+    },
+    {
+      "ip": "198.51.100.100",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:20.983834+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.737801+00:00"
+    },
+    {
+      "ip": "198.51.100.101",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:20.984567+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.702691+00:00"
+    },
+    {
+      "ip": "198.51.100.102",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:21.084506+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.805070+00:00"
+    },
+    {
+      "ip": "198.51.100.103",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.084224+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.795343+00:00"
+    },
+    {
+      "ip": "198.51.100.104",
+      "regla": "otra_excluida",
+      "paquetes": 120,
+      "bytes_ip": 9846,
+      "primero_utc": "2026-11-29T20:47:20.983901+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.695193+00:00"
+    },
+    {
+      "ip": "198.51.100.105",
+      "regla": "otra_excluida",
+      "paquetes": 81,
+      "bytes_ip": 5888,
+      "primero_utc": "2026-11-29T20:47:21.084573+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.799872+00:00"
+    },
+    {
+      "ip": "198.51.100.106",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:20.984663+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.700285+00:00"
+    },
+    {
+      "ip": "198.51.100.107",
+      "regla": "otra_excluida",
+      "paquetes": 506,
+      "bytes_ip": 32384,
+      "primero_utc": "2026-11-29T20:43:48.882940+00:00",
+      "ultimo_utc": "2026-11-29T23:37:24.368937+00:00"
+    },
+    {
+      "ip": "198.51.100.28",
+      "regla": "otra_excluida",
+      "paquetes": 176,
+      "bytes_ip": 13376,
+      "primero_utc": "2026-11-29T20:54:06.996150+00:00",
+      "ultimo_utc": "2026-11-29T23:24:37.086073+00:00"
+    },
+    {
+      "ip": "198.51.100.108",
+      "regla": "otra_excluida",
+      "paquetes": 2,
+      "bytes_ip": 152,
+      "primero_utc": "2026-11-29T23:35:30.503736+00:00",
+      "ultimo_utc": "2026-11-29T23:35:30.503736+00:00"
+    },
+    {
+      "ip": "198.51.100.109",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:20.984659+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.796467+00:00"
+    },
+    {
+      "ip": "198.51.100.110",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.184309+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.996320+00:00"
+    },
+    {
+      "ip": "198.51.100.111",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.084297+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.896798+00:00"
+    },
+    {
+      "ip": "198.51.100.112",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5842,
+      "primero_utc": "2026-11-29T20:47:21.084460+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.807181+00:00"
+    },
+    {
+      "ip": "198.51.100.113",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5848,
+      "primero_utc": "2026-11-29T20:47:20.984366+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.705952+00:00"
+    },
+    {
+      "ip": "198.51.100.30",
+      "regla": "otra_excluida",
+      "paquetes": 10,
+      "bytes_ip": 760,
+      "primero_utc": "2026-11-29T21:07:45.089140+00:00",
+      "ultimo_utc": "2026-11-29T23:24:18.241972+00:00"
+    },
+    {
+      "ip": "198.51.100.114",
+      "regla": "otra_excluida",
+      "paquetes": 10,
+      "bytes_ip": 760,
+      "primero_utc": "2026-11-29T21:07:18.703257+00:00",
+      "ultimo_utc": "2026-11-29T23:23:51.856278+00:00"
+    },
+    {
+      "ip": "198.51.100.115",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 4560,
+      "primero_utc": "2026-11-29T20:47:55.654772+00:00",
+      "ultimo_utc": "2026-11-29T23:33:44.504872+00:00"
+    },
+    {
+      "ip": "198.51.100.116",
+      "regla": "otra_excluida",
+      "paquetes": 2,
+      "bytes_ip": 152,
+      "primero_utc": "2026-11-29T22:45:12.835724+00:00",
+      "ultimo_utc": "2026-11-29T22:45:12.835724+00:00"
+    },
+    {
+      "ip": "198.51.100.117",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5848,
+      "primero_utc": "2026-11-29T20:47:20.984663+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.671552+00:00"
+    },
+    {
+      "ip": "198.51.100.118",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5848,
+      "primero_utc": "2026-11-29T20:47:21.084340+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.773494+00:00"
+    },
+    {
+      "ip": "198.51.100.119",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.084436+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.749638+00:00"
+    },
+    {
+      "ip": "198.51.100.120",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:20.984659+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.649910+00:00"
+    },
+    {
+      "ip": "198.51.100.121",
+      "regla": "otra_excluida",
+      "paquetes": 601,
+      "bytes_ip": 60292,
+      "primero_utc": "2026-11-29T20:47:21.184633+00:00",
+      "ultimo_utc": "2026-11-29T23:35:26.126753+00:00"
+    },
+    {
+      "ip": "198.51.100.16",
+      "regla": "otra_excluida",
+      "paquetes": 11441,
+      "bytes_ip": 2246534,
+      "primero_utc": "2026-11-29T20:43:48.883129+00:00",
+      "ultimo_utc": "2026-11-29T23:38:18.643489+00:00"
+    },
+    {
+      "ip": "198.51.100.122",
+      "regla": "otra_excluida",
+      "paquetes": 600,
+      "bytes_ip": 60240,
+      "primero_utc": "2026-11-29T20:47:21.185107+00:00",
+      "ultimo_utc": "2026-11-29T23:35:26.125574+00:00"
+    },
+    {
+      "ip": "198.51.100.123",
+      "regla": "otra_excluida",
+      "paquetes": 180,
+      "bytes_ip": 15888,
+      "primero_utc": "2026-11-29T20:47:21.084662+00:00",
+      "ultimo_utc": "2026-11-29T23:35:26.208760+00:00"
+    },
+    {
+      "ip": "198.51.100.124",
+      "regla": "otra_excluida",
+      "paquetes": 100,
+      "bytes_ip": 7844,
+      "primero_utc": "2026-11-29T20:47:21.084573+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.774817+00:00"
+    },
+    {
+      "ip": "198.51.100.125",
+      "regla": "otra_excluida",
+      "paquetes": 1255,
+      "bytes_ip": 190760,
+      "primero_utc": "2026-11-29T20:43:49.123648+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.072036+00:00"
+    },
+    {
+      "ip": "198.51.100.126",
+      "regla": "otra_excluida",
+      "paquetes": 1255,
+      "bytes_ip": 190760,
+      "primero_utc": "2026-11-29T20:43:49.123649+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.072036+00:00"
+    },
+    {
+      "ip": "198.51.100.38",
+      "regla": "otra_excluida",
+      "paquetes": 110,
+      "bytes_ip": 36355,
+      "primero_utc": "2026-11-29T20:44:03.628118+00:00",
+      "ultimo_utc": "2026-11-29T23:37:54.979435+00:00"
+    },
+    {
+      "ip": "198.51.100.127",
+      "regla": "otra_excluida",
+      "paquetes": 1255,
+      "bytes_ip": 190760,
+      "primero_utc": "2026-11-29T20:43:49.123892+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.072430+00:00"
+    },
+    {
+      "ip": "198.51.100.128",
+      "regla": "otra_excluida",
+      "paquetes": 1255,
+      "bytes_ip": 190760,
+      "primero_utc": "2026-11-29T20:43:49.123892+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.072431+00:00"
+    },
+    {
+      "ip": "198.51.100.129",
+      "regla": "otra_excluida",
+      "paquetes": 1255,
+      "bytes_ip": 190760,
+      "primero_utc": "2026-11-29T20:43:49.124053+00:00",
+      "ultimo_utc": "2026-11-29T23:37:26.072184+00:00"
+    },
+    {
+      "ip": "198.51.100.130",
+      "regla": "otra_excluida",
+      "paquetes": 1475,
+      "bytes_ip": 321013,
+      "primero_utc": "2026-11-29T20:44:17.940147+00:00",
+      "ultimo_utc": "2026-11-29T23:38:16.595511+00:00"
+    },
+    {
+      "ip": "198.51.100.131",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:20.984659+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.625605+00:00"
+    },
+    {
+      "ip": "198.51.100.132",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:20.984011+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.644723+00:00"
+    },
+    {
+      "ip": "198.51.100.133",
+      "regla": "otra_excluida",
+      "paquetes": 3553,
+      "bytes_ip": 682361,
+      "primero_utc": "2026-11-29T20:43:51.134961+00:00",
+      "ultimo_utc": "2026-11-29T23:38:27.735840+00:00"
+    },
+    {
+      "ip": "198.51.100.24",
+      "regla": "otra_excluida",
+      "paquetes": 4,
+      "bytes_ip": 304,
+      "primero_utc": "2026-11-29T21:15:54.745104+00:00",
+      "ultimo_utc": "2026-11-29T21:54:02.353663+00:00"
+    },
+    {
+      "ip": "198.51.100.32",
+      "regla": "otra_excluida",
+      "paquetes": 10,
+      "bytes_ip": 760,
+      "primero_utc": "2026-11-29T21:08:46.832944+00:00",
+      "ultimo_utc": "2026-11-29T23:25:19.844572+00:00"
+    },
+    {
+      "ip": "198.51.100.134",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 4560,
+      "primero_utc": "2026-11-29T20:48:35.345309+00:00",
+      "ultimo_utc": "2026-11-29T23:35:04.731627+00:00"
+    },
+    {
+      "ip": "198.51.100.135",
+      "regla": "otra_excluida",
+      "paquetes": 2,
+      "bytes_ip": 152,
+      "primero_utc": "2026-11-29T23:10:23.537937+00:00",
+      "ultimo_utc": "2026-11-29T23:10:23.537937+00:00"
+    },
+    {
+      "ip": "198.51.100.136",
+      "regla": "otra_excluida",
+      "paquetes": 2,
+      "bytes_ip": 152,
+      "primero_utc": "2026-11-29T21:37:44.782456+00:00",
+      "ultimo_utc": "2026-11-29T21:37:44.782456+00:00"
+    },
+    {
+      "ip": "198.51.100.23",
+      "regla": "otra_excluida",
+      "paquetes": 6,
+      "bytes_ip": 456,
+      "primero_utc": "2026-11-29T20:46:25.008715+00:00",
+      "ultimo_utc": "2026-11-29T23:17:58.949642+00:00"
+    },
+    {
+      "ip": "198.51.100.137",
+      "regla": "otra_excluida",
+      "paquetes": 62,
+      "bytes_ip": 4712,
+      "primero_utc": "2026-11-29T20:52:32.172717+00:00",
+      "ultimo_utc": "2026-11-29T23:34:13.204309+00:00"
+    },
+    {
+      "ip": "198.51.100.21",
+      "regla": "otra_excluida",
+      "paquetes": 36,
+      "bytes_ip": 2736,
+      "primero_utc": "2026-11-29T20:47:28.014993+00:00",
+      "ultimo_utc": "2026-11-29T23:31:13.342402+00:00"
+    },
+    {
+      "ip": "198.51.100.138",
+      "regla": "otra_excluida",
+      "paquetes": 59,
+      "bytes_ip": 3780,
+      "primero_utc": "2026-11-29T20:47:21.183803+00:00",
+      "ultimo_utc": "2026-11-29T23:35:26.017272+00:00"
+    },
+    {
+      "ip": "198.51.100.139",
+      "regla": "otra_excluida",
+      "paquetes": 59,
+      "bytes_ip": 3780,
+      "primero_utc": "2026-11-29T20:47:20.984366+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.816745+00:00"
+    },
+    {
+      "ip": "198.51.100.140",
+      "regla": "otra_excluida",
+      "paquetes": 100,
+      "bytes_ip": 7856,
+      "primero_utc": "2026-11-29T20:47:20.984663+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.659129+00:00"
+    },
+    {
+      "ip": "198.51.100.141",
+      "regla": "otra_excluida",
+      "paquetes": 180,
+      "bytes_ip": 15888,
+      "primero_utc": "2026-11-29T20:47:20.984659+00:00",
+      "ultimo_utc": "2026-11-29T23:35:26.209581+00:00"
+    },
+    {
+      "ip": "198.51.100.142",
+      "regla": "otra_excluida",
+      "paquetes": 2,
+      "bytes_ip": 128,
+      "primero_utc": "2026-11-29T20:47:21.084275+00:00",
+      "ultimo_utc": "2026-11-29T20:47:21.183168+00:00"
+    },
+    {
+      "ip": "198.51.100.143",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5848,
+      "primero_utc": "2026-11-29T20:47:21.084662+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.740052+00:00"
+    },
+    {
+      "ip": "198.51.100.144",
+      "regla": "otra_excluida",
+      "paquetes": 80,
+      "bytes_ip": 5854,
+      "primero_utc": "2026-11-29T20:47:20.984659+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.638531+00:00"
+    },
+    {
+      "ip": "198.51.100.145",
+      "regla": "otra_excluida",
+      "paquetes": 60,
+      "bytes_ip": 3840,
+      "primero_utc": "2026-11-29T20:47:21.084275+00:00",
+      "ultimo_utc": "2026-11-29T23:35:25.742483+00:00"
+    },
+    {
+      "ip": "198.51.100.22",
+      "regla": "otra_excluida",
+      "paquetes": 26,
+      "bytes_ip": 1976,
+      "primero_utc": "2026-11-29T20:54:17.929614+00:00",
+      "ultimo_utc": "2026-11-29T23:27:21.364203+00:00"
+    },
+    {
+      "ip": "198.51.100.2",
+      "regla": "otra_excluida",
+      "paquetes": 284076,
+      "bytes_ip": 15964208,
+      "primero_utc": "2026-11-29T20:43:47.874146+00:00",
+      "ultimo_utc": "2026-11-29T23:38:38.743934+00:00"
+    },
+    {
+      "ip": "198.51.100.146",
+      "regla": "otra_excluida",
+      "paquetes": 1012,
+      "bytes_ip": 145222,
+      "primero_utc": "2026-11-29T20:43:48.882940+00:00",
+      "ultimo_utc": "2026-11-29T23:37:24.277294+00:00"
+    },
+    {
+      "ip": "198.51.100.3",
+      "regla": "otra_excluida",
+      "paquetes": 430,
+      "bytes_ip": 52300,
+      "primero_utc": "2026-11-29T20:44:22.642789+00:00",
+      "ultimo_utc": "2026-11-29T23:38:30.204023+00:00"
+    }
+  ],
+  "totales": {
+    "filas": 5956,
+    "filas_utiles": 4137,
+    "transacciones": 4743,
+    "tx_correctas": 4743
+  }
+}

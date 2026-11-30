@@ -100,3 +100,15 @@ bloques abreviados diagnósticos >5 ms y causa temporal aún no aislada;
 **srv-dmz no cumple** la capacidad local bajo máximos observados. La prueba
 dirigida temporal está propuesta, no ejecutada. Ninguna de estas observaciones
 completas queda declarada atendida por esta revisión.
+
+## Preparación posterior a V4-a (30-nov-2026)
+
+La [preparación C10 y ampliación local](BLOQUE4-PREPARACION-DIAGNOSTICO-C10-2026-11-30.md)
+actualiza los estados, conservando las filas históricas anteriores:
+
+| Código | Preparación comprobada y evidencia | Verificación pendiente |
+|---|---|---|
+| R1.2 | Registro del piloto con intervalos y conteos por entidad, perfil, bloque, exclusión y partición; 5 956 filas y 4 743 tx correctas. | Conteos reales de entrenamiento/calibración/desarrollo en 49 h. **Parcial**. |
+| R1.4 | C10 global formal del piloto aprobado, 14 medianas diagnósticas preservadas; programa dirigido de 60 min y semillas congelados. | Referencia temporal común con incertidumbre <0,25 ms, prueba autorizada y después C10 por cada bloque de 3,5 h. **Parcial**. |
+| R1.6 | Registro reproducible del piloto, hashes de referencia original de srv-dmz antes/después de ampliar 20→36 GiB y respaldos privados; holgura de capacidad bajo ambos máximos. | Preflight efectivo futuro, evidencia longitudinal, publicación saneada de la captura definitiva. **Parcial**. |
+| R2.5 | Presupuesto del piloto con sensibilidad y ampliación local verificada; quedan 26 282 557 440 B libres en srv-dmz. | Rendimiento/cobertura real 49 h y análisis de ataques/campañas; la prueba C10 no está ejecutada. **Parcial**. |

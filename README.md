@@ -26,6 +26,15 @@ srv-dmz** bajo máximos por minuto. Propone una prueba temporal dirigida, todav�
 sin ejecutar, antes de decidir las 49 h. Los [comandos para repetir el análisis](evidencias/bloque4/piloto-integrado-2026-11-29/REPRODUCCION-POSPILOTO.md)
 usan solo el clon y la release saneada.
 
+**Actualización posterior:** [la ampliación y el protocolo C10](docs/BLOQUE4-PREPARACION-DIAGNOSTICO-C10-2026-11-30.md)
+registran el disco local de srv-dmz ampliado a 36 GiB, ext4/LVM verificados,
+hash de la referencia original intacto y holgura positiva bajo máximos por
+patrón y globales. El programa de 60 min tiene semillas y tramos congelados,
+pero la medición NTP común preliminar excede su objetivo diagnóstico de
+0,25 ms; la prueba dirigida requiere mejorar esa medición y autorización
+separada. El [registro de intervalos y conteos](evidencias/bloque4/piloto-integrado-2026-11-29/registro-intervalos-conteos.json)
+del piloto es reproducible desde el extracto publicado. V2 permanece detenido.
+
 El extracto técnico del piloto está en la release
 [`piloto-v4a-2026-11-29`](https://github.com/marksato13/inv-cyberflow-v2/releases/tag/piloto-v4a-2026-11-29).
 Incluye PCAP/EVE filtrados, textos saneados, hashes y procedencia; los originales
