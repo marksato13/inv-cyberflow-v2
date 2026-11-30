@@ -14,6 +14,7 @@ def modulo(nombre, ruta):
 
 sonda = modulo("sonda_ntp", "operacion/sondar_ntp_comun.py")
 evaluador = modulo("evaluador_ntp", "operacion/evaluar_ntp_comun.py")
+auditor = modulo("auditor_ntp", "operacion/auditar_ntp_kernel.py")
 
 
 class NTPComun(unittest.TestCase):
@@ -46,6 +47,41 @@ class NTPComun(unittest.TestCase):
         self.assertIsNone(r["incertidumbre_separacion_temporal_ms"])
         d["muestras"][0]["mitad_local_epoch"] = 103
         self.assertEqual(evaluador.evaluar(s, d)["estado"], "insuficiente")
+
+    def test_cota_temporal_y_continuidad_explicitas(self):
+        muestra = lambda i, t, u: {"i": i, "mitad_local_epoch": t,
+                                     "intervalo_offset_ms": [-u, u],
+                                     "incertidumbre_red_ms": u,
+                                     "retardo_red_ms": 2*u}
+        s = {"referencia": "10.10.10.1", "muestras": [muestra(0, 100, .12)]}
+        d = {"referencia": "10.10.10.1", "muestras": [muestra(0, 100.001, .11)]}
+        self.assertEqual(evaluador.evaluar(s, d, .02, 1000)["estado"],
+                         "deriva_pendiente")
+        r = evaluador.evaluar(s, d, .02, 1000, True)
+        self.assertEqual(r["estado"], "viable_condicionado")
+        self.assertAlmostEqual(r["incertidumbre_total_ms"], .232)
+        self.assertEqual(r["deriva_relativa_max_ppm"], 2000)
+        d["muestras"][0]["mitad_local_epoch"] = 100.03
+        self.assertEqual(evaluador.evaluar(s, d, .02, 1000, True)["estado"],
+                         "insuficiente")
+
+    def test_salto_de_reloj_no_certifica_cota(self):
+        def serie(salto_ns=0):
+            return {"referencia": "10.10.10.1", "muestras": [
+                {"i": 0, "stratum": 2, "t1_usuario_ns": 10**12,
+                 "t1_raw_ns": 10**9, "mitad_local_epoch": 100,
+                 "intervalo_offset_ms": [-.1, .1],
+                 "incertidumbre_red_ms": .1, "retardo_red_ms": .2},
+                {"i": 1, "stratum": 2,
+                 "t1_usuario_ns": 10**12 + 10**9 + salto_ns,
+                 "t1_raw_ns": 2*10**9, "mitad_local_epoch": 101,
+                 "intervalo_offset_ms": [-.1, .1],
+                 "incertidumbre_red_ms": .1, "retardo_red_ms": .2}]}
+        self.assertTrue(auditor.continuidad(serie())["continua"])
+        self.assertFalse(auditor.continuidad(serie(2_000_000))["continua"])
+        r = auditor.auditar(serie(), serie())
+        self.assertEqual(r["estado_tanda"], "precision_condicionada")
+        self.assertEqual(r["puerta_intervalo"], "pendiente")
 
 
 if __name__ == "__main__":

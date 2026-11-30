@@ -32,6 +32,8 @@ comprueba la geometría de bloque/guarda, no filas emitidas ni DNS observadas.
 
 ## 3. Medición temporal y viabilidad
 
+**Revisión vigente:** [la medición con marcas del kernel y sus intentos completos](BLOQUE4-NTP-KERNEL-C10-2026-11-30.md) mejoró algunas tandas, pero no logró la precisión de 0,25 ms de forma repetible. Los comandos y resultados siguientes son el protocolo y la línea base históricos de esta preparación; no sustituyen la decisión vigente. La prueba dirigida sigue sin ejecutarse ni autorizarse.
+
 **Referencia común candidata:** `10.10.60.1`, alcanzable por UDP/123 desde Sensor1 y DC1. No se altera la sincronización vigente: Sensor1 usa `timesyncd` con esa referencia; DC1 usa `chrony` con `a.ntp.br`. Los [estados](../evidencias/bloque4/piloto-integrado-2026-11-29/ntp-estado-sensor-pretrafico.txt) [de ambos](../evidencias/bloque4/piloto-integrado-2026-11-29/ntp-estado-dc1-pretrafico.txt) se guardaron por separado. Una consulta NTP de diagnóstico no sustituye `timedatectl`/`chronyc` ni ajusta relojes.
 
 Comandos de preparación y futura ejecución. La distribución por `scp` se hará

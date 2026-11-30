@@ -35,6 +35,11 @@ pero la medición NTP común preliminar excede su objetivo diagnóstico de
 separada. El [registro de intervalos y conteos](evidencias/bloque4/piloto-integrado-2026-11-29/registro-intervalos-conteos.json)
 del piloto es reproducible desde el extracto publicado. V2 permanece detenido.
 
+La [revisión NTP con marcas del kernel](docs/BLOQUE4-NTP-KERNEL-C10-2026-11-30.md)
+mejoró dos tandas por debajo de 0,25 ms, pero otras superaron el objetivo o
+perdieron respuestas. Publica intentos y reevaluaciones; la puerta temporal
+de 60 minutos **sigue sin aprobarse**. El piloto histórico no se repitió.
+
 El extracto técnico del piloto está en la release
 [`piloto-v4a-2026-11-29`](https://github.com/marksato13/inv-cyberflow-v2/releases/tag/piloto-v4a-2026-11-29).
 Incluye PCAP/EVE filtrados, textos saneados, hashes y procedencia; los originales

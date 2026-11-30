@@ -1,0 +1,72 @@
+{
+  "origen": "cyberflow-sensor",
+  "referencia": "10.10.60.1",
+  "metodo": "NTP t1..t4; intervalo sin asumir simetr\u00eda; sin ajuste",
+  "muestras": [
+    {
+      "i": 0,
+      "t1": 1796022768.6419399,
+      "t2": 1796022768.642105,
+      "t3": 1796022768.6422155,
+      "t4": 1796022768.6428359,
+      "mitad_local_epoch": 1796022768.6423879,
+      "offset_servidor_menos_cliente_ms": -0.2275705337524414,
+      "intervalo_offset_ms": [
+        -0.6203651428222656,
+        0.1652240753173828
+      ],
+      "retardo_red_ms": 0.7855892181396484,
+      "incertidumbre_red_ms": 0.3927946090698242,
+      "stratum": 2
+    },
+    {
+      "i": 1,
+      "t1": 1796022769.7430553,
+      "t2": 1796022769.7431328,
+      "t3": 1796022769.7432203,
+      "t4": 1796022769.7435727,
+      "mitad_local_epoch": 1796022769.743314,
+      "offset_servidor_menos_cliente_ms": -0.13744831085205078,
+      "intervalo_offset_ms": [
+        -0.3523826599121094,
+        0.07748603820800781
+      ],
+      "retardo_red_ms": 0.4298686981201172,
+      "incertidumbre_red_ms": 0.2149343490600586,
+      "stratum": 2
+    },
+    {
+      "i": 2,
+      "t1": 1796022770.8438509,
+      "t2": 1796022770.8440692,
+      "t3": 1796022770.8441427,
+      "t4": 1796022770.8446248,
+      "mitad_local_epoch": 1796022770.8442378,
+      "offset_servidor_menos_cliente_ms": -0.13184547424316406,
+      "intervalo_offset_ms": [
+        -0.4820823669433594,
+        0.21839141845703125
+      ],
+      "retardo_red_ms": 0.7004737854003906,
+      "incertidumbre_red_ms": 0.3502368927001953,
+      "stratum": 2
+    }
+  ],
+  "validas": 3,
+  "mejor_retardo": {
+    "i": 1,
+    "t1": 1796022769.7430553,
+    "t2": 1796022769.7431328,
+    "t3": 1796022769.7432203,
+    "t4": 1796022769.7435727,
+    "mitad_local_epoch": 1796022769.743314,
+    "offset_servidor_menos_cliente_ms": -0.13744831085205078,
+    "intervalo_offset_ms": [
+      -0.3523826599121094,
+      0.07748603820800781
+    ],
+    "retardo_red_ms": 0.4298686981201172,
+    "incertidumbre_red_ms": 0.2149343490600586,
+    "stratum": 2
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "origen": "VM-AD-DC",
+  "referencia": "10.10.10.1",
+  "metodo": "NTP TX usuario, RX SO_TIMESTAMPNS kernel; sin ajuste",
+  "muestras": [
+    {
+      "i": 0,
+      "t1_usuario": 1796023009.346087,
+      "t2": 1796023009.350681,
+      "t3": 1796023009.350779,
+      "t4_kernel": 1796023009.3468983,
+      "t4_usuario": 1796023009.3469684,
+      "mitad_local_epoch": 1796023009.3464928,
+      "intervalo_offset_ms": [
+        3.880739212036133,
+        4.594087600708008
+      ],
+      "offset_servidor_menos_cliente_ms": 4.23741340637207,
+      "retardo_red_ms": 0.713348388671875,
+      "incertidumbre_red_ms": 0.3566741943359375,
+      "stratum": 2
+    },
+    {
+      "i": 1,
+      "t1_usuario": 1796023010.4471986,
+      "t2": 1796023010.451627,
+      "t3": 1796023010.4516985,
+      "t4_kernel": 1796023010.4476473,
+      "t4_usuario": 1796023010.4477227,
+      "mitad_local_epoch": 1796023010.447423,
+      "intervalo_offset_ms": [
+        4.05120849609375,
+        4.428386688232422
+      ],
+      "offset_servidor_menos_cliente_ms": 4.239797592163086,
+      "retardo_red_ms": 0.3771781921386719,
+      "incertidumbre_red_ms": 0.18858909606933594,
+      "stratum": 2
+    },
+    {
+      "i": 2,
+      "t1_usuario": 1796023011.5479777,
+      "t2": 1796023011.5524518,
+      "t3": 1796023011.5525343,
+      "t4_kernel": 1796023011.5484843,
+      "t4_usuario": 1796023011.5485504,
+      "mitad_local_epoch": 1796023011.5482311,
+      "intervalo_offset_ms": [
+        4.050016403198242,
+        4.474163055419922
+      ],
+      "offset_servidor_menos_cliente_ms": 4.262089729309082,
+      "retardo_red_ms": 0.4241466522216797,
+      "incertidumbre_red_ms": 0.21207332611083984,
+      "stratum": 2
+    },
+    {
+      "i": 3,
+      "t1_usuario": 1796023012.6488917,
+      "t2": 1796023012.65334,
+      "t3": 1796023012.653418,
+      "t4_kernel": 1796023012.6493855,
+      "t4_usuario": 1796023012.6494238,
+      "mitad_local_epoch": 1796023012.6491385,
+      "intervalo_offset_ms": [
+        4.032611846923828,
+        4.448413848876953
+      ],
+      "offset_servidor_menos_cliente_ms": 4.240512847900391,
+      "retardo_red_ms": 0.415802001953125,
+      "incertidumbre_red_ms": 0.2079010009765625,
+      "stratum": 2
+    },
+    {
+      "i": 4,
+      "t1_usuario": 1796023013.7495966,
+      "t2": 1796023013.7540464,
+      "t3": 1796023013.7541833,
+      "t4_kernel": 1796023013.750113,
+      "t4_usuario": 1796023013.7501533,
+      "mitad_local_epoch": 1796023013.7498548,
+      "intervalo_offset_ms": [
+        4.070281982421875,
+        4.4498443603515625
+      ],
+      "offset_servidor_menos_cliente_ms": 4.260063171386719,
+      "retardo_red_ms": 0.3795623779296875,
+      "incertidumbre_red_ms": 0.18978118896484375,
+      "stratum": 2
+    },
+    {
+      "i": 5,
+      "t1_usuario": 1796023014.8504093,
+      "t2": 1796023014.8549478,
+      "t3": 1796023014.8550267,
+      "t4_kernel": 1796023014.8510175,
+      "t4_usuario": 1796023014.8510878,
+      "mitad_local_epoch": 1796023014.8507133,
+      "intervalo_offset_ms": [
+        4.009246826171875,
+        4.538536071777344
+      ],
+      "offset_servidor_menos_cliente_ms": 4.273891448974609,
+      "retardo_red_ms": 0.5292892456054688,
+      "incertidumbre_red_ms": 0.2646446228027344,
+      "stratum": 2
+    }
+  ],
+  "validas": 6,
+  "mejor_retardo": {
+    "i": 1,
+    "t1_usuario": 1796023010.4471986,
+    "t2": 1796023010.451627,
+    "t3": 1796023010.4516985,
+    "t4_kernel": 1796023010.4476473,
+    "t4_usuario": 1796023010.4477227,
+    "mitad_local_epoch": 1796023010.447423,
+    "intervalo_offset_ms": [
+      4.05120849609375,
+      4.428386688232422
+    ],
+    "offset_servidor_menos_cliente_ms": 4.239797592163086,
+    "retardo_red_ms": 0.3771781921386719,
+    "incertidumbre_red_ms": 0.18858909606933594,
+    "stratum": 2
+  }
+}

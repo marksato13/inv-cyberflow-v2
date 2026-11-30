@@ -1,0 +1,41 @@
+{
+  "sensor1": {
+    "continua": false,
+    "motivo": "muestra fallida o insuficiente",
+    "validas": 8,
+    "total": 12
+  },
+  "dc1": {
+    "continua": false,
+    "motivo": "muestra fallida o insuficiente",
+    "validas": 7,
+    "total": 12
+  },
+  "comparacion": {
+    "referencia": "10.10.10.1",
+    "pares": 7,
+    "muestras_validas": {
+      "sensor1": 8,
+      "dc1": 7
+    },
+    "par_elegido": {
+      "sensor1_i": 4,
+      "dc1_i": 4,
+      "separacion_s": 0.00010418891906738281
+    },
+    "dc1_menos_sensor_aprox_ms": -4.335999488830566,
+    "intervalo_sin_deriva_ms": [
+      -4.574775695800781,
+      -4.097223281860352
+    ],
+    "incertidumbre_red_minima_ms": 0.23877620697021484,
+    "deriva_max_ppm_asumida": 1000,
+    "continuidad_relojes_comprobada": false,
+    "incertidumbre_separacion_temporal_ms": 0.00010418891906738281,
+    "incertidumbre_total_ms": 0.23888039588928223,
+    "objetivo_diagnostico_ms": 0.25,
+    "estado": "deriva_pendiente",
+    "motivo": "falta cota de deriva o continuidad de relojes"
+  },
+  "puerta_pretrafico": "no_pasa"
+}

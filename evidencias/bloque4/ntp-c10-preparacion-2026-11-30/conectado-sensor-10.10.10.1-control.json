@@ -1,0 +1,56 @@
+{
+  "origen": "cyberflow-sensor",
+  "referencia": "10.10.10.1",
+  "metodo": "NTP t1..t4; intervalo sin asumir simetr\u00eda; sin ajuste",
+  "muestras": [
+    {
+      "i": 0,
+      "t1": 1796022955.9896996,
+      "t2": 1796022955.98973,
+      "t3": 1796022955.9898062,
+      "t4": 1796022955.9901764,
+      "mitad_local_epoch": 1796022955.989938,
+      "offset_servidor_menos_cliente_ms": -0.16999244689941406,
+      "intervalo_offset_ms": [
+        -0.37026405334472656,
+        0.030279159545898438
+      ],
+      "retardo_red_ms": 0.400543212890625,
+      "incertidumbre_red_ms": 0.2002716064453125,
+      "stratum": 2
+    },
+    {
+      "i": 1,
+      "t1": 1796022957.090453,
+      "t2": 1796022957.090569,
+      "t3": 1796022957.0906377,
+      "t4": 1796022957.091073,
+      "mitad_local_epoch": 1796022957.090763,
+      "offset_servidor_menos_cliente_ms": -0.1596212387084961,
+      "intervalo_offset_ms": [
+        -0.4353523254394531,
+        0.11610984802246094
+      ],
+      "retardo_red_ms": 0.5514621734619141,
+      "incertidumbre_red_ms": 0.27573108673095703,
+      "stratum": 2
+    }
+  ],
+  "validas": 2,
+  "mejor_retardo": {
+    "i": 0,
+    "t1": 1796022955.9896996,
+    "t2": 1796022955.98973,
+    "t3": 1796022955.9898062,
+    "t4": 1796022955.9901764,
+    "mitad_local_epoch": 1796022955.989938,
+    "offset_servidor_menos_cliente_ms": -0.16999244689941406,
+    "intervalo_offset_ms": [
+      -0.37026405334472656,
+      0.030279159545898438
+    ],
+    "retardo_red_ms": 0.400543212890625,
+    "incertidumbre_red_ms": 0.2002716064453125,
+    "stratum": 2
+  }
+}

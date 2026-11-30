@@ -1,0 +1,45 @@
+{
+  "sensor1": {
+    "continua": true,
+    "motivo": "sin salto observado",
+    "validas": 6,
+    "total": 6,
+    "max_ppm_observado": 14.166438719546786,
+    "max_ppm_admitido": 1000
+  },
+  "dc1": {
+    "continua": true,
+    "motivo": "sin salto observado",
+    "validas": 6,
+    "total": 6,
+    "max_ppm_observado": 26.525887148163623,
+    "max_ppm_admitido": 1000
+  },
+  "comparacion": {
+    "referencia": "10.10.10.1",
+    "pares": 6,
+    "muestras_validas": {
+      "sensor1": 6,
+      "dc1": 6
+    },
+    "par_elegido": {
+      "sensor1_i": 3,
+      "dc1_i": 3,
+      "separacion_s": 0.0002307891845703125
+    },
+    "dc1_menos_sensor_aprox_ms": -4.327893257141113,
+    "intervalo_sin_deriva_ms": [
+      -4.632711410522461,
+      -4.023075103759766
+    ],
+    "incertidumbre_red_minima_ms": 0.30481815338134766,
+    "deriva_max_ppm_asumida": 1000,
+    "continuidad_relojes_comprobada": true,
+    "incertidumbre_separacion_temporal_ms": 0.0002307891845703125,
+    "incertidumbre_total_ms": 0.30504894256591797,
+    "objetivo_diagnostico_ms": 0.25,
+    "estado": "no_viable",
+    "motivo": "cota total excede 0,25 ms"
+  },
+  "puerta_pretrafico": "no_pasa"
+}

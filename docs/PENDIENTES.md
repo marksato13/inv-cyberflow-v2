@@ -26,6 +26,8 @@
 > de 0,454 ms excede el objetivo diagnóstico de 0,25 ms. Falta mejorar la
 > medición y recibir autorización separada; las 49 h tampoco están autorizadas.
 
+> **Sondas posteriores, estado vigente (30-nov):** la [reevaluación con marcas del kernel](BLOQUE4-NTP-KERNEL-C10-2026-11-30.md) preserva los 17 intentos y el mínimo anterior de 0,454 ms. `10.10.10.1` dio dos tandas condicionales de 0,220943/0,196561 ms, pero otras de 0,305280/0,268010 ms y una con muestras faltantes. El cálculo revisado suma la deriva potencial de los dos relojes. **La puerta temporal no pasa de forma repetible**; antes de ejecutar 60 minutos faltan referencia/medición estable y supervisión de continuidad en todo el intervalo, además de autorización separada. Ningún cambio de criterio o dictamen histórico.
+
 Las filas conservan el hallazgo original. Las actualizaciones de B1–B4 y su procedencia están al final; «comprobado» se limita a la prueba citada, no al piloto ni a las 49 h.
 
 ## Estado vigente de las filas que cambió V4-a

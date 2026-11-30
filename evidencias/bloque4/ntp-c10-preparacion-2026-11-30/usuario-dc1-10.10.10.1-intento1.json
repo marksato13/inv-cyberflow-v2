@@ -1,0 +1,88 @@
+{
+  "origen": "VM-AD-DC",
+  "referencia": "10.10.10.1",
+  "metodo": "NTP t1..t4; intervalo sin asumir simetr\u00eda; sin ajuste",
+  "muestras": [
+    {
+      "i": 0,
+      "t1": 1796022882.0002687,
+      "t2": 1796022882.004708,
+      "t3": 1796022882.004773,
+      "t4": 1796022882.0009513,
+      "mitad_local_epoch": 1796022882.0006099,
+      "offset_servidor_menos_cliente_ms": 4.1304826736450195,
+      "intervalo_offset_ms": [
+        3.8216114044189453,
+        4.439353942871094
+      ],
+      "retardo_red_ms": 0.6177425384521484,
+      "incertidumbre_red_ms": 0.3088712692260742,
+      "stratum": 2
+    },
+    {
+      "i": 1,
+      "t1": 1796022883.1011767,
+      "t2": 1796022883.1056492,
+      "t3": 1796022883.1057973,
+      "t4": 1796022883.1017482,
+      "mitad_local_epoch": 1796022883.1014624,
+      "offset_servidor_menos_cliente_ms": 4.260778427124023,
+      "intervalo_offset_ms": [
+        4.049062728881836,
+        4.472494125366211
+      ],
+      "retardo_red_ms": 0.423431396484375,
+      "incertidumbre_red_ms": 0.2117156982421875,
+      "stratum": 2
+    },
+    {
+      "i": 2,
+      "t1": 1796022884.2019181,
+      "t2": 1796022884.2063932,
+      "t3": 1796022884.2064736,
+      "t4": 1796022884.2024524,
+      "mitad_local_epoch": 1796022884.2021852,
+      "offset_servidor_menos_cliente_ms": 4.248142242431641,
+      "intervalo_offset_ms": [
+        4.021167755126953,
+        4.475116729736328
+      ],
+      "retardo_red_ms": 0.453948974609375,
+      "incertidumbre_red_ms": 0.2269744873046875,
+      "stratum": 2
+    },
+    {
+      "i": 3,
+      "t1": 1796022885.3027055,
+      "t2": 1796022885.3071623,
+      "t3": 1796022885.3072755,
+      "t4": 1796022885.3032274,
+      "mitad_local_epoch": 1796022885.3029666,
+      "offset_servidor_menos_cliente_ms": 4.252433776855469,
+      "intervalo_offset_ms": [
+        4.04810905456543,
+        4.456758499145508
+      ],
+      "retardo_red_ms": 0.4086494445800781,
+      "incertidumbre_red_ms": 0.20432472229003906,
+      "stratum": 2
+    }
+  ],
+  "validas": 4,
+  "mejor_retardo": {
+    "i": 3,
+    "t1": 1796022885.3027055,
+    "t2": 1796022885.3071623,
+    "t3": 1796022885.3072755,
+    "t4": 1796022885.3032274,
+    "mitad_local_epoch": 1796022885.3029666,
+    "offset_servidor_menos_cliente_ms": 4.252433776855469,
+    "intervalo_offset_ms": [
+      4.04810905456543,
+      4.456758499145508
+    ],
+    "retardo_red_ms": 0.4086494445800781,
+    "incertidumbre_red_ms": 0.20432472229003906,
+    "stratum": 2
+  }
+}
