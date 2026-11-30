@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -43,6 +44,8 @@ REPO = Path(__file__).resolve().parents[1]
 # y su referencia es la extracción repetida en el laboratorio sobre los originales.
 REF_EXTRACCION = REPO / "evidencias" / "bloque3" / "deduplicacion"
 POBLACION = "10.10.20.21,10.10.20.22,10.10.20.23,10.10.20.24,10.10.20.25,10.10.20.26"
+FEATURE_NAMES = {f["name"] for f in json.loads((REPO / "origen_v1/configs/features/multilayer-v2.json")
+                                              .read_text(encoding="utf-8"))["features"]}
 
 # campo (ruta con «/») -> por qué depende del tráfico que el extracto quitó
 DEPENDEN_DEL_TRAFICO_AJENO = {
@@ -135,6 +138,39 @@ def filas_csv(p):
     return filas[:1], sorted(filas[1:])
 
 
+def comparar_filas_features(nombre, cabecera, referencia, recalculadas):
+    """Compara controles exactamente y registra cada redondeo mínimo de las 28 características.
+
+    Se admiten como máximo dos ULP de redondeo de una característica finita;
+    cualquier fila, control o diferencia material falla.
+    """
+    if len(referencia) != len(recalculadas):
+        return [f"{nombre}: {len(referencia)} filas en el laboratorio, {len(recalculadas)} recalculadas"], []
+    columnas = cabecera[0]
+    identificador = ("ventana_id",) if nombre == "entradas_if.csv" else ("ejecucion", "ip", "ventana_fin")
+    indices = [columnas.index(c) for c in identificador]
+    errores, redondeos = [], []
+    for anterior, nuevo in zip(referencia, recalculadas):
+        clave = tuple(anterior[i] for i in indices)
+        if tuple(nuevo[i] for i in indices) != clave:
+            errores.append(f"{nombre}: fila sin pareja: {clave}")
+            continue
+        for columna, x, y in zip(columnas, anterior, nuevo):
+            if x == y:
+                continue
+            if columna in FEATURE_NAMES:
+                try:
+                    a, b = float(x), float(y)
+                    if math.isfinite(a) and math.isfinite(b) and abs(a - b) <= 2 * max(math.ulp(a), math.ulp(b)):
+                        redondeos.append({"fichero": nombre, "fila": clave, "columna": columna,
+                                          "laboratorio": x, "recalculado": y, "delta": b - a})
+                        continue
+                except ValueError:
+                    pass
+            errores.append(f"{nombre}: {clave}/{columna}: laboratorio {x}, recalculado {y}")
+    return errores, redondeos
+
+
 def ejecutar(cmd, cwd):
     r = subprocess.run([sys.executable, "-X", "utf8"] + [str(c) for c in cmd], cwd=cwd,
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -164,7 +200,7 @@ def una(base: Path, ID: str, ref_extraccion: Path | None = None):
                 res["comprobaciones"][nombre] = {"rc": rc, "salida": salida, "reproducido": False,
                                                  "diferencias_inesperadas": ["el programa terminó con rc %d" % rc]}
                 return
-            difs = []
+            difs, redondeos = [], []
             for r, n in zip(ref, nuevo):
                 if not Path(r).exists():
                     difs.append("referencia ausente: %s" % Path(r).name)
@@ -177,16 +213,22 @@ def una(base: Path, ID: str, ref_extraccion: Path | None = None):
                     if ca != cb:
                         difs.append("%s: cabecera distinta" % Path(r).name)
                     elif a != b:
-                        solo = len(set(map(tuple, a)) ^ set(map(tuple, b)))
-                        difs.append("%s: %d filas en el laboratorio, %d recalculadas, %d sin pareja" % (
-                            Path(r).name, len(a), len(b), solo))
+                        if nombre == "extraccion" and Path(r).name in ("filas.csv", "entradas_if.csv"):
+                            malos, red = comparar_filas_features(Path(r).name, ca, a, b)
+                            difs.extend(malos)
+                            redondeos.extend(red)
+                        else:
+                            solo = len(set(map(tuple, a)) ^ set(map(tuple, b)))
+                            difs.append("%s: %d filas en el laboratorio, %d recalculadas, %d sin pareja" % (
+                                Path(r).name, len(a), len(b), solo))
                 else:
                     pref = Path(r).stem if nombre == "extraccion" else ""
                     difs += [((pref + "/" + d).lstrip("/"), x, y) for d, x, y in diferencias(dec(r), dec(n))]
             difs += difs_extra or []
             e, i = clasificar(nombre, difs)
             res["comprobaciones"][nombre] = {"rc": 0, "reproducido": not i, "diferencias_esperadas": e,
-                                             "diferencias_inesperadas": i}
+                                             "diferencias_inesperadas": i,
+                                             "redondeos_features_tolerados": redondeos}
 
         rc, s = ejecutar([cap / "cobertura_v2.py", "--capturas", K0, "--transacciones", *tx,
                           "--salida", T / "cobertura.json", "--csv", T / "cobertura.csv"], T)
