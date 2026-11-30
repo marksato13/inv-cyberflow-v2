@@ -30,6 +30,8 @@
 
 Las filas conservan el hallazgo original. Las actualizaciones de B1–B4 y su procedencia están al final; «comprobado» se limita a la prueba citada, no al piloto ni a las 49 h.
 
+> **Revisión vigente de selección y causa C10:** [informe y matriz](BLOQUE4-C10-SELECCION-SUPERVISION-2026-11-30.md). La selección ahora usa la cota total de dos relojes; al reevaluar 9, 10 y 12–17 no cambió ningún par. La vigilancia entre tandas y el auditor de serie están implementados, con prueba de humo de 8 s; falta conectarlos a la parada de una ejecución autorizada. El extracto del piloto demuestra 1 435 marcas DC1 anteriores al inicio del generador y ΔRTT DC1−Sensor1 mediana −0,392 ms, sin identificar la proporción exacta de reloj/captura. La referencia de 0,25 ms sostenida y C10 por los 14 bloques de 49 h siguen pendientes.
+
 ## Estado vigente de las filas que cambió V4-a
 
 | Fila histórica | Estado vigente comprobado | Lo que aún falta |

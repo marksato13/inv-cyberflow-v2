@@ -1,0 +1,63 @@
+==sensor1
+2026-11-30T16:10:17.151849697Z
+NTPSynchronized=yes
+       Server: 10.10.60.1 (10.10.60.1)
+Poll interval: 34min 8s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: C8A007C4
+    Precision: 1us (-22)
+Root distance: 61.507ms (max: 5s)
+       Offset: -1.164ms
+        Delay: 300us
+       Jitter: 1.172ms
+ Packet count: 85
+    Frequency: +12,973ppm
+Time stamping parameters for ens34:
+Capabilities:
+	software-receive
+	software-system-clock
+PTP Hardware Clock: none
+Hardware Transmit Timestamp Modes: none
+Hardware Receive Filter Modes: none
+Time stamping parameters for ens37:
+Capabilities:
+	software-receive
+	software-system-clock
+PTP Hardware Clock: none
+Hardware Transmit Timestamp Modes: none
+Hardware Receive Filter Modes: none
+==dc1
+2026-11-30T16:10:17.711156509Z
+NTPSynchronized=yes
+Reference ID    : C8A00008 (a.ntp.br)
+Stratum         : 3
+Ref time (UTC)  : Mon Nov 30 15:59:04 2026
+System time     : 0.003540195 seconds fast of NTP time
+Last offset     : +0.000649121 seconds
+RMS offset      : 0.001077324 seconds
+Frequency       : 7.003 ppm slow
+Residual freq   : +0.017 ppm
+Skew            : 0.233 ppm
+Root delay      : 0.079576053 seconds
+Root dispersion : 0.001491764 seconds
+Update interval : 1030.6 seconds
+Leap status     : Normal
+
+  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
+ / .- Source state '*' = current best, '+' = combined, '-' = not combined,
+| /             'x' = may be in error, '~' = too variable, '?' = unusable.
+||                                                 .- xxxx [ yyyy ] +/- zzzz
+||      Reachability register (octal) -.           |  xxxx = adjusted offset,
+||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
+||                                \     |          |  zzzz = estimated error.
+||                                 |    |           \
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^+ 186-144-41-5.unad.edu.co      2  10   377  1028    -13ms[  -13ms] +/-  112ms
+^* a.ntp.br                      2  10   377   679  -2197us[-1547us] +/-   40ms
+^+ b.ntp.br                      2  10   377    61  -3248us[-3248us] +/-   81ms
+^+ lrtest2.ntp.ifsc.usp.br       2  10   377   523    +25ms[  +25ms] +/-   68ms
+^+ 10.10.10.1                    2   8   377    71  -6524us[-6524us] +/-   60ms
+/sys/bus/pci/drivers/vmxnet3

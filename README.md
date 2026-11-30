@@ -40,6 +40,12 @@ mejoró dos tandas por debajo de 0,25 ms, pero otras superaron el objetivo o
 perdieron respuestas. Publica intentos y reevaluaciones; la puerta temporal
 de 60 minutos **sigue sin aprobarse**. El piloto histórico no se repitió.
 
+La [revisión de selección, vigilancia y causa C10](docs/BLOQUE4-C10-SELECCION-SUPERVISION-2026-11-30.md)
+corrige la puntuación NTP sin cambiar los pares conservados. Un vigilante de
+reloj funcionó 8 s en Sensor1 y DC1; la precisión de una hora queda pendiente.
+El extracto del piloto indica discrepancia de relojes/marcas y diferencia de
+recorrido/marcado, sin permitir repartir retrospectivamente el desfase C10.
+
 El extracto técnico del piloto está en la release
 [`piloto-v4a-2026-11-29`](https://github.com/marksato13/inv-cyberflow-v2/releases/tag/piloto-v4a-2026-11-29).
 Incluye PCAP/EVE filtrados, textos saneados, hashes y procedencia; los originales

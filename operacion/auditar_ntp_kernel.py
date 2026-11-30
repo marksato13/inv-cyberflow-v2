@@ -3,6 +3,7 @@
 import argparse
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 
@@ -55,8 +56,13 @@ if __name__ == "__main__":
     p.add_argument("sensor", type=Path)
     p.add_argument("dc1", type=Path)
     p.add_argument("salida", type=Path)
+    p.add_argument("--exigir-tanda", action="store_true",
+                   help="sale 3 si la tanda no tiene precisión íntegra; conserva JSON")
     a = p.parse_args()
     s = json.loads(a.sensor.read_text(encoding="utf-8-sig"))
     d = json.loads(a.dc1.read_text(encoding="utf-8-sig"))
-    a.salida.write_text(json.dumps(auditar(s, d), ensure_ascii=False, indent=2)
+    resultado = auditar(s, d)
+    a.salida.write_text(json.dumps(resultado, ensure_ascii=False, indent=2)
                         + "\n", encoding="utf-8")
+    if a.exigir_tanda and resultado["estado_tanda"] != "precision_condicionada":
+        sys.exit(3)

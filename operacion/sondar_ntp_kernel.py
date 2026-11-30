@@ -87,7 +87,8 @@ def una(s, ip, i):
             "intervalo_offset_ms": [lower, upper],
             "offset_servidor_menos_cliente_ms": (lower+upper)/2,
             "retardo_red_ms": rtt*1000, "incertidumbre_red_ms": rtt*500,
-            "stratum": respuesta[1]}
+            "stratum": respuesta[1], "leap": respuesta[0] >> 6,
+            "refid_hex": respuesta[12:16].hex()}
 
 
 def medir(host, n, intervalo, espera, inicio_epoch=None):

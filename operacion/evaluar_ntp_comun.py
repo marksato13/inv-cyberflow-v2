@@ -16,10 +16,15 @@ def evaluar(sensor, dc1, max_separacion_s=2, deriva_max_ppm=None,
     if not pares:
         return {"referencia": sensor["referencia"], "pares": 0,
                 "estado": "insuficiente", "motivo": "sin sondas válidas próximas"}
-    a, b = min(pares, key=lambda p: p[0]["incertidumbre_red_ms"] +
-               p[1]["incertidumbre_red_ms"] +
-               (abs(p[0]["mitad_local_epoch"] - p[1]["mitad_local_epoch"])
-                * deriva_max_ppm / 1000 if deriva_max_ppm is not None else 0))
+    def incertidumbre_total(par):
+        a, b = par
+        red = a["incertidumbre_red_ms"] + b["incertidumbre_red_ms"]
+        if deriva_max_ppm is None:
+            return red
+        separacion = abs(a["mitad_local_epoch"] - b["mitad_local_epoch"])
+        return red + separacion * 2 * deriva_max_ppm / 1000
+
+    a, b = min(pares, key=incertidumbre_total)
     inferior = a["intervalo_offset_ms"][0] - b["intervalo_offset_ms"][1]
     superior = a["intervalo_offset_ms"][1] - b["intervalo_offset_ms"][0]
     red = a["incertidumbre_red_ms"] + b["incertidumbre_red_ms"]
@@ -27,7 +32,7 @@ def evaluar(sensor, dc1, max_separacion_s=2, deriva_max_ppm=None,
     # Cada reloj puede derivar en sentido opuesto: la cota relativa es la suma.
     deriva = (separacion * 2 * deriva_max_ppm / 1000
               if deriva_max_ppm is not None else None)
-    total = red + deriva if deriva is not None else None
+    total = incertidumbre_total((a, b)) if deriva is not None else None
     if red >= 0.25 or total is not None and total >= 0.25:
         estado, motivo = "no_viable", "cota total excede 0,25 ms"
     elif deriva is None or not sin_saltos_comprobado:

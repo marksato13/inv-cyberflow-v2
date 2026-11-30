@@ -1,0 +1,134 @@
+{
+  "fuente": "calidad-contraste-dns.json",
+  "fuente_sha256": "999840ac27fedeb70debd6beb60207712d777cb637160a9218b1c7d348095ac6",
+  "id": "V2-PILOTO-20261129T204311Z",
+  "transacciones_validas": 1435,
+  "descartados": 0,
+  "dc_consulta_antes_inicio_generador": 1435,
+  "sensor_consulta_antes_inicio_generador": 0,
+  "dc_consulta_antes_sensor": 1435,
+  "mediana_generador_menos_dc_ms": 4.053116,
+  "mediana_sensor_menos_generador_ms": 0.606775,
+  "mediana_delta_rtt_ms": -0.392437,
+  "copias_sensor1_consulta": 1435,
+  "copias_sensor1_respuesta": 1435,
+  "mediana_gap_copias_consulta_ms": 0.169992,
+  "mediana_gap_copias_respuesta_ms": 0.10705,
+  "mediana_consulta_ms": -4.673481,
+  "mediana_respuesta_ms": -5.049944,
+  "bloques": [
+    {
+      "bloque": "J1-B1",
+      "transacciones": 111,
+      "mediana_consulta_ms": -5.021811,
+      "mediana_respuesta_ms": -5.390406,
+      "mediana_delta_rtt_ms": -0.380516,
+      "dc_antes_generador": 111
+    },
+    {
+      "bloque": "J1-B2",
+      "transacciones": 92,
+      "mediana_consulta_ms": -4.903674,
+      "mediana_respuesta_ms": -5.300879,
+      "mediana_delta_rtt_ms": -0.388861,
+      "dc_antes_generador": 92
+    },
+    {
+      "bloque": "J2-B1",
+      "transacciones": 152,
+      "mediana_consulta_ms": -4.823804,
+      "mediana_respuesta_ms": -5.211234,
+      "mediana_delta_rtt_ms": -0.388145,
+      "dc_antes_generador": 152
+    },
+    {
+      "bloque": "J2-B2",
+      "transacciones": 158,
+      "mediana_consulta_ms": -4.778147,
+      "mediana_respuesta_ms": -5.142331,
+      "mediana_delta_rtt_ms": -0.376821,
+      "dc_antes_generador": 158
+    },
+    {
+      "bloque": "J3-B1",
+      "transacciones": 135,
+      "mediana_consulta_ms": -4.661798,
+      "mediana_respuesta_ms": -5.043745,
+      "mediana_delta_rtt_ms": -0.400543,
+      "dc_antes_generador": 135
+    },
+    {
+      "bloque": "J3-B2",
+      "transacciones": 142,
+      "mediana_consulta_ms": -4.633904,
+      "mediana_respuesta_ms": -5.028844,
+      "mediana_delta_rtt_ms": -0.413775,
+      "dc_antes_generador": 142
+    },
+    {
+      "bloque": "J4-B1",
+      "transacciones": 115,
+      "mediana_consulta_ms": -4.653692,
+      "mediana_respuesta_ms": -5.014896,
+      "mediana_delta_rtt_ms": -0.400066,
+      "dc_antes_generador": 115
+    },
+    {
+      "bloque": "J4-B2",
+      "transacciones": 129,
+      "mediana_consulta_ms": -4.59671,
+      "mediana_respuesta_ms": -5.009651,
+      "mediana_delta_rtt_ms": -0.431299,
+      "dc_antes_generador": 129
+    },
+    {
+      "bloque": "J5-B1",
+      "transacciones": 93,
+      "mediana_consulta_ms": -4.618883,
+      "mediana_respuesta_ms": -5.007744,
+      "mediana_delta_rtt_ms": -0.402212,
+      "dc_antes_generador": 93
+    },
+    {
+      "bloque": "J5-B2",
+      "transacciones": 99,
+      "mediana_consulta_ms": -4.578352,
+      "mediana_respuesta_ms": -4.940987,
+      "mediana_delta_rtt_ms": -0.383615,
+      "dc_antes_generador": 99
+    },
+    {
+      "bloque": "J6-B1",
+      "transacciones": 53,
+      "mediana_consulta_ms": -4.517555,
+      "mediana_respuesta_ms": -4.876375,
+      "mediana_delta_rtt_ms": -0.386238,
+      "dc_antes_generador": 53
+    },
+    {
+      "bloque": "J6-B2",
+      "transacciones": 40,
+      "mediana_consulta_ms": -4.385471,
+      "mediana_respuesta_ms": -4.822016,
+      "mediana_delta_rtt_ms": -0.449419,
+      "dc_antes_generador": 40
+    },
+    {
+      "bloque": "J7-B1",
+      "transacciones": 52,
+      "mediana_consulta_ms": -4.380465,
+      "mediana_respuesta_ms": -4.744411,
+      "mediana_delta_rtt_ms": -0.400543,
+      "dc_antes_generador": 52
+    },
+    {
+      "bloque": "J7-B2",
+      "transacciones": 64,
+      "mediana_consulta_ms": -4.331231,
+      "mediana_respuesta_ms": -4.675746,
+      "mediana_delta_rtt_ms": -0.34833,
+      "dc_antes_generador": 64
+    }
+  ],
+  "limite": "Delta RTT elimina offset constante durante cada transacción, pero mezcla recorrido y marcado. Dos copias Sensor1 comparten reloj, pero la salida conserva primera/segunda sin asignación de VLAN. Los relojes de tres equipos no fueron comparados simultáneamente durante el piloto; no se puede restar offset a C10."
+}

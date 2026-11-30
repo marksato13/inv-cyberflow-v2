@@ -1,0 +1,271 @@
+{
+  "procedencia": "JSON originales 9, 10 y 12-17 de preparación NTP",
+  "sin_repetir_sondas": true,
+  "intentos_no_evaluables": "1-8 y 11: depuración, respuestas o marcas insuficientes",
+  "tandas": [
+    {
+      "intento": 9,
+      "originales": [
+        "kernel-sensor-10.10.10.1-intento9.json",
+        "kernel-dc1-10.10.10.1-intento9.json",
+        "kernel-10.10.10.1-evaluacion-intento9.json"
+      ],
+      "reevaluacion": "seleccion-completa-intento9.json",
+      "anterior": {
+        "par": {
+          "sensor1_i": 7,
+          "dc1_i": 7,
+          "separacion_s": 0.1972198486328125
+        },
+        "red_ms": 0.20611286163330078,
+        "deriva_ms": null,
+        "total_ms": null,
+        "estado": "deriva_pendiente"
+      },
+      "nuevo": {
+        "par": {
+          "sensor1_i": 7,
+          "dc1_i": 7,
+          "separacion_s": 0.1972198486328125
+        },
+        "red_ms": 0.20611286163330078,
+        "deriva_ms": null,
+        "total_ms": null,
+        "estado": "deriva_pendiente"
+      },
+      "cambio_par": false,
+      "nota": null
+    },
+    {
+      "intento": 10,
+      "originales": [
+        "kernel-sensor-10.10.60.1-intento10.json",
+        "kernel-dc1-10.10.60.1-intento10.json",
+        "kernel-10.10.60.1-evaluacion-intento10.json"
+      ],
+      "reevaluacion": "seleccion-completa-intento10.json",
+      "anterior": {
+        "par": {
+          "sensor1_i": 2,
+          "dc1_i": 2,
+          "separacion_s": 0.03555750846862793
+        },
+        "red_ms": 0.26285648345947266,
+        "deriva_ms": null,
+        "total_ms": null,
+        "estado": "no_viable"
+      },
+      "nuevo": {
+        "par": {
+          "sensor1_i": 2,
+          "dc1_i": 2,
+          "separacion_s": 0.03555750846862793
+        },
+        "red_ms": 0.26285648345947266,
+        "deriva_ms": null,
+        "total_ms": null,
+        "estado": "no_viable"
+      },
+      "cambio_par": false,
+      "nota": null
+    },
+    {
+      "intento": 12,
+      "originales": [
+        "kernel-sensor-alineado-intento12.json",
+        "kernel-dc1-alineado-intento12.json",
+        "kernel-alineado-evaluacion-intento12.json"
+      ],
+      "reevaluacion": "seleccion-completa-intento12.json",
+      "anterior": {
+        "par": {
+          "sensor1_i": 9,
+          "dc1_i": 9,
+          "separacion_s": 0.0009503364562988281
+        },
+        "red_ms": 0.22780895233154297,
+        "deriva_ms": null,
+        "total_ms": null,
+        "estado": "deriva_pendiente"
+      },
+      "nuevo": {
+        "par": {
+          "sensor1_i": 9,
+          "dc1_i": 9,
+          "separacion_s": 0.0009503364562988281
+        },
+        "red_ms": 0.22780895233154297,
+        "deriva_ms": 0.0019006729125976562,
+        "total_ms": 0.22970962524414062,
+        "estado": "deriva_pendiente"
+      },
+      "cambio_par": false,
+      "nota": "sin evidencia local de continuidad"
+    },
+    {
+      "intento": 13,
+      "originales": [
+        "kernel-sensor-alineado-intento13.json",
+        "kernel-dc1-alineado-intento13.json",
+        "kernel-auditoria-revision-intento13.json"
+      ],
+      "reevaluacion": "seleccion-completa-intento13.json",
+      "anterior": {
+        "par": {
+          "sensor1_i": 8,
+          "dc1_i": 8,
+          "separacion_s": 2.4080276489257812e-05
+        },
+        "red_ms": 0.22089481353759766,
+        "deriva_ms": 4.8160552978515625e-05,
+        "total_ms": 0.22094297409057617,
+        "estado": "viable_condicionado"
+      },
+      "nuevo": {
+        "par": {
+          "sensor1_i": 8,
+          "dc1_i": 8,
+          "separacion_s": 2.4080276489257812e-05
+        },
+        "red_ms": 0.22089481353759766,
+        "deriva_ms": 4.8160552978515625e-05,
+        "total_ms": 0.22094297409057617,
+        "estado": "viable_condicionado"
+      },
+      "cambio_par": false,
+      "nota": null
+    },
+    {
+      "intento": 14,
+      "originales": [
+        "kernel-sensor-alineado-intento14.json",
+        "kernel-dc1-alineado-intento14.json",
+        "kernel-auditoria-revision-intento14.json"
+      ],
+      "reevaluacion": "seleccion-completa-intento14.json",
+      "anterior": {
+        "par": {
+          "sensor1_i": 4,
+          "dc1_i": 4,
+          "separacion_s": 0.00010418891906738281
+        },
+        "red_ms": 0.23877620697021484,
+        "deriva_ms": 0.00020837783813476562,
+        "total_ms": 0.2389845848083496,
+        "estado": "deriva_pendiente"
+      },
+      "nuevo": {
+        "par": {
+          "sensor1_i": 4,
+          "dc1_i": 4,
+          "separacion_s": 0.00010418891906738281
+        },
+        "red_ms": 0.23877620697021484,
+        "deriva_ms": 0.00020837783813476562,
+        "total_ms": 0.2389845848083496,
+        "estado": "deriva_pendiente"
+      },
+      "cambio_par": false,
+      "nota": null
+    },
+    {
+      "intento": 15,
+      "originales": [
+        "kernel-sensor-alineado-intento15.json",
+        "kernel-dc1-alineado-intento15.json",
+        "kernel-auditoria-revision-intento15.json"
+      ],
+      "reevaluacion": "seleccion-completa-intento15.json",
+      "anterior": {
+        "par": {
+          "sensor1_i": 3,
+          "dc1_i": 3,
+          "separacion_s": 0.0002307891845703125
+        },
+        "red_ms": 0.30481815338134766,
+        "deriva_ms": 0.000461578369140625,
+        "total_ms": 0.3052797317504883,
+        "estado": "no_viable"
+      },
+      "nuevo": {
+        "par": {
+          "sensor1_i": 3,
+          "dc1_i": 3,
+          "separacion_s": 0.0002307891845703125
+        },
+        "red_ms": 0.30481815338134766,
+        "deriva_ms": 0.000461578369140625,
+        "total_ms": 0.3052797317504883,
+        "estado": "no_viable"
+      },
+      "cambio_par": false,
+      "nota": null
+    },
+    {
+      "intento": 16,
+      "originales": [
+        "kernel-sensor-alineado-intento16.json",
+        "kernel-dc1-alineado-intento16.json",
+        "kernel-auditoria-revision-intento16.json"
+      ],
+      "reevaluacion": "seleccion-completa-intento16.json",
+      "anterior": {
+        "par": {
+          "sensor1_i": 2,
+          "dc1_i": 2,
+          "separacion_s": 0.00034999847412109375
+        },
+        "red_ms": 0.1958608627319336,
+        "deriva_ms": 0.0006999969482421875,
+        "total_ms": 0.19656085968017578,
+        "estado": "viable_condicionado"
+      },
+      "nuevo": {
+        "par": {
+          "sensor1_i": 2,
+          "dc1_i": 2,
+          "separacion_s": 0.00034999847412109375
+        },
+        "red_ms": 0.1958608627319336,
+        "deriva_ms": 0.0006999969482421875,
+        "total_ms": 0.19656085968017578,
+        "estado": "viable_condicionado"
+      },
+      "cambio_par": false,
+      "nota": null
+    },
+    {
+      "intento": 17,
+      "originales": [
+        "kernel-sensor-alineado-intento17.json",
+        "kernel-dc1-alineado-intento17.json",
+        "kernel-auditoria-revision-intento17.json"
+      ],
+      "reevaluacion": "seleccion-completa-intento17.json",
+      "anterior": {
+        "par": {
+          "sensor1_i": 4,
+          "dc1_i": 4,
+          "separacion_s": 0.0009076595306396484
+        },
+        "red_ms": 0.26619434356689453,
+        "deriva_ms": 0.0018153190612792969,
+        "total_ms": 0.26800966262817383,
+        "estado": "no_viable"
+      },
+      "nuevo": {
+        "par": {
+          "sensor1_i": 4,
+          "dc1_i": 4,
+          "separacion_s": 0.0009076595306396484
+        },
+        "red_ms": 0.26619434356689453,
+        "deriva_ms": 0.0018153190612792969,
+        "total_ms": 0.26800966262817383,
+        "estado": "no_viable"
+      },
+      "cambio_par": false,
+      "nota": null
+    }
+  ]
+}

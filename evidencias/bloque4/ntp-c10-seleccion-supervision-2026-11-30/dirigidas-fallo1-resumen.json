@@ -1,0 +1,26 @@
+{
+ "codigo_salida": 1,
+ "cuentas": {
+  "failed": 1,
+  "passed": 7
+ },
+ "fallidas": [
+  {
+   "id": "tests/test_ntp_comun.py::NTPComun::test_cli_tanda_fallida_conserva_salida_y_senaliza",
+   "fase": "call"
+  }
+ ],
+ "duracion_s": 0.44,
+ "inicio_utc": "2026-11-30T16:23:50Z",
+ "argumentos": [
+  "-q",
+  "tests/test_ntp_comun.py",
+  "tests/test_c10_componentes.py"
+ ],
+ "python": "3.14.3",
+ "pytest": "9.0.3",
+ "plataforma": "Windows-11-10.0.26300-SP0",
+ "cpu": 14,
+ "commit": "afc4de013b2c29e284cec915fdf51be88cd14fd5",
+ "arbol_con_cambios": true
+}
