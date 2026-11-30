@@ -1,0 +1,67 @@
+Consulta de solo lectura; sin cambios de reloj. UTC de bastion:
+2026-11-30T21:20:09Z
+cyberflow-sensor
+       Server: 10.10.60.1 (10.10.60.1)
+Poll interval: 34min 8s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: C8A007BA
+    Precision: 1us (-23)
+Root distance: 183.967ms (max: 5s)
+       Offset: -16.100ms
+        Delay: 316us
+       Jitter: 60.703ms
+ Packet count: 94
+    Frequency: +25,890ppm
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/systemd-timesyncd.service
+DropInPaths=
+NTP=10.10.60.1
+10.10.10.1 via 10.10.60.1 dev ens34 src 10.10.60.11 uid 1000
+    cache
+DC1:
+VM-AD-DC
+Reference ID    : C8A00008 (a.ntp.br)
+Stratum         : 3
+Ref time (UTC)  : Mon Nov 30 21:09:55 2026
+System time     : 0.000646737 seconds fast of NTP time
+Last offset     : -0.000053393 seconds
+RMS offset      : 0.001367463 seconds
+Frequency       : 6.601 ppm slow
+Residual freq   : -0.005 ppm
+Skew            : 0.188 ppm
+Root delay      : 0.079374507 seconds
+Root dispersion : 0.001144626 seconds
+Update interval : 1041.0 seconds
+Leap status     : Normal
+
+  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
+ / .- Source state '*' = current best, '+' = combined, '-' = not combined,
+| /             'x' = may be in error, '~' = too variable, '?' = unusable.
+||                                                 .- xxxx [ yyyy ] +/- zzzz
+||      Reachability register (octal) -.           |  xxxx = adjusted offset,
+||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
+||                                \     |          |  zzzz = estimated error.
+||                                 |    |           \
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+===============================================================================
+^+ 186-144-41-5.unad.edu.co      2  10   377   995    -14ms[  -14ms] +/-   90ms
+^* a.ntp.br                      2  10   377   622  -4396us[-4449us] +/-   40ms
+^+ b.ntp.br                      2  10   377    12  -4841us[-4841us] +/-   82ms
+^+ lrtest2.ntp.ifsc.usp.br       2  10   377   470    +22ms[  +22ms] +/-   69ms
+^- 10.10.10.1                    2   6   376   120   -153ms[ -153ms] +/-  181ms
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/chrony.service
+DropInPaths=
+pool 2.debian.pool.ntp.org iburst
+sourcedir /run/chrony-dhcp
+sourcedir /etc/chrony/sources.d
+confdir /etc/chrony/conf.d
+pool 10.10.10.1 iburst
+10.10.10.1 dev ens224 src 10.10.10.20 uid 1000
+    cache
+Bastion ruta/ARP de 10.10.10.1:
+10.10.10.1 dev ens224 src 10.10.10.30 uid 1000
+    cache
+10.10.10.1 dev ens224 lladdr 00:00:5e:00:01:78 REACHABLE

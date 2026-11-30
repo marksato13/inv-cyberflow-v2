@@ -12,6 +12,12 @@ CL=/home/adminclientes/cyberflow-v2; S1=/home/m4rk/cyberflow-v2
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
 E=$HOME/cyberflow-v2/ejecuciones/$ID
 P=$S1/pruebas/$ID
+if [ -f "$E/lanzamiento.json" ]; then
+  CONTROL_TIEMPO_DIR=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("control_temporal_c10") or "")' "$E/lanzamiento.json")
+  if [ -n "$CONTROL_TIEMPO_DIR" ] && [ -d "$CONTROL_TIEMPO_DIR" ]; then
+    cp -a "$CONTROL_TIEMPO_DIR" "$E/control-temporal-c10-$(date -u +%Y%m%dT%H%M%SZ)"
+  fi
+fi
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/cierre.jsonl"; }
 
 # 1. Manifiestos (máx. 30 min de espera)

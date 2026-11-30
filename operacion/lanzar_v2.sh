@@ -33,7 +33,24 @@ E=$HOME/cyberflow-v2/ejecuciones/$ID; mkdir "$E"  # nunca reutilizar un ID anter
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/lanzamiento.jsonl"; }
 DUR=$(python3 -c "import json,sys;print(int(json.load(open(sys.argv[1]))['duracion_s']))" "$B/programas/$PROG")
 SHA=$(sha256sum "$B/programas/$PROG" | cut -c1-64)
+CONTROL_TIEMPO_DIR=""
+if [ "$TIPO" = verificacion_dirigida ] && [ "$PROG" = diagnostico-c10-60m.json ]; then
+  CONTROL_TIEMPO_DIR=${CF_CONTROL_TIEMPO_C10_DIR:-}
+  [ -n "$CONTROL_TIEMPO_DIR" ] && [ -f "$CONTROL_TIEMPO_DIR/control.json" ] \
+    || { log control_temporal "supervisor no iniciado o control.json ausente"; exit 2; }
+  read -r CT_INI CT_FIN < <(python3 - "$CONTROL_TIEMPO_DIR/control.json" "$DUR" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1]))
+a, b = int(d['desde_epoch']), int(d['hasta_epoch'])
+assert b - a == int(sys.argv[2]) and a > __import__('time').time() + 300
+print(a, b)
+PY
+  ) || { log control_temporal "plan inválido"; exit 2; }
+fi
 T_ARCH=$(date +%s); TOPE_INICIAL=$((T_ARCH + 3600 + PREVIO_S + DUR + MARGEN_FIN_S + HOLGURA_S))
+if [ -n "$CONTROL_TIEMPO_DIR" ] && [ $((CT_FIN + MARGEN_FIN_S + HOLGURA_S)) -gt "$TOPE_INICIAL" ]; then
+  TOPE_INICIAL=$((CT_FIN + MARGEN_FIN_S + HOLGURA_S))
+fi
 log identificador "$ID programa=$PROG sha256=$SHA duracion=$DUR tope_inicial=$TOPE_INICIAL retraso_prueba=$RETRASO_PRUEBA_S"
 
 # 0. Coordinación de copias (VD3): candado de captura en el bastión. Ninguna copia de evidencia
@@ -45,6 +62,11 @@ python3 "$B/operacion/transferir.py" candado crear "$ID" \
 log candado "creado ($HOME/cyberflow-v2/CAPTURA_EN_CURSO)"
 
 deshacer() { log deshacer "$1"
+  if [ -n "$CONTROL_TIEMPO_DIR" ]; then
+    python3 "$B/operacion/control_temporal_c10.py" cancelar "$CONTROL_TIEMPO_DIR" --motivo "$1" \
+      >> "$E/control-temporal-cancelacion.txt" 2>&1 || true
+    cp -a "$CONTROL_TIEMPO_DIR" "$E/control-temporal-c10-$(date -u +%Y%m%dT%H%M%SZ)" 2>/dev/null || true
+  fi
   [ -f "$E/sondeo-span.pid" ] && kill -TERM "$(cat "$E/sondeo-span.pid")" 2>/dev/null || true
   [ -f "$E/referencias.pid" ] && kill -TERM "$(cat "$E/referencias.pid")" 2>/dev/null || true
   $SSH dcadmin@10.10.10.20 "sudo -n systemctl stop cf-v2-dns-${ID,,}" 2>/dev/null || true
@@ -121,6 +143,10 @@ NO_ANTES=$(python3 -c "import json,math,sys;print(math.ceil(json.loads(sys.argv[
   || deshacer "registro de sondas sin fin: $r"
 log sondas "$r"
 INI=$((T_CONF + PREVIO_S)); if [ "$NO_ANTES" -gt "$INI" ]; then INI=$NO_ANTES; fi
+if [ -n "$CONTROL_TIEMPO_DIR" ]; then
+  [ "$CT_INI" -ge "$INI" ] || deshacer "inicio temporal anterior al margen de captura o sondas"
+  INI=$CT_INI
+fi
 FIN_GEN=$((INI + DUR)); FIN=$((FIN_GEN + MARGEN_FIN_S)); TOPE=$((FIN + HOLGURA_S))
 $SSH sensor1 "printf '%s\n' $TOPE > $S1/capturas/$ID/HASTA_MAX_EPOCH.tmp; mv $S1/capturas/$ID/HASTA_MAX_EPOCH.tmp $S1/capturas/$ID/HASTA_MAX_EPOCH" \
   || deshacer "no se pudo fijar el tope real del archivador"
@@ -128,9 +154,22 @@ r=$($SSH sensor1 "python3 $S1/codigo/operacion/exclusion_v1.py --desde $((T_ARCH
   || deshacer "exclusion_v1 tras confirmacion: $r"
 log exclusion_v1_confirmada "$r"
 cp -p "$E/preflight-lab.jsonl" "$E/preflight-lab-inicial.jsonl"
+if [ -n "$CONTROL_TIEMPO_DIR" ]; then
+  while [ ! -f "$CONTROL_TIEMPO_DIR/preflight-aprobado.json" ] && [ "$(date +%s)" -lt $((INI - 20)) ]; do
+    [ ! -f "$CONTROL_TIEMPO_DIR/fallo.json" ] || deshacer "supervisor temporal falló en preflight"
+    sleep 3
+  done
+  [ -f "$CONTROL_TIEMPO_DIR/preflight-aprobado.json" ] \
+    || deshacer "tandas temporales de preflight ausentes"
+fi
 if ! bash "$B/operacion/preflight_lab.sh" "$T_ARCH" "$TOPE" "$GB" > "$E/preflight-lab.jsonl"; then
   log preflight_efectivo fallo; cat "$E/preflight-lab.jsonl"; deshacer "preflight del intervalo efectivo con fallos"; fi
 log preflight_efectivo ok
+if [ -n "$CONTROL_TIEMPO_DIR" ]; then
+  python3 "$B/operacion/control_temporal_c10.py" comprobar "$CONTROL_TIEMPO_DIR" --solo-preflight \
+    > "$E/control-temporal-preflight.json" || deshacer "preflight temporal fallido"
+  log control_temporal "preflight aprobado; $CONTROL_TIEMPO_DIR"
+fi
 log archivador "ok confirmado=$T_CONF inicio=$INI tope=$TOPE"
 
 # 5c. Vigilancia de las referencias (srv-dmz y DC1): proceso vivo, progreso del fichero durante la
@@ -148,26 +187,38 @@ grep -q '"equipo": "dc1"' "$E/referencias.jsonl" 2>/dev/null && grep -q '"equipo
 log referencias "vigilancia pid $(cat "$E/referencias.pid" 2>/dev/null)"
 
 # 6. Captura previa sin tráfico V2 (>= 2 min) y generador
-while [ "$(date +%s)" -lt "$INI" ]; do sleep 5; done
+while [ "$(date +%s)" -lt "$INI" ]; do
+  if [ -n "$CONTROL_TIEMPO_DIR" ]; then
+    python3 "$B/operacion/control_temporal_c10.py" comprobar "$CONTROL_TIEMPO_DIR" --solo-preflight \
+      >> "$E/control-temporal-espera.jsonl" || deshacer "control temporal falló antes de generar"
+  fi
+  sleep 5
+done
 [ "$RETRASO_PRUEBA_S" -eq 0 ] || sleep "$RETRASO_PRUEBA_S"
+if [ -n "$CONTROL_TIEMPO_DIR" ]; then
+  python3 "$B/operacion/control_temporal_c10.py" comprobar "$CONTROL_TIEMPO_DIR" \
+    > "$E/control-temporal-inicio.json" || deshacer "control temporal falló al inicio"
+fi
 r=$($SSH clientes "python3 $CL/codigo/operacion/v2ctl.py iniciar --programa $CL/codigo/programas/$PROG --ejecucion $ID --requiere-permiso --sondas-previas $SONDAS --margen-sonda-s $MARGEN_SONDA_S") \
   || deshacer "v2ctl iniciar: $r"
 log generador "$r"
 
 # 7. Vigía (renueva el permiso mientras el archivador esté sano; si no, para el generador)
+CONTROL_ARG=(); [ -z "$CONTROL_TIEMPO_DIR" ] || CONTROL_ARG=(--control-tiempo-dir "$CONTROL_TIEMPO_DIR")
 setsid nohup python3 "$B/operacion/vigia_v2.py" --ejecucion "$ID" \
   --estado-remoto "$S1/capturas/$ID/estado.json" \
   --hasta-remoto "$S1/capturas/$ID/HASTA_EPOCH" \
   --margen-fin-s "$MARGEN_FIN_S" \
   --permiso-remoto "$CL/ejecuciones/$ID/PERMISO_CAPTURA" \
   --v2ctl-remoto "$CL/codigo/operacion/v2ctl.py" \
-  --registro "$E/vigia.jsonl" > "$E/vigia-salida.txt" 2>&1 < /dev/null &
+  --registro "$E/vigia.jsonl" "${CONTROL_ARG[@]}" > "$E/vigia-salida.txt" 2>&1 < /dev/null &
 log vigia "pid $!"
 VER_CODIGO=$(cat "$B/VERSION" 2>/dev/null || echo no_registrada)
-python3 - "$E" "$ID" "$PROG" "$SHA" "$T_ARCH" "$T_CONF" "$INI" "$FIN_GEN" "$FIN" "$TOPE" "$DUR" "$RETRASO_PRUEBA_S" "$VER_CODIGO" "$MARGEN_SONDA_S" "$NO_ANTES" "$EXT/$ID.pcap" "$TIPO" <<'PY'
+python3 - "$E" "$ID" "$PROG" "$SHA" "$T_ARCH" "$T_CONF" "$INI" "$FIN_GEN" "$FIN" "$TOPE" "$DUR" "$RETRASO_PRUEBA_S" "$VER_CODIGO" "$MARGEN_SONDA_S" "$NO_ANTES" "$EXT/$ID.pcap" "$TIPO" "$CONTROL_TIEMPO_DIR" <<'PY'
 import json, sys
-e, i, p, sha, ta, conf, ini, fin_gen, fin, tope, dur, retraso, ver, margen, no_antes, ext, tipo = sys.argv[1:]
+e, i, p, sha, ta, conf, ini, fin_gen, fin, tope, dur, retraso, ver, margen, no_antes, ext, tipo, control = sys.argv[1:]
 json.dump({"ejecucion": i, "tipo_ejecucion": tipo, "programa": p, "programa_sha256": sha, "codigo_version": ver,
+           "control_temporal_c10": control or None,
            "planificado": {"archivador_desde_epoch": int(ta), "generador_inicio_epoch": int(ini),
                            "generador_fin_epoch": int(fin_gen), "captura_hasta_epoch": int(fin),
                            "tope_epoch": int(tope)},

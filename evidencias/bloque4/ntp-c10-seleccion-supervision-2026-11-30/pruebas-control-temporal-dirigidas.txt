@@ -1,0 +1,25 @@
+test_fallos_invalidan_y_paran_sin_trafico (tests.test_control_temporal_c10.TestControlTemporal.test_fallos_invalidan_y_paran_sin_trafico) ... ok
+test_preflight_obligatorio (tests.test_control_temporal_c10.TestControlTemporal.test_preflight_obligatorio) ... ok
+test_sano (tests.test_control_temporal_c10.TestControlTemporal.test_sano) ... ok
+test_gracia_y_caducidad_con_reloj_inyectado (tests.test_vigia.TestHombreMuerto.test_gracia_y_caducidad_con_reloj_inyectado) ... ok
+test_aislamiento_parcial_no_se_convierte_en_cero (tests.test_vigia.TestVigia.test_aislamiento_parcial_no_se_convierte_en_cero) ... ok
+test_aislamiento_periodico_positivo_invalida_y_para (tests.test_vigia.TestVigia.test_aislamiento_periodico_positivo_invalida_y_para) ... ok
+test_drops_crecientes_invalidan_sin_parar (tests.test_vigia.TestVigia.test_drops_crecientes_invalidan_sin_parar) ... ok
+test_enlace_100_para (tests.test_vigia.TestVigia.test_enlace_100_para) ... ok
+test_estado_fallo_para (tests.test_vigia.TestVigia.test_estado_fallo_para) ... ok
+test_fin_real_escribe_hasta_y_sigue_hasta_archivador (tests.test_vigia.TestVigia.test_fin_real_escribe_hasta_y_sigue_hasta_archivador) ... ok
+test_latido_viejo_para (tests.test_vigia.TestVigia.test_latido_viejo_para) ... ok
+test_permiso_sano_se_renueva (tests.test_vigia.TestVigia.test_permiso_sano_se_renueva) ... ok
+test_tres_ssh_caidos_paran (tests.test_vigia.TestVigia.test_tres_ssh_caidos_paran) ... ok
+test_cli_tanda_fallida_conserva_salida_y_senaliza (tests.test_ntp_comun.NTPComun.test_cli_tanda_fallida_conserva_salida_y_senaliza) ... ok
+test_cota_temporal_y_continuidad_explicitas (tests.test_ntp_comun.NTPComun.test_cota_temporal_y_continuidad_explicitas) ... ok
+test_fallo_de_precision_no_se_convierte_en_aprobacion (tests.test_ntp_comun.NTPComun.test_fallo_de_precision_no_se_convierte_en_aprobacion) ... ok
+test_kod_y_originate_distinto_se_rechazan (tests.test_ntp_comun.NTPComun.test_kod_y_originate_distinto_se_rechazan) ... ok
+test_salto_de_reloj_no_certifica_cota (tests.test_ntp_comun.NTPComun.test_salto_de_reloj_no_certifica_cota) ... ok
+test_seleccion_usa_deriva_de_ambos_relojes (tests.test_ntp_comun.NTPComun.test_seleccion_usa_deriva_de_ambos_relojes) ... ok
+test_vigilancia_entre_tandas_y_fallos (tests.test_ntp_comun.NTPComun.test_vigilancia_entre_tandas_y_fallos) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.472s
+
+OK

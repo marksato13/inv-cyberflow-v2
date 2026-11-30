@@ -1,5 +1,7 @@
 # Estado de cada elemento (base 24-nov-2026; actualización 30-nov)
 
+> **Control temporal C10 posterior:** [código, pruebas simuladas y propuesta de fuente común](BLOQUE4-C10-CONTROL-TEMPORAL-2026-11-30.md). El lanzador diagnóstico y el vigía consumen fallos de sondas y vigilantes en código local; motivo, evidencia, invalidación y parada se probaron sin tráfico V2. Falta despliegue con respaldo/hash, acceso de solo lectura para identificar la instancia NTP y su configuración, mediciones repetibles <0,25 ms, preflight efectivo y una prueba de una hora autorizada. No se cambió reloj ni se inició la prueba; C10 formal y el piloto permanecen intactos. Las entradas históricas siguientes conservan su fecha y contexto.
+
 > **Actualización V4-a:** el [informe del piloto](BLOQUE4-PILOTO-V4A-RESULTADO-2026-11-30.md)
 > y la [matriz B1–B4 vigente](MATRIZ-B1-B4-V4A-2026-11-30.md) sustituyen los
 > estados «piloto pendiente» de las filas históricas de esta tabla. El preflight

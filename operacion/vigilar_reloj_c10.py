@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Registra el reloj local frente a MONOTONIC_RAW entre tandas NTP."""
 import argparse
+from contextlib import nullcontext
 import json
 import socket
 import sys
@@ -23,7 +24,9 @@ def vigilar(hasta_epoch, salida: Path, intervalo_s=1.0,
         raise ValueError("intervalo y hasta_epoch deben ser futuros y positivos")
     siguiente = time.monotonic()
     anterior = None
-    with salida.open("x", encoding="utf-8", newline="\n") as f:
+    destino = nullcontext(sys.stdout) if salida == Path("-") else salida.open(
+        "x", encoding="utf-8", newline="\n")
+    with destino as f:
         while True:
             dato = muestra()
             alertas = []

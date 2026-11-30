@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import suricata_stats  # noqa: E402
+import control_temporal_c10  # noqa: E402
 
 CONDICIONES = {
     "PARADA": ("archivador_no_ok", "latido_viejo", "estado_inaccesible", "enlace_invalido", "espacio", "aislamiento_v1"),
@@ -21,7 +22,8 @@ CONDICIONES = {
                      "kernel_drops": "perdida_en_sensor", "reinicio_suricata": "perdida_en_sensor",
                      "hueco_eve": "perdida_en_sensor",
                      "hueco_pcap": "perdida_en_sensor", "desfase_reloj": "desfase_reloj",
-                     "aislamiento_v1": "contaminacion_v1"},
+                     "aislamiento_v1": "contaminacion_v1",
+                     "tiempo_c10": "diagnostico_temporal_invalido"},
 }
 
 
@@ -94,6 +96,23 @@ class Vigia:
         self.proxima_supervision = 0
         self.previos = {}
         self.ultimo_control = None
+        self.ultimo_control_temporal = None
+
+    def control_temporal(self) -> bool:
+        directorio = getattr(self.a, "control_tiempo_dir", None)
+        if not directorio:
+            return True
+        ahora = self.reloj()
+        resultado = control_temporal_c10.comprobar(Path(directorio), ahora=ahora)
+        if not resultado["ok"]:
+            self.registrar("control_temporal_fallido", **resultado)
+            self.invalidar("tiempo_c10", self.ultimo_control_temporal or ahora, ahora,
+                           motivo=resultado["motivo"], evidencia=resultado["evidencia"],
+                           detalle=resultado["detalle"])
+            self.parar("tiempo_c10_" + resultado["motivo"])
+            return False
+        self.ultimo_control_temporal = ahora
+        return True
 
     def registrar_archivo(self, nombre: str, **datos) -> None:
         datos["utc"] = dt.datetime.fromtimestamp(self.reloj(), dt.timezone.utc).isoformat()
@@ -281,6 +300,8 @@ class Vigia:
                 self.parar("estado_inaccesible")
                 return False
             return True
+        if not self.control_temporal():
+            return False
         self.consultar_fin()
         if estado.get("estado") == "terminado":
             self.registrar("archivador_terminado")
@@ -328,6 +349,7 @@ def main() -> int:
     p.add_argument("--margen-fin-s", type=float, default=120.0)
     p.add_argument("--supervision-cada-s", type=float, default=300.0)
     p.add_argument("--libre-minimo-gb", type=float, default=4.0)
+    p.add_argument("--control-tiempo-dir", help="evidencia temporal obligatoria para diagnóstico C10")
     a = p.parse_args()
     a.estado_remoto = a.estado_remoto or "/home/m4rk/cyberflow-v2/capturas/%s/estado.json" % a.ejecucion
     a.hasta_remoto = a.hasta_remoto or str(Path(a.estado_remoto).with_name("HASTA_EPOCH"))
