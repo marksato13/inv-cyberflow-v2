@@ -45,3 +45,8 @@ del laboratorio, no cambia los máximos ni el método. C10 por bloque aquí es
 `1074e486843442ce1ad3ecadb07fc8b8c7fa937a8be53f7fe2cbf675deb3c45d`.
 Los PCAP/EVE completos siguen privados por tráfico ajeno; el extracto mantiene
 marcas y longitudes necesarias para estos análisis.
+
+La ejecución desde un segundo clon limpio del commit `8e81a90`, sin archivos
+locales adicionales, quedó resumida en
+[`REPRODUCCION-CLON-LIMPIO-POSPILOTO.json`](REPRODUCCION-CLON-LIMPIO-POSPILOTO.json):
+todos los resultados enumerados coincidieron byte por byte con los publicados.

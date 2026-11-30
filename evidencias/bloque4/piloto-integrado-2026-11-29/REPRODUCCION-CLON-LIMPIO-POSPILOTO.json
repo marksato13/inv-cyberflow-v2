@@ -1,0 +1,27 @@
+{
+  "clon_commit": "8e81a90da8e62b1df94302832464351ba90c5a8f",
+  "fuentes": "git clone -c core.longpaths=true del repositorio y descarga de la release piloto-v4a-2026-11-29; sin archivos locales adicionales",
+  "release_sha256": "76cde7d1d6ae5a2e1931e5c46a256c40d1e951261cf023c4b06611c365bf5b58",
+  "paquete": {"manifestados": 2200, "hashes_distintos": 0, "ip_mac_ajenas": 0, "clave_hmac_incluida": false},
+  "resultados": {
+    "combinaciones_bajo_minimo": 8,
+    "combinaciones_sin_tx_util": 7,
+    "combinaciones_union": 14,
+    "c10_global_ms": 4.906178,
+    "c10_bloques_sobre_5ms": ["J1-B1", "J1-B2", "J2-B1", "J2-B2"],
+    "c10_comparacion_evaluador": "14/14 coinciden",
+    "sensibilidad_srvdmz_holgura_patrones_b": -4049679467,
+    "sensibilidad_srvdmz_holgura_maximo_global_b": -11197097337
+  },
+  "salidas_identicas_byte_a_byte_a_las_publicadas": {
+    "auditoria-anclas-estatica.json": true,
+    "auditoria-anclas-49h-estatica.json": true,
+    "auditoria-anclas-pospiloto.json": true,
+    "c10-bloques-piloto.json": true,
+    "c10-comparacion-evaluador.json": true,
+    "c10-variacion-relojes.json": true,
+    "sensibilidad-presupuesto-revisada.json": true
+  },
+  "dictamen_piloto_original_modificado": false,
+  "trafico_generado": false
+}
