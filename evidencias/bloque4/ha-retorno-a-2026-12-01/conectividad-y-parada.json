@@ -1,0 +1,122 @@
+[
+  {
+    "nombre": "clientes_a_srv_icmp",
+    "utc": "2026-12-01T06:37:57.063067+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes clientes ping -c 2 -W 2 -I 10.10.20.21 10.10.30.10",
+    "rc": 0,
+    "salida": "PING 10.10.30.10 (10.10.30.10) from 10.10.20.21 : 56(84) bytes of data.\n64 bytes from 10.10.30.10: icmp_seq=1 ttl=63 time=0.787 ms\n64 bytes from 10.10.30.10: icmp_seq=2 ttl=63 time=0.903 ms\n\n--- 10.10.30.10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1039ms\nrtt min/avg/max/mdev = 0.787/0.845/0.903/0.058 ms",
+    "error": ""
+  },
+  {
+    "nombre": "clientes_dns_dc1",
+    "utc": "2026-12-01T06:37:59.214205+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes clientes dig +short +time=2 +tries=1 @10.10.10.20 portal.cf-v2.lab",
+    "rc": 0,
+    "salida": "10.10.30.10",
+    "error": ""
+  },
+  {
+    "nombre": "clientes_http_srv",
+    "utc": "2026-12-01T06:38:01.480757+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes clientes curl -sS -I -o /dev/null -w %{http_code} --max-time 5 http://10.10.30.10/",
+    "rc": 0,
+    "salida": "200",
+    "error": ""
+  },
+  {
+    "nombre": "sensor_a_vip60_icmp",
+    "utc": "2026-12-01T06:38:05.119353+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes sensor1 ping -c 2 -W 2 10.10.60.1",
+    "rc": 0,
+    "salida": "PING 10.10.60.1 (10.10.60.1) 56(84) bytes of data.\n64 bytes from 10.10.60.1: icmp_seq=1 ttl=64 time=0.265 ms\n64 bytes from 10.10.60.1: icmp_seq=2 ttl=64 time=0.262 ms\n\n--- 10.10.60.1 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1019ms\nrtt min/avg/max/mdev = 0.262/0.263/0.265/0.001 ms",
+    "error": ""
+  },
+  {
+    "nombre": "sensor_dns_dc1",
+    "utc": "2026-12-01T06:38:07.578382+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes sensor1 dig +short +time=2 +tries=1 @10.10.10.20 portal.cf-v2.lab",
+    "rc": 0,
+    "salida": "10.10.30.10",
+    "error": ""
+  },
+  {
+    "nombre": "dc1_a_srv_icmp",
+    "utc": "2026-12-01T06:38:10.903974+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes dcadmin@10.10.10.20 ping -c 2 -W 2 10.10.30.10",
+    "rc": 0,
+    "salida": "PING 10.10.30.10 (10.10.30.10) 56(84) bytes of data.\n64 bytes from 10.10.30.10: icmp_seq=1 ttl=63 time=0.640 ms\n64 bytes from 10.10.30.10: icmp_seq=2 ttl=63 time=0.766 ms\n\n--- 10.10.30.10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1030ms\nrtt min/avg/max/mdev = 0.640/0.703/0.766/0.063 ms",
+    "error": ""
+  },
+  {
+    "nombre": "dc1_dns_local",
+    "utc": "2026-12-01T06:38:13.075204+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes dcadmin@10.10.10.20 dig +short +time=2 +tries=1 @127.0.0.1 portal.cf-v2.lab",
+    "rc": 0,
+    "salida": "10.10.30.10",
+    "error": ""
+  },
+  {
+    "nombre": "srv_a_vip30_icmp",
+    "utc": "2026-12-01T06:38:17.118202+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes srvdmz ping -c 2 -W 2 10.10.30.1",
+    "rc": 0,
+    "salida": "PING 10.10.30.1 (10.10.30.1) 56(84) bytes of data.\n64 bytes from 10.10.30.1: icmp_seq=1 ttl=64 time=0.291 ms\n64 bytes from 10.10.30.1: icmp_seq=2 ttl=64 time=0.315 ms\n\n--- 10.10.30.1 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1062ms\nrtt min/avg/max/mdev = 0.291/0.303/0.315/0.012 ms",
+    "error": ""
+  },
+  {
+    "nombre": "srv_a_dc1_icmp",
+    "utc": "2026-12-01T06:38:22.328217+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes srvdmz ping -c 2 -W 2 10.10.10.20",
+    "rc": 1,
+    "salida": "PING 10.10.10.20 (10.10.10.20) 56(84) bytes of data.\n\n--- 10.10.10.20 ping statistics ---\n2 packets transmitted, 0 received, 100% packet loss, time 1010ms",
+    "error": ""
+  },
+  {
+    "nombre": "srv_dns_dc1",
+    "utc": "2026-12-01T06:38:26.536601+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes srvdmz dig +short +time=2 +tries=1 @10.10.10.20 portal.cf-v2.lab",
+    "rc": 9,
+    "salida": ";; communications error to 10.10.10.20#53: timed out\n;; no servers could be reached",
+    "error": ""
+  },
+  {
+    "nombre": "gestion_A_4443",
+    "utc": "2026-12-01T06:38:28.634691+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 curl -k -sS -I -o /dev/null -w %{http_code} --max-time 5 https://10.10.10.2:4443",
+    "rc": 0,
+    "salida": "200",
+    "error": ""
+  },
+  {
+    "nombre": "gestion_VIP_4443",
+    "utc": "2026-12-01T06:38:30.564812+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 curl -k -sS -I -o /dev/null -w %{http_code} --max-time 5 https://10.10.10.1:4443",
+    "rc": 0,
+    "salida": "200",
+    "error": ""
+  },
+  {
+    "nombre": "gestion_B_4443",
+    "utc": "2026-12-01T06:38:32.553096+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 curl -k -sS -I -o /dev/null -w %{http_code} --max-time 5 https://10.10.10.3:4443",
+    "rc": 0,
+    "salida": "200",
+    "error": ""
+  },
+  {
+    "nombre": "parado_V2",
+    "utc": "2026-12-01T06:38:36.320966+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 bash /home/gadmin/cyberflow-v2/codigo/operacion/comprobar_parado.sh",
+    "rc": 0,
+    "salida": "{\"comprobacion\":\"bastion_candado\",\"resultado\":\"ok\",\"detalle\":\"sin candado \"}\n{\"comprobacion\":\"bastion_procesos\",\"resultado\":\"ok\",\"detalle\":\"ninguno \"}\n{\"comprobacion\":\"sensor1_procesos_v2\",\"resultado\":\"ok\",\"detalle\":\"ninguno \"}\n{\"comprobacion\":\"sensor1_v1_servicios\",\"resultado\":\"ok\",\"detalle\":\"ppi-motor-capture, suricata, limpieza activos \"}\n{\"comprobacion\":\"sensor1_anillo\",\"resultado\":\"ok\",\"detalle\":\"ultimo PCAP hace 0 s \"}\n{\"comprobacion\":\"sensor1_unidad_tcpdump_ring\",\"resultado\":\"ok\",\"detalle\":\"LoadState not-found (no es el anillo; solo informativo) \"}\n{\"comprobacion\":\"sensor1_codigo\",\"resultado\":\"ok\",\"detalle\":\"078d3bf \"}\n{\"comprobacion\":\"clientes_procesos\",\"resultado\":\"ok\",\"detalle\":\"ninguno \"}\n{\"comprobacion\":\"srvdmz_tcpdump_v2\",\"resultado\":\"ok\",\"detalle\":\"ninguno \"}\n{\"comprobacion\":\"dc1_registro_dns\",\"resultado\":\"ok\",\"detalle\":\"ninguna unidad cf-v2-dns-* activa \"}\n{\"parado\":\"si\",\"fallos\":0}",
+    "error": ""
+  },
+  {
+    "nombre": "V1_sensor",
+    "utc": "2026-12-01T06:38:38.509902+00:00",
+    "comando": "ssh -o BatchMode=yes gadmin@10.10.10.30 ssh -o BatchMode=yes sensor1 systemctl is-active ppi-motor-capture suricata cyberflow-limpieza.timer",
+    "rc": 0,
+    "salida": "active\nactive\nactive",
+    "error": ""
+  }
+]

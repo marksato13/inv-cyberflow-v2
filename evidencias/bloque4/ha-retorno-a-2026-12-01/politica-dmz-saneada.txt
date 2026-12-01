@@ -1,0 +1,3 @@
+pfSense-A: pfctl -sr (solo dos reglas pertinentes; lectura de solo lectura)
+block drop in quick on vmx3.30 inet from <OPT5__NETWORK> to <LAN__NETWORK> label "id=1795356865" label "tags=user_rule" label "descr=CODEX_BASE_DENY_VLAN30_TO_VLAN10" ridentifier 1795356865
+block drop in quick on vmx3.30 inet from <OPT5__NETWORK> to <OPT4__NETWORK> label "id=1795356865" label "tags=user_rule" label "descr=CODEX_BASE_DENY_VLAN30_TO_VLAN20" ridentifier 1795356865

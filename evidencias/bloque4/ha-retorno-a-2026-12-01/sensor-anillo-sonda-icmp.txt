@@ -1,0 +1,24 @@
+Captura V1 original privada: sensor-anillo-live-20261201062426.pcap
+SHA256=2ef18cccac058d8ccc9d17d9d91042cee17684104befb3f8962a012552fe4924; bytes=146099
+Filtro: tcpdump -nn -r ... vlan and icmp and host 10.10.20.21 and host 10.10.30.10
+reading from file /var/lib/ppi-motor-capture/live-20261201062426.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+06:24:25.686858 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 1, length 64
+06:24:25.687101 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 1, length 64
+06:24:25.687341 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 1, length 64
+06:24:25.687479 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 1, length 64
+06:24:26.727247 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 2, length 64
+06:24:26.727657 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 2, length 64
+06:24:26.727710 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 2, length 64
+06:24:26.727742 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 2, length 64
+06:24:27.728359 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 3, length 64
+06:24:27.728360 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 3, length 64
+06:24:27.728498 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 3, length 64
+06:24:27.728621 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 3, length 64
+06:24:28.775079 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 4, length 64
+06:24:28.775184 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 4, length 64
+06:24:28.775423 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 4, length 64
+06:24:28.775481 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 4, length 64
+06:24:29.799181 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 5, length 64
+06:24:29.799297 IP 10.10.20.21 > 10.10.30.10: ICMP echo request, id 56141, seq 5, length 64
+06:24:29.799465 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 5, length 64
+06:24:29.799574 IP 10.10.30.10 > 10.10.20.21: ICMP echo reply, id 56141, seq 5, length 64

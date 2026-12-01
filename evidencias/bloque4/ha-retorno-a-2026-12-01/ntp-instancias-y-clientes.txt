@@ -1,0 +1,62 @@
+UTC_inicio=2026-12-01T06:36:43.1898631Z
+A proceso:
+79147  -  Ss     0:00.35 /usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid
+A sockets UDP/123 en VIP:
+root    ntpd       79147 24 udp4  10.10.10.1:123        *:*
+root    ntpd       79147 39 udp4  10.10.60.1:123        *:*
+A ntpq -c rv 10.10.10.1:
+associd=0 status=0615 leap_none, sync_ntp, 1 event, clock_sync,
+version="ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)",
+processor="amd64", system="FreeBSD/16.0-CURRENT", leap=00, stratum=2,
+precision=-23, rootdelay=77.904, rootdisp=3.710, refid=200.160.7.196,
+reftime=eeb8e943.b5f93848  Tue, Dec  1 2026  1:35:47.710,
+clock=eeb8e982.b165b3c9  Tue, Dec  1 2026  1:36:50.692, peer=16262, tc=6,
+mintc=3, offset=+0.429075, frequency=+16.410, sys_jitter=0.745725,
+clk_jitter=0.190, clk_wander=0.014
+A ntpq -c rv 10.10.60.1:
+associd=0 status=0615 leap_none, sync_ntp, 1 event, clock_sync,
+version="ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)",
+processor="amd64", system="FreeBSD/16.0-CURRENT", leap=00, stratum=2,
+precision=-23, rootdelay=77.904, rootdisp=3.740, refid=200.160.7.196,
+reftime=eeb8e943.b5f93848  Tue, Dec  1 2026  1:35:47.710,
+clock=eeb8e984.aaf5f636  Tue, Dec  1 2026  1:36:52.667, peer=16262, tc=6,
+mintc=3, offset=+0.429075, frequency=+16.410, sys_jitter=0.745725,
+clk_jitter=0.190, clk_wander=0.014
+B ntpq -c rv:
+associd=0 status=0028 leap_none, sync_unspec, 2 events, no_sys_peer,
+version="ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)",
+processor="amd64", system="FreeBSD/16.0-CURRENT", leap=00, stratum=12,
+precision=-23, rootdelay=0.000, rootdisp=0.000, refid=127.0.0.1,
+reftime=eeb8db9c.f0fbb536  Tue, Dec  1 2026  0:37:32.941,
+clock=eeb8e986.bc83db87  Tue, Dec  1 2026  1:36:54.736, peer=0, tc=6,
+mintc=3, offset=-29.519011, frequency=+39.379, sys_jitter=0.166211,
+clk_jitter=1.019, clk_wander=0.668
+Sensor1 timedatectl timesync-status:
+       Server: 10.10.60.1 (10.10.60.1)
+Poll interval: 34min 8s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: C8A007C4
+    Precision: 1us (-23)
+Root distance: 47.156ms (max: 5s)
+       Offset: +25.741ms
+        Delay: 531us
+       Jitter: 15.004ms
+ Packet count: 111
+    Frequency: +6,245ppm
+DC1 chronyc tracking:
+Reference ID    : C8A00008 (a.ntp.br)
+Stratum         : 3
+Ref time (UTC)  : Tue Dec 01 06:21:57 2026
+System time     : 0.001015763 seconds slow of NTP time
+Last offset     : +0.000006482 seconds
+RMS offset      : 0.000432128 seconds
+Frequency       : 7.610 ppm slow
+Residual freq   : -0.001 ppm
+Skew            : 0.038 ppm
+Root delay      : 0.079686001 seconds
+Root dispersion : 0.001812377 seconds
+Update interval : 1026.4 seconds
+Leap status     : Normal
+UTC_fin=2026-12-01T06:37:00.8083459Z

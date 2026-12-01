@@ -1,0 +1,894 @@
+{
+  "corte": "2026-12-01",
+  "historico_previo": "PFSENSE-B MASTER el 2026-12-01 04:09 UTC, evidencia ntp-origen-2026-12-01; A apagada entonces",
+  "consulta_inicial": {
+    "A": {
+      "utc_archivo": "2026-12-01T06:17:00.040932+00:00",
+      "sha256_original": "1bafec217387ce209d4bbf9e4bbd583496d2114b0f4e13838deeadd581c11a57",
+      "vip_carp": [
+        {
+          "interface": "vmx1",
+          "vip": "172.17.25.140",
+          "vhid": 100,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx2",
+          "vip": "172.17.26.141",
+          "vhid": 110,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.10",
+          "vip": "10.10.10.1",
+          "vhid": 120,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.20",
+          "vip": "10.10.20.1",
+          "vhid": 121,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.30",
+          "vip": "10.10.30.1",
+          "vhid": 122,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.40",
+          "vip": "10.10.40.1",
+          "vhid": 123,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.50",
+          "vip": "10.10.50.1",
+          "vhid": 124,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.60",
+          "vip": "10.10.60.1",
+          "vhid": 125,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.70",
+          "vip": "10.10.70.1",
+          "vhid": 126,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.90",
+          "vip": "10.10.90.1",
+          "vhid": 127,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.99",
+          "vip": "10.10.99.1",
+          "vhid": 128,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.80",
+          "vip": "10.10.80.1",
+          "vhid": 129,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.85",
+          "vip": "10.10.85.1",
+          "vhid": 130,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.88",
+          "vip": "10.10.88.1",
+          "vhid": 131,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.95",
+          "vip": "10.10.95.1",
+          "vhid": 132,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        }
+      ],
+      "pfsync": {
+        "syncdev": "vmx3.100",
+        "syncpeer": "10.10.100.3",
+        "syncok": 1
+      },
+      "carp_sysctl": {
+        "net.inet.carp.ifdown_demotion_factor": 240,
+        "net.inet.carp.senderr_demotion_factor": 0,
+        "net.inet.carp.demotion": 0,
+        "net.inet.carp.log": 1,
+        "net.inet.carp.preempt": 1,
+        "net.inet.carp.dscp": 56,
+        "net.inet.carp.allow": 1
+      }
+    },
+    "B": {
+      "utc_archivo": "2026-12-01T06:17:04.415912+00:00",
+      "sha256_original": "2d9c773466ab62eedc749383031f330fdacc918b1e0c93bc16e7b5ec34c5fffb",
+      "vip_carp": [
+        {
+          "interface": "vmx1",
+          "vip": "172.17.25.140",
+          "vhid": 100,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx2",
+          "vip": "172.17.26.141",
+          "vhid": 110,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.10",
+          "vip": "10.10.10.1",
+          "vhid": 120,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.20",
+          "vip": "10.10.20.1",
+          "vhid": 121,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.30",
+          "vip": "10.10.30.1",
+          "vhid": 122,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.40",
+          "vip": "10.10.40.1",
+          "vhid": 123,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.50",
+          "vip": "10.10.50.1",
+          "vhid": 124,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.60",
+          "vip": "10.10.60.1",
+          "vhid": 125,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.70",
+          "vip": "10.10.70.1",
+          "vhid": 126,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.90",
+          "vip": "10.10.90.1",
+          "vhid": 127,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.99",
+          "vip": "10.10.99.1",
+          "vhid": 128,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.80",
+          "vip": "10.10.80.1",
+          "vhid": 129,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.85",
+          "vip": "10.10.85.1",
+          "vhid": 130,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.88",
+          "vip": "10.10.88.1",
+          "vhid": 131,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.95",
+          "vip": "10.10.95.1",
+          "vhid": 132,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        }
+      ],
+      "pfsync": {
+        "syncdev": "vmx3.100",
+        "syncpeer": "10.10.100.2",
+        "syncok": 1
+      },
+      "carp_sysctl": {
+        "net.inet.carp.ifdown_demotion_factor": 240,
+        "net.inet.carp.senderr_demotion_factor": 0,
+        "net.inet.carp.demotion": 0,
+        "net.inet.carp.log": 1,
+        "net.inet.carp.preempt": 1,
+        "net.inet.carp.dscp": 56,
+        "net.inet.carp.allow": 1
+      }
+    }
+  },
+  "consulta_final": {
+    "A": {
+      "utc_archivo": "2026-12-01T06:26:45.431900+00:00",
+      "sha256_original": "1bafec217387ce209d4bbf9e4bbd583496d2114b0f4e13838deeadd581c11a57",
+      "vip_carp": [
+        {
+          "interface": "vmx1",
+          "vip": "172.17.25.140",
+          "vhid": 100,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx2",
+          "vip": "172.17.26.141",
+          "vhid": 110,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.10",
+          "vip": "10.10.10.1",
+          "vhid": 120,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.20",
+          "vip": "10.10.20.1",
+          "vhid": 121,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.30",
+          "vip": "10.10.30.1",
+          "vhid": 122,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.40",
+          "vip": "10.10.40.1",
+          "vhid": 123,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.50",
+          "vip": "10.10.50.1",
+          "vhid": 124,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.60",
+          "vip": "10.10.60.1",
+          "vhid": 125,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.70",
+          "vip": "10.10.70.1",
+          "vhid": 126,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.90",
+          "vip": "10.10.90.1",
+          "vhid": 127,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.99",
+          "vip": "10.10.99.1",
+          "vhid": 128,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.80",
+          "vip": "10.10.80.1",
+          "vhid": 129,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.85",
+          "vip": "10.10.85.1",
+          "vhid": 130,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.88",
+          "vip": "10.10.88.1",
+          "vhid": 131,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        },
+        {
+          "interface": "vmx3.95",
+          "vip": "10.10.95.1",
+          "vhid": 132,
+          "state": "MASTER",
+          "advbase": 1,
+          "advskew": 0
+        }
+      ],
+      "pfsync": {
+        "syncdev": "vmx3.100",
+        "syncpeer": "10.10.100.3",
+        "syncok": 1
+      },
+      "carp_sysctl": {
+        "net.inet.carp.ifdown_demotion_factor": 240,
+        "net.inet.carp.senderr_demotion_factor": 0,
+        "net.inet.carp.demotion": 0,
+        "net.inet.carp.log": 1,
+        "net.inet.carp.preempt": 1,
+        "net.inet.carp.dscp": 56,
+        "net.inet.carp.allow": 1
+      }
+    },
+    "B": {
+      "utc_archivo": "2026-12-01T06:26:49.560251+00:00",
+      "sha256_original": "2d9c773466ab62eedc749383031f330fdacc918b1e0c93bc16e7b5ec34c5fffb",
+      "vip_carp": [
+        {
+          "interface": "vmx1",
+          "vip": "172.17.25.140",
+          "vhid": 100,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx2",
+          "vip": "172.17.26.141",
+          "vhid": 110,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.10",
+          "vip": "10.10.10.1",
+          "vhid": 120,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.20",
+          "vip": "10.10.20.1",
+          "vhid": 121,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.30",
+          "vip": "10.10.30.1",
+          "vhid": 122,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.40",
+          "vip": "10.10.40.1",
+          "vhid": 123,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.50",
+          "vip": "10.10.50.1",
+          "vhid": 124,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.60",
+          "vip": "10.10.60.1",
+          "vhid": 125,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.70",
+          "vip": "10.10.70.1",
+          "vhid": 126,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.90",
+          "vip": "10.10.90.1",
+          "vhid": 127,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.99",
+          "vip": "10.10.99.1",
+          "vhid": 128,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.80",
+          "vip": "10.10.80.1",
+          "vhid": 129,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.85",
+          "vip": "10.10.85.1",
+          "vhid": 130,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.88",
+          "vip": "10.10.88.1",
+          "vhid": 131,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        },
+        {
+          "interface": "vmx3.95",
+          "vip": "10.10.95.1",
+          "vhid": 132,
+          "state": "BACKUP",
+          "advbase": 1,
+          "advskew": 100
+        }
+      ],
+      "pfsync": {
+        "syncdev": "vmx3.100",
+        "syncpeer": "10.10.100.2",
+        "syncok": 1
+      },
+      "carp_sysctl": {
+        "net.inet.carp.ifdown_demotion_factor": 240,
+        "net.inet.carp.senderr_demotion_factor": 0,
+        "net.inet.carp.demotion": 0,
+        "net.inet.carp.log": 1,
+        "net.inet.carp.preempt": 1,
+        "net.inet.carp.dscp": 56,
+        "net.inet.carp.allow": 1
+      }
+    }
+  },
+  "configuracion": {
+    "A": {
+      "respaldo_config_xml": {
+        "sha256": "1e1efc5d197c66f9fd5a61313029949fed51db544892484b73522ba72e588af3",
+        "bytes": 243696,
+        "privado": true
+      },
+      "respaldo_ntpd_conf": {
+        "sha256": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+        "bytes": 885,
+        "privado": true
+      },
+      "revision_utc": "2026-12-01T05:44:43+00:00",
+      "hostname": "pfsense-a",
+      "interfaces": [
+        {
+          "nombre": "wan",
+          "dispositivo": "vmx1",
+          "ip": "dhcp",
+          "subred": ""
+        },
+        {
+          "nombre": "lan",
+          "dispositivo": "vmx3.10",
+          "ip": "10.10.10.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt1",
+          "dispositivo": "vmx3",
+          "ip": "",
+          "subred": ""
+        },
+        {
+          "nombre": "opt2",
+          "dispositivo": "vmx3.100",
+          "ip": "10.10.100.2",
+          "subred": "29"
+        },
+        {
+          "nombre": "opt3",
+          "dispositivo": "vmx2",
+          "ip": "172.17.26.83",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt4",
+          "dispositivo": "vmx3.20",
+          "ip": "10.10.20.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt5",
+          "dispositivo": "vmx3.30",
+          "ip": "10.10.30.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt6",
+          "dispositivo": "vmx3.40",
+          "ip": "10.10.40.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt7",
+          "dispositivo": "vmx3.50",
+          "ip": "10.10.50.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt8",
+          "dispositivo": "vmx3.60",
+          "ip": "10.10.60.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt9",
+          "dispositivo": "vmx3.70",
+          "ip": "10.10.70.2",
+          "subred": "29"
+        },
+        {
+          "nombre": "opt10",
+          "dispositivo": "vmx3.90",
+          "ip": "10.10.90.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt11",
+          "dispositivo": "vmx3.99",
+          "ip": "10.10.99.254",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt12",
+          "dispositivo": "ipsec1",
+          "ip": "",
+          "subred": ""
+        },
+        {
+          "nombre": "opt13",
+          "dispositivo": "ipsec2",
+          "ip": "",
+          "subred": ""
+        },
+        {
+          "nombre": "opt14",
+          "dispositivo": "vmx3.80",
+          "ip": "10.10.80.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt15",
+          "dispositivo": "vmx3.85",
+          "ip": "10.10.85.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt16",
+          "dispositivo": "vmx3.88",
+          "ip": "10.10.88.2",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt17",
+          "dispositivo": "vmx3.95",
+          "ip": "10.10.95.2",
+          "subred": "24"
+        }
+      ],
+      "hasync": {
+        "pfsync_enabled": true,
+        "pfsync_peer": "10.10.100.3",
+        "pfsync_interface": "opt2",
+        "xmlrpc_destino": "10.10.100.3",
+        "xmlrpc_usuario_configurado": true,
+        "xmlrpc_secciones": [
+          "synchronizerules",
+          "synchronizealiases",
+          "synchronizenat",
+          "synchronizeopenvpn",
+          "synchronizedhcpd",
+          "synchronizevirtualip",
+          "synchronizeipsec",
+          "synchronizestaticroutes",
+          "synchronizetrafficshaperlimiter",
+          "synchronizecaptiveportal",
+          "synchronizeusers",
+          "synchronizeauthservers",
+          "synchronizecerts",
+          "synchronizeschedules",
+          "synchronizednsforwarder"
+        ]
+      },
+      "vip_wan_disabled_flag": true
+    },
+    "B": {
+      "respaldo_config_xml": {
+        "sha256": "05a22e40ace904dcbf83e315d0b305a34df6a6f918c8af41e20bac57192fb774",
+        "bytes": 242346,
+        "privado": true
+      },
+      "respaldo_ntpd_conf": {
+        "sha256": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+        "bytes": 885,
+        "privado": true
+      },
+      "revision_utc": "2026-12-01T05:13:49+00:00",
+      "hostname": "pfsense-b",
+      "interfaces": [
+        {
+          "nombre": "wan",
+          "dispositivo": "vmx1",
+          "ip": "dhcp",
+          "subred": ""
+        },
+        {
+          "nombre": "lan",
+          "dispositivo": "vmx3.10",
+          "ip": "10.10.10.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt1",
+          "dispositivo": "vmx3",
+          "ip": "",
+          "subred": ""
+        },
+        {
+          "nombre": "opt3",
+          "dispositivo": "vmx2",
+          "ip": "172.17.26.84",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt4",
+          "dispositivo": "vmx3.20",
+          "ip": "10.10.20.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt5",
+          "dispositivo": "vmx3.30",
+          "ip": "10.10.30.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt6",
+          "dispositivo": "vmx3.40",
+          "ip": "10.10.40.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt7",
+          "dispositivo": "vmx3.50",
+          "ip": "10.10.50.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt8",
+          "dispositivo": "vmx3.60",
+          "ip": "10.10.60.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt9",
+          "dispositivo": "vmx3.70",
+          "ip": "10.10.70.3",
+          "subred": "29"
+        },
+        {
+          "nombre": "opt10",
+          "dispositivo": "vmx3.90",
+          "ip": "10.10.90.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt11",
+          "dispositivo": "vmx3.99",
+          "ip": "10.10.99.253",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt2",
+          "dispositivo": "vmx3.100",
+          "ip": "10.10.100.3",
+          "subred": "29"
+        },
+        {
+          "nombre": "opt14",
+          "dispositivo": "vmx3.80",
+          "ip": "10.10.80.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt15",
+          "dispositivo": "vmx3.85",
+          "ip": "10.10.85.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt16",
+          "dispositivo": "vmx3.88",
+          "ip": "10.10.88.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt17",
+          "dispositivo": "vmx3.95",
+          "ip": "10.10.95.3",
+          "subred": "24"
+        },
+        {
+          "nombre": "opt12",
+          "dispositivo": "ipsec1",
+          "ip": "",
+          "subred": ""
+        },
+        {
+          "nombre": "opt13",
+          "dispositivo": "ipsec2",
+          "ip": "",
+          "subred": ""
+        }
+      ],
+      "hasync": {
+        "pfsync_enabled": true,
+        "pfsync_peer": "10.10.100.2",
+        "pfsync_interface": "opt2",
+        "xmlrpc_destino": null,
+        "xmlrpc_usuario_configurado": false,
+        "xmlrpc_secciones": []
+      },
+      "vip_wan_disabled_flag": true
+    }
+  },
+  "comparacion": {
+    "vip_mismo_conjunto": true,
+    "vip_mismos_campos_salvo_advskew": true,
+    "vip_password_coincide": true,
+    "reglas_igual_descripcion_y_orden": true,
+    "reglas_diferencias_campos": {
+      "tracker": 234,
+      "created": 28
+    },
+    "nat_aliases_unbound_ipsec_igual": {
+      "nat": true,
+      "aliases": true,
+      "unbound": true,
+      "ipsec": true
+    },
+    "dhcp_diferencia": "solo failover_peerip en lan,opt4,opt9,opt17",
+    "ntpd_conf_generado_identico": true,
+    "sin_sincronizacion_manual": true
+  },
+  "esxi": {
+    "PFSENSE-A": "Powered on",
+    "PFSENSE-B": "Powered on",
+    "comando": "vim-cmd vmsvc/power.getstate 1 en esxi-hv-borde-a/b por bastión"
+  },
+  "mantenimiento_carp": {
+    "consulta": "test -e /tmp/carp_maintenancemode en ambos nodos",
+    "A": "ausente",
+    "B": "ausente",
+    "periodo_aprox_utc": "2026-12-01 06:22–06:26"
+  }
+}

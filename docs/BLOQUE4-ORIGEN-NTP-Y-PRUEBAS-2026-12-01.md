@@ -1,5 +1,7 @@
 # Origen de las dos VIP NTP y alcance real de las pruebas
 
+> **Actualización posterior:** [A recuperó MASTER, B quedó BACKUP](BLOQUE4-HA-RETORNO-A-2026-12-01.md) en todas las VIP observadas. Este informe conserva la inspección anterior de B a las 04:09 UTC y sus marcas originales.
+
 **Corte:** 2026-12-01 04:22 UTC. Consultas de solo lectura; no se cambió la sincronización, no se inició la prueba dirigida ni las 49 h, y no se alteraron el piloto, sus marcas o C10. El código operativo de control temporal es `e36e63d`; el repositorio de partida fue `d20cde9`. Los originales de los intentos NTP y del piloto permanecen en sus ubicaciones anteriores. El [manifiesto SHA-256](../evidencias/bloque4/ntp-origen-2026-12-01/SHA256SUMS-publicados.txt) fija las diez evidencias saneadas publicadas. El registro íntegro de inventario/socket y las salidas locales previas al saneamiento se conservaron fuera de Git; el XML privado de pfSense **no se copió**.
 
 ## Identidad comprobada por dentro de la instancia
