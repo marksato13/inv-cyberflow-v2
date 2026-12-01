@@ -1,0 +1,54 @@
+{
+  "corte_utc": "2026-12-01T14:36:28.968943+00:00",
+  "nodos": {
+    "A": {
+      "version": "2.9.0-RELEASE",
+      "config_xml_sha256": "28efb311df9cbb1e2d605692cc419856921c1fbb5884a25cf3a804af04eeb943",
+      "ntpd_conf_sha256": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+      "vip_wan": {
+        "address": "172.17.25.140",
+        "mode": "carp",
+        "vhid": "100",
+        "advskew_saved": "0",
+        "disabled_element_present": true,
+        "runtime": "carp: MASTER vhid 100 advbase 1 advskew 0"
+      },
+      "carp_master_count": 15,
+      "carp_backup_count": 0,
+      "nat_hybrid": true,
+      "nat_broad_wan1": "nat on vmx1 inet from 10.10.0.0/16 to any -> 172.17.25.140 port 1024:65535",
+      "ntpq": "     remote           refid      st t when poll reach   delay   offset  jitter\n==============================================================================\n 2.pfsense.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000\n 0.south-america .POOL.          16 p    -   64    0    0.000   +0.000   0.000\n 2606:4700:f1::1 .INIT.          16 u    -  512    0    0.000   +0.000   0.000\n+168.181.126.28  68.47.202.140    2 u  123  256  377   91.302   +0.235   0.765\n+200.160.7.196   .ONBR.           1 u   20  256  373   78.517   +0.393  65.575\n*186.192.158.146 .GPS.            1 u  120  256  377  117.848   +0.962   0.380\n"
+    },
+    "B": {
+      "version": "2.9.0-RELEASE",
+      "config_xml_sha256": "425450d5152a62f68c1bffa070142121980018af2333a5a4d3efa6621694c37d",
+      "ntpd_conf_sha256": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+      "vip_wan": {
+        "address": "172.17.25.140",
+        "mode": "carp",
+        "vhid": "100",
+        "advskew_saved": "100",
+        "disabled_element_present": true,
+        "runtime": "carp: BACKUP vhid 100 advbase 1 advskew 100"
+      },
+      "carp_master_count": 0,
+      "carp_backup_count": 15,
+      "nat_hybrid": true,
+      "nat_broad_wan1": "nat on vmx1 inet from 10.10.0.0/16 to any -> 172.17.25.140 port 1024:65535",
+      "ntpq": "     remote           refid      st t when poll reach   delay   offset  jitter\n==============================================================================\n 2.pfsense.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000\n 0.south-america .POOL.          16 p    -   64    0    0.000   +0.000   0.000\n 2606:4700:f1::1 .STEP.          16 u    -  512    0    0.000   +0.000   0.000\n",
+      "ntp_states_wan1": [
+        "vmx1 udp 172.17.25.140:5652 (10.10.20.3:123) -> 143.107.229.211:123       SINGLE:NO_TRAFFIC",
+        "vmx1 udp 172.17.25.140:5078 (10.10.20.3:123) -> 200.160.0.8:123       SINGLE:NO_TRAFFIC"
+      ]
+    }
+  },
+  "codigo_pfsense": {
+    "interfaces_inc_sha256": "bc02c97439168a92b7125a3d9e29261bd5133a3bcf8de26029314be2af80461a",
+    "firewall_virtual_ip_inc_sha256": "7c1561f386a89eb3c8ee2cb4f4b72cad166c3c2d94e3728c8c289bdd42b73a03",
+    "interfaces_vips_configure_linea": 3160,
+    "interface_carp_configure_linea": 3242,
+    "saveVIP_linea": 54,
+    "applyVIP_linea": 292
+  },
+  "limitacion": "Derivado de XML y lecturas originales privados; no permite reconstruir configuraciones completas."
+}

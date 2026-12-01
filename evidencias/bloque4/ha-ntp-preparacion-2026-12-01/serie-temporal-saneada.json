@@ -1,0 +1,145 @@
+{
+  "tipo": "diagnostico_tecnico_corto_sin_trafico_V2",
+  "primer_intento": {
+    "inicio_utc": "2026-12-01T14:28:14.404888+00:00",
+    "rondas_previstas_epoch": [
+      1796135312,
+      1796135362,
+      1796135412
+    ],
+    "rondas_conservadas": [
+      {
+        "indice": 1,
+        "estado": "precision_condicionada",
+        "sensor_validas": 8,
+        "dc1_validas": 8,
+        "sensor_continua": true,
+        "dc1_continua": true,
+        "dc1_menos_sensor_aprox_ms": -4.663705825805664,
+        "intervalo_sin_deriva_ms": [
+          -4.8675537109375,
+          -4.459857940673828
+        ],
+        "incertidumbre_total_ms": 0.2055196762084961,
+        "objetivo_diagnostico_ms": 0.25,
+        "estado_precision": "viable_condicionado",
+        "auditoria_sha256": "7cf167af9f319b0c64bff5d077909785b338b68893cb561633df7e2781bdeba3",
+        "sensor_crudo_sha256": "9225a708f663ac84018ecce0390e70c055d64d24094c29707237aebfeaf9c10e",
+        "dc1_crudo_sha256": "3846af90b446e3cc2e3ce7a3e325440d2d0a3ca104565a2219510efd2f10c8e2"
+      }
+    ],
+    "vigilantes": {
+      "sensor": {
+        "muestras": 153,
+        "alertas": 0,
+        "primera_epoch": 1796135298.037271,
+        "ultima_epoch": 1796135450.0373578,
+        "sha256": "90d42d5b6401c8ed3852bbdde927a03b22d36142c72f0c16503a8a48a9dc363e"
+      },
+      "dc1": {
+        "muestras": 154,
+        "alertas": 0,
+        "primera_epoch": 1796135297.8655488,
+        "ultima_epoch": 1796135450.8656225,
+        "sha256": "da2b45fbf7727b9625a4648bd7cf82b7a46b1aaa289079c7d490fddee2c53ba8"
+      }
+    },
+    "resultado": "incompleto; proceso conductor interrumpido tras la primera tanda; vigilancia local terminó sin alertas, pero faltan las otras dos tandas NTP"
+  },
+  "segundo_intento": {
+    "inicio_utc": "2026-12-01T14:31:52.670631+00:00",
+    "fin_utc": "2026-12-01T14:33:46.485397+00:00",
+    "rondas_previstas_epoch": [
+      1796135524,
+      1796135569
+    ],
+    "rondas": [
+      {
+        "indice": 1,
+        "estado": "no_pasa",
+        "sensor_validas": 8,
+        "dc1_validas": 8,
+        "sensor_continua": true,
+        "dc1_continua": true,
+        "dc1_menos_sensor_aprox_ms": -4.440546035766602,
+        "intervalo_sin_deriva_ms": [
+          -4.700183868408203,
+          -4.180908203125
+        ],
+        "incertidumbre_total_ms": 0.2596864700317383,
+        "objetivo_diagnostico_ms": 0.25,
+        "estado_precision": "no_viable",
+        "auditoria_sha256": "01e5e9e1fc0657eb73ad6c9d513075d828a43e607f28433a64cf51687bace447",
+        "sensor_crudo_sha256": "e4ec0cf29d990a8a9a69498556745311de6a78f1204922f34f3d627cef7f9d53",
+        "dc1_crudo_sha256": "eaca0850426b872db6f04c9c5954a90e05bd58606c62c83d833468002aae6895"
+      },
+      {
+        "indice": 2,
+        "estado": "precision_condicionada",
+        "sensor_validas": 8,
+        "dc1_validas": 8,
+        "sensor_continua": true,
+        "dc1_continua": true,
+        "dc1_menos_sensor_aprox_ms": -4.415750503540039,
+        "intervalo_sin_deriva_ms": [
+          -4.657268524169922,
+          -4.174232482910156
+        ],
+        "incertidumbre_total_ms": 0.2422194480895996,
+        "objetivo_diagnostico_ms": 0.25,
+        "estado_precision": "viable_condicionado",
+        "auditoria_sha256": "b09588265873114b337452a52cafa782277288f786f46f4866802776f4b0f377",
+        "sensor_crudo_sha256": "2891452c090a9a641afc7732fa8ae64396cf41736a05400f9ebe43d245c2465d",
+        "dc1_crudo_sha256": "f0f5765dbb434dbf96f6e35c80977273053fa1b766b39ce6acdc229fdb50ea8e"
+      }
+    ],
+    "vigilantes": {
+      "sensor": {
+        "rc": 0,
+        "muestras": 91,
+        "alertas": 0,
+        "sha256": "9b48ea668868971d54984af840fe31fb1a12c8e170c62e28cc9c0d2bb439610d"
+      },
+      "dc1": {
+        "rc": 0,
+        "muestras": 91,
+        "alertas": 0,
+        "sha256": "ec42893974f1ccda40adaa3ca5fc12f9d86147cc281d190005f7473635725e79"
+      }
+    },
+    "A_inicio": {
+      "consulta_utc": "2026-12-01T14:31:30.002264+00:00",
+      "stratum": 2,
+      "rootdelay_ms": 117.863,
+      "rootdisp_ms": 8.684,
+      "offset_ms": 0.620278,
+      "sys_jitter_ms": 0.806766,
+      "refid": "186.192.158.146",
+      "reftime_reportado": "reftime=eeb95893.c00efe33  Tue, Dec  1 2026  9:30:43.750,",
+      "clock_reportado": "clock=eeb958c3.85a65670  Tue, Dec  1 2026  9:31:31.522, peer=16263, tc=8,"
+    },
+    "A_fin": {
+      "consulta_utc": "2026-12-01T14:33:26.636019+00:00",
+      "stratum": 2,
+      "rootdelay_ms": 117.863,
+      "rootdisp_ms": 10.439,
+      "offset_ms": 0.620278,
+      "sys_jitter_ms": 0.806766,
+      "refid": "186.192.158.146",
+      "reftime_reportado": "reftime=eeb95893.c00efe33  Tue, Dec  1 2026  9:30:43.750,",
+      "clock_reportado": "clock=eeb95938.28681821  Tue, Dec  1 2026  9:33:28.157, peer=16263, tc=8,"
+    }
+  },
+  "A_lectura_anterior": {
+    "consulta_utc": "2026-12-01T14:27:40.399231+00:00",
+    "stratum": 2,
+    "rootdelay_ms": 118.345,
+    "rootdisp_ms": 22.408,
+    "offset_ms": 3.102043,
+    "sys_jitter_ms": 8.793142,
+    "refid": "186.192.158.146",
+    "reftime_reportado": "reftime=eeb95788.c02bbbca  Tue, Dec  1 2026  9:26:16.750,",
+    "clock_reportado": "clock=eeb957dd.ea27ecfc  Tue, Dec  1 2026  9:27:41.914, peer=16263, tc=8,"
+  },
+  "limite": "No certifica la hora dirigida, el desfase C10 de 49 h ni la aptitud sostenida de la fuente."
+}
