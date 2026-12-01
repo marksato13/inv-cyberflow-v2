@@ -1,0 +1,12 @@
+Origen: consultas SSH de solo lectura bastión -> ESXi y PFSENSE-B, 2026-12-01T04:08Z.
+SHA-256 del registro íntegro conservado localmente: 563e89061810528bcd723f68555ee5039704399fc1510d378010b2a53811e04e
+Se omiten VM y sockets ajenos a las dos VIP NTP.
+
+esxi-hv-borde-a: VMID 1 PFSENSE-A, Powered off.
+esxi-hv-borde-b: VMID 1 PFSENSE-B, Powered on; world ID 526059;
+  red PG-PFSENSE-TRUNK-CORE.
+Invitado por SSH a 10.10.10.3: pfsense-b.ninjasec.lab.
+vmx3.10: 10.10.10.3 y VIP 10.10.10.1 vhid 120, CARP MASTER.
+vmx3.60: 10.10.60.3 y VIP 10.10.60.1 vhid 125, CARP MASTER.
+Proceso: PID 69003 /usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid.
+socket UDP/123: ntpd PID 69003 en 10.10.10.1 y 10.10.60.1.

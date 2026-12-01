@@ -1,0 +1,38 @@
+2026-12-01T04:08:06Z
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+ 2.pfsense.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000
+ 0.south-america .POOL.          16 p    -   64    0    0.000   +0.000   0.000
+ 2606:4700:f1::1 .STEP.          16 u    -  512    0    0.000   +0.000   0.000
++216.238.102.201 68.47.202.140    2 u   33   64  377   77.639  -46.416   1.221
++200.160.7.197   .ONBR.           1 u   11   64  377   78.276  -45.395   0.933
+*200.160.7.186   .ONBR.           1 u    8   64  377   77.886  -46.091   1.025
+associd=0 status=0618 leap_none, sync_ntp, 1 event, no_sys_peer,
+version="ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)",
+processor="amd64", system="FreeBSD/16.0-CURRENT", leap=00, stratum=2,
+precision=-23, rootdelay=77.901, rootdisp=55.556, refid=200.160.7.186,
+reftime=eeb8c512.f0f06814  Mon, Nov 30 2026 23:01:22.941,
+clock=eeb8c6a6.8708f704  Mon, Nov 30 2026 23:08:06.527, peer=16346, tc=6,
+mintc=3, offset=-46.534370, frequency=+52.338, sys_jitter=0.713655,
+clk_jitter=1.465, clk_wander=0.994
+tos orphan 12 maxclock 5
+pool 2.pfsense.pool.ntp.org iburst maxpoll 9
+pool 0.south-america.pool.ntp.org iburst maxpoll 9
+server time.cloudflare.com iburst maxpoll 9 prefer
+restrict default kod limited nomodify nopeer notrap
+restrict -6 default kod limited nomodify nopeer notrap
+restrict source kod limited nomodify notrap
+interface ignore all
+interface ignore wildcard
+interface listen vmx3.10
+interface listen vmx3.20
+interface listen vmx3.30
+interface listen vmx3.40
+interface listen vmx3.50
+interface listen vmx3.60
+interface listen vmx3.80
+interface listen vmx3.85
+interface listen vmx3.88
+interface listen vmx3.90
+interface listen vmx3.95
+interface listen vmx3.99

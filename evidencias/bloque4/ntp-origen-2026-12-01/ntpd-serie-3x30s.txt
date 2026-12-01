@@ -1,0 +1,192 @@
+MUESTRA 1
+UTC
+2026-12-01T04:09:46Z
+PFSENSE_B
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+ 2.pfsense.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000
+ 0.south-america .POOL.          16 p    -   64    0    0.000   +0.000   0.000
+ 2606:4700:f1::1 .STEP.          16 u    -  512    0    0.000   +0.000   0.000
++216.238.102.201 68.47.202.140    2 u    2   64  377   77.639  -46.416   1.330
++200.160.7.197   .ONBR.           1 u   46   64  377   78.276  -45.395   0.707
+*200.160.7.186   .ONBR.           1 u   41   64  377   77.886  -46.091   1.026
+associd=0 status=0618 leap_none, sync_ntp, 1 event, no_sys_peer,
+version="ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)",
+processor="amd64", system="FreeBSD/16.0-CURRENT", leap=00, stratum=2,
+precision=-23, rootdelay=77.901, rootdisp=57.056, refid=200.160.7.186,
+reftime=eeb8c512.f0f06814  Mon, Nov 30 2026 23:01:22.941,
+clock=eeb8c70a.68abeee2  Mon, Nov 30 2026 23:09:46.408, peer=16346, tc=6,
+mintc=3, offset=-46.534370, frequency=+52.338, sys_jitter=0.713655,
+clk_jitter=1.465, clk_wander=0.994
+SENSOR1
+       Server: 10.10.60.1 (10.10.60.1)
+Poll interval: 34min 8s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: C8A007C5
+    Precision: 1us (-23)
+Root distance: 97.480ms (max: 5s)
+       Offset: +7.979ms
+        Delay: 446us
+       Jitter: 38.775ms
+ Packet count: 106
+    Frequency: +9,574ppm
+DC1
+Reference ID    : C8A00008 (a.ntp.br)
+Stratum         : 3
+Ref time (UTC)  : Tue Dec 01 04:04:04 2026
+System time     : 0.001911392 seconds slow of NTP time
+Last offset     : +0.000241635 seconds
+RMS offset      : 0.000654156 seconds
+Frequency       : 7.624 ppm slow
+Residual freq   : -0.000 ppm
+Skew            : 0.067 ppm
+Root delay      : 0.079858102 seconds
+Root dispersion : 0.000780135 seconds
+Update interval : 1043.5 seconds
+Leap status     : Normal
+
+  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
+ / .- Source state '*' = current best, '+' = combined, '-' = not combined,
+| /             'x' = may be in error, '~' = too variable, '?' = unusable.
+||                                                 .- xxxx [ yyyy ] +/- zzzz
+||      Reachability register (octal) -.           |  xxxx = adjusted offset,
+||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
+||                                \     |          |  zzzz = estimated error.
+||                                 |    |           \
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+===============================================================================
+^+ 186-144-41-5.unad.edu.co      2  10   377   742    -16ms[  -16ms] +/-   99ms
+^* a.ntp.br                      2  10   377   361  -3967us[-3726us] +/-   40ms
+^+ b.ntp.br                      2  10   377   810  -4493us[-4250us] +/-   82ms
+^+ lrtest2.ntp.ifsc.usp.br       2  10   377   291    +22ms[  +22ms] +/-   69ms
+^- 10.10.10.1                    2   6   377     7    -50ms[  -50ms] +/-   97ms
+MUESTRA 2
+UTC
+2026-12-01T04:10:53Z
+PFSENSE_B
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+ 2.pfsense.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000
+ 0.south-america .POOL.          16 p    -   64    0    0.000   +0.000   0.000
+ 2606:4700:f1::1 .STEP.          16 u    -  512    0    0.000   +0.000   0.000
++216.238.102.201 68.47.202.140    2 u    5   64  377   77.967  -45.378   0.478
+*200.160.7.197   .ONBR.           1 u   48   64  377   78.276  -45.395   0.512
++200.160.7.186   .ONBR.           1 u   44   64  377   78.291  -44.352   1.245
+associd=0 status=0618 leap_none, sync_ntp, 1 event, no_sys_peer,
+version="ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)",
+processor="amd64", system="FreeBSD/16.0-CURRENT", leap=00, stratum=2,
+precision=-23, rootdelay=78.292, rootdisp=49.402, refid=200.160.7.197,
+reftime=eeb8c71e.f10ec3ee  Mon, Nov 30 2026 23:10:06.941,
+clock=eeb8c74e.0f34288f  Mon, Nov 30 2026 23:10:54.059, peer=16342, tc=6,
+mintc=3, offset=-45.247660, frequency=+51.054, sys_jitter=0.972109,
+clk_jitter=1.444, clk_wander=1.035
+SENSOR1
+       Server: 10.10.60.1 (10.10.60.1)
+Poll interval: 34min 8s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: C8A007C5
+    Precision: 1us (-23)
+Root distance: 97.480ms (max: 5s)
+       Offset: +7.979ms
+        Delay: 446us
+       Jitter: 38.775ms
+ Packet count: 106
+    Frequency: +9,574ppm
+DC1
+Reference ID    : C8A00008 (a.ntp.br)
+Stratum         : 3
+Ref time (UTC)  : Tue Dec 01 04:04:04 2026
+System time     : 0.001899195 seconds slow of NTP time
+Last offset     : +0.000241635 seconds
+RMS offset      : 0.000654156 seconds
+Frequency       : 7.624 ppm slow
+Residual freq   : -0.000 ppm
+Skew            : 0.067 ppm
+Root delay      : 0.079858102 seconds
+Root dispersion : 0.000852367 seconds
+Update interval : 1043.5 seconds
+Leap status     : Normal
+
+  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
+ / .- Source state '*' = current best, '+' = combined, '-' = not combined,
+| /             'x' = may be in error, '~' = too variable, '?' = unusable.
+||                                                 .- xxxx [ yyyy ] +/- zzzz
+||      Reachability register (octal) -.           |  xxxx = adjusted offset,
+||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
+||                                \     |          |  zzzz = estimated error.
+||                                 |    |           \
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+===============================================================================
+^+ 186-144-41-5.unad.edu.co      2  10   377   804    -16ms[  -16ms] +/-   99ms
+^* a.ntp.br                      2  10   377   416  -3967us[-3726us] +/-   40ms
+^+ b.ntp.br                      2  10   377   865  -4493us[-4250us] +/-   82ms
+^+ lrtest2.ntp.ifsc.usp.br       2  10   377   346    +22ms[  +22ms] +/-   69ms
+^- 10.10.10.1                    2   6   377    61    -50ms[  -50ms] +/-   97ms
+MUESTRA 3
+UTC
+2026-12-01T04:11:53Z
+PFSENSE_B
+     remote           refid      st t when poll reach   delay   offset  jitter
+==============================================================================
+ 2.pfsense.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000
+ 0.south-america .POOL.          16 p    -   64    0    0.000   +0.000   0.000
+ 2606:4700:f1::1 .STEP.          16 u    -  512    0    0.000   +0.000   0.000
++216.238.102.201 68.47.202.140    2 u   64   64  377   77.967  -45.378   0.478
+*200.160.7.197   .ONBR.           1 u   42   64  377   78.276  -45.395   0.405
++200.160.7.186   .ONBR.           1 u   36   64  377   78.291  -44.352   1.029
+associd=0 status=0618 leap_none, sync_ntp, 1 event, no_sys_peer,
+version="ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)",
+processor="amd64", system="FreeBSD/16.0-CURRENT", leap=00, stratum=2,
+precision=-23, rootdelay=78.292, rootdisp=50.287, refid=200.160.7.197,
+reftime=eeb8c71e.f10ec3ee  Mon, Nov 30 2026 23:10:06.941,
+clock=eeb8c789.c8811a5d  Mon, Nov 30 2026 23:11:53.783, peer=16342, tc=6,
+mintc=3, offset=-45.247660, frequency=+51.054, sys_jitter=0.973631,
+clk_jitter=1.444, clk_wander=1.035
+SENSOR1
+       Server: 10.10.60.1 (10.10.60.1)
+Poll interval: 34min 8s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: C8A007C5
+    Precision: 1us (-23)
+Root distance: 89.339ms (max: 5s)
+       Offset: -2.652ms
+        Delay: 296us
+       Jitter: 20.971ms
+ Packet count: 107
+    Frequency: +8,926ppm
+DC1
+Reference ID    : C8A00008 (a.ntp.br)
+Stratum         : 3
+Ref time (UTC)  : Tue Dec 01 04:04:04 2026
+System time     : 0.001888535 seconds slow of NTP time
+Last offset     : +0.000241635 seconds
+RMS offset      : 0.000654156 seconds
+Frequency       : 7.624 ppm slow
+Residual freq   : -0.000 ppm
+Skew            : 0.067 ppm
+Root delay      : 0.079858102 seconds
+Root dispersion : 0.000915497 seconds
+Update interval : 1043.5 seconds
+Leap status     : Normal
+
+  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
+ / .- Source state '*' = current best, '+' = combined, '-' = not combined,
+| /             'x' = may be in error, '~' = too variable, '?' = unusable.
+||                                                 .- xxxx [ yyyy ] +/- zzzz
+||      Reachability register (octal) -.           |  xxxx = adjusted offset,
+||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
+||                                \     |          |  zzzz = estimated error.
+||                                 |    |           \
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+===============================================================================
+^+ 186-144-41-5.unad.edu.co      2  10   377   862    -16ms[  -16ms] +/-   99ms
+^* a.ntp.br                      2  10   377   474  -3967us[-3726us] +/-   40ms
+^+ b.ntp.br                      2  10   377   923  -4493us[-4250us] +/-   82ms
+^+ lrtest2.ntp.ifsc.usp.br       2  10   377   404    +22ms[  +22ms] +/-   69ms
+^- 10.10.10.1                    2   6   377    55    -50ms[  -50ms] +/-   89ms

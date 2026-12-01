@@ -1,5 +1,7 @@
 # C10: control temporal conectado; propuesta de fuente común
 
+> **Identidad y pruebas revisadas (1-dic UTC):** la [inspección directa de ESXi, CARP y `ntpd`](BLOQUE4-ORIGEN-NTP-Y-PRUEBAS-2026-12-01.md) identifica `PFSENSE-B` como instancia activa de **ambas** VIP y confirma que comparten daemon y reloj. La calidad actual no califica para la puerta de 0,25 ms. `pytest` recoge 397 casos, frente a 347 métodos de `unittest`; las 50 funciones adicionales y 58 subpruebas quedan documentadas allí. Los párrafos siguientes conservan la secuencia de hallazgos previa a esa inspección.
+
 **Estado:** preparación de la futura prueba dirigida, sin tráfico V2. El piloto `V2-PILOTO-20261129T204311Z`, su dictamen aprobado y todas sus marcas originales siguen intactos. No se ejecutaron la hora dirigida ni las 49 h; no se modificó la sincronización de reloj. Los componentes de control de `e36e63d` están desplegados con hashes y respaldos; cualquier generación requiere autorización separada y un preflight efectivo aprobado.
 
 ## Parada y evidencias
