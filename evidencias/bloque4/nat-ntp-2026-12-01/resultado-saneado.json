@@ -1,0 +1,533 @@
+{
+  "fecha_utc": "2026-12-01T18:09:19.795178+00:00",
+  "aplicacion_utc": "2026-12-01T17:52:45.8384254Z",
+  "mecanismo": "PHP pfSense config_set_path + write_config + filter_configure en A; evento de sincronizacion normal A hacia B, sin XMLRPC manual",
+  "apply_script_sha256": "5a9bfd33a8eb82d324aaf7af0f554b321fbd0d96825b3c5d1d16cc278c3ad88a",
+  "rollback_script_sha256": "6d968de07638c20ccde04eec208fda6f164d33d16deddf999d1d85f1b2dde15a",
+  "apply_result": "utc=2026-12-01T17:52:45.8384254Z\ncmd=ssh ... admin@10.10.10.2 php /tmp/cf-b4-ntp-nat-apply.php --apply\nrc=0\n{\"result\":\"saved_and_filter_reload_requested\",\"before_sha256\":\"28efb311df9cbb1e2d605692cc419856921c1fbb5884a25cf3a804af04eeb943\",\"after_sha256\":\"85d3c5c89fd683acfc75a25d5766b48355a86ce762e627b438d31f37e68a794d\",\"rules_before\":2,\"rules_after\":4,\"new_descriptions\":[\"CF_B4_FW_NTP_A_IFADDR\",\"CF_B4_FW_NTP_B_IFADDR\"]}\n",
+  "nodes": {
+    "A": {
+      "config_xml_sha256_before": "28efb311df9cbb1e2d605692cc419856921c1fbb5884a25cf3a804af04eeb943",
+      "config_xml_sha256_after": "85d3c5c89fd683acfc75a25d5766b48355a86ce762e627b438d31f37e68a794d",
+      "ntpd_conf_sha256_before": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+      "ntpd_conf_sha256_after": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+      "mode_before": "hybrid",
+      "mode_after": "hybrid",
+      "rules_before": [
+        {
+          "descr": "WAN1_VIP_CARP",
+          "source": "10.10.0.0/16",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "",
+          "protocol": "",
+          "ipprotocol": "inet",
+          "target": "172.17.25.140",
+          "interface": "wan"
+        },
+        {
+          "descr": "WAN2_VIP_CARP",
+          "source": "10.10.0.0/16",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "",
+          "protocol": "",
+          "ipprotocol": "inet",
+          "target": "172.17.26.141",
+          "interface": "opt3"
+        }
+      ],
+      "rules_after": [
+        {
+          "descr": "CF_B4_FW_NTP_A_IFADDR",
+          "source": "10.10.20.2/32",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "123",
+          "protocol": "udp",
+          "ipprotocol": "inet",
+          "target": "wanip",
+          "interface": "wan"
+        },
+        {
+          "descr": "CF_B4_FW_NTP_B_IFADDR",
+          "source": "10.10.20.3/32",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "123",
+          "protocol": "udp",
+          "ipprotocol": "inet",
+          "target": "wanip",
+          "interface": "wan"
+        },
+        {
+          "descr": "WAN1_VIP_CARP",
+          "source": "10.10.0.0/16",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "",
+          "protocol": "",
+          "ipprotocol": "inet",
+          "target": "172.17.25.140",
+          "interface": "wan"
+        },
+        {
+          "descr": "WAN2_VIP_CARP",
+          "source": "10.10.0.0/16",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "",
+          "protocol": "",
+          "ipprotocol": "inet",
+          "target": "172.17.26.141",
+          "interface": "opt3"
+        }
+      ],
+      "existing_rules_unchanged": true,
+      "vip_wan_unchanged": true,
+      "filter_rules_count_before": 235,
+      "filter_rules_count_after": 235,
+      "filter_semantics_unchanged_ignoring_metadata": true,
+      "filter_metadata_rules_changed": 0,
+      "carp_master_before": 15,
+      "carp_backup_before": 0,
+      "carp_master_after": 15,
+      "carp_backup_after": 0,
+      "pfsync_syncok_before": true,
+      "pfsync_syncok_after": true,
+      "nat_compiled_before": [
+        "nat on vmx1 inet from 10.10.0.0/16 to any -> 172.17.25.140 port 1024:65535",
+        "nat on vmx1 inet from <tonatsubnets> to any port = isakmp -> 172.17.25.83 static-port",
+        "nat on vmx1 inet6 from <tonatsubnets> to any port = isakmp -> (vmx1) round-robin static-port",
+        "nat on vmx1 inet from <tonatsubnets> to any -> 172.17.25.83 port 1024:65535"
+      ],
+      "nat_compiled_after": [
+        "nat on vmx1 inet proto udp from 10.10.20.2 to any port = ntp -> 172.17.25.83 port 1024:65535",
+        "nat on vmx1 inet proto udp from 10.10.20.3 to any port = ntp -> 172.17.25.83 port 1024:65535",
+        "nat on vmx1 inet from 10.10.0.0/16 to any -> 172.17.25.140 port 1024:65535",
+        "nat on vmx1 inet from <tonatsubnets> to any port = isakmp -> 172.17.25.83 static-port",
+        "nat on vmx1 inet6 from <tonatsubnets> to any port = isakmp -> (vmx1) round-robin static-port",
+        "nat on vmx1 inet from <tonatsubnets> to any -> 172.17.25.83 port 1024:65535"
+      ],
+      "ntp_states_before": [
+        "vmx1 udp 172.17.25.140:11099 (10.10.20.2:123) -> 200.160.7.196:123       MULTIPLE:SINGLE"
+      ],
+      "ntp_states_after": [],
+      "default_route_before": "default            172.17.25.121      UGS            vmx1",
+      "ntpd_local_socket_before": [
+        "root    ntpd       79147 26 udp4  10.10.20.2:123        *:*"
+      ],
+      "ntpd_upstream_config_before": [
+        "pool 2.pfsense.pool.ntp.org iburst maxpoll 9",
+        "pool 0.south-america.pool.ntp.org iburst maxpoll 9",
+        "server time.cloudflare.com iburst maxpoll 9 prefer"
+      ],
+      "config_xml_sha256_final": "85d3c5c89fd683acfc75a25d5766b48355a86ce762e627b438d31f37e68a794d",
+      "ntpd_conf_sha256_final": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+      "final_nat_same_as_after": true,
+      "final_filter_semantics_same_as_before": true,
+      "final_revision_description": "(system): CyberFlow B4: NAT NTP firewall node IPs via WAN Interface Address",
+      "carp_master_final": 15,
+      "carp_backup_final": 0,
+      "pfsync_syncok_final": true,
+      "ntp_states_final": []
+    },
+    "B": {
+      "config_xml_sha256_before": "425450d5152a62f68c1bffa070142121980018af2333a5a4d3efa6621694c37d",
+      "config_xml_sha256_after": "d6c26370da958b28d156ff5dbd03eef94319edcca09a30ad19fd05a492624488",
+      "ntpd_conf_sha256_before": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+      "ntpd_conf_sha256_after": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+      "mode_before": "hybrid",
+      "mode_after": "hybrid",
+      "rules_before": [
+        {
+          "descr": "WAN1_VIP_CARP",
+          "source": "10.10.0.0/16",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "",
+          "protocol": "",
+          "ipprotocol": "inet",
+          "target": "172.17.25.140",
+          "interface": "wan"
+        },
+        {
+          "descr": "WAN2_VIP_CARP",
+          "source": "10.10.0.0/16",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "",
+          "protocol": "",
+          "ipprotocol": "inet",
+          "target": "172.17.26.141",
+          "interface": "opt3"
+        }
+      ],
+      "rules_after": [
+        {
+          "descr": "CF_B4_FW_NTP_A_IFADDR",
+          "source": "10.10.20.2/32",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "123",
+          "protocol": "udp",
+          "ipprotocol": "inet",
+          "target": "wanip",
+          "interface": "wan"
+        },
+        {
+          "descr": "CF_B4_FW_NTP_B_IFADDR",
+          "source": "10.10.20.3/32",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "123",
+          "protocol": "udp",
+          "ipprotocol": "inet",
+          "target": "wanip",
+          "interface": "wan"
+        },
+        {
+          "descr": "WAN1_VIP_CARP",
+          "source": "10.10.0.0/16",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "",
+          "protocol": "",
+          "ipprotocol": "inet",
+          "target": "172.17.25.140",
+          "interface": "wan"
+        },
+        {
+          "descr": "WAN2_VIP_CARP",
+          "source": "10.10.0.0/16",
+          "sourceport": "",
+          "destination_any": true,
+          "dstport": "",
+          "protocol": "",
+          "ipprotocol": "inet",
+          "target": "172.17.26.141",
+          "interface": "opt3"
+        }
+      ],
+      "existing_rules_unchanged": true,
+      "vip_wan_unchanged": true,
+      "filter_rules_count_before": 235,
+      "filter_rules_count_after": 235,
+      "filter_semantics_unchanged_ignoring_metadata": true,
+      "filter_metadata_rules_changed": 28,
+      "carp_master_before": 0,
+      "carp_backup_before": 15,
+      "carp_master_after": 0,
+      "carp_backup_after": 15,
+      "pfsync_syncok_before": true,
+      "pfsync_syncok_after": true,
+      "nat_compiled_before": [
+        "nat on vmx1 inet from 10.10.0.0/16 to any -> 172.17.25.140 port 1024:65535",
+        "nat on vmx1 inet from <tonatsubnets> to any port = isakmp -> 172.17.25.97 static-port",
+        "nat on vmx1 inet6 from <tonatsubnets> to any port = isakmp -> (vmx1) round-robin static-port",
+        "nat on vmx1 inet from <tonatsubnets> to any -> 172.17.25.97 port 1024:65535"
+      ],
+      "nat_compiled_after": [
+        "nat on vmx1 inet proto udp from 10.10.20.2 to any port = ntp -> 172.17.25.97 port 1024:65535",
+        "nat on vmx1 inet proto udp from 10.10.20.3 to any port = ntp -> 172.17.25.97 port 1024:65535",
+        "nat on vmx1 inet from 10.10.0.0/16 to any -> 172.17.25.140 port 1024:65535",
+        "nat on vmx1 inet from <tonatsubnets> to any port = isakmp -> 172.17.25.97 static-port",
+        "nat on vmx1 inet6 from <tonatsubnets> to any port = isakmp -> (vmx1) round-robin static-port",
+        "nat on vmx1 inet from <tonatsubnets> to any -> 172.17.25.97 port 1024:65535"
+      ],
+      "ntp_states_before": [
+        "vmx1 udp 172.17.25.140:18297 (10.10.20.3:123) -> 168.181.126.108:123       SINGLE:NO_TRAFFIC",
+        "vmx1 udp 172.17.25.140:36550 (10.10.20.3:123) -> 200.160.0.8:123       SINGLE:NO_TRAFFIC"
+      ],
+      "ntp_states_after": [
+        "vmx1 udp 172.17.25.97:10824 (10.10.20.3:123) -> 201.217.3.85:123       SINGLE:NO_TRAFFIC"
+      ],
+      "default_route_before": "default            172.17.25.121      UGS            vmx1",
+      "ntpd_local_socket_before": [
+        "root    ntpd       69003 26 udp4  10.10.20.3:123        *:*"
+      ],
+      "ntpd_upstream_config_before": [
+        "pool 2.pfsense.pool.ntp.org iburst maxpoll 9",
+        "pool 0.south-america.pool.ntp.org iburst maxpoll 9",
+        "server time.cloudflare.com iburst maxpoll 9 prefer"
+      ],
+      "config_xml_sha256_final": "b83e2a170c24c278e9a0ee812e728b0878fd2ce8632c3a49315f41e5b4cce214",
+      "ntpd_conf_sha256_final": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+      "final_nat_same_as_after": true,
+      "final_filter_semantics_same_as_before": true,
+      "final_revision_description": "(system): pfBlockerNG: saving Firewall rules",
+      "carp_master_final": 0,
+      "carp_backup_final": 15,
+      "pfsync_syncok_final": true,
+      "ntp_states_final": [
+        "vmx1 udp 172.17.25.97:2242 (10.10.20.3:123) -> 200.160.7.193:123       MULTIPLE:SINGLE"
+      ]
+    }
+  },
+  "health_before": {
+    "clientes_srv_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "clientes_dns": {
+      "rc": 0,
+      "dns": "10.10.30.10",
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "clientes_srv_http": {
+      "rc": 0,
+      "dns": null,
+      "http": "200",
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "sensor_vip60_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "sensor_dns": {
+      "rc": 0,
+      "dns": "10.10.30.10",
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "dc1_srv_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "srv_vip_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "A_mgmt": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "B_mgmt": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "v2_v1": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": true,
+      "v1_activo": true
+    }
+  },
+  "health_after": {
+    "clientes_srv_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "clientes_dns": {
+      "rc": 0,
+      "dns": "10.10.30.10",
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "clientes_srv_http": {
+      "rc": 0,
+      "dns": null,
+      "http": "200",
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "sensor_vip60_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "sensor_dns": {
+      "rc": 0,
+      "dns": "10.10.30.10",
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "dc1_srv_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "srv_vip_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "A_mgmt": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "B_mgmt": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "v2_v1": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": true,
+      "v1_activo": true
+    }
+  },
+  "health_final": {
+    "clientes_srv_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "clientes_dns": {
+      "rc": 0,
+      "dns": "10.10.30.10",
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "clientes_srv_http": {
+      "rc": 0,
+      "dns": null,
+      "http": "200",
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "sensor_vip60_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "sensor_dns": {
+      "rc": 0,
+      "dns": "10.10.30.10",
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "dc1_srv_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "srv_vip_ping": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "A_mgmt": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "B_mgmt": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": null,
+      "v1_activo": null
+    },
+    "v2_v1": {
+      "rc": 0,
+      "dns": null,
+      "http": null,
+      "v2_parado": true,
+      "v1_activo": true
+    }
+  },
+  "management_https_final": {
+    "utc": "2026-12-01T18:06:42.721568+00:00",
+    "hosts": {
+      "10.10.10.2": {
+        "rc": 0,
+        "http_code": "200",
+        "stderr": ""
+      },
+      "10.10.10.3": {
+        "rc": 0,
+        "http_code": "200",
+        "stderr": ""
+      },
+      "10.10.10.1": {
+        "rc": 0,
+        "http_code": "200",
+        "stderr": ""
+      }
+    }
+  },
+  "clientes_egreso_final": {
+    "utc": "2026-12-01T18:07:37.306696+00:00",
+    "cmd": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "gadmin@10.10.10.30",
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "clientes",
+      "curl",
+      "-4",
+      "-sS",
+      "-o",
+      "/dev/null",
+      "-w",
+      "%{http_code}",
+      "--max-time",
+      "8",
+      "https://example.com/"
+    ],
+    "rc": 0,
+    "http_code": "200",
+    "stderr": ""
+  },
+  "health_first_attempt": {
+    "srv_vip_ping_rc": 255,
+    "cause": "alias de host escrito srv-dmz en vez de srvdmz; se corrigio y repitio antes de aplicar"
+  }
+}

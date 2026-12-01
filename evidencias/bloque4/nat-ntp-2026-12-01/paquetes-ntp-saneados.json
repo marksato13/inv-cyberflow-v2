@@ -1,0 +1,794 @@
+{
+  "inicio_controlador_utc": "2026-12-01T17:55:54.790594+00:00",
+  "fin_controlador_utc": "2026-12-01T18:00:05.635710+00:00",
+  "nota": "Los sellos pcap de A y B no establecen orden entre nodos; B hizo un ajuste automático durante la observación. La correlación usa bytes NTP y 4-tupla.",
+  "nodos": {
+    "A": {
+      "pcap_privado_sha256": "4130df1ad721831f4523a67edf17d22bb8b54aa7d34eec6d8a091d15a474cf24",
+      "tcpdump_rc": 124,
+      "tcpdump_motivo_rc": "timeout de 180 s",
+      "paquetes": [
+        {
+          "pcap_epoch": 1796147773.652493,
+          "src": "172.17.25.140",
+          "sport": 47265,
+          "dst": "200.160.0.8",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 0,
+          "origin": "0000000000000000",
+          "transmit": "a93f7af8b9729ed4"
+        },
+        {
+          "pcap_epoch": 1796147773.730542,
+          "src": "200.160.0.8",
+          "sport": 123,
+          "dst": "172.17.25.140",
+          "dport": 47265,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "a93f7af8b9729ed4",
+          "transmit": "eeb988bdb0fec3ca"
+        },
+        {
+          "pcap_epoch": 1796147810.642175,
+          "src": "172.17.25.83",
+          "sport": 29779,
+          "dst": "168.181.126.28",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb986c8b0327240",
+          "transmit": "eeb988e2a45f2d74"
+        },
+        {
+          "pcap_epoch": 1796147810.733918,
+          "src": "168.181.126.28",
+          "sport": 123,
+          "dst": "172.17.25.83",
+          "dport": 29779,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb988e2a45f2d74",
+          "transmit": "eeb988e2afea6fd3"
+        },
+        {
+          "pcap_epoch": 1796147814.88909,
+          "src": "172.17.25.140",
+          "sport": 23320,
+          "dst": "143.107.229.210",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 0,
+          "origin": "0000000000000000",
+          "transmit": "acc38b08566638b3"
+        },
+        {
+          "pcap_epoch": 1796147815.026602,
+          "src": "143.107.229.210",
+          "sport": 123,
+          "dst": "172.17.25.140",
+          "dport": 23320,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "acc38b08566638b3",
+          "transmit": "eeb988e6ee4d7cf8"
+        },
+        {
+          "pcap_epoch": 1796147904.642299,
+          "src": "172.17.25.83",
+          "sport": 32942,
+          "dst": "186.192.158.146",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb9872db3887c10",
+          "transmit": "eeb98940a4640312"
+        },
+        {
+          "pcap_epoch": 1796147904.761829,
+          "src": "186.192.158.146",
+          "sport": 123,
+          "dst": "172.17.25.83",
+          "dport": 32942,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb98940a4640312",
+          "transmit": "eeb98940b3893ac0"
+        }
+      ],
+      "pares_por_transmit_origin_y_4tupla": [
+        {
+          "solicitud_i": 0,
+          "respuesta_i": 1
+        },
+        {
+          "solicitud_i": 2,
+          "respuesta_i": 3
+        },
+        {
+          "solicitud_i": 4,
+          "respuesta_i": 5
+        },
+        {
+          "solicitud_i": 6,
+          "respuesta_i": 7
+        }
+      ],
+      "total_pares": 4,
+      "total_solicitudes": 4,
+      "total_respuestas": 4
+    },
+    "B": {
+      "pcap_privado_sha256": "46dfb9065e3c75b3f3a4c99631d7e7c7c0d16f3efc93cf4fd6c2ec29b7c95003",
+      "tcpdump_rc": 124,
+      "tcpdump_motivo_rc": "timeout de 180 s",
+      "paquetes": [
+        {
+          "pcap_epoch": 1796147792.862299,
+          "src": "172.17.25.97",
+          "sport": 34732,
+          "dst": "162.159.200.1",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 12,
+          "origin": "0000000000000000",
+          "transmit": "eeb988d0dcb863c9"
+        },
+        {
+          "pcap_epoch": 1796147792.894027,
+          "src": "162.159.200.1",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 34732,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 3,
+          "origin": "eeb988d0dcb863c9",
+          "transmit": "eeb988cfe0657360"
+        },
+        {
+          "pcap_epoch": 1796147800.862527,
+          "src": "172.17.25.97",
+          "sport": 52283,
+          "dst": "200.25.20.50",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 12,
+          "origin": "0000000000000000",
+          "transmit": "eeb988d8dcc2d8ff"
+        },
+        {
+          "pcap_epoch": 1796147800.893883,
+          "src": "200.25.20.50",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 52283,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb988d8dcc2d8ff",
+          "transmit": "eeb988d7dfb36662"
+        },
+        {
+          "pcap_epoch": 1796147823.860229,
+          "src": "172.17.25.97",
+          "sport": 52956,
+          "dst": "200.160.7.197",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 12,
+          "origin": "eeb8dd65df779fd6",
+          "transmit": "eeb988efdc3295cb"
+        },
+        {
+          "pcap_epoch": 1796147823.939301,
+          "src": "200.160.7.197",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 52956,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb988efdc3295cb",
+          "transmit": "eeb988eee4fcb4cd"
+        },
+        {
+          "pcap_epoch": 1796147825.862239,
+          "src": "172.17.25.97",
+          "sport": 52956,
+          "dst": "200.160.7.197",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 12,
+          "origin": "eeb988eee4fcb4cd",
+          "transmit": "eeb988f1dcb7eb46"
+        },
+        {
+          "pcap_epoch": 1796147825.941112,
+          "src": "200.160.7.197",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 52956,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb988f1dcb7eb46",
+          "transmit": "eeb988f0e5772b4b"
+        },
+        {
+          "pcap_epoch": 1796147827.862402,
+          "src": "172.17.25.97",
+          "sport": 52956,
+          "dst": "200.160.7.197",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 12,
+          "origin": "eeb988f0e5772b4b",
+          "transmit": "eeb988f3dcc37405"
+        },
+        {
+          "pcap_epoch": 1796147827.941336,
+          "src": "200.160.7.197",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 52956,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb988f3dcc37405",
+          "transmit": "eeb988f2e57f23b2"
+        },
+        {
+          "pcap_epoch": 1796147829.862328,
+          "src": "172.17.25.97",
+          "sport": 52956,
+          "dst": "200.160.7.197",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 12,
+          "origin": "eeb988f2e57f23b2",
+          "transmit": "eeb988f5dcbea33c"
+        },
+        {
+          "pcap_epoch": 1796147829.941249,
+          "src": "200.160.7.197",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 52956,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb988f5dcbea33c",
+          "transmit": "eeb988f4e5764768"
+        },
+        {
+          "pcap_epoch": 1796147831.862206,
+          "src": "172.17.25.97",
+          "sport": 52956,
+          "dst": "200.160.7.197",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 12,
+          "origin": "eeb988f4e5764768",
+          "transmit": "eeb988f7dcb6c179"
+        },
+        {
+          "pcap_epoch": 1796147831.941655,
+          "src": "200.160.7.197",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 52956,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb988f7dcb6c179",
+          "transmit": "eeb988f6e56a0920"
+        },
+        {
+          "pcap_epoch": 1796147833.862241,
+          "src": "172.17.25.97",
+          "sport": 52956,
+          "dst": "200.160.7.197",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 12,
+          "origin": "eeb988f6e56a0920",
+          "transmit": "eeb988f9dcb9211a"
+        },
+        {
+          "pcap_epoch": 1796147833.941122,
+          "src": "200.160.7.197",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 52956,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb988f9dcb9211a",
+          "transmit": "eeb988f8e567dd5e"
+        },
+        {
+          "pcap_epoch": 1796147851.856172,
+          "src": "172.17.25.97",
+          "sport": 32478,
+          "dst": "216.238.102.201",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb8dd43df7017a2",
+          "transmit": "eeb9890bdb2a1b3f"
+        },
+        {
+          "pcap_epoch": 1796147851.93495,
+          "src": "216.238.102.201",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 32478,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb9890bdb2a1b3f",
+          "transmit": "eeb9890ae3d2d19c"
+        },
+        {
+          "pcap_epoch": 1796147853.856744,
+          "src": "172.17.25.97",
+          "sport": 32478,
+          "dst": "216.238.102.201",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb9890ae3d2d19c",
+          "transmit": "eeb9890ddb50b490"
+        },
+        {
+          "pcap_epoch": 1796147853.935446,
+          "src": "216.238.102.201",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 32478,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb9890ddb50b490",
+          "transmit": "eeb9890ce3f04479"
+        },
+        {
+          "pcap_epoch": 1796147855.85733,
+          "src": "172.17.25.97",
+          "sport": 32478,
+          "dst": "216.238.102.201",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb9890ce3f04479",
+          "transmit": "eeb9890fdb774d03"
+        },
+        {
+          "pcap_epoch": 1796147855.935848,
+          "src": "216.238.102.201",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 32478,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb9890fdb774d03",
+          "transmit": "eeb9890ee40e7559"
+        },
+        {
+          "pcap_epoch": 1796147857.858165,
+          "src": "172.17.25.97",
+          "sport": 32478,
+          "dst": "216.238.102.201",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb9890ee40e7559",
+          "transmit": "eeb98911dbadf18d"
+        },
+        {
+          "pcap_epoch": 1796147857.936556,
+          "src": "216.238.102.201",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 32478,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb98911dbadf18d",
+          "transmit": "eeb98910e441f1bb"
+        },
+        {
+          "pcap_epoch": 1796147859.858554,
+          "src": "172.17.25.97",
+          "sport": 32478,
+          "dst": "216.238.102.201",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb98910e441f1bb",
+          "transmit": "eeb98913dbc5aab2"
+        },
+        {
+          "pcap_epoch": 1796147859.937175,
+          "src": "216.238.102.201",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 32478,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb98913dbc5aab2",
+          "transmit": "eeb98912e45aaaea"
+        },
+        {
+          "pcap_epoch": 1796147861.859324,
+          "src": "172.17.25.97",
+          "sport": 32478,
+          "dst": "216.238.102.201",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb98912e45aaaea",
+          "transmit": "eeb98915dbf9db69"
+        },
+        {
+          "pcap_epoch": 1796147861.937834,
+          "src": "216.238.102.201",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 32478,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb98915dbf9db69",
+          "transmit": "eeb98914e488b301"
+        },
+        {
+          "pcap_epoch": 1796147865.862387,
+          "src": "172.17.25.97",
+          "sport": 2002,
+          "dst": "200.89.75.197",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "0000000000000000",
+          "transmit": "eeb98919dcbcade9"
+        },
+        {
+          "pcap_epoch": 1796147865.896401,
+          "src": "200.89.75.197",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 2002,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb98919dcbcade9",
+          "transmit": "eeb98918df9960be"
+        },
+        {
+          "pcap_epoch": 1796147889.862316,
+          "src": "172.17.25.97",
+          "sport": 52956,
+          "dst": "200.160.7.197",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb988f8e567dd5e",
+          "transmit": "eeb98931dcbd6bc0"
+        },
+        {
+          "pcap_epoch": 1796147889.941287,
+          "src": "200.160.7.197",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 52956,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb98931dcbd6bc0",
+          "transmit": "eeb98930e51e87fd"
+        },
+        {
+          "pcap_epoch": 1796147925.263037,
+          "src": "172.17.25.97",
+          "sport": 27896,
+          "dst": "143.107.229.210",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "0000000000000000",
+          "transmit": "eeb989554350d45f"
+        },
+        {
+          "pcap_epoch": 1796147925.399483,
+          "src": "143.107.229.210",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 27896,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb989554350d45f",
+          "transmit": "eeb989544c1934d4"
+        },
+        {
+          "pcap_epoch": 1796147931.862632,
+          "src": "172.17.25.97",
+          "sport": 1120,
+          "dst": "200.160.7.196",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "0000000000000000",
+          "transmit": "eeb9895bdcc8922b"
+        },
+        {
+          "pcap_epoch": 1796147931.94129,
+          "src": "200.160.7.196",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 1120,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb9895bdcc8922b",
+          "transmit": "eeb9895ae4f374b4"
+        },
+        {
+          "pcap_epoch": 1796147933.235844,
+          "src": "172.17.25.97",
+          "sport": 52173,
+          "dst": "143.107.229.211",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "0000000000000000",
+          "transmit": "eeb9895d3c5a3e8b"
+        },
+        {
+          "pcap_epoch": 1796147933.372305,
+          "src": "143.107.229.211",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 52173,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb9895d3c5a3e8b",
+          "transmit": "eeb9895c451950bc"
+        },
+        {
+          "pcap_epoch": 1796147934.862401,
+          "src": "172.17.25.97",
+          "sport": 1120,
+          "dst": "200.160.7.196",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "0000000000000000",
+          "transmit": "eeb9895edcc25a96"
+        },
+        {
+          "pcap_epoch": 1796147934.941002,
+          "src": "200.160.7.196",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 1120,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb9895edcc25a96",
+          "transmit": "eeb9895de4da0634"
+        },
+        {
+          "pcap_epoch": 1796147936.862227,
+          "src": "172.17.25.97",
+          "sport": 1120,
+          "dst": "200.160.7.196",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb9895de4da0634",
+          "transmit": "eeb98960dcb67f23"
+        },
+        {
+          "pcap_epoch": 1796147936.94087,
+          "src": "200.160.7.196",
+          "sport": 123,
+          "dst": "172.17.25.97",
+          "dport": 1120,
+          "mode": 4,
+          "version": 4,
+          "leap": 0,
+          "stratum": 1,
+          "origin": "eeb98960dcb67f23",
+          "transmit": "eeb9895fe4cb4bfc"
+        },
+        {
+          "pcap_epoch": 1796147938.856791,
+          "src": "172.17.25.97",
+          "sport": 1120,
+          "dst": "200.160.7.196",
+          "dport": 123,
+          "mode": 3,
+          "version": 4,
+          "leap": 0,
+          "stratum": 2,
+          "origin": "eeb9895fe4cb4bfc",
+          "transmit": "eeb98962db4f6d43"
+        }
+      ],
+      "pares_por_transmit_origin_y_4tupla": [
+        {
+          "solicitud_i": 0,
+          "respuesta_i": 1
+        },
+        {
+          "solicitud_i": 2,
+          "respuesta_i": 3
+        },
+        {
+          "solicitud_i": 4,
+          "respuesta_i": 5
+        },
+        {
+          "solicitud_i": 6,
+          "respuesta_i": 7
+        },
+        {
+          "solicitud_i": 8,
+          "respuesta_i": 9
+        },
+        {
+          "solicitud_i": 10,
+          "respuesta_i": 11
+        },
+        {
+          "solicitud_i": 12,
+          "respuesta_i": 13
+        },
+        {
+          "solicitud_i": 14,
+          "respuesta_i": 15
+        },
+        {
+          "solicitud_i": 16,
+          "respuesta_i": 17
+        },
+        {
+          "solicitud_i": 18,
+          "respuesta_i": 19
+        },
+        {
+          "solicitud_i": 20,
+          "respuesta_i": 21
+        },
+        {
+          "solicitud_i": 22,
+          "respuesta_i": 23
+        },
+        {
+          "solicitud_i": 24,
+          "respuesta_i": 25
+        },
+        {
+          "solicitud_i": 26,
+          "respuesta_i": 27
+        },
+        {
+          "solicitud_i": 28,
+          "respuesta_i": 29
+        },
+        {
+          "solicitud_i": 30,
+          "respuesta_i": 31
+        },
+        {
+          "solicitud_i": 32,
+          "respuesta_i": 33
+        },
+        {
+          "solicitud_i": 34,
+          "respuesta_i": 35
+        },
+        {
+          "solicitud_i": 36,
+          "respuesta_i": 37
+        },
+        {
+          "solicitud_i": 38,
+          "respuesta_i": 39
+        },
+        {
+          "solicitud_i": 40,
+          "respuesta_i": 41
+        }
+      ],
+      "total_pares": 21,
+      "total_solicitudes": 22,
+      "total_respuestas": 21
+    }
+  }
+}

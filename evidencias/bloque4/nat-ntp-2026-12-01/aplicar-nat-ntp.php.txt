@@ -1,0 +1,81 @@
+<?php
+require_once("/etc/inc/globals.inc");
+require_once("/etc/inc/config.inc");
+require_once("/etc/inc/filter.inc");
+
+$expected = "28efb311df9cbb1e2d605692cc419856921c1fbb5884a25cf3a804af04eeb943";
+$actual = hash_file("sha256", "/conf/config.xml");
+if ($actual !== $expected) {
+    fwrite(STDERR, "ABORT: A config.xml changed: {$actual}\n");
+    exit(10);
+}
+if (config_get_path("nat/outbound/mode") !== "hybrid") {
+    fwrite(STDERR, "ABORT: outbound NAT mode is not Hybrid\n");
+    exit(11);
+}
+$before = config_get_path("nat/outbound/rule", []);
+if (count($before) !== 2 ||
+    ($before[0]["descr"] ?? "") !== "WAN1_VIP_CARP" ||
+    ($before[1]["descr"] ?? "") !== "WAN2_VIP_CARP" ||
+    ($before[0]["source"]["network"] ?? "") !== "10.10.0.0/16" ||
+    ($before[0]["target"] ?? "") !== "172.17.25.140" ||
+    ($before[0]["interface"] ?? "") !== "wan") {
+    fwrite(STDERR, "ABORT: unexpected existing outbound NAT rules\n");
+    exit(12);
+}
+$stamp = make_config_revision_entry();
+$new = [];
+foreach (["10.10.20.2" => "CF_B4_FW_NTP_A_IFADDR",
+          "10.10.20.3" => "CF_B4_FW_NTP_B_IFADDR"] as $ip => $descr) {
+    $new[] = [
+        "source" => ["network" => "{$ip}/32"],
+        "sourceport" => "",
+        "descr" => $descr,
+        "target" => "wanip",
+        "target_subnet" => "",
+        "interface" => "wan",
+        "poolopts" => "",
+        "source_hash_key" => "",
+        "ipprotocol" => "inet",
+        "protocol" => "udp",
+        "destination" => ["any" => ""],
+        "dstport" => "123",
+        "natport" => "",
+        "created" => $stamp,
+        "updated" => $stamp,
+    ];
+}
+if (($argv[1] ?? "") === "--dry-run") {
+    echo json_encode([
+        "result" => "dry_run_no_change",
+        "before_sha256" => $expected,
+        "mode" => config_get_path("nat/outbound/mode"),
+        "existing_descriptions" => array_column($before, "descr"),
+        "proposed_rules" => $new,
+        "sync_nat_enabled" => array_key_exists("synchronizenat", config_get_path("hasync", [])),
+    ], JSON_UNESCAPED_SLASHES), "\n";
+    exit(0);
+}
+if (($argv[1] ?? "") !== "--apply") {
+    fwrite(STDERR, "ABORT: explicit --apply required\n");
+    exit(13);
+}
+if (!array_key_exists("synchronizenat", config_get_path("hasync", []))) {
+    fwrite(STDERR, "ABORT: NAT configuration sync is not enabled\n");
+    exit(14);
+}
+config_set_path("nat/outbound/rule", array_merge($new, $before));
+$written = write_config("CyberFlow B4: NAT NTP firewall node IPs via WAN Interface Address");
+if ($written === false || $written === -1) {
+    fwrite(STDERR, "ERROR: write_config failed\n");
+    exit(20);
+}
+filter_configure();
+echo json_encode([
+    "result" => "saved_and_filter_reload_requested",
+    "before_sha256" => $expected,
+    "after_sha256" => hash_file("sha256", "/conf/config.xml"),
+    "rules_before" => count($before),
+    "rules_after" => count(config_get_path("nat/outbound/rule", [])),
+    "new_descriptions" => array_column($new, "descr"),
+], JSON_UNESCAPED_SLASHES), "\n";

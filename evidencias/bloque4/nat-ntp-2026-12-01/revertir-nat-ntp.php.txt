@@ -1,0 +1,44 @@
+<?php
+require_once("/etc/inc/globals.inc");
+require_once("/etc/inc/config.inc");
+require_once("/etc/inc/filter.inc");
+if (($argv[1] ?? "") !== "--rollback") {
+    fwrite(STDERR, "ABORT: explicit --rollback required\n");
+    exit(13);
+}
+$rules = config_get_path("nat/outbound/rule", []);
+$expected = [
+    ["CF_B4_FW_NTP_A_IFADDR", "10.10.20.2/32"],
+    ["CF_B4_FW_NTP_B_IFADDR", "10.10.20.3/32"],
+];
+foreach ($expected as $i => [$descr, $source]) {
+    $r = $rules[$i] ?? [];
+    if (($r["descr"] ?? "") !== $descr ||
+        ($r["source"]["network"] ?? "") !== $source ||
+        ($r["target"] ?? "") !== "wanip" ||
+        ($r["interface"] ?? "") !== "wan" ||
+        ($r["protocol"] ?? "") !== "udp" ||
+        ($r["dstport"] ?? "") !== "123") {
+        fwrite(STDERR, "ABORT: unexpected rule at index {$i}\n");
+        exit(14);
+    }
+}
+if (($rules[2]["descr"] ?? "") !== "WAN1_VIP_CARP" ||
+    ($rules[3]["descr"] ?? "") !== "WAN2_VIP_CARP" ||
+    config_get_path("nat/outbound/mode") !== "hybrid") {
+    fwrite(STDERR, "ABORT: original NAT rules/mode changed\n");
+    exit(15);
+}
+$before_sha = hash_file("sha256", "/conf/config.xml");
+config_set_path("nat/outbound/rule", array_slice($rules, 2));
+$written = write_config("CyberFlow B4: rollback only NTP firewall NAT exceptions");
+if ($written === false || $written === -1) {
+    fwrite(STDERR, "ERROR: write_config failed\n");
+    exit(20);
+}
+filter_configure();
+echo json_encode(["result"=>"rollback_saved_and_filter_reload_requested",
+                  "before_sha256"=>$before_sha,
+                  "after_sha256"=>hash_file("sha256", "/conf/config.xml"),
+                  "rules_before"=>count($rules),
+                  "rules_after"=>count(config_get_path("nat/outbound/rule", []))]), "\n";
