@@ -1,0 +1,37 @@
+# B4: Clientes y respaldo previo de DC1
+
+**Alcance de esta lectura (1-dic-2026, 23:17–23:33 UTC):** sin tráfico V2, sin encender VMs ni cambiar relojes. Se conservaron la observación A/B de 36 rondas por nodo, la preparación Ansible y el piloto con sus originales. No se aplicó el cambio de DC1 ni se repitió la observación A/B.
+
+## Clientes: inventario y límite de la comprobación actual
+
+El [extracto del inventario exportado de arquitectura](../evidencias/bloque4/clientes-dc1-resguardo-2026-12-01/inventario-historico-saneado.txt) sitúa `LAB-CLIENTES` en `esxi-hv-datos` (`HV-DATA`, `172.17.25.3`). Su `vms-cyberflow.txt` registra VMID 6; el VMX conservado registra **dos** NIC `vmxnet3` en `PG-VLAN20-CLIENTES`, MAC `00:0c:29:f4:06:37` y `00:0c:29:f4:06:41`. Ansible y la arquitectura documentan `10.10.20.20` en esa VM y `.21–.26` como direcciones adicionales, no como seis VMs. Estos archivos son **inventario histórico**, no una lectura de la energía o NIC actual.
+
+El hipervisor responde a ICMP (2/2) y HTTPS (HTTP/2 200), pero rechaza SSH TCP/22 con `Connection refused`; no se obtuvo `vim-cmd` vigente. El core muestra Gi1/0/20 y Gi2/0/20 conectados a 1 Gbps; VLAN 20 permitida, activa y en forwarding en los dos troncales. La tabla MAC VLAN 20 no contiene las dos MAC del VMX conservado. Bastión → `clientes` (`10.10.20.20:22`) devuelve `No route to host` ([lecturas de red saneadas](../evidencias/bloque4/clientes-dc1-resguardo-2026-12-01/red-saneada.txt)). Estas observaciones **no demuestran** que la VM esté apagada: puede estar apagada, desconectada, con configuración modificada o sin emisión reciente. Tampoco justifican afirmar que ejecuta V2. Hasta consultar el hipervisor, estado de energía, NIC actuales, IP vigente y procesos internos quedan **no verificados**.
+
+La vía necesaria es habilitar temporalmente TSM-SSH en el host **HV-DATA `172.17.25.3`**, sin encender VMs, o facilitar una sesión administrativa equivalente de ESXi con permiso de inventario/lectura. El bastión ya tiene alias SSH para ese host; no hacen falta credenciales nuevas para la vía SSH. Una vez disponible, ejecutar en el bastión `ssh esxi-hv-datos 'vim-cmd vmsvc/getallvms'`, identificar el VMID vigente por nombre y ruta, `vim-cmd vmsvc/power.getstate <VMID>`, `vim-cmd vmsvc/get.summary <VMID>` y `vim-cmd vmsvc/device.getdevices <VMID>`; contrastar NIC, portgroup, conexión e IP de VMware Tools si la publica. Si está **apagada**, registrar solo esa lectura y **no encenderla** para comprobar procesos. Si está **encendida**, restablecer la ruta/SSH con el cambio mínimo y respaldo de su configuración vigente, luego verificar dirección, interfaces y procesos V2 dentro del invitado. No hay base para modificar ahora la VM ni el switch.
+
+## Comprobador global y V1
+
+El comprobador anterior trataba cualquier salida SSH de Clientes distinta de `NINGUNO` como `fallo`, mezclando falta de acceso y proceso demostrado. La [corrección](../operacion/comprobar_parado.sh) clasifica cualquier fallo de SSH de Sensor1, Clientes, srv-dmz o DC1 como `no_verificado`; solo un proceso/candado observado es `fallo`. El resultado agregado es `indeterminado` cuando no hay fallo demostrado pero falta un nodo, y **sale con código 1** para mantener el bloqueo de arranque. El código anterior de bastión se respaldó con SHA-256 `d9260408…a8c2127e`; el nuevo está desplegado con `d4b7a328…11bafc`.
+
+Tres [pruebas dirigidas](../evidencias/bloque4/clientes-dc1-resguardo-2026-12-01/pruebas-comprobar-parado.txt) pasaron: Clientes inaccesible → indeterminado; Clientes accesible y sin V2 → sí; proceso V2 demostrado → no. La comprobación real dio `indeterminado`, **0 fallos demostrados y 1 no verificado (Clientes)**. Bastión, Sensor1, srv-dmz y DC1 no mostraron V2; `ppi-motor-capture`, Suricata y la limpieza V1 estaban activos, con anillo reciente. Esta lectura no sustituye el examen de Clientes. [Estado saneado](../evidencias/bloque4/clientes-dc1-resguardo-2026-12-01/estado-saneado.json); originales completos privados.
+
+## DC1: respaldo completo fijado, sin aplicación
+
+Antes y después de respaldar, `/etc/chrony/chrony.conf` mantuvo SHA-256 `113fe862fa38aa7f3c7ed3eb9e3ed6302e590eb0b4702562788e9ebd0d90c520`. `chronyd -p -f` todavía muestra el pool público y el pool `10.10.10.1`, con `ntpsigndsocket /var/lib/samba/ntp_signd` y parámetros AD intactos. `chronyc sources` seleccionó `200.160.0.8` y combinó, sin seleccionar, `10.10.10.1`. `chrony` y `samba-ad-dc` siguieron activos.
+
+El archivo privado `dc1-pre-cambio-completo.tar` (20 480 B, SHA-256 `029008ba7c116e0f715c2a7492e1149adbc17f4a655886fc93dc0a147f8ffad7`) contiene **12 entradas**: `/etc/chrony` completo, `/etc/default/chrony`, `/var/lib/chrony`, `/etc/samba/smb.conf` y la unidad de chrony instalada. Está en la custodia local `TESIS/_resguardos_privados/CyberFlow/B4-CLIENTES-DC1-2026-12-01/` y en bastión `/home/gadmin/respaldos-cyberflow/b4-dc1-20261201/`, con directorio 0700 y tar 0600. El SHA-256 coincide en ambas copias. La extracción aislada de `etc/chrony/chrony.conf` dio exactamente el hash activo anterior. Se conserva también el primer tar previo, más estrecho; ninguno se publicó por incluir una clave de chrony y configuración privada.
+
+**Reversión fijada para una futura aplicación autorizada:**
+
+1. Antes de aplicar, exigir el hash activo anterior `113fe862…0c520` y el SHA-256 del tar `029008ba…8ffad7`. Si alguno cambió, detener la aplicación y tomar un nuevo respaldo; no sobrescribir cambios ajenos.
+2. Tras una aplicación fallida, guardar primero la configuración resultante y su hash como nuevo original privado. Extraer **solo** `etc/chrony/chrony.conf` del tar al bastión, comprobar otra vez `113fe862…0c520`, copiarla a una ruta temporal de DC1 e instalarla con propietario `root:root` y modo 0644. No restaurar `smb.conf`, clave ni drift sobre un sistema en marcha.
+3. Validar la configuración restaurada con `/usr/sbin/chronyd -p -f /etc/chrony/chrony.conf`; reiniciar **solo** `chrony`. Verificar servicio activo, fuentes y selección tras convergencia, `ntpsigndsocket`, NTP firmado y `samba-ad-dc` activo. Si se abandona el cambio de origen, restaurar además los tres archivos Ansible desde sus respaldos `*.antes-b4-20261201T194220Z` tras comprobar sus hashes en el manifiesto ya publicado.
+
+La reversión se **preparó y verificó por extracción aislada**; no se ejecutó en DC1. La autorización posterior debe comprender la aplicación y su eventual reversión. El objetivo diagnóstico de 0,25 ms, C10 formal de 5 ms y las marcas originales del piloto siguen separados y sin cambio.
+
+## Pendientes
+
+- **Antes de la hora dirigida:** lectura vigente del estado de `LAB-CLIENTES` desde HV-DATA; si está encendida, interfaz/IP y procesos internos, seguida de comprobación global concluyente. El impedimento concreto actual es TSM-SSH rechazado y ausencia de sesión administrativa ESXi disponible. No se ha demostrado parada global V2.
+- **Antes de aplicar DC1, por autorización separada:** repetir hash de precondición, usar el respaldo íntegro, aplicar solo el origen Ansible ya preparado y verificar fuente efectiva, firma NTP/AD y tres tandas vigiladas. No se hizo ahora.
+- **Durante la hora autorizada:** vigilancia temporal, sondas y DNS crudo para distinguir reloj y captura. **Durante 49 h:** C10 por los 14 bloques y todos los criterios longitudinales con preflight del intervalo efectivo antes del tráfico. Ni la hora ni las 49 h están autorizadas aquí.

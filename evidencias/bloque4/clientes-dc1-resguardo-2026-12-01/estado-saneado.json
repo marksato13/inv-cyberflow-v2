@@ -1,0 +1,44 @@
+{
+  "intervalo_utc": "2026-12-01T23:17:00Z/2026-12-01T23:33:00Z",
+  "clientes": {
+    "inventario_historico": {
+      "hipervisor": "esxi-hv-datos / HV-DATA, 172.17.25.3",
+      "vm": "LAB-CLIENTES, VMID 6 en inventario exportado",
+      "nic_vmx": [
+        {"nombre": "ethernet0", "tipo": "vmxnet3", "portgroup": "PG-VLAN20-CLIENTES", "mac": "00:0c:29:f4:06:37"},
+        {"nombre": "ethernet1", "tipo": "vmxnet3", "portgroup": "PG-VLAN20-CLIENTES", "mac": "00:0c:29:f4:06:41"}
+      ],
+      "ip_documentada": "10.10.20.20; .21-.26 son direcciones adicionales en la misma VM"
+    },
+    "lecturas_vigentes": {
+      "hipervisor_ping": "2/2",
+      "hipervisor_https": "HTTP/2 200",
+      "hipervisor_ssh": "connection refused en TCP/22",
+      "core_puertos_hv_data": "Gi1/0/20 y Gi2/0/20 conectados a 1 Gbps",
+      "core_vlan20": "permitida, activa y en forwarding en ambos troncales",
+      "clientes_ssh_desde_bastion": "No route to host a 10.10.20.20:22",
+      "macs_historicas_de_vm_en_tabla_vlan20": false,
+      "estado_energia_vm": "no_verificado",
+      "configuracion_nic_vm_actual": "no_verificada",
+      "procesos_v2_en_vm": "no_verificados"
+    }
+  },
+  "global_v2": {
+    "resultado": "indeterminado",
+    "fallos_demostrados": 0,
+    "nodos_no_verificados": 1,
+    "nodo_no_verificado": "Clientes",
+    "otros_nodos": "bastion, Sensor1, srv-dmz y DC1 sin procesos/candados V2 observados",
+    "v1": "ppi-motor-capture, suricata y cyberflow-limpieza.timer activos; anillo reciente"
+  },
+  "dc1": {
+    "chrony_conf_sha256_pre_y_post": "113fe862fa38aa7f3c7ed3eb9e3ed6302e590eb0b4702562788e9ebd0d90c520",
+    "respaldo_tar_sha256": "029008ba7c116e0f715c2a7492e1149adbc17f4a655886fc93dc0a147f8ffad7",
+    "respaldo_archivos": 12,
+    "extraccion_fixture_chrony_conf_sha256": "113fe862fa38aa7f3c7ed3eb9e3ed6302e590eb0b4702562788e9ebd0d90c520",
+    "chrony_y_samba_ad_dc": "active / active",
+    "fuente_seleccionada": "200.160.0.8",
+    "vip_10_10_10_1": "combinada, no seleccionada",
+    "cambio_ansible_aplicado": false
+  }
+}

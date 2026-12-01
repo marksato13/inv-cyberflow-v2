@@ -1,0 +1,23 @@
+Origen exportado de arquitectura, NO lectura actual del ESXi:
+producto-main/laboratorio/configuracion/esxi-hv-datos/vms-cyberflow.txt
+SHA-256 archivo completo: 4c476e9c461fb09eb53880d7d3face55b65ba17f605ea9c31ec4785a7fb57b23
+VMID 6  ------------------------------------------------------------LAB-CLIENTES
+[datastore1] LAB-CLIENTES/LAB-CLIENTES.vmx
+
+producto-main/laboratorio/configuracion/esxi-hv-datos/vmx/LAB-CLIENTES.vmx
+SHA-256 archivo completo: c02d23884f75f51e80d834451268d1d1f47aead7b3c69f9348056398fa6c1735
+ethernet0.virtualDev = "vmxnet3"
+ethernet0.networkName = "PG-VLAN20-CLIENTES"
+ethernet0.present = "TRUE"
+ethernet0.generatedAddress = "00:0c:29:f4:06:37"
+ethernet1.virtualDev = "vmxnet3"
+ethernet1.networkName = "PG-VLAN20-CLIENTES"
+ethernet1.present = "TRUE"
+ethernet1.generatedAddress = "00:0c:29:f4:06:41"
+
+Inventario Ansible vigente en bastión, comentario de identificación:
+/home/gadmin/ansible/inventory/hosts.ini
+SHA-256 archivo completo: fa6189182fcecf3bdcc580d26ffe00ea62b0f7c390021f2cf51fd24ab182bbe2
+".20.20 y .20.30 son LAB-CLIENTES y LAB-ATACANTE; .20.21-.26 no existen en ningun ESXi."
+
+El VMID puede cambiar. Antes de cualquier conclusión operativa, consultar el VMID y estado actuales en HV-DATA.

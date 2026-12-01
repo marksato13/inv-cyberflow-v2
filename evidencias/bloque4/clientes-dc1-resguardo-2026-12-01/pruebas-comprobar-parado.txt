@@ -1,0 +1,23 @@
+2026-12-01 UTC, bastion, código de operacion/comprobar_parado.sh con SHA-256 d4b7a328d8ef6ab702e59eca8d5065a38f96af20e12a72642d804e1afe11bafc
+
+python3 /tmp/cf-stop-test/tests/test_comprobar_parado.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.211s
+
+OK
+
+bash /home/gadmin/cyberflow-v2/codigo/operacion/comprobar_parado.sh
+{"comprobacion":"bastion_candado","resultado":"ok","detalle":"sin candado "}
+{"comprobacion":"bastion_procesos","resultado":"ok","detalle":"ninguno "}
+{"comprobacion":"sensor1_procesos_v2","resultado":"ok","detalle":"ninguno "}
+{"comprobacion":"sensor1_v1_servicios","resultado":"ok","detalle":"ppi-motor-capture, suricata, limpieza activos "}
+{"comprobacion":"sensor1_anillo","resultado":"ok","detalle":"ultimo PCAP hace 0 s "}
+{"comprobacion":"sensor1_unidad_tcpdump_ring","resultado":"ok","detalle":"LoadState not-found (no es el anillo; solo informativo) "}
+{"comprobacion":"sensor1_codigo","resultado":"ok","detalle":"078d3bf "}
+{"comprobacion":"clientes_procesos","resultado":"no_verificado","detalle":"SSH falló: ssh: connect to host 10.10.20.20 port 22: No route to host "}
+{"comprobacion":"srvdmz_tcpdump_v2","resultado":"ok","detalle":"ninguno "}
+{"comprobacion":"dc1_registro_dns","resultado":"ok","detalle":"ninguna unidad cf-v2-dns-* activa "}
+{"parado":"indeterminado","fallos":0,"no_verificados":1}
+
+La salida no certifica el estado interno de Clientes. Código de retorno 1 por insuficiencia.

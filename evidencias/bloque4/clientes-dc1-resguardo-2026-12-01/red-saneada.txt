@@ -1,0 +1,21 @@
+Consulta desde bastión, 2026-12-01 23:17–23:30 UTC. Originales completos privados.
+
+HV-DATA 172.17.25.3:
+PING: 2 packets transmitted, 2 received; RTT 0.508–0.740 ms.
+HTTPS: HTTP/2 200 (página de gestión ESXi).
+SSH TCP/22: ssh: connect to host 172.17.25.3 port 22: Connection refused.
+
+Core, show interfaces status:
+Gi1/0/20  HV:HV-DATA:NIC2:TR  connected  trunk  a-full  a-1000
+Gi2/0/20  HV:HV-DATA:NIC1:TR  connected  trunk  a-full  a-1000
+
+Core, show interfaces trunk:
+Gi1/0/20  trunking  native 999  allowed/active/forwarding: 20,50,60,99
+Gi2/0/20  trunking  native 999  allowed/active/forwarding: 20,50,60,99
+
+Core, show mac address-table dynamic vlan 20:
+No aparecen 00:0c:29:f4:06:37 ni 00:0c:29:f4:06:41, que figuran en el VMX exportado.
+Una tabla MAC dinámica vacía de esas direcciones no prueba que el invitado esté apagado.
+
+Bastión, SSH a clientes 10.10.20.20:
+ssh: connect to host 10.10.20.20 port 22: No route to host.

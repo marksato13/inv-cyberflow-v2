@@ -176,3 +176,9 @@ El dictamen histórico del piloto no cambió.
 ## Corrección longitudinal posterior (29-nov; sin piloto ni 49 h)
 
 La fila 59 cambia de estado preparatorio: C7/C9/C11/C12/C13 ya no dejan pendientes incondicionales en una captura completa con evidencia. La prueba sintética de 49 h cubre el caso positivo, evidencia ausente/parcial, fallo observado con otra falta y efecto global; no acredita la ejecución definitiva. El vigía añade aislamiento periódico de solo lectura y el archivador concilia su última pasada EVE en `volumen.jsonl`. Referencias nuevas, pruebas, despliegue y hashes constan en `BLOQUE4-CRITERIOS-PROLONGADOS-2026-11-29.md`; se conservan los intentos fallidos y los originales.
+
+## Estado de Clientes y respaldo DC1 (1-dic-2026, sin aplicar el cambio)
+
+El [informe vigente](BLOQUE4-CLIENTES-RESPALDO-DC1-2026-12-01.md) identifica `LAB-CLIENTES` en HV-DATA por inventario exportado, pero aún falta **lectura actual del hipervisor**: su HTTPS funciona y su SSH está rechazado. La energía, NIC e IP actuales de la VM y sus procesos V2 siguen no verificados. El comprobador corregido lo expresa como `parado:indeterminado` y bloquea el arranque, sin afirmar que Clientes carece de procesos. Bastión, Sensor1, srv-dmz y DC1 estaban limpios de V2 en la consulta; V1 permaneció activo. Se requieren acceso administrativo de lectura al ESXi y, solo si la VM está encendida, recuperación de ruta al invitado y nueva comprobación global.
+
+El respaldo íntegro privado de la configuración temporal/AD actual de DC1 está cotejado y su procedimiento de reversión quedó fijado. `chrony.conf` activo conserva SHA-256 `113fe862…0c520` y selecciona aún `200.160.0.8`; el origen Ansible sigue preparado, **no aplicado**. Cambio de DC1, tres tandas vigiladas, hora dirigida y 49 h permanecen separados y pendientes de autorización.
