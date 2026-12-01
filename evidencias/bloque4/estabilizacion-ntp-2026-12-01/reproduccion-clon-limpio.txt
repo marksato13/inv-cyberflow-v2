@@ -1,0 +1,19 @@
+UTC: 2026-12-01 ~20:03
+Publicado: 910b087a6d2f15b71291aed3aee379cee3ca4f5e
+
+Intento 1: git clone --depth 1 en una ruta larga bajo _resguardos_privados.
+Resultado: descarga del commit correcta, checkout fallido por "Filename too long" en rutas historicas del repositorio. Se conserva el directorio privado de ese intento.
+
+Intento 2: git -c core.longpaths=true clone --depth 1 https://github.com/marksato13/inv-cyberflow-v2.git C:\cf910b087
+Resultado: checkout completo, HEAD 910b087a6d2f15b71291aed3aee379cee3ca4f5e.
+
+Desde C:\cf910b087 se verificaron las 21 entradas de evidencias/bloque4/estabilizacion-ntp-2026-12-01/SHA256SUMS: 21 correctas, 0 discrepancias.
+
+Primer intento de reevaluacion: se intento escribir la salida en la raiz C:\ y fallo por ruta local; no cambio la serie ni el dictamen. Se conserva el error del comando.
+
+Reevaluacion con salida en _resguardos_privados fuera del clon:
+python scripts/evaluar_observacion_ntp_ab.py evidencias/bloque4/estabilizacion-ntp-2026-12-01/serie-saneada.jsonl <salida-privada>/serie-clon-recalculada.jsonl <salida-privada>/evaluacion-clon-recalculada.json
+
+SHA-256 de evaluacion-rondas.json publicada: 7931fbd60d9feae687c6ac6801ffc65fbcbbfbedcacb519c91af51cfa1ad929
+SHA-256 de evaluacion-clon-recalculada.json: 7931fbd60d9feae687c6ac6801ffc65fbcbbfbedcacb519c91af51cfa1ad929
+El clon no requirio originales privados para recalcular rondas. El dictamen que incluye eventos de logs requiere los originales privados cuyos hashes se publican.
