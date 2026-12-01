@@ -12,6 +12,7 @@ Las consultas a pfSense pasaron por `ssh -o BatchMode=yes gadmin@10.10.10.30 ssh
 | 17:55:54–18:00:05 | En A/B: `/bin/timeout -s INT 180 /usr/sbin/tcpdump -ni vmx1 -s0 -U -w - udp port 123`; salida binaria privada | 8 paquetes A y 43 B; `rc=124` por límite de tiempo esperado, descartes de tcpdump 0. [Campos y pares publicables](paquetes-ntp-saneados.json) |
 | 17:56:24–18:04:11 | Once lecturas por nodo de `ntpq -c rv` y `ntpq -pn`; estados `pfctl -ss` durante captura | [Serie saneada](ntpq-serie-saneada.json): no peer → peer → STEP automático → peer |
 | ~18:05–18:10 | Repetición de XML/PF/CARP/pfsync, conectividad y parada; HTTPS gestión por 4443, HTTP externo de Clientes | [Resumen](resultado-saneado.json); A 15 MASTER, B 15 BACKUP, V2 `parado:si`, V1 activo |
+| ~18:15–18:16 | En A/B: `ifconfig`, `pfctl -sn`, `ntpq -c rv`, hash de XML y `comprobar_parado.sh` | [Control final](control-cierre-saneado.json) y [hashes privados](SHA256SUMS-control-cierre-privado.json); B todavía no calificado |
 
 El [script de reversión](revertir-nat-ntp.php.txt) se preparó, con SHA-256 en el resumen, pero **no se ejecutó** porque las comprobaciones no mostraron regresión. El script comprueba la identidad y posición de las dos reglas antes de retirarlas; no restaura XML enteros ni borra estados globales.
 
@@ -24,6 +25,8 @@ python operacion/auditar_ntp_kernel.py evidencias/bloque4/nat-ntp-2026-12-01/son
 ```
 
 Comparar el JSON resultante con `auditoria-recalculada.json` del mismo directorio. El [registro de verificación](sondas-publicables/verificacion.json) confirma igualdad estructural con cada auditoría privada, incluidas las tandas de 0,206, 0,260 y 0,242 ms. Estos son ensayos técnicos cortos sin tráfico V2; no certifican la hora dirigida ni las 49 h.
+
+**Comprobación desde clon limpio:** se clonó `794854759923dd9622a011491ba4a4f5e666b0b1` con `git clone --depth 1 --filter=blob:none --sparse`, se añadieron `operacion`, `evidencias/bloque4/nat-ntp-2026-12-01` y `docs` al sparse checkout. Los 22 hashes del manifiesto publicado en ese commit coincidieron, y los tres comandos de auditoría produjeron JSON estructuralmente iguales. El primer intento técnico incompleto y la tanda de 0,260 ms permanecieron visibles.
 
 ## Procedencia y límites
 

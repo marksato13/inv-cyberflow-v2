@@ -1,0 +1,42 @@
+{
+  "utc_inicio": "2026-12-01T18:15:59.668888+00:00",
+  "utc_fin": "2026-12-01T18:16:19.817027+00:00",
+  "nodos": {
+    "A": {
+      "master": 15,
+      "backup": 0,
+      "pfsync_ok": true,
+      "config_sha256": "85d3c5c89fd683acfc75a25d5766b48355a86ce762e627b438d31f37e68a794d",
+      "nat_ntp_reglas_presentes": true,
+      "ntpq": {
+        "stratum": "2",
+        "rootdisp_ms": "19.262",
+        "offset_ms": "-0.554767",
+        "refid": "200.160.7.196",
+        "sync_ntp": true,
+        "original_sha256": "9c1b33165b70411d527d09e6e79bb5721ec6e79542d62f344011f6d27bba6f85"
+      }
+    },
+    "B": {
+      "master": 0,
+      "backup": 15,
+      "pfsync_ok": true,
+      "config_sha256": "b83e2a170c24c278e9a0ee812e728b0878fd2ce8632c3a49315f41e5b4cce214",
+      "nat_ntp_reglas_presentes": true,
+      "ntpq": {
+        "stratum": "2",
+        "rootdisp_ms": "21.716",
+        "offset_ms": "-14.135222",
+        "refid": "200.160.7.196",
+        "sync_ntp": true,
+        "original_sha256": "1b74e7b8466fcb59f66220a34fa6e899d168d0dd44c68e2810e00b05b8368ea7"
+      }
+    }
+  },
+  "v2_v1": {
+    "rc": 0,
+    "sha256": "a5b0df1f02e6b26806e1786b166c58ebbd9608c58dff60f60df559e7adfd1b0e",
+    "parado_si": true,
+    "v1_activo": true
+  }
+}
