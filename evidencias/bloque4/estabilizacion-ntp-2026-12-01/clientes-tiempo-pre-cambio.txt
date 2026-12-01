@@ -1,0 +1,38 @@
+=== Sensor1 ===
+2026-12-01T19:48:14Z
+NTPSynchronized=yes
+       Server: 10.10.60.1 (10.10.60.1)
+Poll interval: 34min 8s (min: 32s; max 34min 8s)
+         Leap: normal
+      Version: 4
+      Stratum: 2
+    Reference: BAC09E92
+    Precision: 1us (-23)
+Root distance: 78.734ms (max: 5s)
+       Offset: -239us
+        Delay: 559us
+       Jitter: 123us
+ Packet count: 134
+=== DC1 ===
+2026-12-01T19:48:16Z
+113fe862fa38aa7f3c7ed3eb9e3ed6302e590eb0b4702562788e9ebd0d90c520  /etc/chrony/chrony.conf
+Reference ID    : C8A00008 (200.160.0.8)
+Stratum         : 3
+Ref time (UTC)  : Tue Dec 01 19:34:10 2026
+System time     : 0.001314104 seconds fast of NTP time
+Last offset     : -0.000197941 seconds
+RMS offset      : 0.000322135 seconds
+Frequency       : 7.295 ppm slow
+Residual freq   : -0.002 ppm
+Skew            : 0.045 ppm
+Root delay      : 0.079189233 seconds
+Root dispersion : 0.001117842 seconds
+Update interval : 1025.5 seconds
+Leap status     : Normal
+MS Name/IP address         Stratum Poll Reach LastRx Last sample               
+===============================================================================
+^+ 186.144.41.5                  2  10   377   218    -14ms[  -14ms] +/-  112ms
+^* 200.160.0.8                   2  10   377   845  -3232us[-3430us] +/-   40ms
+^+ 200.189.40.8                  2  10   377   186  -3231us[-3231us] +/-   82ms
+^+ 143.107.229.210               2  10   377   683    +24ms[  +24ms] +/-   69ms
+^+ 10.10.10.1                    2   9   377     8  -3876us[-3876us] +/-   62ms

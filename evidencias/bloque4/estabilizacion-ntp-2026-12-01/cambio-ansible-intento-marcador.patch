@@ -1,0 +1,82 @@
+--- a/instalar_ansible.sh
++++ b/instalar_ansible.sh
+@@ -164,6 +164,8 @@
+ # Lo del dominio esta en group_vars/ad.yml; aqui solo lo propio de esta maquina.
+ ad_dc_ip: 10.10.10.20
+ ad_dc_hostname: vm-ad-dc
++# Solo DC1 usa la fuente NTP unica; no se cambia el DNS forwarder ni DC2.
++ad_ntp_source: 10.10.10.1
+ 
+ # Doble-conectado: ens224 en la VLAN 10 y ens192 en la red de campus. La pata de
+ # campus quedo fuera de servicio el 2026-09-05 al cerrar RA-14, porque dhcpcd
+@@ -2898,14 +2900,28 @@
+ 
+ cat > "$A/roles/samba_ad_dc/tasks/06_tiempo.yml" <<'EOF_F18D269937'
+ ---
++- name: Retirar fuentes alternativas de la plantilla actual solo en DC1
++  ansible.builtin.lineinfile:
++    path: /etc/chrony/chrony.conf
++    regexp: '^(pool 2\.debian\.pool\.ntp\.org iburst|sourcedir /run/chrony-dhcp|sourcedir /etc/chrony/sources\.d|confdir /etc/chrony/conf\.d)$'
++    state: absent
++    backup: true
++  when: ad_ntp_source is defined
++  notify: reiniciar chronyd
++
+ - name: Configurar chrony con el socket de firma de Samba
+   ansible.builtin.blockinfile:
+     path: /etc/chrony/chrony.conf
+-    marker: "# {mark} GESTIONADO POR ANSIBLE - samba_ad_dc"
++    marker: \"# {mark} GESTIONADO POR ANSIBLE - samba_ad_dc\"
+     block: |
++      {% if ad_ntp_source is defined %}
++      server {{ ad_ntp_source }} iburst
++      {% else %}
+       pool {{ ad_dns_forwarder }} iburst
++      {% endif %}
+       ntpsigndsocket /var/lib/samba/ntp_signd
+       allow 10.10.0.0/16
++    backup: true
+   notify: reiniciar chronyd
+ 
+ # Sin esto chrony arranca pero NO firma, y los clientes Windows dejan de
+--- a/ansible/roles/samba_ad_dc/tasks/06_tiempo.yml
++++ b/ansible/roles/samba_ad_dc/tasks/06_tiempo.yml
+@@ -1,12 +1,26 @@
+ ---
++- name: Retirar fuentes alternativas de la plantilla actual solo en DC1
++  ansible.builtin.lineinfile:
++    path: /etc/chrony/chrony.conf
++    regexp: '^(pool 2\.debian\.pool\.ntp\.org iburst|sourcedir /run/chrony-dhcp|sourcedir /etc/chrony/sources\.d|confdir /etc/chrony/conf\.d)$'
++    state: absent
++    backup: true
++  when: ad_ntp_source is defined
++  notify: reiniciar chronyd
++
+ - name: Configurar chrony con el socket de firma de Samba
+   ansible.builtin.blockinfile:
+     path: /etc/chrony/chrony.conf
+-    marker: "# {mark} GESTIONADO POR ANSIBLE - samba_ad_dc"
++    marker: \"# {mark} GESTIONADO POR ANSIBLE - samba_ad_dc\"
+     block: |
++      {% if ad_ntp_source is defined %}
++      server {{ ad_ntp_source }} iburst
++      {% else %}
+       pool {{ ad_dns_forwarder }} iburst
++      {% endif %}
+       ntpsigndsocket /var/lib/samba/ntp_signd
+       allow 10.10.0.0/16
++    backup: true
+   notify: reiniciar chronyd
+ 
+ # Sin esto chrony arranca pero NO firma, y los clientes Windows dejan de
+--- a/ansible/host_vars/ad-dc.yml
++++ b/ansible/host_vars/ad-dc.yml
+@@ -3,6 +3,8 @@
+ # Lo del dominio esta en group_vars/ad.yml; aqui solo lo propio de esta maquina.
+ ad_dc_ip: 10.10.10.20
+ ad_dc_hostname: vm-ad-dc
++# Solo DC1 usa la fuente NTP unica; no se cambia el DNS forwarder ni DC2.
++ad_ntp_source: 10.10.10.1
+ 
+ # Doble-conectado: ens224 en la VLAN 10 y ens192 en la red de campus. La pata de
+ # campus quedo fuera de servicio el 2026-09-05 al cerrar RA-14, porque dhcpcd

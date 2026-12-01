@@ -1,0 +1,51 @@
+=== A ===
+2026-12-01T19:59:00Z
+	carp: MASTER vhid 100 advbase 1 advskew 0
+	carp: MASTER vhid 110 advbase 1 advskew 0
+	carp: MASTER vhid 120 advbase 1 advskew 0
+	carp: MASTER vhid 121 advbase 1 advskew 0
+	carp: MASTER vhid 122 advbase 1 advskew 0
+	carp: MASTER vhid 123 advbase 1 advskew 0
+	carp: MASTER vhid 124 advbase 1 advskew 0
+	carp: MASTER vhid 125 advbase 1 advskew 0
+	carp: MASTER vhid 126 advbase 1 advskew 0
+	carp: MASTER vhid 127 advbase 1 advskew 0
+	carp: MASTER vhid 128 advbase 1 advskew 0
+	carp: MASTER vhid 129 advbase 1 advskew 0
+	carp: MASTER vhid 130 advbase 1 advskew 0
+	carp: MASTER vhid 131 advbase 1 advskew 0
+	carp: MASTER vhid 132 advbase 1 advskew 0
+	syncok: 1
+nat on vmx1 inet proto udp from 10.10.20.2 to any port = ntp -> 172.17.25.83 port 1024:65535
+=== B ===
+2026-12-01T19:59:02Z
+	carp: BACKUP vhid 100 advbase 1 advskew 100
+	carp: BACKUP vhid 110 advbase 1 advskew 100
+	carp: BACKUP vhid 120 advbase 1 advskew 100
+	carp: BACKUP vhid 121 advbase 1 advskew 100
+	carp: BACKUP vhid 122 advbase 1 advskew 100
+	carp: BACKUP vhid 123 advbase 1 advskew 100
+	carp: BACKUP vhid 124 advbase 1 advskew 100
+	carp: BACKUP vhid 125 advbase 1 advskew 100
+	carp: BACKUP vhid 126 advbase 1 advskew 100
+	carp: BACKUP vhid 127 advbase 1 advskew 100
+	carp: BACKUP vhid 128 advbase 1 advskew 100
+	carp: BACKUP vhid 129 advbase 1 advskew 100
+	carp: BACKUP vhid 130 advbase 1 advskew 100
+	carp: BACKUP vhid 131 advbase 1 advskew 100
+	carp: BACKUP vhid 132 advbase 1 advskew 100
+	syncok: 1
+nat on vmx1 inet proto udp from 10.10.20.3 to any port = ntp -> 172.17.25.97 port 1024:65535
+=== V2 parado rc=1 ===
+{"comprobacion":"bastion_candado","resultado":"ok","detalle":"sin candado "}
+{"comprobacion":"bastion_procesos","resultado":"ok","detalle":"ninguno "}
+{"comprobacion":"sensor1_procesos_v2","resultado":"ok","detalle":"ninguno "}
+{"comprobacion":"sensor1_v1_servicios","resultado":"ok","detalle":"ppi-motor-capture, suricata, limpieza activos "}
+{"comprobacion":"sensor1_anillo","resultado":"ok","detalle":"ultimo PCAP hace 1 s "}
+{"comprobacion":"sensor1_unidad_tcpdump_ring","resultado":"ok","detalle":"LoadState not-found (no es el anillo; solo informativo) "}
+{"comprobacion":"sensor1_codigo","resultado":"ok","detalle":"078d3bf "}
+ssh: connect to host 10.10.20.20 port 22: No route to host
+{"comprobacion":"clientes_procesos","resultado":"fallo","detalle":" "}
+{"comprobacion":"srvdmz_tcpdump_v2","resultado":"ok","detalle":"ninguno "}
+{"comprobacion":"dc1_registro_dns","resultado":"ok","detalle":"ninguna unidad cf-v2-dns-* activa "}
+{"parado":"no","fallos":1}

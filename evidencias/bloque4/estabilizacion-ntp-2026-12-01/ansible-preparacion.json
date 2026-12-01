@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-01T19:42:20Z",
+  "alcance": "solo origen Ansible en bastion; playbook no ejecutado en DC1",
+  "archivos": [
+    {
+      "ruta": "/home/gadmin/instalar_ansible.sh",
+      "sha256_antes": "f8ee832cddfc14f3763def2808bfd4bf9da4355270d8775d194eff1ccd2b5877",
+      "sha256_despues": "cd600aa697cea7565ae903bb5c7d13eef770b876af5a2df06b9deccd52b5e822",
+      "respaldo": "/home/gadmin/instalar_ansible.sh.antes-b4-20261201T194220Z"
+    },
+    {
+      "ruta": "/home/gadmin/ansible/roles/samba_ad_dc/tasks/06_tiempo.yml",
+      "sha256_antes": "4b6d2ab2b4eac76bacd1329a4709e029157be0ef72c88e3ae9c252cfd30959ca",
+      "sha256_despues": "2bc3a5095af5d3454b671f7c5541a1021f97f0cee41b71fc7a4fc8463401dd06",
+      "respaldo": "/home/gadmin/ansible/roles/samba_ad_dc/tasks/06_tiempo.yml.antes-b4-20261201T194220Z"
+    },
+    {
+      "ruta": "/home/gadmin/ansible/host_vars/ad-dc.yml",
+      "sha256_antes": "b49b607e9f4793890cad603f44493cc1b4a5f50f773080dd1eff0e3df9b269c1",
+      "sha256_despues": "4b3d1dbb56d19731da73297f2f7fd4cccf32b7e47a84f017c0c53a170ad7f477",
+      "respaldo": "/home/gadmin/ansible/host_vars/ad-dc.yml.antes-b4-20261201T194220Z"
+    }
+  ],
+  "dc1_chrony_conf_sha256_antes_y_despues": "113fe862fa38aa7f3c7ed3eb9e3ed6302e590eb0b4702562788e9ebd0d90c520",
+  "validacion": {
+    "site_ad_dc_syntax": "ok",
+    "site_ad_dc2_syntax": "ok",
+    "installer_bash_n": "ok",
+    "inventory_dc1_ad_ntp_source": "10.10.10.1",
+    "simulacion_dc1_una_fuente": "server 10.10.10.1 iburst",
+    "ansible_fixture_primera_pasada": "ok=2 changed=2 unreachable=0 failed=0",
+    "ansible_fixture_segunda_pasada": "ok=2 changed=0 unreachable=0 failed=0",
+    "simulacion_dc2_rama_sin_cambios": true,
+    "ntpsigndsocket_preservado": true,
+    "allow_ad_preservado": true
+  },
+  "intento_anterior_conservado": {
+    "utc": "2026-12-01T19:19:14Z",
+    "causa": "marcador blockinfile con barras invertidas; la prueba aislada dejó pool anterior y server nuevo",
+    "patch": "cambio-ansible-intento-marcador.patch",
+    "respaldo_intento": "archivos .intento-marcador-b4-20261201 junto a cada origen en bastion",
+    "fixture_privado_tgz_sha256": "12377764a5e1f17652d0eaa0ce15128d0d3209743a2f3e99921f3d02252fad48",
+    "fixture_resultado": "pool 10.10.10.1 y server 10.10.10.1 simultaneos",
+    "dc1_aplicado": false
+  }
+}

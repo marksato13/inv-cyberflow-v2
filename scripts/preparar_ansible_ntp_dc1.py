@@ -27,10 +27,10 @@ OLD_TASK = """- name: Configurar chrony con el socket de firma de Samba
       allow 10.10.0.0/16
   notify: reiniciar chronyd
 """
-NEW_TASK = """- name: Retirar fuentes alternativas de la plantilla actual solo en DC1
+NEW_TASK = r"""- name: Retirar fuentes alternativas de la plantilla actual solo en DC1
   ansible.builtin.lineinfile:
     path: /etc/chrony/chrony.conf
-    regexp: '^(pool 2\\.debian\\.pool\\.ntp\\.org iburst|sourcedir /run/chrony-dhcp|sourcedir /etc/chrony/sources\\.d|confdir /etc/chrony/conf\\.d)$'
+    regexp: '^(pool 2\.debian\.pool\.ntp\.org iburst|sourcedir /run/chrony-dhcp|sourcedir /etc/chrony/sources\.d|confdir /etc/chrony/conf\.d)$'
     state: absent
     backup: true
   when: ad_ntp_source is defined
@@ -39,7 +39,7 @@ NEW_TASK = """- name: Retirar fuentes alternativas de la plantilla actual solo e
 - name: Configurar chrony con el socket de firma de Samba
   ansible.builtin.blockinfile:
     path: /etc/chrony/chrony.conf
-    marker: \"# {mark} GESTIONADO POR ANSIBLE - samba_ad_dc\"
+    marker: "# {mark} GESTIONADO POR ANSIBLE - samba_ad_dc"
     block: |
       {% if ad_ntp_source is defined %}
       server {{ ad_ntp_source }} iburst

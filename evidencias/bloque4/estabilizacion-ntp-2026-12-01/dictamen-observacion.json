@@ -1,0 +1,69 @@
+{
+  "por_nodo": {
+    "A": {
+      "estado": "cumple_puerta_upstream",
+      "evaluacion_rondas": "cumple_condicionado_a_logs",
+      "logs_continuos": true,
+      "eventos_ajuste_o_reinicio": []
+    },
+    "B": {
+      "estado": "cumple_puerta_upstream",
+      "evaluacion_rondas": "cumple_condicionado_a_logs",
+      "logs_continuos": true,
+      "eventos_ajuste_o_reinicio": []
+    }
+  },
+  "logs": [
+    {
+      "node": "A",
+      "channel": "ntpd",
+      "inicio_sha256": "0c31e0e81885bedd428993c1ab52713cff5581ab9c20fd2d54f10bef07c3bebb",
+      "fin_sha256": "0c31e0e81885bedd428993c1ab52713cff5581ab9c20fd2d54f10bef07c3bebb",
+      "inicio_bytes": 89388,
+      "fin_bytes": 89388,
+      "prefijo_conservado": true,
+      "modo": "mismo_archivo",
+      "rotado_sha256": null,
+      "rotado_bytes": null
+    },
+    {
+      "node": "A",
+      "channel": "system",
+      "inicio_sha256": "389580f385c739f5dfcedf9f9bc6146a8d749054de95da5488351ffb5a161b5b",
+      "fin_sha256": "311a4e667ca51c712349e6141467060c0cdbc4faf2945b76784657c01a520d7b",
+      "inicio_bytes": 419116,
+      "fin_bytes": 443104,
+      "prefijo_conservado": true,
+      "modo": "rotacion_archivada",
+      "rotado_sha256": "0a65f10a1239c8d39849c444587350d761c2f1c88d5a099e75552d81d7c3f42f",
+      "rotado_bytes": 519184
+    },
+    {
+      "node": "B",
+      "channel": "ntpd",
+      "inicio_sha256": "a608c3f421b9a5847242eeec2d2a47eddd65fddfdb12fadd2837aae05a36cc8c",
+      "fin_sha256": "a608c3f421b9a5847242eeec2d2a47eddd65fddfdb12fadd2837aae05a36cc8c",
+      "inicio_bytes": 102889,
+      "fin_bytes": 102889,
+      "prefijo_conservado": true,
+      "modo": "mismo_archivo",
+      "rotado_sha256": null,
+      "rotado_bytes": null
+    },
+    {
+      "node": "B",
+      "channel": "system",
+      "inicio_sha256": "f05cd7efe992c9db774e966af58865a7f05d189d28e79502e4782fc9cb9e94ee",
+      "fin_sha256": "37a4b83520de1d43aba3947ce416c563f9b73ab2283a3d5eb2b7d85a2db61c19",
+      "inicio_bytes": 154248,
+      "fin_bytes": 499115,
+      "prefijo_conservado": true,
+      "modo": "mismo_archivo",
+      "rotado_sha256": null,
+      "rotado_bytes": null
+    }
+  ],
+  "criterio": "preregistrado 2026-12-01 19:11/19:17 UTC",
+  "global": "cumple_puerta_upstream",
+  "limite": "La puerta solo evalúa disciplina frente a upstream; no prueba precisión relativa Sensor1-DC1, 0,25 ms diagnóstico ni C10."
+}
