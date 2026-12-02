@@ -1,0 +1,5 @@
+Recuperación posterior de logs, intento 1 (sin sondas ni tráfico V2): falló al procesar
+ntpd.log de A porque su tamaño no cambió entre marcadores (0 bytes) y FreeBSD head
+rechaza «-c 0». El directorio privado eventos-aborto-delta-originales contiene
+únicamente el primer tramo parcial; no se utilizó como evidencia de ausencia de
+eventos. Se corrigió el tratamiento de tramo vacío y se conservó este intento.

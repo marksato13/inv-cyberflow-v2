@@ -1,0 +1,39 @@
+{
+  "id": "NTP-PROSP-20261202T214600Z-18dd03",
+  "registrado_utc": "2026-12-02T21:46:00Z",
+  "codigo_commit": "7bb9bc2ba7417fda4916c7762c228d096a1f2a65",
+  "protocolo": "temporal-prospectiva-v1",
+  "protocolo_sha256": "e5f73218d72c377f79790da21c7e778e9838aa1c129ac37179ea59eb048d4cd0",
+  "manifest_codigo_sha256": "faccebe7ab9baf81142721a810f0295d27340c836e9a9a52f0e2951349b0424e",
+  "modo": "vip_mismo_reloj",
+  "fuentes": {
+    "sensor1": "10.10.60.1",
+    "dc1": "10.10.10.1"
+  },
+  "tandas": 3,
+  "cadencia_tandas_s": 60,
+  "muestras_por_host": 8,
+  "intervalo_muestras_s": 4,
+  "captura_v2": false,
+  "cotas_causales": {
+    "u_aparente_q_ms": null,
+    "u_aparente_r_ms": null,
+    "u_t_s": null,
+    "u_posicion_s": null,
+    "deriva_relativa_max_ppm": null,
+    "max_gap_anclas_s": null
+  },
+  "puerta_historica_025": "conservar_resultado_separado",
+  "c10_formal": "sin_cambio",
+  "t0_epoch": 1796248380,
+  "tandas_epoch": [
+    1796248380,
+    1796248440,
+    1796248500
+  ],
+  "vigilancia_hasta_epoch": 1796248540,
+  "fijado_utc": "2026-12-02T21:47:40Z",
+  "despliegue_respaldo": "/home/gadmin/cyberflow-v2/respaldos/NTP-PROSP-20261202T214600Z-18dd03",
+  "evidencia_privada": "/home/gadmin/cyberflow-v2/evidencias/NTP-PROSP-20261202T214600Z-18dd03",
+  "regla_historica_025": "se registra en auditorias originales; no decide la puerta prospectiva"
+}

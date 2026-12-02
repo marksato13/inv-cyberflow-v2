@@ -1,0 +1,62 @@
+{
+  "id": "NTP-PROSP-20261202T214600Z-18dd03",
+  "regla": "prospectiva_v1",
+  "estado": "no_apta",
+  "motivo": "vigilante_sensor_alerta:['lectura local demasiado lenta']",
+  "tandas": [
+    {
+      "previsto_epoch": 1796248380,
+      "estado": "auditada_original",
+      "muestras_sensor": 8,
+      "muestras_dc1": 8,
+      "identidad_vips": "valido",
+      "pares": 8,
+      "incertidumbre_total_ms": 0.2272191047668457,
+      "intervalo_dc1_menos_sensor_ms": [
+        -0.6799697875976562,
+        -0.22745132446289062
+      ],
+      "estado_puerta_025_calculado": "precision_condicionada",
+      "estado_operativo_calculado": "apta_para_diagnostico",
+      "coincide_auditoria_original_en_campos_estables": true
+    },
+    {
+      "previsto_epoch": 1796248440,
+      "estado": "recalculada_post_aborto",
+      "muestras_sensor": 8,
+      "muestras_dc1": 8,
+      "identidad_vips": "valido",
+      "pares": 8,
+      "incertidumbre_total_ms": 0.24735355377197266,
+      "intervalo_dc1_menos_sensor_ms": [
+        -0.7107257843017578,
+        -0.2167224884033203
+      ],
+      "estado_puerta_025_calculado": "precision_condicionada",
+      "estado_operativo_calculado": "apta_para_diagnostico",
+      "coincide_auditoria_original_en_campos_estables": null
+    },
+    {
+      "previsto_epoch": 1796248500,
+      "estado": "ausente"
+    }
+  ],
+  "vigilante_sensor": {
+    "lecturas": 362,
+    "mediana_bracket_ns": 3953.5,
+    "max_bracket_ns": 67107,
+    "alertas": [
+      {
+        "wall_ns": 1796248469839205531,
+        "lectura_bracket_ns": 67107,
+        "alerta": [
+          "lectura local demasiado lenta"
+        ]
+      }
+    ]
+  },
+  "historica_025_completa": "no_aprobada; tercera tanda ausente y aborto de vigilancia",
+  "c10_formal": "no_evaluado_ni_modificado",
+  "atribucion_causal": "no_evaluada; cotas de laboratorio ausentes",
+  "limite": "segunda tanda calculada después del aborto; no es una auditoría oficial"
+}

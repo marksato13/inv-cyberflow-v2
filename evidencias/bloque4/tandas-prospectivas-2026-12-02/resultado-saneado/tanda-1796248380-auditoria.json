@@ -1,0 +1,75 @@
+{
+  "sensor1": {
+    "continua": true,
+    "motivo": "sin salto observado",
+    "validas": 8,
+    "total": 8,
+    "max_ppm_observado": 12.462388662235687,
+    "max_ppm_admitido": 1000
+  },
+  "dc1": {
+    "continua": true,
+    "motivo": "sin salto observado",
+    "validas": 8,
+    "total": 8,
+    "max_ppm_observado": 7.564237387077242,
+    "max_ppm_admitido": 1000
+  },
+  "comparacion": {
+    "referencia": "10.10.60.1",
+    "referencia_dc1": "10.10.10.1",
+    "modo": "vip_mismo_reloj",
+    "identidad_vips": {
+      "estado": "valido",
+      "problemas": [],
+      "insuficiencias": [],
+      "lecturas": 142,
+      "desde_epoch": 1796248380,
+      "hasta_epoch": 1796248410,
+      "anclas": {
+        "a": [
+          "pfsense-a.ninjasec.lab",
+          1796103874,
+          79147,
+          "Tue Dec  1 00:45:06 2026",
+          "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+        ],
+        "b": [
+          "pfsense-b.ninjasec.lab",
+          1795356759,
+          69003,
+          "Sun Nov 22 09:13:23 2026",
+          "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+        ]
+      }
+    },
+    "hallazgos": [],
+    "pares": 8,
+    "muestras_validas": {
+      "sensor1": 8,
+      "dc1": 8
+    },
+    "par_elegido": {
+      "sensor1_i": 3,
+      "dc1_i": 3,
+      "separacion_s": 0.0004799365997314453
+    },
+    "dc1_menos_sensor_aprox_ms": -0.45371055603027344,
+    "intervalo_sin_deriva_ms": [
+      -0.6799697875976562,
+      -0.22745132446289062
+    ],
+    "incertidumbre_red_minima_ms": 0.2262592315673828,
+    "deriva_max_ppm_por_reloj_asumida": 1000,
+    "deriva_relativa_max_ppm": 2000,
+    "continuidad_relojes_comprobada": true,
+    "incertidumbre_separacion_temporal_ms": 0.0009598731994628906,
+    "incertidumbre_total_ms": 0.2272191047668457,
+    "objetivo_diagnostico_ms": 0.25,
+    "estado": "viable_condicionado",
+    "motivo": "cota bajo 0,25 ms si se mantiene continuidad"
+  },
+  "estado_tanda": "precision_condicionada",
+  "puerta_intervalo": "pendiente",
+  "limite": "una tanda no demuestra continuidad entre tandas ni del servidor"
+}
