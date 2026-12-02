@@ -48,3 +48,5 @@ tests/_registros_pytest/
 !evidencias/bloque3/deduplicacion/*/pruebas/
 # carpeta de descarga de la release al reproducir desde un clon
 descargas/
+# Solo marcadores y resumen saneados de la prueba NTP de dos VIP; no logs crudos.
+!evidencias/bloque4/ntp-dos-vip-2026-12-02/intento1/eventos-*.json

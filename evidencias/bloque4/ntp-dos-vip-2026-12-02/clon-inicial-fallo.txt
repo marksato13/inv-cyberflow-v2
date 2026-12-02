@@ -1,0 +1,5 @@
+Clon limpio inicial de f6cf1353a933661eca535a903934be90ad76a3b7, 2026-12-02 UTC.
+El recálculo NTP produjo el mismo JSON publicado. La verificación del manifiesto se detuvo con:
+FileNotFoundError: evidencias/bloque4/ntp-dos-vip-2026-12-02/intento1/eventos-aborto-marcadores.json
+Causa comprobada: .gitignore aplicaba eve*.json a los cuatro resúmenes saneados eventos-*.json; estaban en el árbol local y en SHA256SUMS, pero no en el commit.
+Se publica una excepción delimitada y se conserva este fallo. La salida completa original no se guardó en un archivo; el texto anterior registra el diagnóstico observado.
