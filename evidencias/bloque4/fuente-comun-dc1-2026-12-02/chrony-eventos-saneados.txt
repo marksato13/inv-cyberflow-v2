@@ -1,0 +1,16 @@
+exit_code=0
+2026-12-01T23:42:20-05:00 VM-AD-DC chronyd[790]: chronyd exiting
+2026-12-01T23:42:20-05:00 VM-AD-DC systemd[1]: Stopping chrony.service - chrony, an NTP client/server...
+2026-12-01T23:42:20-05:00 VM-AD-DC systemd[1]: chrony.service: Deactivated successfully.
+2026-12-01T23:42:20-05:00 VM-AD-DC systemd[1]: Stopped chrony.service - chrony, an NTP client/server.
+2026-12-01T23:42:20-05:00 VM-AD-DC systemd[1]: chrony.service: Consumed 5.609s CPU time, 6.8M memory peak.
+2026-12-01T23:42:20-05:00 VM-AD-DC systemd[1]: Starting chrony.service - chrony, an NTP client/server...
+2026-12-01T23:42:20-05:00 VM-AD-DC chronyd[303313]: chronyd version 4.6.1 starting (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 -DEBUG)
+2026-12-01T23:42:20-05:00 VM-AD-DC chronyd[303313]: Loaded 0 symmetric keys
+2026-12-01T23:42:20-05:00 VM-AD-DC chronyd[303313]: Using leap second list /usr/share/zoneinfo/leap-seconds.list
+2026-12-01T23:42:20-05:00 VM-AD-DC chronyd[303313]: Frequency -6.210 +/- 0.101 ppm read from /var/lib/chrony/chrony.drift
+2026-12-01T23:42:20-05:00 VM-AD-DC chronyd[303313]: MS-SNTP authentication enabled
+2026-12-01T23:42:20-05:00 VM-AD-DC chronyd[303313]: Loaded seccomp filter (level 1)
+2026-12-01T23:42:20-05:00 VM-AD-DC systemd[1]: Started chrony.service - chrony, an NTP client/server.
+2026-12-01T23:42:24-05:00 VM-AD-DC chronyd[303313]: Selected source 10.10.10.1
+2026-12-01T23:42:24-05:00 VM-AD-DC chronyd[303313]: System clock TAI offset set to 37 seconds

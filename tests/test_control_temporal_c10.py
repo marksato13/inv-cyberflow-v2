@@ -2,6 +2,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from types import SimpleNamespace
 import sys
@@ -65,6 +66,26 @@ class TestControlTemporal(unittest.TestCase):
         muerto = SimpleNamespace(poll=lambda: 3, returncode=3)
         with self.assertRaisesRegex(RuntimeError, "vigilante_sensor_alerta"):
             supervisor.vigilantes_sanos({"sensor": muerto}, self.base, self.ahora)
+
+    def test_sondas_se_lanzan_antes_del_ancla_utc(self):
+        ordenes = []
+
+        def proceso(orden, **kwargs):
+            ordenes.append(orden)
+            kwargs["stdout"].write("{}\n")
+            kwargs["stdout"].flush()
+            return SimpleNamespace(wait=lambda timeout: 0, poll=lambda: 0)
+
+        procesos = {"sensor": object(), "dc1": object()}
+        with patch.object(supervisor, "esperar") as esperar, \
+             patch.object(supervisor.subprocess, "Popen", side_effect=proceso), \
+             patch.object(supervisor.auditar_ntp_kernel, "auditar",
+                          return_value={"estado_tanda": "precision_condicionada"}), \
+             patch.object(supervisor, "vigilantes_sanos"):
+            supervisor.tanda(self.base, 300, procesos, "10.10.10.1")
+        esperar.assert_called_once_with(295, procesos, self.base)
+        self.assertEqual(len(ordenes), 2)
+        self.assertTrue(all(orden[-2:] == ["--inicio-epoch", "300"] for orden in ordenes))
 
     def test_fallos_invalidan_y_paran_sin_trafico(self):
         for caso, motivo in (("alerta", "alerta_reloj"),

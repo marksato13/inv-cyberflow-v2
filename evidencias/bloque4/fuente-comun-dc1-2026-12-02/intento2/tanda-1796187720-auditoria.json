@@ -1,0 +1,48 @@
+{
+  "sensor1": {
+    "continua": true,
+    "motivo": "sin salto observado",
+    "validas": 8,
+    "total": 8,
+    "max_ppm_observado": 12.319611220015219,
+    "max_ppm_admitido": 1000
+  },
+  "dc1": {
+    "continua": true,
+    "motivo": "sin salto observado",
+    "validas": 8,
+    "total": 8,
+    "max_ppm_observado": 7.103784418169824,
+    "max_ppm_admitido": 1000
+  },
+  "comparacion": {
+    "referencia": "10.10.10.1",
+    "pares": 8,
+    "muestras_validas": {
+      "sensor1": 8,
+      "dc1": 8
+    },
+    "par_elegido": {
+      "sensor1_i": 1,
+      "dc1_i": 1,
+      "separacion_s": 0.00016832351684570312
+    },
+    "dc1_menos_sensor_aprox_ms": -0.30672550201416016,
+    "intervalo_sin_deriva_ms": [
+      -0.5753040313720703,
+      -0.03814697265625
+    ],
+    "incertidumbre_red_minima_ms": 0.26857852935791016,
+    "deriva_max_ppm_por_reloj_asumida": 1000,
+    "deriva_relativa_max_ppm": 2000,
+    "continuidad_relojes_comprobada": true,
+    "incertidumbre_separacion_temporal_ms": 0.00033664703369140625,
+    "incertidumbre_total_ms": 0.26891517639160156,
+    "objetivo_diagnostico_ms": 0.25,
+    "estado": "no_viable",
+    "motivo": "cota total excede 0,25 ms"
+  },
+  "estado_tanda": "no_pasa",
+  "puerta_intervalo": "pendiente",
+  "limite": "una tanda no demuestra continuidad entre tandas ni del servidor"
+}

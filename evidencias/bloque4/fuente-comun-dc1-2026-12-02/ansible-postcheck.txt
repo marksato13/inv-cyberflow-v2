@@ -1,0 +1,24 @@
+inicio_bastion_utc=2026-12-02T05:03:38Z
+fin_bastion_utc=2026-12-02T05:03:49Z
+exit_code=0
+
+PLAY [Levantar el controlador de dominio DC1] **********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ad-dc]
+
+TASK [samba_ad_dc : Retirar fuentes alternativas de la plantilla actual solo en DC1] ***
+ok: [ad-dc]
+
+TASK [samba_ad_dc : Configurar chrony con el socket de firma de Samba] *********
+ok: [ad-dc]
+
+TASK [samba_ad_dc : Dar acceso a chrony al socket ntp_signd] *******************
+ok: [ad-dc]
+
+TASK [samba_ad_dc : Fijar la zona horaria] *************************************
+ok: [ad-dc]
+
+PLAY RECAP *********************************************************************
+ad-dc                      : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

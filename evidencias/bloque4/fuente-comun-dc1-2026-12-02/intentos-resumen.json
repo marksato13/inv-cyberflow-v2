@@ -1,0 +1,47 @@
+{
+  "tipo": "pruebas técnicas reales de sondas NTP, sin tráfico V2 y fuera del conjunto de investigación",
+  "referencia": "10.10.10.1",
+  "programa": "3 tandas por intento; T0, T0+60 y T0+120 s; 8 consultas por host a intervalos de 4 s",
+  "limite_incertidumbre_total_ms": 0.25,
+  "regla": "abortar al primer fallo o tanda no conforme; conservar el directorio y no usar una pasada posterior para borrar el fallo",
+  "intentos": [
+    {
+      "id": "PRE-DC1-20261202T045300Z",
+      "t0_utc": "2026-12-02T04:53:00Z",
+      "tandas_ejecutadas": 1,
+      "tandas_no_ejecutadas": 2,
+      "sensor_validas": 8,
+      "dc1_validas": 8,
+      "pares_en_20_ms": 0,
+      "primera_marca_sensor_desde_t0_s": 0.9097753,
+      "primera_marca_dc1_desde_t0_s": 0.2262433,
+      "diferencia_primeras_marcas_ms": 683.532,
+      "lecturas_vigilante_sensor_dc1": [225, 225],
+      "alertas_vigilantes": 0,
+      "auditoria": "insuficiente; sin sondas validas proximas",
+      "causa": "el supervisor lanzaba SSH al llegar al ancla UTC; las demoras de inicio fueron distintas",
+      "estado": "fallo conservado, sin reevaluacion favorable"
+    },
+    {
+      "id": "PRE-DC1-20261202T050200Z",
+      "t0_utc": "2026-12-02T05:02:00Z",
+      "tandas_ejecutadas": 1,
+      "tandas_no_ejecutadas": 2,
+      "sensor_validas": 8,
+      "dc1_validas": 8,
+      "pares_en_20_ms": 8,
+      "primera_marca_sensor_desde_t0_s": 0.000555,
+      "primera_marca_dc1_desde_t0_s": 0.000546,
+      "separacion_par_elegido_s": 0.00016832351684570312,
+      "incertidumbre_red_minima_ms": 0.26857852935791016,
+      "incertidumbre_deriva_ms": 0.00033664703369140625,
+      "incertidumbre_total_ms": 0.26891517639160156,
+      "lecturas_vigilante_sensor_dc1": [271, 271],
+      "alertas_vigilantes": 0,
+      "auditoria": "no_pasa; cota total excede 0,25 ms",
+      "estado": "fallo de criterio conservado; no se ejecutaron las tandas restantes"
+    }
+  ],
+  "dictamen": "fuente común aplicada y seleccionada; puerta diagnóstica de tres tandas no aprobada",
+  "limites": "no prueba la hora de 60 minutos ni C10 formal; las marcas del piloto no se alteraron"
+}

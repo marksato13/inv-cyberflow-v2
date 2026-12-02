@@ -1,0 +1,49 @@
+{
+  "fecha_utc": "2026-12-02",
+  "alcance": "DC1 ad-dc, site_ad_dc.yml, --tags tiempo --limit ad-dc; sin tráfico V2",
+  "precondiciones_0438_utc": {
+    "parada_global": {"parado": "si", "fallos": 0, "no_verificados": 0},
+    "chrony_conf_dc1_sha256": "113fe862fa38aa7f3c7ed3eb9e3ed6302e590eb0b4702562788e9ebd0d90c520",
+    "tar_integro_bastion_y_custodia_local_sha256": "029008ba7c116e0f715c2a7492e1149adbc17f4a655886fc93dc0a147f8ffad7",
+    "chrony_conf_extraido_del_tar_sha256": "113fe862fa38aa7f3c7ed3eb9e3ed6302e590eb0b4702562788e9ebd0d90c520",
+    "ansible_preparado_sha256": {
+      "instalar_ansible.sh": "cd600aa697cea7565ae903bb5c7d13eef770b876af5a2df06b9deccd52b5e822",
+      "roles/samba_ad_dc/tasks/06_tiempo.yml": "2bc3a5095af5d3454b671f7c5541a1021f97f0cee41b71fc7a4fc8463401dd06",
+      "host_vars/ad-dc.yml": "4b3d1dbb56d19731da73297f2f7fd4cccf32b7e47a84f017c0c53a170ad7f477"
+    },
+    "dc1_fuente_seleccionada": "200.160.0.8; 10.10.10.1 solo combinada",
+    "sensor1_fuente": "10.10.60.1",
+    "chrony_y_samba_ad_dc": "active/active"
+  },
+  "check_diff": {
+    "inicio_bastion_utc": "2026-12-02T04:40:11Z",
+    "fin_bastion_utc": "2026-12-02T04:40:24Z",
+    "rc": 0,
+    "recap": "ok=6 changed=3 unreachable=0 failed=0; handler en modo check",
+    "diferencia": "retira pool público, sourcedir DHCP/sources.d y confdir; reemplaza pool 10.10.10.1 por server 10.10.10.1 iburst",
+    "otras_tareas": "socket de firma y zona horaria ok, sin cambio",
+    "activo_tras_check": "hash anterior intacto; inicio de chrony anterior intacto",
+    "original_privado_sha256": "bcc1606ffb4691f6f31b4fa700820bfc1225568088f6ad03c3e2314652b7ac08"
+  },
+  "respaldo_inmediato": {
+    "ruta_privada_bastion": "/home/gadmin/respaldos-cyberflow/b4-dc1-20261201/chrony.conf.antes-fuente-comun-20261202T0441Z",
+    "sha256": "113fe862fa38aa7f3c7ed3eb9e3ed6302e590eb0b4702562788e9ebd0d90c520",
+    "modo": "0600"
+  },
+  "aplicacion": {
+    "inicio_bastion_utc": "2026-12-02T04:42:09Z",
+    "fin_bastion_utc": "2026-12-02T04:42:23Z",
+    "rc": 0,
+    "recap": "ok=6 changed=3 unreachable=0 failed=0; solo handler chrony reinició",
+    "original_privado_sha256": "2cbfeaa1611f781b634211fa88f2cd71b569669223013a5656f4120e6c22a199",
+    "chrony_conf_nuevo_sha256": "0f5bbd2b1bef1908576d0e1c96093aa7738ae720b551d497583ecd9b66ba5f8e",
+    "fuentes_activas_tras_parseo": ["server 10.10.10.1 iburst"],
+    "ntpsigndsocket": "/var/lib/samba/ntp_signd",
+    "referencia_seleccionada": "10.10.10.1",
+    "reach_0448_y_0449": "377/377",
+    "servicios": "chrony active, samba-ad-dc active; Sensor1 sigue 10.10.60.1",
+    "firma": "chronyd registra MS-SNTP authentication enabled; socket Samba escuchando; no se realizó solicitud firmada de cliente",
+    "ad": "samba-ad-dc active, samba-tool domain info devuelve ad.francos-sac.com; SRV LDAP y Kerberos resuelven"
+  },
+  "separacion": "A/B no se reobservó en serie; reloj ESXi no se modificó; C10 formal y piloto intactos"
+}

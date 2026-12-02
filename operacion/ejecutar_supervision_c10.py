@@ -91,7 +91,9 @@ def esperar(epoch, procesos, base):
 
 
 def tanda(base, previsto, procesos, referencia):
-    esperar(previsto, procesos, base)
+    # El SSH de ambos hosts debe estar listo antes del ancla UTC. Si se lanza
+    # al llegar a ella, sus arranques desiguales impiden formar pares de 20 ms.
+    esperar(previsto - 5, procesos, base)
     n = int(previsto)
     salidas = {}
     procesos_sonda = {}

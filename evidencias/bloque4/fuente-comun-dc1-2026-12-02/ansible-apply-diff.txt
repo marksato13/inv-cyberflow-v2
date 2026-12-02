@@ -1,0 +1,64 @@
+inicio_bastion_utc=2026-12-02T04:42:09Z
+fin_bastion_utc=2026-12-02T04:42:23Z
+exit_code=0
+
+PLAY [Levantar el controlador de dominio DC1] **********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [ad-dc]
+
+TASK [samba_ad_dc : Retirar fuentes alternativas de la plantilla actual solo en DC1] ***
+--- before: /etc/chrony/chrony.conf (content)
++++ after: /etc/chrony/chrony.conf (content)
+@@ -2,13 +2,10 @@
+ # information about usable directives.
+ 
+ # Use Debian vendor zone.
+-pool 2.debian.pool.ntp.org iburst
+ 
+ # Use time sources from DHCP.
+-sourcedir /run/chrony-dhcp
+ 
+ # Use NTP sources found in /etc/chrony/sources.d.
+-sourcedir /etc/chrony/sources.d
+ 
+ # This directive specifies the location of the file containing ID/key pairs for
+ # NTP authentication.
+@@ -44,7 +41,6 @@
+ leapseclist /usr/share/zoneinfo/leap-seconds.list
+ 
+ # Include configuration files found in /etc/chrony/conf.d.
+-confdir /etc/chrony/conf.d
+ # BEGIN GESTIONADO POR ANSIBLE - samba_ad_dc
+ pool 10.10.10.1 iburst
+ ntpsigndsocket /var/lib/samba/ntp_signd
+
+changed: [ad-dc]
+
+TASK [samba_ad_dc : Configurar chrony con el socket de firma de Samba] *********
+--- before: /etc/chrony/chrony.conf (content)
++++ after: /etc/chrony/chrony.conf (content)
+@@ -42,7 +42,7 @@
+ 
+ # Include configuration files found in /etc/chrony/conf.d.
+ # BEGIN GESTIONADO POR ANSIBLE - samba_ad_dc
+-pool 10.10.10.1 iburst
++server 10.10.10.1 iburst
+ ntpsigndsocket /var/lib/samba/ntp_signd
+ allow 10.10.0.0/16
+ # END GESTIONADO POR ANSIBLE - samba_ad_dc
+
+changed: [ad-dc]
+
+TASK [samba_ad_dc : Dar acceso a chrony al socket ntp_signd] *******************
+ok: [ad-dc]
+
+TASK [samba_ad_dc : Fijar la zona horaria] *************************************
+ok: [ad-dc]
+
+RUNNING HANDLER [samba_ad_dc : reiniciar chronyd] ******************************
+changed: [ad-dc]
+
+PLAY RECAP *********************************************************************
+ad-dc                      : ok=6    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
