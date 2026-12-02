@@ -1,0 +1,39 @@
+{
+  "intervalo_consulta_bastion_utc": "2026-12-02T02:14:00Z/2026-12-02T02:20:00Z",
+  "ruta": "estacion -> gadmin@bastion -> esxi-hv-datos (172.17.25.3)",
+  "metodo": "SSH BatchMode, comandos de solo lectura en ESXi 8.0.3 build-24280767",
+  "comandos": [
+    "vim-cmd vmsvc/getallvms",
+    "vim-cmd vmsvc/power.getstate 6",
+    "vim-cmd vmsvc/device.getdevices 6",
+    "esxcli network ip interface ipv4 get",
+    "esxcli system ntp get"
+  ],
+  "vm": "LAB-CLIENTES (el nombre completo del inventario tiene un prefijo de guiones)",
+  "vmid_vigente": 6,
+  "vmx": "[datastore1] LAB-CLIENTES/LAB-CLIENTES.vmx",
+  "energia": "Powered off",
+  "nic": [
+    {"adaptador": 1, "tipo": "VirtualVmxnet3", "portgroup": "PG-VLAN20-CLIENTES", "startConnected": true, "connected": false},
+    {"adaptador": 2, "tipo": "VirtualVmxnet3", "portgroup": "PG-VLAN20-CLIENTES", "startConnected": true, "connected": false}
+  ],
+  "gestion_host": "vmk0 172.17.25.3/24",
+  "ntp_host": {"Enabled": false, "Servers": [], "Time Service Enabled": false, "Time Synchronized": false},
+  "comparacion_reloj_segundos": {
+    "bastion_antes_epoch": 1796177963,
+    "esxi_epoch": 1796177692,
+    "bastion_despues_epoch": 1796177963,
+    "diferencia_esxi_menos_bastion_aproximada": -271,
+    "alcance": "comparación gruesa de segundos; no es sonda NTP ni evalúa C10"
+  },
+  "originales_privados_sha256": {
+    "inventario": "ad45d09284eaf96bb5917ac0356c7e9e8903806b2e18f9b92a795c8daad129ce",
+    "energia": "8e95b59815c9098652e4161ee24a40bc8ec653055410d7dff1f3ef08df1ae916",
+    "dispositivos": "b06af1f97bbbda93163cfe0810c362d86cd9915fcd6c92679d5416bcbc008cd5",
+    "gestion": "cee94ed53380ff5bcf60774adef47c3f154589fa36691ba3204b345797b87715",
+    "ntp": "d31b4cc47740a2f17b674d093920a8f99c73e1b2f55c6b1009d059333eeec881"
+  },
+  "originales_privados_ubicacion": "TESIS/_resguardos_privados/CyberFlow/B4-CLIENTES-DC1-2026-12-01/hvdata-*-ssh-0218.txt y hvdata-ntp-ssh-0219.txt",
+  "limitacion": "MAC, salida completa de dispositivos e inventario de otras VM solo en originales privados; los procesos internos de la VM apagada no se consultaron",
+  "cambios": "ninguno en ESXi, VM, DC1 o relojes"
+}
