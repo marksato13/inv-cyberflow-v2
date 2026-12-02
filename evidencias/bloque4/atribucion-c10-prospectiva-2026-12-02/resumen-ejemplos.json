@@ -1,0 +1,104 @@
+{
+  "camino_o_marcado_demostrado": {
+    "tipo": "tecnica_sintetica",
+    "estado_bloque": "intervalos_calculados",
+    "dns_completos": 60,
+    "faltas": [],
+    "consulta": {
+      "mediana_reloj_ms": [
+        0.0,
+        0.1
+      ],
+      "reloj_signo": "indeterminado",
+      "mediana_camino_o_marcado_ms": [
+        4.889999999998118,
+        5.009999999998117
+      ],
+      "residual_signo": "positivo_demostrado",
+      "cambio_reloj_ultimo_menos_primero_ms": [
+        -0.1,
+        0.1
+      ],
+      "cambio_camino_o_marcado_ultimo_menos_primero_ms": [
+        -0.12000000000532829,
+        0.11999999999467015
+      ],
+      "cambio_reloj_ultimo_menos_primero_ms_signo": "indeterminado",
+      "cambio_camino_o_marcado_ultimo_menos_primero_ms_signo": "indeterminado"
+    },
+    "c10_formal": "no_evaluado_ni_modificado",
+    "dictamen_global": "no_evaluado_ni_modificado"
+  },
+  "cerca_de_cinco_indeterminado": {
+    "tipo": "tecnica_sintetica",
+    "estado_bloque": "intervalos_calculados",
+    "dns_completos": 60,
+    "faltas": [],
+    "consulta": {
+      "mediana_reloj_ms": [
+        4.8,
+        5.2
+      ],
+      "reloj_signo": "positivo_demostrado",
+      "mediana_camino_o_marcado_ms": [
+        -0.20000000000048512,
+        0.2199999999995148
+      ],
+      "residual_signo": "indeterminado",
+      "cambio_reloj_ultimo_menos_primero_ms": [
+        -0.40000000000000036,
+        0.40000000000000036
+      ],
+      "cambio_camino_o_marcado_ultimo_menos_primero_ms": [
+        -0.4200000000017763,
+        0.41999999999822357
+      ],
+      "cambio_reloj_ultimo_menos_primero_ms_signo": "indeterminado",
+      "cambio_camino_o_marcado_ultimo_menos_primero_ms_signo": "indeterminado"
+    },
+    "c10_formal": "no_evaluado_ni_modificado",
+    "dictamen_global": "no_evaluado_ni_modificado"
+  },
+  "intervalo_ancho_concluyente": {
+    "tipo": "tecnica_sintetica",
+    "estado_bloque": "intervalos_calculados",
+    "dns_completos": 60,
+    "faltas": [],
+    "consulta": {
+      "mediana_reloj_ms": [
+        -0.6,
+        0.6
+      ],
+      "reloj_signo": "indeterminado",
+      "mediana_camino_o_marcado_ms": [
+        4.389999999998118,
+        5.6099999999981165
+      ],
+      "residual_signo": "positivo_demostrado",
+      "cambio_reloj_ultimo_menos_primero_ms": [
+        -1.2,
+        1.2
+      ],
+      "cambio_camino_o_marcado_ultimo_menos_primero_ms": [
+        -1.220000000005328,
+        1.2199999999946698
+      ],
+      "cambio_reloj_ultimo_menos_primero_ms_signo": "indeterminado",
+      "cambio_camino_o_marcado_ultimo_menos_primero_ms_signo": "indeterminado"
+    },
+    "c10_formal": "no_evaluado_ni_modificado",
+    "dictamen_global": "no_evaluado_ni_modificado"
+  },
+  "marca_insuficiente": {
+    "tipo": "tecnica_sintetica",
+    "estado_bloque": "indeterminado",
+    "dns_completos": 59,
+    "faltas": [
+      "tx-00/consulta: marca DNS o su cota ausente",
+      "menos de 30 DNS en cuarto primero para tendencia"
+    ],
+    "consulta": null,
+    "c10_formal": "no_evaluado_ni_modificado",
+    "dictamen_global": "no_evaluado_ni_modificado"
+  }
+}
