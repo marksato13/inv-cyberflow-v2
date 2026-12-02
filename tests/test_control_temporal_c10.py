@@ -88,6 +88,43 @@ class TestControlTemporal(unittest.TestCase):
         self.assertEqual(len(ordenes), 2)
         self.assertTrue(all(orden[-2:] == ["--inicio-epoch", "300"] for orden in ordenes))
 
+    def test_modo_dos_vip_usa_destinos_distintos_y_exige_identidad(self):
+        ordenes = []
+
+        def proceso(orden, **kwargs):
+            ordenes.append(orden)
+            kwargs["stdout"].write("{}\n")
+            kwargs["stdout"].flush()
+            return SimpleNamespace(wait=lambda timeout: 0, poll=lambda: 0)
+
+        (self.base / "vigilante-vips.jsonl").write_text(
+            json.dumps({"equipo": "vips", "wall_ns": 300 * 10**9}) + "\n")
+        identidad = {"estado": "indeterminado", "problemas": [],
+                     "insuficiencias": ["sin identidad"]}
+        with patch.object(supervisor, "esperar"), \
+             patch.object(supervisor.subprocess, "Popen", side_effect=proceso), \
+             patch.object(supervisor.auditar_serie_ntp_c10, "cargar_validador_vips") as validador, \
+             patch.object(supervisor.auditar_ntp_kernel, "auditar") as auditar:
+            validador.return_value.validar.return_value = identidad
+            auditar.return_value = {"estado_tanda": "no_pasa"}
+            with self.assertRaisesRegex(RuntimeError, "tanda_no_conforme"):
+                supervisor.tanda(self.base, 300, {"sensor": object(), "dc1": object()},
+                                 "10.10.60.1", "10.10.10.1", "vip_mismo_reloj")
+        self.assertEqual(ordenes[0][9], "10.10.60.1")
+        self.assertEqual(ordenes[1][9], "10.10.10.1")
+        self.assertEqual(auditar.call_args.kwargs["evidencia_vips"], identidad)
+        self.assertEqual(json.loads((self.base / "tanda-300-estado.json").read_text())
+                         ["motivo"], "tanda_no_conforme")
+
+    def test_eventos_carp_ntpd_bloquean(self):
+        delta = {n: {t: {"stdout": "línea ordinaria\n"}
+                     for t in ("system", "ntpd")} for n in ("a", "b")}
+        self.assertFalse(any(x["eventos"] for x in tres_tandas.verificar_eventos(
+            delta).values()))
+        delta["a"]["system"]["stdout"] = "carp: cambio\n"
+        self.assertIn("carp: cambio", tres_tandas.verificar_eventos(delta)
+                      ["a"]["eventos"])
+
     def test_instantaneas_registran_error_de_consulta(self):
         with patch.object(supervisor.subprocess, "run", side_effect=OSError("sin SSH")):
             with self.assertRaisesRegex(RuntimeError, "instantanea_incompleta"):

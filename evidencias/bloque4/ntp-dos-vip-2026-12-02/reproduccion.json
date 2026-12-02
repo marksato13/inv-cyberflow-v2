@@ -1,0 +1,128 @@
+{
+  "t0": 1796224140,
+  "identidad": {
+    "estado": "valido",
+    "problemas": [],
+    "insuficiencias": [],
+    "lecturas": 132,
+    "desde_epoch": 1796224140,
+    "hasta_epoch": 1796224170,
+    "anclas": {
+      "a": [
+        "pfsense-a.ninjasec.lab",
+        1796103874,
+        79147,
+        "Tue Dec  1 00:45:06 2026",
+        "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+      ],
+      "b": [
+        "pfsense-b.ninjasec.lab",
+        1795356759,
+        69003,
+        "Sun Nov 22 09:13:23 2026",
+        "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+      ]
+    }
+  },
+  "estado": "no_viable",
+  "incertidumbre_total_ms": 0.25174760818481445,
+  "parejas": [
+    {
+      "sensor_i": 0,
+      "dc1_i": 0,
+      "sensor_red_ms": 0.2052783966064453,
+      "dc1_red_ms": 0.12683868408203125,
+      "deriva_ms": 6.008148193359375e-05,
+      "total_ms": 0.33217716217041016
+    },
+    {
+      "sensor_i": 1,
+      "dc1_i": 1,
+      "sensor_red_ms": 0.25331974029541016,
+      "dc1_red_ms": 0.13244152069091797,
+      "deriva_ms": 0.00026988983154296875,
+      "total_ms": 0.3860311508178711
+    },
+    {
+      "sensor_i": 2,
+      "dc1_i": 2,
+      "sensor_red_ms": 0.22029876708984375,
+      "dc1_red_ms": 0.29408931732177734,
+      "deriva_ms": 2.384185791015625e-05,
+      "total_ms": 0.5144119262695312
+    },
+    {
+      "sensor_i": 3,
+      "dc1_i": 3,
+      "sensor_red_ms": 0.12350082397460938,
+      "dc1_red_ms": 0.14841556549072266,
+      "deriva_ms": 0.00010395050048828125,
+      "total_ms": 0.2720203399658203
+    },
+    {
+      "sensor_i": 4,
+      "dc1_i": 4,
+      "sensor_red_ms": 0.21970272064208984,
+      "dc1_red_ms": 0.22113323211669922,
+      "deriva_ms": 7.867813110351562e-05,
+      "total_ms": 0.4409146308898926
+    },
+    {
+      "sensor_i": 5,
+      "dc1_i": 5,
+      "sensor_red_ms": 0.20933151245117188,
+      "dc1_red_ms": 0.2307891845703125,
+      "deriva_ms": 0.0003209114074707031,
+      "total_ms": 0.4404416084289551
+    },
+    {
+      "sensor_i": 6,
+      "dc1_i": 6,
+      "sensor_red_ms": 0.10538101196289062,
+      "dc1_red_ms": 0.1461505889892578,
+      "deriva_ms": 0.00021600723266601562,
+      "total_ms": 0.25174760818481445
+    },
+    {
+      "sensor_i": 7,
+      "dc1_i": 7,
+      "sensor_red_ms": 0.17249584197998047,
+      "dc1_red_ms": 0.1863241195678711,
+      "deriva_ms": 6.198883056640625e-06,
+      "total_ms": 0.3588261604309082
+    }
+  ],
+  "historico_misma_ip": {
+    "referencia": "10.10.10.1",
+    "referencia_dc1": "10.10.10.1",
+    "modo": "misma_ip",
+    "identidad_vips": null,
+    "hallazgos": [],
+    "pares": 8,
+    "muestras_validas": {
+      "sensor1": 8,
+      "dc1": 8
+    },
+    "par_elegido": {
+      "sensor1_i": 1,
+      "dc1_i": 1,
+      "separacion_s": 0.00016832351684570312
+    },
+    "dc1_menos_sensor_aprox_ms": -0.30672550201416016,
+    "intervalo_sin_deriva_ms": [
+      -0.5753040313720703,
+      -0.03814697265625
+    ],
+    "incertidumbre_red_minima_ms": 0.26857852935791016,
+    "deriva_max_ppm_por_reloj_asumida": 1000,
+    "deriva_relativa_max_ppm": 2000,
+    "continuidad_relojes_comprobada": true,
+    "incertidumbre_separacion_temporal_ms": 0.00033664703369140625,
+    "incertidumbre_total_ms": 0.26891517639160156,
+    "objetivo_diagnostico_ms": 0.25,
+    "estado": "no_viable",
+    "motivo": "cota total excede 0,25 ms"
+  },
+  "limite_ms": 0.25,
+  "certifica_c10": false
+}

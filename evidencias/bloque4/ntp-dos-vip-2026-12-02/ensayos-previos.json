@@ -1,0 +1,43 @@
+{
+  "tipo": "preparacion tecnica sin sondas NTP ni trafico V2",
+  "intentos": [
+    {
+      "id": "ntp-dos-vip-preflight-20261202T1503Z",
+      "estado": "fallo conservado",
+      "motivo": "logs_a_system_sin_solapamiento; syslog avanzo mas de 1000 lineas entre dos colas",
+      "original_privado": "/home/gadmin/cyberflow-v2/evidencias/ntp-dos-vip-preflight-20261202T1503Z/"
+    },
+    {
+      "id": "ntp-dos-vip-preflight-logs-20261202T1507Z",
+      "estado": "lectura de marcadores y delta correcta",
+      "marcadores": {
+        "a": {
+          "system": {
+            "inode": 534,
+            "size": 418417
+          },
+          "ntpd": {
+            "inode": 7,
+            "size": 89388
+          }
+        },
+        "b": {
+          "system": {
+            "inode": 2792,
+            "size": 467778
+          },
+          "ntpd": {
+            "inode": 2476,
+            "size": 102889
+          }
+        }
+      },
+      "lineas_nuevas": {
+        "a": 24,
+        "b": 16
+      },
+      "eventos_carp_ntpd": 0,
+      "original_privado": "/home/gadmin/cyberflow-v2/evidencias/ntp-dos-vip-preflight-logs-20261202T1507Z/"
+    }
+  ]
+}

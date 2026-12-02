@@ -1,0 +1,21 @@
+# Protocolo previo: dos VIP del mismo reloj de pfSense A
+
+**Fijado antes de la nueva puerta NTP.** Es una prueba técnica fuera del conjunto de investigación. No altera C10 ≤5 ms, el objetivo diagnóstico de 0,25 ms, el piloto, las fuentes configuradas ni la red. Una única ejecución; si falla, se conserva y no se repite buscando aprobación.
+
+## Identidad y puerta anterior a las sondas
+
+Desde las direcciones físicas de gestión consultar en solo lectura A (`10.10.10.2`) y B (`10.10.10.3`). Antes de la primera sonda guardar hora del bastión, hostname, `kern.boottime`, PID, inicio y comando de `ntpd`, `sockstat -4 -l -P udp`, `ifconfig vmx3.10 vmx3.60`, `ntpq -c rv`/`-pn`, configuración NTP activa y hashes. Vincular `10.10.10.1` a `vmx3.10`/VHID 120 y `10.10.60.1` a `vmx3.60`/VHID 125. A debe ser MASTER de ambas, B BACKUP de ambas, y **un solo PID `ntpd` de A debe tener ambos sockets UDP/123**. Comprobar el reloj/arranque de A y que `ntpq` lo declara sincronizado. La igualdad de stratum o refid por sí sola no acredita identidad.
+
+También exigir `parado:si`, hashes de sonda/vigilante/auditores desplegados, fuente de Sensor1 aún `10.10.60.1`, DC1 aún `10.10.10.1`, respaldos y espacio suficientes para los registros. Un dato ilegible o contradictorio bloquea las sondas.
+
+## Continuidad del servidor y del cliente
+
+Un monitor de solo lectura desde bastión empezará **antes de T0** y cubrirá hasta al menos T0+152 s. Cada ≤2 s consultará A y B, guardando tiempo de envío/recepción del bastión, hostname, arranque, PID/inicio de `ntpd`, sockets de ambas VIP y CARP de VHID 120/125. La auditoría exigirá muestras completas, separación entre cortes del bastión ≤5 s, duración de cada consulta ≤2 s, A MASTER/B BACKUP en ambos VHID, arranque/PID/inicio constantes, sockets de ambas VIP bajo el mismo PID de A, y ninguna alerta de los vigilantes de Sensor1/DC1. Un corte ilegible, cambio, hueco o proceso muerto detiene la puerta y conserva el motivo. Guardar además `ntpq` antes/después y eventos de `ntpd`/CARP del intervalo para detectar reinicio o ajuste no visto entre cortes; evidencia ausente deja el reloj común indeterminado. Para los logs se fijarán inode y tamaño al inicio, se leerá desde ese byte al final y se rastreará a `.0` si rota una vez; truncado o giro no trazable bloquea. Un ensayo previo del método de colas de 1000 líneas falló porque `system.log` avanzó más de 1000 líneas entre lecturas; se conservó y se sustituyó por esta lectura por posición.
+
+La muestra NTP conservará `referencia` y respuesta de origen para cada host. La sonda existente ya exige que la IP de respuesta corresponda a la consultada; se conservarán sus JSON originales. Sensor1 consultará `10.10.60.1` y DC1 `10.10.10.1`, ocho muestras por host cada cuatro segundos, con T0, T0+60 y T0+120 s. Ambos procesos se inician antes del ancla UTC; las parejas siguen limitadas a 20 ms. La incertidumbre suma las dos semianchuras de red y deriva máxima de 1000 ppm **por cada reloj** durante la separación. Se selecciona el par por esa cota total; **no** se suman mínimos de series o tiempos distintos. Cada tanda debe dar <0,25 ms, continuidad local y refid/stratum estables; tres tandas y vigilancia íntegra son obligatorias. El resultado sigue siendo condicional y no certifica C10 ni una hora.
+
+## Auditoría, parada y conservación
+
+El modo nuevo `vip_mismo_reloj` recibirá un JSON estructurado de identidad/continuidad. El modo predeterminado conservará la exigencia histórica de IP idéntica. En el modo nuevo, referencias diferentes sin identidad, CARP y cobertura suficientes quedan **indeterminadas**; un cambio demostrado o incertidumbre ≥0,25 ms se conserva como fallo, con ambos hallazgos si coexisten. Se probarán ambas ramas antes de desplegar.
+
+El lanzador guardará al inicio, tras cada tanda y en cualquier aborto las instantáneas Sensor1/DC1/A, muestras, vigilantes, monitor de VIP, códigos de salida y auditorías. Escribirá primero `fallo.json` para no retrasar la parada; no enmascarará el motivo por un fallo posterior de instantánea. Ningún servicio permanente, VIP, reloj o fuente se modificará. La puerta solo se ejecutará si las precondiciones y las pruebas del código pasan. Si aborta, no se repetirá automáticamente. La hora dirigida, el piloto y las 49 h están fuera de esta autorización.

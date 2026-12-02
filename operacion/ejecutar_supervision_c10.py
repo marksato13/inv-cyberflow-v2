@@ -122,7 +122,8 @@ def esperar(epoch, procesos, base):
         time.sleep(min(.5, max(.05, epoch - time.time())))
 
 
-def tanda(base, previsto, procesos, referencia):
+def tanda(base, previsto, procesos, referencia, referencia_dc1=None,
+          modo="misma_ip"):
     # El SSH de ambos hosts debe estar listo antes del ancla UTC. Si se lanza
     # al llegar a ella, sus arranques desiguales impiden formar pares de 20 ms.
     esperar(previsto - 5, procesos, base)
@@ -133,13 +134,14 @@ def tanda(base, previsto, procesos, referencia):
     try:
         for nombre, host, remoto in (("sensor", SENSOR, REMOTE_SENSOR),
                                       ("dc1", DC1, REMOTE_DC1)):
+            destino = referencia_dc1 if nombre == "dc1" and referencia_dc1 else referencia
             out = base / f"tanda-{n}-{nombre}.json"
             err = base / f"tanda-{n}-{nombre}.stderr.txt"
             f, e = out.open("x", encoding="utf-8", newline="\n"), err.open(
                 "x", encoding="utf-8", newline="\n")
             salidas[nombre] = (f, e, out)
             procesos_sonda[nombre] = subprocess.Popen(
-                ssh(host, "python3", f"{remoto}/sondar_ntp_kernel.py", referencia,
+                ssh(host, "python3", f"{remoto}/sondar_ntp_kernel.py", destino,
                     "--muestras", "8", "--intervalo", "4", "--inicio-epoch", str(previsto)),
                 stdin=subprocess.DEVNULL, stdout=f, stderr=e)
         for nombre, proc in procesos_sonda.items():
@@ -157,13 +159,21 @@ def tanda(base, previsto, procesos, referencia):
             f.close()
             e.close()
     auditoria = base / f"tanda-{n}-auditoria.json"
+    identidad = None
+    if modo == "vip_mismo_reloj":
+        # El último corte debe quedar después de la última muestra de la tanda.
+        esperar(previsto + 34, procesos, base)
+        lecturas = auditar_serie_ntp_c10.leer_jsonl(base / "vigilante-vips.jsonl")
+        identidad = auditar_serie_ntp_c10.cargar_validador_vips().validar(
+            lecturas, previsto, previsto + 30)
     estado = {"previsto_epoch": previsto, "rc_sensor": rc["sensor"],
               "rc_dc1": rc["dc1"], "rc_auditoria": 3}
     if rc["sensor"] == 0 and rc["dc1"] == 0:
         try:
             s = json.loads(salidas["sensor"][2].read_text(encoding="utf-8-sig"))
             d = json.loads(salidas["dc1"][2].read_text(encoding="utf-8-sig"))
-            resultado = auditar_ntp_kernel.auditar(s, d)
+            resultado = auditar_ntp_kernel.auditar(
+                s, d, modo=modo, evidencia_vips=identidad)
             guardar(auditoria, resultado)
             if resultado["estado_tanda"] == "precision_condicionada":
                 estado["rc_auditoria"] = 0
@@ -181,7 +191,7 @@ def tanda(base, previsto, procesos, referencia):
     vigilantes_sanos(procesos, base, time.time())
 
 
-def verificar_serie(base, desde, hasta, salida):
+def verificar_serie(base, desde, hasta, salida, modo="misma_ip"):
     tandas = []
     for t in range(int(desde), int(hasta) + 1, 60):
         tandas.append({"previsto_epoch": t,
@@ -190,7 +200,8 @@ def verificar_serie(base, desde, hasta, salida):
     leer_vig = lambda nombre: [json.loads(x) for x in
         (base / f"vigilante-{nombre}.jsonl").read_text().splitlines() if x.strip()]
     resultado = auditar_serie_ntp_c10.auditar_serie(
-        tandas, leer_vig("sensor"), leer_vig("dc1"), desde, hasta)
+        tandas, leer_vig("sensor"), leer_vig("dc1"), desde, hasta,
+        modo=modo, vigilancia_vips=leer_vig("vips") if modo == "vip_mismo_reloj" else None)
     guardar(base / salida, resultado)
     if resultado["estado"] != "condicionada_no_certifica":
         raise RuntimeError(f"serie_no_conforme:{salida}:{resultado.get('problemas')}")

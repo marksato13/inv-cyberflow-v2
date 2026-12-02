@@ -1,0 +1,66 @@
+{
+  "instantanea-aborto.json": {
+    "epoch_bastion": 1796224174.4572904,
+    "consultas": [
+      {
+        "equipo": "sensor",
+        "rc": 0,
+        "lineas": [
+          "       Server: 10.10.60.1 (10.10.60.1)"
+        ]
+      },
+      {
+        "equipo": "dc1",
+        "rc": 0,
+        "lineas": [
+          "^* 10.10.10.1                    2   8   377    53    -68us[ -160us] +/-   59ms",
+          "Reference ID    : 0A0A0A01 (10.10.10.1)",
+          "Ref time (UTC)  : Wed Dec 02 15:08:41 2026",
+          "Last offset     : -0.000091878 seconds"
+        ]
+      },
+      {
+        "equipo": "a",
+        "rc": 0,
+        "lineas": [
+          "associd=0 status=0615 leap_none, sync_ntp, 1 event, clock_sync,",
+          "precision=-23, rootdelay=78.840, rootdisp=19.959, refid=200.160.7.196,",
+          "reftime=eebab090.b81ba51c  Wed, Dec  2 2026  9:58:24.719,",
+          "*200.160.7.196   .ONBR.           1 u  133  512  377   78.825   +0.823   0.433"
+        ]
+      }
+    ]
+  },
+  "instantanea-inicio.json": {
+    "epoch_bastion": 1796223883.7425318,
+    "consultas": [
+      {
+        "equipo": "sensor",
+        "rc": 0,
+        "lineas": [
+          "       Server: 10.10.60.1 (10.10.60.1)"
+        ]
+      },
+      {
+        "equipo": "dc1",
+        "rc": 0,
+        "lineas": [
+          "^* 10.10.10.1                    2   8   377    21   -129us[ -207us] +/-   55ms",
+          "Reference ID    : 0A0A0A01 (10.10.10.1)",
+          "Ref time (UTC)  : Wed Dec 02 15:04:22 2026",
+          "Last offset     : -0.000077768 seconds"
+        ]
+      },
+      {
+        "equipo": "a",
+        "rc": 0,
+        "lineas": [
+          "associd=0 status=0615 leap_none, sync_ntp, 1 event, clock_sync,",
+          "precision=-23, rootdelay=78.840, rootdisp=15.594, refid=200.160.7.196,",
+          "reftime=eebab090.b81ba51c  Wed, Dec  2 2026  9:58:24.719,",
+          "*200.160.7.196   .ONBR.           1 u  378  512  377   78.825   +0.823   0.329"
+        ]
+      }
+    ]
+  }
+}

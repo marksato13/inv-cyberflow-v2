@@ -15,6 +15,14 @@ def cargar_auditor():
     return mod
 
 
+def cargar_validador_vips():
+    ruta = Path(__file__).with_name("validar_reloj_vips.py")
+    spec = importlib.util.spec_from_file_location("validar_reloj_vips", ruta)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def continuidad_entre_tandas(muestras, desde, hasta, max_gap_s=1.2,
                               max_ppm=100, max_bracket_ns=50_000):
     problemas = []
@@ -54,8 +62,13 @@ def continuidad_entre_tandas(muestras, desde, hasta, max_gap_s=1.2,
 
 
 def auditar_serie(tandas, vig_sensor, vig_dc, desde, hasta, periodo_s=60,
-                  muestras_por_tanda=8, duracion_tanda_s=32):
+                  muestras_por_tanda=8, duracion_tanda_s=32,
+                  modo="misma_ip", vigilancia_vips=None):
     auditor = cargar_auditor()
+    if modo not in ("misma_ip", "vip_mismo_reloj"):
+        raise ValueError("modo NTP desconocido")
+    identidad = (cargar_validador_vips().validar(vigilancia_vips or [], desde,
+                 hasta + duracion_tanda_s) if modo == "vip_mismo_reloj" else None)
     vs = continuidad_entre_tandas(vig_sensor, desde, hasta + duracion_tanda_s)
     vd = continuidad_entre_tandas(vig_dc, desde, hasta + duracion_tanda_s)
     esperados = []
@@ -67,6 +80,7 @@ def auditar_serie(tandas, vig_sensor, vig_dc, desde, hasta, periodo_s=60,
     if len(tandas) != len(esperados):
         problemas.append("número de tandas distinto del programa")
     resultados = []
+    fallos_de_tanda = []
     referencias = set()
     strata = set()
     refids = set()
@@ -85,7 +99,7 @@ def auditar_serie(tandas, vig_sensor, vig_dc, desde, hasta, periodo_s=60,
                                       for x in validas):
                     problemas.append("muestras fuera de la tanda prevista")
                 refids.update(x.get("refid_hex") for x in validas)
-            resultado = auditor.auditar(s, d)
+            resultado = auditor.auditar(s, d, modo=modo, evidencia_vips=identidad)
         except (KeyError, TypeError, ValueError) as exc:
             problemas.append("tanda malformada: " + str(exc))
             continue
@@ -95,22 +109,35 @@ def auditar_serie(tandas, vig_sensor, vig_dc, desde, hasta, periodo_s=60,
                       for x in datos["muestras"] if "error" not in x)
         resultados.append({"previsto_epoch": tanda["previsto_epoch"],
                            "estado": resultado["estado_tanda"],
+                           "estado_comparacion": resultado["comparacion"]["estado"],
                            "incertidumbre_total_ms": resultado["comparacion"].get(
                                "incertidumbre_total_ms"),
                            "sensor1_validas": resultado["sensor1"].get("validas"),
                            "dc1_validas": resultado["dc1"].get("validas")})
         if resultado["estado_tanda"] != "precision_condicionada":
             problemas.append("tanda sin precisión íntegra")
-    if len(referencias) != 1 or len(strata) != 1 or len(refids) != 1 or None in refids:
+            fallos_de_tanda.append(resultado["comparacion"]["estado"])
+    referencias_esperadas = ({"10.10.60.1", "10.10.10.1"} if
+                            modo == "vip_mismo_reloj" else None)
+    if ((referencias != referencias_esperadas if referencias_esperadas else len(referencias) != 1)
+            or len(strata) != 1 or len(refids) != 1 or None in refids):
         problemas.append("referencia, stratum o refid ausente/cambiante")
+    if identidad and identidad["estado"] != "valido":
+        problemas.append("identidad/continuidad de VIP no acreditada")
     if not vs["ok"] or not vd["ok"]:
         problemas.append("vigilancia local insuficiente o con fallo")
     if vs.get("equipo") == vd.get("equipo"):
         problemas.append("vigilancias no independientes")
-    return {"estado": "condicionada_no_certifica" if not problemas else "no_pasa",
+    solo_identidad_insuficiente = (modo == "vip_mismo_reloj" and identidad["estado"] == "indeterminado"
+        and set(problemas) <= {"tanda sin precisión íntegra", "identidad/continuidad de VIP no acreditada"}
+        and all(x == "indeterminado" for x in fallos_de_tanda))
+    estado = ("condicionada_no_certifica" if not problemas else
+              "indeterminado" if solo_identidad_insuficiente else "no_pasa")
+    return {"estado": estado,
             "problemas": sorted(set(problemas)), "tandas_esperadas": len(esperados),
             "tandas_observadas": len(tandas), "tandas": resultados,
             "vigilancia": {"sensor1": vs, "dc1": vd},
+            "identidad_vips": identidad, "modo": modo,
             "limite": "no detecta todos los cambios del servidor ni prueba precisión entre sondas; C10 se evalúa aparte"}
 
 
@@ -130,6 +157,8 @@ if __name__ == "__main__":
     p.add_argument("--periodo-s", type=float, default=60)
     p.add_argument("--muestras-por-tanda", type=int, default=8)
     p.add_argument("--duracion-tanda-s", type=float, default=32)
+    p.add_argument("--modo", choices=("misma_ip", "vip_mismo_reloj"), default="misma_ip")
+    p.add_argument("--vigilancia-vips", type=Path)
     p.add_argument("--exigir-cobertura", action="store_true",
                    help="sale 3 si falta evidencia; éxito sigue siendo condicional")
     a = p.parse_args()
@@ -146,7 +175,8 @@ if __name__ == "__main__":
     resultado = auditar_serie(tandas, leer_jsonl(a.vig_sensor),
                               leer_jsonl(a.vig_dc), a.desde_epoch,
                               a.hasta_epoch, a.periodo_s, a.muestras_por_tanda,
-                              a.duracion_tanda_s)
+                              a.duracion_tanda_s, a.modo,
+                              leer_jsonl(a.vigilancia_vips) if a.vigilancia_vips else None)
     a.salida.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n",
                         encoding="utf-8")
     if a.exigir_cobertura and resultado["estado"] == "no_pasa":

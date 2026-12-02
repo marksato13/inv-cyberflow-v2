@@ -39,11 +39,12 @@ def continuidad(datos, max_ppm=1000):
             "max_ppm_admitido": max_ppm}
 
 
-def auditar(sensor, dc1, max_ppm=1000, max_separacion_s=.02):
+def auditar(sensor, dc1, max_ppm=1000, max_separacion_s=.02,
+            modo="misma_ip", evidencia_vips=None):
     cs, cd = continuidad(sensor, max_ppm), continuidad(dc1, max_ppm)
     ok = cs["continua"] and cd["continua"]
     comparacion = cargar_evaluador().evaluar(sensor, dc1, max_separacion_s,
-                                             max_ppm, ok)
+                                             max_ppm, ok, modo, evidencia_vips)
     return {"sensor1": cs, "dc1": cd, "comparacion": comparacion,
             "estado_tanda": "precision_condicionada" if
             comparacion["estado"] == "viable_condicionado" else "no_pasa",
@@ -58,10 +59,13 @@ if __name__ == "__main__":
     p.add_argument("salida", type=Path)
     p.add_argument("--exigir-tanda", action="store_true",
                    help="sale 3 si la tanda no tiene precisión íntegra; conserva JSON")
+    p.add_argument("--modo", choices=("misma_ip", "vip_mismo_reloj"), default="misma_ip")
+    p.add_argument("--evidencia-vips", type=Path)
     a = p.parse_args()
     s = json.loads(a.sensor.read_text(encoding="utf-8-sig"))
     d = json.loads(a.dc1.read_text(encoding="utf-8-sig"))
-    resultado = auditar(s, d)
+    evidencia = json.loads(a.evidencia_vips.read_text(encoding="utf-8-sig")) if a.evidencia_vips else None
+    resultado = auditar(s, d, modo=a.modo, evidencia_vips=evidencia)
     a.salida.write_text(json.dumps(resultado, ensure_ascii=False, indent=2)
                         + "\n", encoding="utf-8")
     if a.exigir_tanda and resultado["estado_tanda"] != "precision_condicionada":
