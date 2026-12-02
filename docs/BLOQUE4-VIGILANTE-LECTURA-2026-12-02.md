@@ -1,0 +1,27 @@
+# B4: diagnóstico y corrección propuesta del vigilante de reloj
+
+**Alcance:** análisis sin nuevas sondas ni tráfico V2. La ejecución `NTP-PROSP-20261202T214600Z-18dd03` conserva su dictamen **NO APTA** y todos sus archivos originales. La corrección de este documento está solo en el repositorio; no se desplegó ni habilita la hora dirigida.
+
+## Lectura observada
+
+El [JSONL saneado de Sensor1](../evidencias/bloque4/tandas-prospectivas-2026-12-02/resultado-saneado/vigilante-sensor.jsonl) registra las últimas cinco duraciones del bracket RAW: **3 819, 5 738, 6 010, 3 581 y 67 107 ns** entre 21:54:25,839 y 21:54:29,839 UTC. En el último par, `ΔCLOCK_REALTIME=1 000 330 606 ns` y `ΔMONOTONIC_RAW` entre puntos medios `=1 000 287 884 ns`: residual nominal **42 722 ns**. El tiempo real de cada lectura del reloj de sistema cae dentro de su bracket RAW; por ello, el intervalo conservador del residual es **[7 378, 78 066] ns**. La cota de 100 ppm durante ese segundo ronda **100 029 ns**. Ninguna posición admisible obliga a concluir una discontinuidad superior a esa cota. La lectura de **67 107 ns sí excede el límite preexistente de 50 000 ns** y es insuficiente para la puerta. El vigilante terminó en esa fila; no hay lectura siguiente de Sensor1 que permita verificar recuperación.
+
+En las tres filas cercanas de [DC1](../evidencias/bloque4/tandas-prospectivas-2026-12-02/resultado-saneado/vigilante-dc1.jsonl), los brackets fueron 5 021, 4 570 y 3 903 ns. El registro demuestra una adquisición anormalmente lenta **en Sensor1** y parada conforme al protocolo. Una desplanificación breve del proceso, latencia de la llamada `time.time_ns()` u otra demora dentro del bracket son explicaciones posibles; estos datos no identifican cuál. Tampoco demuestran un salto de reloj, ni excluyen saltos menores que la sensibilidad de la vigilancia. Los deltas de logs A/B revisados no aportan un evento CARP/ntpd/step coincidente en los patrones buscados; no son una traza del planificador de Sensor1.
+
+## Regla de adquisición propuesta
+
+Se conserva `CLOCK_MONOTONIC_RAW` antes y después de `CLOCK_REALTIME`, el límite de **50 µs**, el intervalo máximo de **1,2 s** y la cota de **100 ppm**. Cada futura fila guarda ambos extremos RAW, su punto medio, el bracket y `estado_lectura`. No hay reintentos locales: la fila lenta se escribe, se vacía a disco y el vigilante sale con código 3. Así no se selecciona una lectura favorable ni se oculta una discontinuidad. Los JSONL históricos no se modifican; para analizarlos se reconstruyen los extremos a partir del punto medio y bracket.
+
+Para dos filas, el elapsed RAW posible está en `[RAW_actual_antes−RAW_anterior_después, RAW_actual_después−RAW_anterior_antes] = [L,U]`. Sea `W=REALTIME_actual−REALTIME_anterior` y `e=100/1 000 000`. La clasificación propuesta es:
+
+- **Discontinuidad demostrada:** `W < (1−e)L` o `W > (1+e)U`, o `W≤0` con `L>0`. Esta conclusión prevalece aun si un bracket fue lento.
+- **Lectura insuficiente:** bracket `>50 000 ns`, bracket incoherente o ausente, hueco potencial `U>1,2 s`, marcas no crecientes sin comparación concluyente, o `W` compatible con algunas posiciones del bracket pero no con todas.
+- **Lectura válida:** ambos brackets dentro del límite, cobertura sin hueco y `W` dentro de `[(1−e)U,(1+e)L]`; todas las posiciones admisibles satisfacen 100 ppm. Una fila inicial válida solo acredita su adquisición, no continuidad por sí sola.
+
+El [vigilante corregido](../operacion/vigilar_reloj_c10.py) aplica esa distinción al decidir y registrar. El [auditor de continuidad](../operacion/auditar_serie_ntp_c10.py) usa la misma función: cualquier insuficiencia o discontinuidad impide `ok`. La puerta prospectiva mantiene la parada ante alertas; `insuficiente` describe la **evidencia local**, no una aprobación de la serie. En particular, la alerta histórica de 67 107 ns seguiría deteniendo una futura ejecución. C10 formal de 5 ms, el objetivo histórico de 0,25 ms y sus dictámenes no cambian.
+
+## Verificación y siguiente condición
+
+Las [pruebas dirigidas](../evidencias/bloque4/vigilante-reloj-2026-12-02/pruebas-dirigidas.txt) cubren la pareja histórica publicada como insuficiente, adquisición con extremos RAW, un salto sintético demostrado incluso con bracket lento, lectura válida, comparación ambigua, hueco, dato ilegible, parada con conservación de todas las filas y efecto en la serie prospectiva. **23/23** pasaron. La [suite pytest](../evidencias/bloque4/vigilante-reloj-2026-12-02/pytest-completo.txt) terminó con **441 passed, 12 skipped y 65 subtests passed**. El [primer intento del test de adquisición](../evidencias/bloque4/vigilante-reloj-2026-12-02/pruebas-dirigidas-intento-windows-fallo.txt) falló porque Windows no expone `CLOCK_MONOTONIC_RAW`; se corrigió solo el mock y se conservó el registro. El [manifiesto de hashes](../evidencias/bloque4/vigilante-reloj-2026-12-02/manifest-publicacion.json) identifica código, pruebas, log y muestra histórica. No se tomaron nuevas muestras reales.
+
+Antes de otra medición autorizada corresponde revisar y desplegar conjuntamente vigilante y auditor con respaldo y hashes en Sensor1, DC1 y bastión según sus rutas, comprobar parada/preflight y registrar la nueva versión antes de medir. La prueba siguiente debe conservar el aborto ante insuficiencia o discontinuidad y todas las filas; la hora dirigida y las 49 h continúan pendientes de autorización separada. Esta corrección no transforma el intento NO APTO en uno apto.

@@ -15,7 +15,68 @@ def muestra():
     despues = time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
     return {"equipo": socket.gethostname(), "wall_ns": wall,
             "raw_ns": (antes + despues) // 2,
-            "lectura_bracket_ns": despues - antes}
+            "lectura_bracket_ns": despues - antes,
+            "raw_antes_ns": antes, "raw_despues_ns": despues}
+
+
+def evaluar_lectura(dato, anterior=None, max_gap_s=1.2,
+                    max_ppm=100, max_bracket_ns=50_000):
+    """Clasifica con el intervalo RAW que contiene la lectura de CLOCK_REALTIME."""
+    def limites(x):
+        medio, bracket = x["raw_ns"], x["lectura_bracket_ns"]
+        if (not isinstance(medio, int) or not isinstance(bracket, int)
+                or isinstance(medio, bool) or isinstance(bracket, bool)
+                or bracket < 0):
+            raise ValueError("marcas RAW inválidas")
+        antes = x.get("raw_antes_ns", medio - bracket // 2)
+        despues = x.get("raw_despues_ns", antes + bracket)
+        if (not isinstance(antes, int) or not isinstance(despues, int)
+                or isinstance(antes, bool) or isinstance(despues, bool)
+                or despues - antes != bracket or medio != (antes + despues) // 2):
+            raise ValueError("bracket RAW incoherente")
+        return antes, despues
+
+    try:
+        antes, despues = limites(dato)
+        wall = dato["wall_ns"]
+        if not isinstance(wall, int) or isinstance(wall, bool):
+            raise ValueError("marca de sistema inválida")
+        prev = limites(anterior) if anterior is not None else None
+        wall_prev = anterior["wall_ns"] if anterior is not None else None
+        if wall_prev is not None and (not isinstance(wall_prev, int)
+                                       or isinstance(wall_prev, bool)):
+            raise ValueError("marca de sistema anterior inválida")
+    except (KeyError, TypeError, ValueError):
+        return {"estado": "insuficiente", "alertas": ["evidencia de reloj insuficiente"]}
+    alertas = []
+    if dato["lectura_bracket_ns"] > max_bracket_ns:
+        alertas.append("lectura local demasiado lenta")
+    if anterior is not None and anterior["lectura_bracket_ns"] > max_bracket_ns:
+        alertas.append("lectura anterior demasiado lenta")
+    demostrado = False
+    if prev is not None:
+        raw_min = antes - prev[1]
+        raw_max = despues - prev[0]
+        wall_delta = wall - wall_prev
+        if raw_min <= 0 or wall_delta <= 0:
+            alertas.append("marca no creciente")
+            demostrado = raw_min > 0 and wall_delta <= 0
+        else:
+            if raw_max > max_gap_s * 1e9:
+                alertas.append("hueco entre lecturas")
+            # Solo hay discontinuidad demostrada si ninguna posición posible
+            # de ambas lecturas dentro de sus brackets satisface 100 ppm.
+            escala = 1_000_000
+            if (wall_delta * escala < raw_min * (escala - max_ppm)
+                    or wall_delta * escala > raw_max * (escala + max_ppm)):
+                demostrado = True
+                alertas.append("salto o deriva superior a cota")
+            elif (wall_delta * escala < raw_max * (escala - max_ppm)
+                  or wall_delta * escala > raw_min * (escala + max_ppm)):
+                alertas.append("comparación temporal indeterminada")
+    return {"estado": ("discontinuidad_demostrada" if demostrado else
+                       "insuficiente" if alertas else "valida"),
+            "alertas": alertas}
 
 
 def vigilar(hasta_epoch, salida: Path, intervalo_s=1.0,
@@ -29,24 +90,13 @@ def vigilar(hasta_epoch, salida: Path, intervalo_s=1.0,
     with destino as f:
         while True:
             dato = muestra()
-            alertas = []
-            if dato["lectura_bracket_ns"] > 50_000:
-                alertas.append("lectura local demasiado lenta")
-            if anterior is not None:
-                raw = dato["raw_ns"] - anterior["raw_ns"]
-                wall = dato["wall_ns"] - anterior["wall_ns"]
-                if raw <= 0 or wall <= 0:
-                    alertas.append("marca no creciente")
-                else:
-                    if raw / 1e9 > max_gap_s:
-                        alertas.append("hueco entre lecturas")
-                    if abs(wall - raw) * 1_000_000 / raw > max_ppm:
-                        alertas.append("salto o deriva superior a cota")
-            if alertas:
-                dato["alerta"] = alertas
+            evaluacion = evaluar_lectura(dato, anterior, max_gap_s, max_ppm)
+            dato["estado_lectura"] = evaluacion["estado"]
+            if evaluacion["alertas"]:
+                dato["alerta"] = evaluacion["alertas"]
             f.write(json.dumps(dato, ensure_ascii=False) + "\n")
             f.flush()
-            if alertas:
+            if evaluacion["alertas"]:
                 return 3
             if dato["wall_ns"] / 1e9 >= hasta_epoch:
                 break

@@ -1,6 +1,6 @@
 # B4: regla operativa prospectiva, versión 1
 
-**Estado:** código y procedimiento preparados en repositorio; no desplegados ni ejecutados en laboratorio. No autoriza tres tandas, la hora, otro piloto ni 49 h. Conserva [C10 formal](../operacion/revisar_criterios.py), el piloto y todos los intentos NTP con sus dictámenes originales. Esta regla requiere revisión **antes** de cualquier nueva medición.
+**Estado al redactar la versión 1:** código y procedimiento preparados en repositorio, aún sin desplegar. La [ejecución posterior](BLOQUE4-TANDAS-PROSPECTIVAS-2026-12-02.md) se desplegó y terminó **NO APTA**. Este texto conserva [C10 formal](../operacion/revisar_criterios.py), el piloto y todos los intentos NTP con sus dictámenes originales; no autoriza otra medición, la hora, otro piloto ni 49 h.
 
 ## Decisión única para nuevas tandas y la hora
 
@@ -77,3 +77,7 @@ python3 operacion/evaluar_atribucion_c10.py /ruta/ID/entrada-atribucion.json \
 ```
 
 Los comandos de construcción salen con código 3 y dejan el motivo si falta una cota/fuente; no se pasa esa salida indeterminada al evaluador. `anclas.json` y `continuidad.json` son **posteriores**; no forman parte de la fijación previa. Los originales privados se conservan y se publican derivados saneados con hashes. Ningún resultado de este procedimiento altera los dictámenes históricos.
+
+# Anexo posterior: vigilante de reloj, propuesta no desplegada
+
+El [diagnóstico del bracket de 67 107 ns](BLOQUE4-VIGILANTE-LECTURA-2026-12-02.md) distingue adquisición insuficiente de discontinuidad temporal demostrada mediante el intervalo de las dos lecturas `CLOCK_MONOTONIC_RAW` que rodean `CLOCK_REALTIME`. La propuesta añade extremos RAW y estado explícito a cada fila futura; conserva 50 µs, 1,2 s, 100 ppm y aborto sin reintentos. El auditor de continuidad usa la misma comparación. Ninguna fila lenta se descarta, ningún hueco aprueba y una discontinuidad demostrada prevalece. **No se desplegó ni se ejecutó otra comprobación**; la serie del 2-dic permanece **NO APTA**. Este anexo no cambia C10 ni la puerta histórica de 0,25 ms.

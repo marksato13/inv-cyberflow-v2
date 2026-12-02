@@ -83,6 +83,37 @@ class ReglaProspectiva(unittest.TestCase):
             self.assertEqual(regla.evaluar_serie(tandas, vig, vig_dc, vig,
                              eventos, 1000, 1120)["estado"], "no_apta")
 
+    def test_vigilancia_lenta_hueco_y_salto_no_aprueban_serie(self):
+        tandas = []
+        for t in (1000, 1060, 1120):
+            a, s, d = tanda()
+            for datos in (s, d):
+                for i, m in enumerate(datos["muestras"]):
+                    m["mitad_local_epoch"] = t + i * 4
+            tandas.append({"previsto_epoch": t, "auditoria": a,
+                           "sensor1": s, "dc1": d})
+        vig = [{"equipo": "sensor", "wall_ns": t * 10**9,
+                "raw_ns": t * 10**9, "lectura_bracket_ns": 4_000}
+               for t in range(999, 1153)]
+        dc = [dict(x, equipo="dc1") for x in vig]
+        eventos = {"a": {"eventos": []}, "b": {"eventos": []}}
+        with patch.object(regla.serie, "cargar_validador_vips") as validador:
+            validador.return_value.validar.return_value = {"estado": "valido"}
+            self.assertEqual(regla.evaluar_serie(tandas, vig, dc, vig,
+                             eventos, 1000, 1120)["estado"], "apta_para_diagnostico")
+            lenta = [dict(x) for x in vig]
+            lenta[50]["lectura_bracket_ns"] = 67_107
+            self.assertNotEqual(regla.evaluar_serie(tandas, lenta, dc, vig,
+                                eventos, 1000, 1120)["estado"], "apta_para_diagnostico")
+            hueco = vig[:50] + vig[51:]
+            self.assertNotEqual(regla.evaluar_serie(tandas, hueco, dc, vig,
+                                eventos, 1000, 1120)["estado"], "apta_para_diagnostico")
+            salto = [dict(x) for x in vig]
+            for x in salto[50:]:
+                x["wall_ns"] += 500_000
+            self.assertEqual(regla.evaluar_serie(tandas, salto, dc, vig,
+                             eventos, 1000, 1120)["estado"], "no_apta")
+
 
 class ConstructorReal(unittest.TestCase):
     def setUp(self):

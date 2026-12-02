@@ -23,37 +23,50 @@ def cargar_validador_vips():
     return mod
 
 
+def cargar_vigilante():
+    ruta = Path(__file__).with_name("vigilar_reloj_c10.py")
+    spec = importlib.util.spec_from_file_location("vigilar_reloj_c10", ruta)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def continuidad_entre_tandas(muestras, desde, hasta, max_gap_s=1.2,
                               max_ppm=100, max_bracket_ns=50_000):
     problemas = []
     if len(muestras) < 2:
         return {"ok": False, "problemas": ["menos de dos lecturas"]}
-    if muestras[0]["wall_ns"] / 1e9 > desde or muestras[-1]["wall_ns"] / 1e9 < hasta:
+    if any(not isinstance(x, dict) for x in muestras):
+        return {"ok": False, "problemas": ["evidencia de reloj insuficiente"],
+                "lecturas": len(muestras)}
+    if (not isinstance(muestras[0].get("wall_ns"), int)
+            or not isinstance(muestras[-1].get("wall_ns"), int)
+            or muestras[0]["wall_ns"] / 1e9 > desde
+            or muestras[-1]["wall_ns"] / 1e9 < hasta):
         problemas.append("cobertura temporal incompleta")
     equipos = {x.get("equipo") for x in muestras}
     if len(equipos) != 1 or None in equipos:
         problemas.append("equipo ausente o cambiante")
-    if any(x.get("lectura_bracket_ns", max_bracket_ns + 1) > max_bracket_ns
-           for x in muestras):
-        problemas.append("lectura local demasiado lenta")
     if any(x.get("alerta") for x in muestras):
         problemas.append("alerta del vigilante")
     max_gap = 0.0
     max_ppm_observado = 0.0
+    evaluar = cargar_vigilante().evaluar_lectura
+    problemas.extend(evaluar(muestras[0], max_bracket_ns=max_bracket_ns)["alertas"])
     for a, b in zip(muestras, muestras[1:]):
-        raw = b["raw_ns"] - a["raw_ns"]
-        wall = b["wall_ns"] - a["wall_ns"]
-        if raw <= 0 or wall <= 0:
-            problemas.append("marca no creciente")
+        evaluacion = evaluar(b, a, max_gap_s, max_ppm, max_bracket_ns)
+        problemas.extend(evaluacion["alertas"])
+        if evaluacion["estado"] == "insuficiente" and not evaluacion["alertas"]:
+            problemas.append("evidencia de reloj insuficiente")
+        try:
+            raw = b["raw_ns"] - a["raw_ns"]
+            wall = b["wall_ns"] - a["wall_ns"]
+        except (KeyError, TypeError):
             continue
-        gap = raw / 1e9
-        max_gap = max(max_gap, gap)
-        max_ppm_observado = max(max_ppm_observado,
-                               abs(wall - raw) * 1_000_000 / raw)
-        if gap > max_gap_s:
-            problemas.append("hueco entre lecturas")
-        if abs(wall - raw) * 1_000_000 / raw > max_ppm:
-            problemas.append("salto o deriva superior a cota")
+        if raw > 0 and wall > 0:
+            max_gap = max(max_gap, raw / 1e9)
+            max_ppm_observado = max(max_ppm_observado,
+                                   abs(wall - raw) * 1_000_000 / raw)
     return {"ok": not problemas, "problemas": sorted(set(problemas)),
             "lecturas": len(muestras), "max_gap_s": max_gap,
             "equipo": next(iter(equipos)) if len(equipos) == 1 else None,

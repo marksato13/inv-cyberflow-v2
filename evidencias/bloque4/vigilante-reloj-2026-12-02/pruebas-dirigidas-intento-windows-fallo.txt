@@ -1,0 +1,46 @@
+test_adquisicion_guarda_extremos_raw (tests.test_vigilante_reloj_c10.VigilanteReloj.test_adquisicion_guarda_extremos_raw) ... ERROR
+test_ambiguedad_y_lectura_valida (tests.test_vigilante_reloj_c10.VigilanteReloj.test_ambiguedad_y_lectura_valida) ... ok
+test_hueco_o_evidencia_ilegible_no_aprueban (tests.test_vigilante_reloj_c10.VigilanteReloj.test_hueco_o_evidencia_ilegible_no_aprueban) ... ok
+test_lectura_historica_lenta_es_insuficiente_sin_salto_demostrado (tests.test_vigilante_reloj_c10.VigilanteReloj.test_lectura_historica_lenta_es_insuficiente_sin_salto_demostrado) ... ok
+test_salto_real_sigue_demostrado_incluso_con_lectura_lenta (tests.test_vigilante_reloj_c10.VigilanteReloj.test_salto_real_sigue_demostrado_incluso_con_lectura_lenta) ... ok
+test_vigilante_guarda_la_lenta_y_aborta_sin_reintento (tests.test_vigilante_reloj_c10.VigilanteReloj.test_vigilante_guarda_la_lenta_y_aborta_sin_reintento) ... ok
+test_cli_tanda_fallida_conserva_salida_y_senaliza (tests.test_ntp_comun.NTPComun.test_cli_tanda_fallida_conserva_salida_y_senaliza) ... ok
+test_cota_temporal_y_continuidad_explicitas (tests.test_ntp_comun.NTPComun.test_cota_temporal_y_continuidad_explicitas) ... ok
+test_fallo_de_precision_no_se_convierte_en_aprobacion (tests.test_ntp_comun.NTPComun.test_fallo_de_precision_no_se_convierte_en_aprobacion) ... ok
+test_kod_y_originate_distinto_se_rechazan (tests.test_ntp_comun.NTPComun.test_kod_y_originate_distinto_se_rechazan) ... ok
+test_salto_de_reloj_no_certifica_cota (tests.test_ntp_comun.NTPComun.test_salto_de_reloj_no_certifica_cota) ... ok
+test_seleccion_usa_deriva_de_ambos_relojes (tests.test_ntp_comun.NTPComun.test_seleccion_usa_deriva_de_ambos_relojes) ... ok
+test_vigilancia_entre_tandas_y_fallos (tests.test_ntp_comun.NTPComun.test_vigilancia_entre_tandas_y_fallos) ... ok
+test_cota_ausente_o_cambiada_es_indeterminada (tests.test_regla_temporal_prospectiva.ConstructorReal.test_cota_ausente_o_cambiada_es_indeterminada) ... ok
+test_entrada_desde_campos_reales_con_hash_y_poblacion_completa (tests.test_regla_temporal_prospectiva.ConstructorReal.test_entrada_desde_campos_reales_con_hash_y_poblacion_completa) ... ok
+test_fijacion_posterior_y_filas_fuera_no_se_descartan (tests.test_regla_temporal_prospectiva.ConstructorReal.test_fijacion_posterior_y_filas_fuera_no_se_descartan) ... ok
+test_registro_previo_distinto_o_tardio_no_acredita_procedencia (tests.test_regla_temporal_prospectiva.ConstructorReal.test_registro_previo_distinto_o_tardio_no_acredita_procedencia) ... ok
+test_fuentes_estructuradas_y_fallo_prevalente (tests.test_regla_temporal_prospectiva.ContinuidadReal.test_fuentes_estructuradas_y_fallo_prevalente) ... ok
+test_enumera_preflight_y_hora_sin_elegir_tandas (tests.test_regla_temporal_prospectiva.ManifiestoCompleto.test_enumera_preflight_y_hora_sin_elegir_tandas) ... ok
+test_025_historico_no_bloquea_comparacion_prospectiva (tests.test_regla_temporal_prospectiva.ReglaProspectiva.test_025_historico_no_bloquea_comparacion_prospectiva) ... ok
+test_fallo_prevalece_y_ausencia_no_aprueba (tests.test_regla_temporal_prospectiva.ReglaProspectiva.test_fallo_prevalece_y_ausencia_no_aprueba) ... ok
+test_tres_tandas_y_eventos_estructurados (tests.test_regla_temporal_prospectiva.ReglaProspectiva.test_tres_tandas_y_eventos_estructurados) ... ok
+test_vigilancia_lenta_hueco_y_salto_no_aprueban_serie (tests.test_regla_temporal_prospectiva.ReglaProspectiva.test_vigilancia_lenta_hueco_y_salto_no_aprueban_serie) ... ok
+
+======================================================================
+ERROR: test_adquisicion_guarda_extremos_raw (tests.test_vigilante_reloj_c10.VigilanteReloj.test_adquisicion_guarda_extremos_raw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\tests\test_vigilante_reloj_c10.py", line 32, in test_adquisicion_guarda_extremos_raw
+    with patch.object(vigilante.time, "clock_gettime_ns",
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      side_effect=[1_000_000, 1_004_000]), \
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1503, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1473, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'time' (built-in)> does not have the attribute 'clock_gettime_ns'
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.615s
+
+FAILED (errors=1)
