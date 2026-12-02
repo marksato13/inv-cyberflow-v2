@@ -1,0 +1,20 @@
+2026-12-02 UTC. Bastión, copia aislada exacta del comprobador final.
+sha256 operacion/comprobar_parado.sh = 8abd58dec9a3c54c2ea24049c8986a37b3ed7e0114a46de30d93c48562ee4db5
+
+bash -n /tmp/cf-stop-test/operacion/comprobar_parado.sh
+rc=0
+
+python3 /tmp/cf-stop-test/tests/test_comprobar_parado.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.170s
+
+OK
+rc=0
+
+Casos: ausencia de procesos; proceso local presente; error local de pgrep;
+proceso local presente y Clientes inaccesible; error de pgrep remoto en Clientes
+y Sensor1; error de systemctl en DC1; error de systemctl en Sensor1.
+En ambos errores de pgrep y en los de systemctl el resultado global nunca es si.
+Cuando hay fallo demostrado y otra insuficiencia, prevalece parado:no y se
+conserva el contador no_verificados=1.

@@ -1,4 +1,4 @@
-"""El comprobador no interpreta una máquina inaccesible como ausencia de V2."""
+"""La parada V2 distingue ausencia, presencia y errores de inspección."""
 
 import json
 import os
@@ -14,54 +14,114 @@ SCRIPT = Path(__file__).resolve().parents[1] / "operacion" / "comprobar_parado.s
 
 @unittest.skipUnless(os.name != "nt" and shutil.which("bash"), "requiere bash")
 class ComprobarParadoTest(unittest.TestCase):
-    def ejecutar(self, clientes):
+    def ejecutar(self, local="ninguno", clientes="ninguno", sensor="ninguno", dc1="ninguno", sensor_servicios="activos"):
         with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "cyberflow-v2").mkdir()
             binario = Path(tmp) / "bin"
             binario.mkdir()
             ssh = binario / "ssh"
             ssh.write_text(
                 "#!/bin/sh\n"
                 "case \" $* \" in\n"
-                "  *' sensor1 '*) printf 'NINGUNO\\n--\\nactive active active \\nnot-found\\n0\\nVERSION\\n';;\n"
+                "  *' sensor1 '*)\n"
+                "    case \"$*\" in\n"
+                "      *pgrep*)\n"
+                "        case \"$CF_TEST_SENSOR\" in\n"
+                "          error) echo 'pgrep: inspección fallida' >&2; exit 2;;\n"
+                "          activo) echo '123 archivar_v2'; exit 0;;\n"
+                "          *) exit 1;;\n"
+                "        esac;;\n"
+                "      *'is-active'*)\n"
+                "        if [ \"$CF_TEST_SENSOR_SERVICIOS\" = error ]; then echo 'systemctl: D-Bus inaccesible' >&2; exit 255; fi\n"
+                "        printf 'active\\nactive\\nactive\\n';;\n"
+                "      *'python3 -c'*) echo 0;;\n"
+                "      *'systemctl show'*) echo not-found;;\n"
+                "      *'cat '~*) echo VERSION;;\n"
+                "      *) exit 2;;\n"
+                "    esac;;\n"
                 "  *' clientes '*)\n"
                 "    case \"$CF_TEST_CLIENTES\" in\n"
                 "      inaccesible) echo 'No route to host' >&2; exit 255;;\n"
-                "      activo) echo '123 clientes_lab_v2';;\n"
-                "      *) echo NINGUNO;;\n"
+                "      error) echo 'pgrep: fallo interno' >&2; exit 2;;\n"
+                "      activo) echo '123 clientes_lab_v2'; exit 0;;\n"
+                "      *) exit 1;;\n"
                 "    esac;;\n"
-                "  *' srvdmz '*) echo NINGUNO;;\n"
-                "  *' dcadmin@10.10.10.20 '*) echo 0;;\n"
+                "  *' srvdmz '*) exit 1;;\n"
+                "  *' dcadmin@10.10.10.20 '*)\n"
+                "    if [ \"$CF_TEST_DC1\" = error ]; then echo 'systemctl: fallo D-Bus' >&2; exit 1; fi;;\n"
                 "  *) exit 2;;\n"
                 "esac\n"
             )
             ssh.chmod(0o755)
             pgrep = binario / "pgrep"
-            pgrep.write_text("#!/bin/sh\nexit 1\n")
+            pgrep.write_text(
+                "#!/bin/sh\n"
+                "case \"$CF_TEST_LOCAL\" in\n"
+                "  error) echo 'pgrep: /proc inaccesible' >&2; exit 2;;\n"
+                "  activo) echo '321 lanzar_v2'; exit 0;;\n"
+                "  *) exit 1;;\n"
+                "esac\n"
+            )
             pgrep.chmod(0o755)
             env = os.environ.copy()
-            env.update(HOME=tmp, PATH=f"{binario}:{env['PATH']}", CF_TEST_CLIENTES=clientes)
+            env.update(
+                HOME=tmp,
+                PATH=f"{binario}:{env['PATH']}",
+                CF_TEST_LOCAL=local,
+                CF_TEST_CLIENTES=clientes,
+                CF_TEST_SENSOR=sensor,
+                CF_TEST_DC1=dc1,
+                CF_TEST_SENSOR_SERVICIOS=sensor_servicios,
+            )
             result = subprocess.run(["bash", str(SCRIPT)], env=env, text=True, capture_output=True)
             rows = [json.loads(line) for line in result.stdout.splitlines()]
             return result.returncode, {row.get("comprobacion", "global"): row for row in rows}
 
-    def test_inaccesible_es_indeterminado(self):
-        rc, rows = self.ejecutar("inaccesible")
-        self.assertNotEqual(rc, 0)
-        self.assertEqual(rows["clientes_procesos"]["resultado"], "no_verificado")
-        self.assertEqual(rows["global"]["parado"], "indeterminado")
-        self.assertEqual(rows["global"]["no_verificados"], 1)
-
-    def test_accesible_sin_v2(self):
-        rc, rows = self.ejecutar("limpio")
+    def test_ningun_proceso(self):
+        rc, rows = self.ejecutar()
         self.assertEqual(rc, 0)
-        self.assertEqual(rows["clientes_procesos"]["resultado"], "ok")
+        self.assertEqual(rows["bastion_procesos"]["resultado"], "ok")
         self.assertEqual(rows["global"]["parado"], "si")
 
-    def test_proceso_demostrado_falla(self):
-        rc, rows = self.ejecutar("activo")
+    def test_proceso_presente(self):
+        rc, rows = self.ejecutar(local="activo")
         self.assertNotEqual(rc, 0)
-        self.assertEqual(rows["clientes_procesos"]["resultado"], "fallo")
+        self.assertEqual(rows["bastion_procesos"]["resultado"], "fallo")
         self.assertEqual(rows["global"]["parado"], "no")
+
+    def test_error_local_no_es_ausencia(self):
+        rc, rows = self.ejecutar(local="error")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(rows["bastion_procesos"]["resultado"], "no_verificado")
+        self.assertIn("/proc inaccesible", rows["bastion_procesos"]["detalle"])
+        self.assertEqual(rows["global"]["parado"], "indeterminado")
+
+    def test_fallo_demostrado_prevalece_sobre_no_verificado(self):
+        rc, rows = self.ejecutar(local="activo", clientes="inaccesible")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(rows["bastion_procesos"]["resultado"], "fallo")
+        self.assertEqual(rows["clientes_procesos"]["resultado"], "no_verificado")
+        self.assertEqual(rows["global"]["parado"], "no")
+        self.assertEqual(rows["global"]["no_verificados"], 1)
+
+    def test_error_remoto_pgrep_no_es_ausencia(self):
+        rc, rows = self.ejecutar(clientes="error", sensor="error")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(rows["clientes_procesos"]["resultado"], "no_verificado")
+        self.assertEqual(rows["sensor1_procesos_v2"]["resultado"], "no_verificado")
+        self.assertEqual(rows["global"]["parado"], "indeterminado")
+
+    def test_error_systemctl_dc1_no_es_ausencia(self):
+        rc, rows = self.ejecutar(dc1="error")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(rows["dc1_registro_dns"]["resultado"], "no_verificado")
+        self.assertEqual(rows["global"]["parado"], "indeterminado")
+
+    def test_error_systemctl_sensor_no_es_fallo_demostrado(self):
+        rc, rows = self.ejecutar(sensor_servicios="error")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(rows["sensor1_v1_servicios"]["resultado"], "no_verificado")
+        self.assertEqual(rows["global"]["parado"], "indeterminado")
 
 
 if __name__ == "__main__":

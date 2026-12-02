@@ -1,0 +1,13 @@
+2026-12-02 00:43 UTC: desde bastión, consulta vigente de HV-DATA:
+ssh -n -o BatchMode=yes -o ConnectTimeout=5 esxi-hv-datos vim-cmd vmsvc/getallvms
+ssh: connect to host 172.17.25.3 port 22: Connection refused
+rc=255
+
+Desde estación, conexión TCP a 172.17.25.3:443: False (sin ruta usable).
+La automatización del navegador detuvo la sesión porque no pudo determinar la
+URL actual con confianza; no se pudo iniciar un Host Client autenticado.
+
+No se obtuvo VMID, energía ni configuración NIC vigentes de LAB-CLIENTES.
+No se encendió la VM y no se consultaron sus procesos internos.
+Inventario exportado y red observada antes: véanse los archivos saneados de
+evidencias/bloque4/clientes-dc1-resguardo-2026-12-01/.
