@@ -41,7 +41,10 @@ def ancla(auditoria, dc1, origen_auditoria, origen_dc1):
 
 def preparar(manifiesto):
     base = manifiesto.parent
-    entradas = json.loads(manifiesto.read_text(encoding="utf-8-sig"))["tandas"]
+    origen = json.loads(manifiesto.read_text(encoding="utf-8-sig"))
+    if origen.get("estado", "completo") != "completo":
+        raise ValueError("manifiesto de tandas incompleto")
+    entradas = origen["tandas"]
     anclas = []
     for e in entradas:
         ra, rd = base / e["auditoria"], base / e["dc1"]
@@ -53,6 +56,7 @@ def preparar(manifiesto):
                               for a, b in zip(anclas, anclas[1:])):
         raise ValueError("anclas insuficientes o duplicadas")
     return {"tipo": "anclas_diagnosticas", "anclas": anclas,
+            "manifiesto_sha256": hashlib.sha256(manifiesto.read_bytes()).hexdigest(),
             "limite": "los dictámenes de las tandas originales no se modifican"}
 
 

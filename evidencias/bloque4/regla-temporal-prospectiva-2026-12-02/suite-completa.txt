@@ -1,0 +1,469 @@
+test_cierre_espera_fichero_posterior (test_archivado.TestArchivado.test_cierre_espera_fichero_posterior) ... ok
+test_copytruncate_recupera_copia_y_gzip (test_archivado.TestArchivado.test_copytruncate_recupera_copia_y_gzip) ... ok
+test_espacio_bajo_falla_y_cierra_manifiesto (test_archivado.TestArchivado.test_espacio_bajo_falla_y_cierra_manifiesto) ... ok
+test_gzip_a_medio_escribir_se_reintenta (test_archivado.TestArchivado.test_gzip_a_medio_escribir_se_reintenta)
+logrotate comprime eve.json.1 sin delaycompress: el .gz puede estar incompleto. ... ok
+test_hasta_releido_solo_crece (test_archivado.TestArchivado.test_hasta_releido_solo_crece) ... ok
+test_hueco_copytruncate_irrecuperable (test_archivado.TestArchivado.test_hueco_copytruncate_irrecuperable) ... ok
+test_inodo_retirado_sigue_vaciandose (test_archivado.TestArchivado.test_inodo_retirado_sigue_vaciandose)
+Prueba de rotaci�n en Sensor1: el escritor sigui� 1,5 s en el inodo viejo (388 l�neas). ... ok
+test_linea_corrupta_aparte (test_archivado.TestArchivado.test_linea_corrupta_aparte) ... ok
+test_pcap_salto_nombres_y_borrado (test_archivado.TestArchivado.test_pcap_salto_nombres_y_borrado) ... ok
+test_rename_create_vacia_descriptor_anterior (test_archivado.TestArchivado.test_rename_create_vacia_descriptor_anterior) ... ok
+test_sustitucion_y_linea_incompleta (test_archivado.TestArchivado.test_sustitucion_y_linea_incompleta) ... ok
+test_tope_se_ajusta_tras_confirmacion (test_archivado.TestArchivado.test_tope_se_ajusta_tras_confirmacion) ... ok
+test_tope_sin_fin_generador_cierra_incompleta (test_archivado.TestArchivado.test_tope_sin_fin_generador_cierra_incompleta) ... ok
+test_ultima_linea_eve_queda_en_volumen_y_manifiesto (test_archivado.TestArchivado.test_ultima_linea_eve_queda_en_volumen_y_manifiesto) ... ok
+test_agregado_no_es_cumplimiento_formal (test_atribucion_c10.AtribucionProspectiva.test_agregado_no_es_cumplimiento_formal) ... ok
+test_ancla_usa_intervalo_sin_reetiquetar_puerta_fallida (test_atribucion_c10.AtribucionProspectiva.test_ancla_usa_intervalo_sin_reetiquetar_puerta_fallida) ... ok
+test_anclas_contradicen_deriva_y_no_se_promedia (test_atribucion_c10.AtribucionProspectiva.test_anclas_contradicen_deriva_y_no_se_promedia) ... ok
+test_cerca_de_cinco_ms_atribucion_indeterminada (test_atribucion_c10.AtribucionProspectiva.test_cerca_de_cinco_ms_atribucion_indeterminada) ... ok
+test_cuarto_ambiguo_y_fila_perdida_impiden_agregado (test_atribucion_c10.AtribucionProspectiva.test_cuarto_ambiguo_y_fila_perdida_impiden_agregado) ... ok
+test_ejemplos_publicados_reproducen_resumen (test_atribucion_c10.AtribucionProspectiva.test_ejemplos_publicados_reproducen_resumen) ... ok
+test_entrada_prospectiva_con_procedencia_previa (test_atribucion_c10.AtribucionProspectiva.test_entrada_prospectiva_con_procedencia_previa) ... ok
+test_hueco_deriva_o_continuidad_ausentes (test_atribucion_c10.AtribucionProspectiva.test_hueco_deriva_o_continuidad_ausentes) ... ok
+test_intervalo_concluyente_sin_dictamen_c10 (test_atribucion_c10.AtribucionProspectiva.test_intervalo_concluyente_sin_dictamen_c10) ... ok
+test_intervalo_mayor_a_025_puede_resolver_efecto_grande (test_atribucion_c10.AtribucionProspectiva.test_intervalo_mayor_a_025_puede_resolver_efecto_grande) ... ok
+test_manifiesto_de_anclas_conserva_fallos_y_orden (test_atribucion_c10.AtribucionProspectiva.test_manifiesto_de_anclas_conserva_fallos_y_orden) ... ok
+test_mezcla_de_perfiles_no_se_interpreta_como_tendencia (test_atribucion_c10.AtribucionProspectiva.test_mezcla_de_perfiles_no_se_interpreta_como_tendencia) ... ok
+test_no_se_reetiquetan_ejecuciones_historicas_como_prospectivas (test_atribucion_c10.AtribucionProspectiva.test_no_se_reetiquetan_ejecuciones_historicas_como_prospectivas) ... ok
+test_bloque_fuera_de_umbral_y_otro_insuficiente_conserva_ambos (test_c10_vigente.C10Vigente.test_bloque_fuera_de_umbral_y_otro_insuficiente_conserva_ambos) ... ok
+test_captura_larga_con_bloque_fuera_de_umbral_falla (test_c10_vigente.C10Vigente.test_captura_larga_con_bloque_fuera_de_umbral_falla) ... ok
+test_captura_larga_exige_cada_bloque_y_resuelve_deriva (test_c10_vigente.C10Vigente.test_captura_larga_exige_cada_bloque_y_resuelve_deriva) ... ok
+test_captura_larga_no_se_convierte_en_corta_por_lanzamiento_erroneo (test_c10_vigente.C10Vigente.test_captura_larga_no_se_convierte_en_corta_por_lanzamiento_erroneo) ... ok
+test_desfase_demostrado_superior_a_cinco_ms_falla (test_c10_vigente.C10Vigente.test_desfase_demostrado_superior_a_cinco_ms_falla) ... ok
+test_falta_escasez_y_otro_id_quedan_indeterminados (test_c10_vigente.C10Vigente.test_falta_escasez_y_otro_id_quedan_indeterminados) ... ok
+test_suficiente_resuelve_y_sin_otra_comprobacion (test_c10_vigente.C10Vigente.test_suficiente_resuelve_y_sin_otra_comprobacion) ... ok
+test_desfase_de_vd4_modificado_falla_en_dictamen (test_c10_vigente.DictamenGlobalC10.test_desfase_de_vd4_modificado_falla_en_dictamen) ... ok
+test_dictamen_global_prioriza_bloque_fallido_con_otro_insuficiente (test_c10_vigente.DictamenGlobalC10.test_dictamen_global_prioriza_bloque_fallido_con_otro_insuficiente) ... ok
+test_medicion_vd4_satisfactoria_mantiene_aprobada (test_c10_vigente.DictamenGlobalC10.test_medicion_vd4_satisfactoria_mantiene_aprobada) ... ok
+test_muestra_insuficiente_indetermina_dictamen (test_c10_vigente.DictamenGlobalC10.test_muestra_insuficiente_indetermina_dictamen) ... ok
+test_piloto_final_no_hereda_el_pendiente_historico_de_c10 (test_c10_vigente.DictamenGlobalC10.test_piloto_final_no_hereda_el_pendiente_historico_de_c10) ... ok
+test_extraccion_anterior_sigue_con_el_defecto_de_v1 (test_c11_deduplicacion.C11Deduplicacion.test_extraccion_anterior_sigue_con_el_defecto_de_v1) ... ok
+test_misma_funcion_en_el_motor_cierra_el_pendiente (test_c11_deduplicacion.C11Deduplicacion.test_misma_funcion_en_el_motor_cierra_el_pendiente) ... ok
+test_motor_con_la_de_v1_deja_pendiente_la_paridad (test_c11_deduplicacion.C11Deduplicacion.test_motor_con_la_de_v1_deja_pendiente_la_paridad) ... ok
+test_el_paso_va_antes_de_revisar_criterios (test_cierre_ventana.FragmentoCerrar.test_el_paso_va_antes_de_revisar_criterios) ... ok
+test_fragmento_eve_ausente_registra_rc4_y_continua (test_cierre_ventana.FragmentoCerrar.test_fragmento_eve_ausente_registra_rc4_y_continua) ... ok
+test_fragmento_extrae_y_c9_lo_usa (test_cierre_ventana.FragmentoCerrar.test_fragmento_extrae_y_c9_lo_usa) ... ok
+test_fragmento_manifiesto_ilegible_registra_rc5_y_continua (test_cierre_ventana.FragmentoCerrar.test_fragmento_manifiesto_ilegible_registra_rc5_y_continua) ... ok
+test_sintaxis_de_todos_los_guiones (test_cierre_ventana.FragmentoCerrar.test_sintaxis_de_todos_los_guiones) ... ok
+test_eve_ausente_no_deja_salida_ni_una_vieja (test_cierre_ventana.VentanaCierre.test_eve_ausente_no_deja_salida_ni_una_vieja) ... ok
+test_eve_ilegible_es_falta_de_evidencia (test_cierre_ventana.VentanaCierre.test_eve_ilegible_es_falta_de_evidencia) ... ok
+test_extraccion_satisfactoria_al_primer_intento (test_cierre_ventana.VentanaCierre.test_extraccion_satisfactoria_al_primer_intento) ... ok
+test_manifiesto_ilegible_rc5 (test_cierre_ventana.VentanaCierre.test_manifiesto_ilegible_rc5) ... ok
+test_muestra_posterior_retrasada_se_espera (test_cierre_ventana.VentanaCierre.test_muestra_posterior_retrasada_se_espera) ... ok
+test_otra_insuficiencia_no_se_reintenta (test_cierre_ventana.VentanaCierre.test_otra_insuficiencia_no_se_reintenta) ... ok
+test_reintentos_agotados_dejan_evidencia_insuficiente (test_cierre_ventana.VentanaCierre.test_reintentos_agotados_dejan_evidencia_insuficiente) ... ok
+test_cinco_tupla_clientes_y_destinos (test_cobertura.Caso.test_cinco_tupla_clientes_y_destinos) ... ok
+test_copia_misma_vlan_no_es_retransmision (test_cobertura.Caso.test_copia_misma_vlan_no_es_retransmision)
+T11: el SPAN copia de Gi1/0/23 y Gi2/0/23; el mismo paquete puede llegar dos veces por la misma VLAN. ... ok
+test_copias_dos_vlan_y_una_sola (test_cobertura.Caso.test_copias_dos_vlan_y_una_sola) ... ok
+test_dns_por_id (test_cobertura.Caso.test_dns_por_id) ... ok
+test_eve_corrupto_no_verificable (test_cobertura.Caso.test_eve_corrupto_no_verificable) ... ok
+test_eve_flow_id_y_codigo (test_cobertura.Caso.test_eve_flow_id_y_codigo) ... ok
+test_hueco_hace_incompleta (test_cobertura.Caso.test_hueco_hace_incompleta) ... ok
+test_icmp_eco_y_respuesta_por_identificador (test_cobertura.Caso.test_icmp_eco_y_respuesta_por_identificador) ... ok
+test_manifiesto_con_pcap_ausente (test_cobertura.Caso.test_manifiesto_con_pcap_ausente) ... ok
+test_medidor_http_plano_y_contadores_tcp (test_cobertura.Caso.test_medidor_http_plano_y_contadores_tcp) ... ok
+test_pcap_truncado_no_verificable (test_cobertura.Caso.test_pcap_truncado_no_verificable) ... ok
+test_registro_antiguo_no_comparable (test_cobertura.Caso.test_registro_antiguo_no_comparable) ... ok
+test_retransmision_y_solape_parcial (test_cobertura.Caso.test_retransmision_y_solape_parcial) ... ok
+test_reutilizacion_tupla_por_tiempo (test_cobertura.Caso.test_reutilizacion_tupla_por_tiempo) ... ok
+test_salida_json_y_csv (test_cobertura.Caso.test_salida_json_y_csv) ... ok
+test_tls_medido_cuenta_socket_crudo (test_cobertura.Caso.test_tls_medido_cuenta_socket_crudo) ... ok
+test_copias_del_espejo_y_reorden (test_cobertura_persistente.Persistente.test_copias_del_espejo_y_reorden) ... ok
+test_eve_tx_id_por_peticion (test_cobertura_persistente.Persistente.test_eve_tx_id_por_peticion) ... ok
+test_falta_el_final_de_la_ultima (test_cobertura_persistente.Persistente.test_falta_el_final_de_la_ultima) ... ok
+test_https_registros_tls_y_cierre (test_cobertura_persistente.Persistente.test_https_registros_tls_y_cierre)
+HTTPS: el generador cuenta bytes crudos (registros TLS); la primera incluye el ... ok
+test_hueco_solo_en_su_transaccion (test_cobertura_persistente.Persistente.test_hueco_solo_en_su_transaccion) ... ok
+test_lectura_del_cliente_en_trozos_no_importa (test_cobertura_persistente.Persistente.test_lectura_del_cliente_en_trozos_no_importa)
+El generador lee la respuesta en trozos de hasta 64 KiB y el cuerpo de la anterior puede ... ok
+test_puerto_reutilizado_por_otra_conexion (test_cobertura_persistente.Persistente.test_puerto_reutilizado_por_otra_conexion) ... ok
+test_respuesta_que_llega_tras_el_inicio_de_la_siguiente (test_cobertura_persistente.Persistente.test_respuesta_que_llega_tras_el_inicio_de_la_siguiente)
+Antes se asignaba cada paquete a la transacci�n de inicio m�s cercano: una respuesta ... ok
+test_retransmision_cuenta_en_su_transaccion (test_cobertura_persistente.Persistente.test_retransmision_cuenta_en_su_transaccion) ... ok
+test_sin_bytes_de_alguna_no_comparable (test_cobertura_persistente.Persistente.test_sin_bytes_de_alguna_no_comparable) ... ok
+test_sin_syn_no_se_reparte (test_cobertura_persistente.Persistente.test_sin_syn_no_se_reparte)
+Si la captura empieza con la conexi�n abierta, los desplazamientos no son relativos al ... ok
+test_varias_transacciones_tamanos_distintos (test_cobertura_persistente.Persistente.test_varias_transacciones_tamanos_distintos) ... ok
+test_cabecera_invalida_y_dos_vlan (test_comparar_extremo.CompararExtremo.test_cabecera_invalida_y_dos_vlan) ... ok
+test_conexion_parcial (test_comparar_extremo.CompararExtremo.test_conexion_parcial) ... ok
+test_copias_no_compensan_syn_distinto (test_comparar_extremo.CompararExtremo.test_copias_no_compensan_syn_distinto) ... ok
+test_dato_sin_evento_sensor (test_comparar_extremo.CompararExtremo.test_dato_sin_evento_sensor) ... ok
+test_desfase_constante (test_comparar_extremo.CompararExtremo.test_desfase_constante) ... ok
+test_entradas_truncadas_codigo_3 (test_comparar_extremo.CompararExtremo.test_entradas_truncadas_codigo_3) ... entrada da�ada: C:\Users\markp\AppData\Local\Temp\tmpxnkh65id\sensor.pcap.gz:950: lectura o gzip roto: Compressed file ended before the end-of-stream marker was reached
+entrada da�ada: C:\Users\markp\AppData\Local\Temp\tmpxnkh65id\extremo.pcap:393: registro final truncado
+ok
+test_offload_detectado (test_comparar_extremo.CompararExtremo.test_offload_detectado) ... ok
+test_retransmision_ausente_en_modo_paquetes (test_comparar_extremo.CompararExtremo.test_retransmision_ausente_en_modo_paquetes) ... ok
+test_retransmision_no_comprobable_con_offload (test_comparar_extremo.CompararExtremo.test_retransmision_no_comprobable_con_offload) ... ok
+test_reutilizacion_de_puerto (test_comparar_extremo.CompararExtremo.test_reutilizacion_de_puerto) ... ok
+test_rst_identicos_y_copias_a_5_ms (test_comparar_extremo.CompararExtremo.test_rst_identicos_y_copias_a_5_ms) ... ok
+test_syn_reordenado_tras_syn_ack (test_comparar_extremo.CompararExtremo.test_syn_reordenado_tras_syn_ack) ... ok
+test_todo_coincide_por_paquete (test_comparar_extremo.CompararExtremo.test_todo_coincide_por_paquete) ... ok
+test_cobertura_acepta_inventario_comprimido (test_compresion.TestCompresion.test_cobertura_acepta_inventario_comprimido)
+T11: el inventario nombra live-X.pcap pero en disco est� live-X.pcap.gz. ... ok
+test_cobertura_lee_gz_igual_que_sin_comprimir (test_compresion.TestCompresion.test_cobertura_lee_gz_igual_que_sin_comprimir) ... ok
+test_comprimir_verificado_conserva_bytes (test_compresion.TestCompresion.test_comprimir_verificado_conserva_bytes) ... ok
+test_eve_desordenado_se_reordena_y_el_tardio_se_cuenta (test_compresion.TestCompresion.test_eve_desordenado_se_reordena_y_el_tardio_se_cuenta) ... ok
+test_extraccion_lee_gz_igual_que_sin_comprimir (test_compresion.TestCompresion.test_extraccion_lee_gz_igual_que_sin_comprimir) ... ok
+test_sha_distinto_conserva_original (test_compresion.TestCompresion.test_sha_distinto_conserva_original) ... ok
+test_encendida_con_proceso (test_comprobar_parado.ComprobarParadoTest.test_encendida_con_proceso) ... skipped 'requiere bash'
+test_encendida_sin_procesos (test_comprobar_parado.ComprobarParadoTest.test_encendida_sin_procesos) ... skipped 'requiere bash'
+test_energia_inaccesible_o_ilegible (test_comprobar_parado.ComprobarParadoTest.test_energia_inaccesible_o_ilegible) ... skipped 'requiere bash'
+test_error_local_no_es_ausencia (test_comprobar_parado.ComprobarParadoTest.test_error_local_no_es_ausencia) ... skipped 'requiere bash'
+test_error_remoto_pgrep_no_es_ausencia (test_comprobar_parado.ComprobarParadoTest.test_error_remoto_pgrep_no_es_ausencia) ... skipped 'requiere bash'
+test_error_systemctl_dc1_no_es_ausencia (test_comprobar_parado.ComprobarParadoTest.test_error_systemctl_dc1_no_es_ausencia) ... skipped 'requiere bash'
+test_error_systemctl_sensor_no_es_fallo_demostrado (test_comprobar_parado.ComprobarParadoTest.test_error_systemctl_sensor_no_es_fallo_demostrado) ... skipped 'requiere bash'
+test_esxi_sin_acceso_con_fallo_demostrado (test_comprobar_parado.ComprobarParadoTest.test_esxi_sin_acceso_con_fallo_demostrado) ... skipped 'requiere bash'
+test_fallo_demostrado_prevalece_sobre_no_verificado (test_comprobar_parado.ComprobarParadoTest.test_fallo_demostrado_prevalece_sobre_no_verificado) ... skipped 'requiere bash'
+test_identidad_ausente_ambigua_o_discordante (test_comprobar_parado.ComprobarParadoTest.test_identidad_ausente_ambigua_o_discordante) ... skipped 'requiere bash'
+test_ningun_proceso (test_comprobar_parado.ComprobarParadoTest.test_ningun_proceso) ... skipped 'requiere bash'
+test_proceso_presente (test_comprobar_parado.ComprobarParadoTest.test_proceso_presente) ... skipped 'requiere bash'
+test_ambiguo (test_conciliar.TestConciliar.test_ambiguo) ... ok
+test_codigo_discrepa (test_conciliar.TestConciliar.test_codigo_discrepa) ... ok
+test_dns (test_conciliar.TestConciliar.test_dns) ... ok
+test_fuera_del_registro (test_conciliar.TestConciliar.test_fuera_del_registro) ... ok
+test_obtener_correcto (test_conciliar.TestConciliar.test_obtener_correcto) ... ok
+test_p2_mismo_puerto_dos_peticiones (test_conciliar.TestConciliar.test_p2_mismo_puerto_dos_peticiones) ... ok
+test_parada (test_conciliar.TestConciliar.test_parada) ... ok
+test_sin_registro (test_conciliar.TestConciliar.test_sin_registro) ... ok
+test_alerta_prevalece_sobre_muerte_del_vigilante (test_control_temporal_c10.TestControlTemporal.test_alerta_prevalece_sobre_muerte_del_vigilante) ... ok
+test_error_de_instantanea_en_aborto_no_tapa_fallo_original (test_control_temporal_c10.TestControlTemporal.test_error_de_instantanea_en_aborto_no_tapa_fallo_original) ... ok
+test_eventos_carp_ntpd_bloquean (test_control_temporal_c10.TestControlTemporal.test_eventos_carp_ntpd_bloquean) ... ok
+test_fallos_invalidan_y_paran_sin_trafico (test_control_temporal_c10.TestControlTemporal.test_fallos_invalidan_y_paran_sin_trafico) ... ok
+test_fuente_efectiva_se_comprueba_despues_de_cada_tanda (test_control_temporal_c10.TestControlTemporal.test_fuente_efectiva_se_comprueba_despues_de_cada_tanda) ... ok
+test_hora_prospectiva_prepara_vip_y_control_sin_trafico (test_control_temporal_c10.TestControlTemporal.test_hora_prospectiva_prepara_vip_y_control_sin_trafico) ... ok
+test_instantaneas_registran_error_de_consulta (test_control_temporal_c10.TestControlTemporal.test_instantaneas_registran_error_de_consulta) ... ok
+test_modo_dos_vip_usa_destinos_distintos_y_exige_identidad (test_control_temporal_c10.TestControlTemporal.test_modo_dos_vip_usa_destinos_distintos_y_exige_identidad) ... ok
+test_preflight_obligatorio (test_control_temporal_c10.TestControlTemporal.test_preflight_obligatorio) ... ok
+test_regla_prospectiva_exige_vip_y_conserva_tanda_historica_fallida (test_control_temporal_c10.TestControlTemporal.test_regla_prospectiva_exige_vip_y_conserva_tanda_historica_fallida) ... ok
+test_sano (test_control_temporal_c10.TestControlTemporal.test_sano) ... ok
+test_sondas_se_lanzan_antes_del_ancla_utc (test_control_temporal_c10.TestControlTemporal.test_sondas_se_lanzan_antes_del_ancla_utc) ... ok
+test_supervisor_detecta_alerta_antes_de_rc (test_control_temporal_c10.TestControlTemporal.test_supervisor_detecta_alerta_antes_de_rc) ... ok
+test_supervisor_hora_registra_aborto_tras_fallo (test_control_temporal_c10.TestControlTemporal.test_supervisor_hora_registra_aborto_tras_fallo) ... ok
+test_tres_tandas_abortan_y_guardan_instantanea_sin_perder_motivo (test_control_temporal_c10.TestControlTemporal.test_tres_tandas_abortan_y_guardan_instantanea_sin_perder_motivo) ... ok
+test_copia_durante_la_captura_no_aprueba (test_coordinacion_referencias.Dictamen.test_copia_durante_la_captura_no_aprueba) ... ok
+test_declarado_y_ausente_es_falta (test_coordinacion_referencias.Dictamen.test_declarado_y_ausente_es_falta) ... ok
+test_ejecuciones_antiguas_no_lo_exigen (test_coordinacion_referencias.Dictamen.test_ejecuciones_antiguas_no_lo_exigen) ... ok
+test_referencia_incompleta_es_falta_no_aprobada (test_coordinacion_referencias.Dictamen.test_referencia_incompleta_es_falta_no_aprobada) ... ok
+test_cerrar_para_la_vigilancia_antes_que_las_referencias_y_quita_el_candado_despues (test_coordinacion_referencias.Guiones.test_cerrar_para_la_vigilancia_antes_que_las_referencias_y_quita_el_candado_despues) ... ok
+test_lanzar_crea_candado_antes_de_todo_y_lo_quita_al_deshacer (test_coordinacion_referencias.Guiones.test_lanzar_crea_candado_antes_de_todo_y_lo_quita_al_deshacer) ... ok
+test_preflight_del_intervalo_efectivo_impide_arranque_si_falla (test_coordinacion_referencias.Guiones.test_preflight_del_intervalo_efectivo_impide_arranque_si_falla) ... ok
+test_candado_espera_la_holgura_tras_la_ultima_copia (test_coordinacion_referencias.Transferir.test_candado_espera_la_holgura_tras_la_ultima_copia) ... ok
+test_con_candado_no_se_copia_y_queda_registrado (test_coordinacion_referencias.Transferir.test_con_candado_no_se_copia_y_queda_registrado) ... NO SE COPIA: candado C:\Users\markp\AppData\Local\Temp\tmpikc4zgdt\CAPTURA_EN_CURSO: V2-X desde 1796244842.619
+ok
+test_copia_sin_fin_impide_arrancar (test_coordinacion_referencias.Transferir.test_copia_sin_fin_impide_arrancar) ... una copia no termina; no se arranca la captura
+ok
+test_equipo_sin_respuesta_no_se_da_por_libre (test_coordinacion_referencias.Transferir.test_equipo_sin_respuesta_no_se_da_por_libre) ... ok
+test_externa_registra_antes_de_copiar (test_coordinacion_referencias.Transferir.test_externa_registra_antes_de_copiar) ... ok
+test_inicio_sin_redondear_y_fin_redondeado_emparejan (test_coordinacion_referencias.Transferir.test_inicio_sin_redondear_y_fin_redondeado_emparejan) ... ok
+test_libre_copia_y_registra_inicio_y_fin (test_coordinacion_referencias.Transferir.test_libre_copia_y_registra_inicio_y_fin) ... ok
+test_proceso_de_captura_vivo_sin_candado_tampoco (test_coordinacion_referencias.Transferir.test_proceso_de_captura_vivo_sin_candado_tampoco) ... ok
+test_segundo_candado_rechazado_y_quitar_solo_el_propio (test_coordinacion_referencias.Transferir.test_segundo_candado_rechazado_y_quitar_solo_el_propio) ... ya hay una captura en curso: V2-A desde 1796244842.639
+el candado es de otra ejecuci�n: V2-A desde 1796244842.639
+ok
+test_solapes_con_el_intervalo_de_captura (test_coordinacion_referencias.Transferir.test_solapes_con_el_intervalo_de_captura) ... ok
+test_equipo_sin_lectura (test_coordinacion_referencias.Vigilancia.test_equipo_sin_lectura) ... ok
+test_espacio_bajo_parada_coordinada_y_declarada (test_coordinacion_referencias.Vigilancia.test_espacio_bajo_parada_coordinada_y_declarada) ... ok
+test_proceso_caido (test_coordinacion_referencias.Vigilancia.test_proceso_caido) ... ok
+test_quietud_antes_de_la_generacion_no_cuenta_vd4 (test_coordinacion_referencias.Vigilancia.test_quietud_antes_de_la_generacion_no_cuenta_vd4) ... ok
+test_recalcular_sustituye_el_falso_sin_progreso_y_conserva_uno_real (test_coordinacion_referencias.Vigilancia.test_recalcular_sustituye_el_falso_sin_progreso_y_conserva_uno_real) ... ok
+test_sin_crecer_fuera_de_la_generacion_no_es_incidente (test_coordinacion_referencias.Vigilancia.test_sin_crecer_fuera_de_la_generacion_no_es_incidente) ... ok
+test_sin_progreso_durante_la_generacion (test_coordinacion_referencias.Vigilancia.test_sin_progreso_durante_la_generacion) ... ok
+test_sin_registro_no_es_completo (test_coordinacion_referencias.Vigilancia.test_sin_registro_no_es_completo) ... ok
+test_todo_bien_completo (test_coordinacion_referencias.Vigilancia.test_todo_bien_completo) ... ok
+test_ambas_copias_perdidas_con_referencia (test_copias_espejo.CopiasEspejoTest.test_ambas_copias_perdidas_con_referencia) ... ok
+test_cabecera_invalida_y_filtro_subred (test_copias_espejo.CopiasEspejoTest.test_cabecera_invalida_y_filtro_subred) ... ok
+test_completa_y_orden_ttl (test_copias_espejo.CopiasEspejoTest.test_completa_y_orden_ttl) ... ok
+test_copias_separadas_mas_de_5_ms (test_copias_espejo.CopiasEspejoTest.test_copias_separadas_mas_de_5_ms) ... ok
+test_falta_copia_y_sistematica (test_copias_espejo.CopiasEspejoTest.test_falta_copia_y_sistematica) ... ok
+test_gzip_y_registro_truncados (test_copias_espejo.CopiasEspejoTest.test_gzip_y_registro_truncados) ... ok
+test_indicios_no_cambian_clase (test_copias_espejo.CopiasEspejoTest.test_indicios_no_cambian_clase) ... ok
+test_inventario_ausente_y_salida_tres (test_copias_espejo.CopiasEspejoTest.test_inventario_ausente_y_salida_tres) ... ok
+test_repeticiones_y_ambiguedad (test_copias_espejo.CopiasEspejoTest.test_repeticiones_y_ambiguedad) ... ok
+test_rutas_especiales (test_copias_espejo.CopiasEspejoTest.test_rutas_especiales) ... ok
+test_transmisiones_identicas_no_se_funden (test_copias_espejo.CopiasEspejoTest.test_transmisiones_identicas_no_se_funden) ... ok
+test_vlan_incorrecta_y_copias_de_mas (test_copias_espejo.CopiasEspejoTest.test_vlan_incorrecta_y_copias_de_mas) ... ok
+test_ausencia_y_parcialidad_no_aprueban (test_criterios_prolongados.Prolongados.test_ausencia_y_parcialidad_no_aprueban) ... ok
+test_c12_supervision_sin_tiempo_ni_espacio_no_aprueba (test_criterios_prolongados.Prolongados.test_c12_supervision_sin_tiempo_ni_espacio_no_aprueba) ... ok
+test_c9_aumento_tras_lectura_ausente_en_cada_contador (test_criterios_prolongados.Prolongados.test_c9_aumento_tras_lectura_ausente_en_cada_contador) ... ok
+test_c9_cambio_que_cruza_inicio_no_se_atribuye_al_intervalo (test_criterios_prolongados.Prolongados.test_c9_cambio_que_cruza_inicio_no_se_atribuye_al_intervalo) ... ok
+test_c9_reinicio_tras_lectura_ausente_conserva_fallo_y_falta (test_criterios_prolongados.Prolongados.test_c9_reinicio_tras_lectura_ausente_conserva_fallo_y_falta) ... ok
+test_completa_cinco_criterios (test_criterios_prolongados.Prolongados.test_completa_cinco_criterios) ... ok
+test_corta_no_certifica_49h_aunque_los_registros_parezcan_completos (test_criterios_prolongados.Prolongados.test_corta_no_certifica_49h_aunque_los_registros_parezcan_completos) ... ok
+test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia (test_criterios_prolongados.Prolongados.test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia) ... ok
+test_global_fallo_y_falta_longitudinal (test_criterios_prolongados.Prolongados.test_global_fallo_y_falta_longitudinal) ... ok
+test_programa_parcial_mal_formado_no_lanza_excepcion (test_criterios_prolongados.Prolongados.test_programa_parcial_mal_formado_no_lanza_excepcion) ... ok
+test_rotacion_inesperada_recuperada_y_perdida (test_criterios_prolongados.Prolongados.test_rotacion_inesperada_recuperada_y_perdida) ... ok
+test_ack_o_flags_distintos_no_son_copia (test_deduplicacion.DeduplicacionTest.test_ack_o_flags_distintos_no_son_copia) ... ok
+test_cierre_con_espera_de_20_ms (test_deduplicacion.DeduplicacionTest.test_cierre_con_espera_de_20_ms) ... ok
+test_copias_a_mas_de_5_ms_dentro_de_20_ms (test_deduplicacion.DeduplicacionTest.test_copias_a_mas_de_5_ms_dentro_de_20_ms) ... ok
+test_difusion_dos_copias_identicas (test_deduplicacion.DeduplicacionTest.test_difusion_dos_copias_identicas) ... ok
+test_dos_copias_conserva_ttl_e_instante (test_deduplicacion.DeduplicacionTest.test_dos_copias_conserva_ttl_e_instante) ... ok
+test_dos_rst_identicos_dan_dos_transmisiones (test_deduplicacion.DeduplicacionTest.test_dos_rst_identicos_dan_dos_transmisiones) ... ok
+test_fuera_de_la_ventana_de_20_ms (test_deduplicacion.DeduplicacionTest.test_fuera_de_la_ventana_de_20_ms) ... ok
+test_lee_el_ack (test_deduplicacion.DeduplicacionTest.test_lee_el_ack) ... ok
+test_misma_vlan_y_ttl_es_otra_transmision (test_deduplicacion.DeduplicacionTest.test_misma_vlan_y_ttl_es_otra_transmision) ... ok
+test_mismo_segmento_dos_copias_identicas (test_deduplicacion.DeduplicacionTest.test_mismo_segmento_dos_copias_identicas) ... ok
+test_retransmision_ipid_distinto (test_deduplicacion.DeduplicacionTest.test_retransmision_ipid_distinto) ... ok
+test_tres_ipid_distintos (test_deduplicacion.DeduplicacionTest.test_tres_ipid_distintos) ... ok
+test_ttl_a_mas_de_1_no_es_copia (test_deduplicacion.DeduplicacionTest.test_ttl_a_mas_de_1_no_es_copia) ... ok
+test_copiar_tambien_se_protege (test_dictamen_casos_salida.Salida.test_copiar_tambien_se_protege) ... ok
+test_salida_dentro_de_las_pruebas (test_dictamen_casos_salida.Salida.test_salida_dentro_de_las_pruebas) ... ok
+test_salida_dentro_escrita_con_rodeo (test_dictamen_casos_salida.Salida.test_salida_dentro_escrita_con_rodeo) ... ok
+test_salida_fuera_se_acepta_y_no_anida (test_dictamen_casos_salida.Salida.test_salida_fuera_se_acepta_y_no_anida) ... ok
+test_salida_igual_a_las_pruebas (test_dictamen_casos_salida.Salida.test_salida_igual_a_las_pruebas) ... ok
+test_perdida_con_hueco_de_24_s_no_aprobada (test_dictamen_global_suricata.DictamenGlobalSuricata.test_perdida_con_hueco_de_24_s_no_aprobada) ... ok
+test_perdida_dentro_del_periodo_no_aprobada (test_dictamen_global_suricata.DictamenGlobalSuricata.test_perdida_dentro_del_periodo_no_aprobada) ... ok
+test_perdida_solo_en_el_intervalo_que_cruza_el_inicio_indeterminada (test_dictamen_global_suricata.DictamenGlobalSuricata.test_perdida_solo_en_el_intervalo_que_cruza_el_inicio_indeterminada) ... ok
+test_sin_alterar_aprobada (test_dictamen_global_suricata.DictamenGlobalSuricata.test_sin_alterar_aprobada) ... ok
+test_sin_uptime_indeterminada (test_dictamen_global_suricata.DictamenGlobalSuricata.test_sin_uptime_indeterminada) ... ok
+test_exponenciales (test_distribuciones.TestDistribuciones.test_exponenciales) ... ok
+test_lognormales_truncadas (test_distribuciones.TestDistribuciones.test_lognormales_truncadas) ... ok
+test_pareto_por_entero (test_distribuciones.TestDistribuciones.test_pareto_por_entero) ... ok
+test_aprobada (test_estado_global.TestEstadoGlobal.test_aprobada) ... ok
+test_archivador_incompleto_no_aprobada (test_estado_global.TestEstadoGlobal.test_archivador_incompleto_no_aprobada) ... ok
+test_fallo_cobertura_no_queda_oculto (test_estado_global.TestEstadoGlobal.test_fallo_cobertura_no_queda_oculto) ... ok
+test_fallo_deliberado_97 (test_estado_global.TestEstadoGlobal.test_fallo_deliberado_97) ... ok
+test_falta_evidencia_indeterminada (test_estado_global.TestEstadoGlobal.test_falta_evidencia_indeterminada) ... ok
+test_paso_ausente_indeterminada (test_estado_global.TestEstadoGlobal.test_paso_ausente_indeterminada) ... ok
+test_pasos_estructurados_aprobada (test_estado_global.TestEstadoGlobal.test_pasos_estructurados_aprobada) ... ok
+test_pruebas_parada_no_aprobadas (test_estado_global.TestEstadoGlobal.test_pruebas_parada_no_aprobadas) ... ok
+test_sin_sondeo_nunca_es_sin_perdidas (test_estado_global.TestEstadoGlobal.test_sin_sondeo_nunca_es_sin_perdidas) ... ok
+test_sondeo_con_hueco_y_con_descartes (test_estado_global.TestEstadoGlobal.test_sondeo_con_hueco_y_con_descartes) ... ok
+test_aprobada (test_estado_global.TestEstadoGlobal.test_aprobada) ... ok
+test_archivador_incompleto_no_aprobada (test_estado_global.TestEstadoGlobal.test_archivador_incompleto_no_aprobada) ... ok
+test_fallo_cobertura_no_queda_oculto (test_estado_global.TestEstadoGlobal.test_fallo_cobertura_no_queda_oculto) ... ok
+test_fallo_deliberado_97 (test_estado_global.TestEstadoGlobal.test_fallo_deliberado_97) ... ok
+test_falta_evidencia_indeterminada (test_estado_global.TestEstadoGlobal.test_falta_evidencia_indeterminada) ... ok
+test_paso_ausente_indeterminada (test_estado_global.TestEstadoGlobal.test_paso_ausente_indeterminada) ... ok
+test_pasos_estructurados_aprobada (test_estado_global.TestEstadoGlobal.test_pasos_estructurados_aprobada) ... ok
+test_pruebas_parada_no_aprobadas (test_estado_global.TestEstadoGlobal.test_pruebas_parada_no_aprobadas) ... ok
+test_sin_sondeo_nunca_es_sin_perdidas (test_estado_global.TestEstadoGlobal.test_sin_sondeo_nunca_es_sin_perdidas) ... ok
+test_sondeo_con_hueco_y_con_descartes (test_estado_global.TestEstadoGlobal.test_sondeo_con_hueco_y_con_descartes) ... ok
+test_aprobada (test_estado_global_calidad.TestCalidadEnDictamen.test_aprobada) ... ok
+test_archivador_incompleto_no_aprobada (test_estado_global_calidad.TestCalidadEnDictamen.test_archivador_incompleto_no_aprobada) ... ok
+test_captura_danada_es_fallo (test_estado_global_calidad.TestCalidadEnDictamen.test_captura_danada_es_fallo) ... ok
+test_copia_danada_del_extremo_es_fallo (test_estado_global_calidad.TestCalidadEnDictamen.test_copia_danada_del_extremo_es_fallo) ... ok
+test_copias_ambiguas_o_sin_eventos_son_indeterminadas (test_estado_global_calidad.TestCalidadEnDictamen.test_copias_ambiguas_o_sin_eventos_son_indeterminadas) ... ok
+test_discrepancia_dns_es_fallo (test_estado_global_calidad.TestCalidadEnDictamen.test_discrepancia_dns_es_fallo) ... ok
+test_dns_con_error_de_entrada_es_fallo (test_estado_global_calidad.TestCalidadEnDictamen.test_dns_con_error_de_entrada_es_fallo) ... ok
+test_dns_sin_transacciones_es_indeterminada (test_estado_global_calidad.TestCalidadEnDictamen.test_dns_sin_transacciones_es_indeterminada) ... ok
+test_evento_sin_transaccion_no_explicado_es_indeterminada (test_estado_global_calidad.TestCalidadEnDictamen.test_evento_sin_transaccion_no_explicado_es_indeterminada) ... ok
+test_exclusiones_no_convierten_perdida_en_aprobada (test_estado_global_calidad.TestCalidadEnDictamen.test_exclusiones_no_convierten_perdida_en_aprobada) ... ok
+test_extremo_ausente_es_indeterminado (test_estado_global_calidad.TestCalidadEnDictamen.test_extremo_ausente_es_indeterminado) ... ok
+test_fallo_cobertura_no_queda_oculto (test_estado_global_calidad.TestCalidadEnDictamen.test_fallo_cobertura_no_queda_oculto) ... ok
+test_fallo_deliberado_97 (test_estado_global_calidad.TestCalidadEnDictamen.test_fallo_deliberado_97) ... ok
+test_falta_evidencia_indeterminada (test_estado_global_calidad.TestCalidadEnDictamen.test_falta_evidencia_indeterminada) ... ok
+test_guardas_e_incidentes_se_informan_por_separado (test_estado_global_calidad.TestCalidadEnDictamen.test_guardas_e_incidentes_se_informan_por_separado) ... ok
+test_paso_ausente_indeterminada (test_estado_global_calidad.TestCalidadEnDictamen.test_paso_ausente_indeterminada) ... ok
+test_pasos_estructurados_aprobada (test_estado_global_calidad.TestCalidadEnDictamen.test_pasos_estructurados_aprobada) ... ok
+test_pcap_dc1_declarado_y_no_usado_es_indeterminada (test_estado_global_calidad.TestCalidadEnDictamen.test_pcap_dc1_declarado_y_no_usado_es_indeterminada) ... ok
+test_perdida_de_copia_en_la_poblacion_es_fallo (test_estado_global_calidad.TestCalidadEnDictamen.test_perdida_de_copia_en_la_poblacion_es_fallo) ... ok
+test_perdida_no_queda_tapada_por_una_falta (test_estado_global_calidad.TestCalidadEnDictamen.test_perdida_no_queda_tapada_por_una_falta) ... ok
+test_perdida_vista_por_el_extremo_es_fallo (test_estado_global_calidad.TestCalidadEnDictamen.test_perdida_vista_por_el_extremo_es_fallo) ... ok
+test_pruebas_parada_no_aprobadas (test_estado_global_calidad.TestCalidadEnDictamen.test_pruebas_parada_no_aprobadas) ... ok
+test_referencia_incompleta_no_decide (test_estado_global_calidad.TestCalidadEnDictamen.test_referencia_incompleta_no_decide) ... ok
+test_registrador_sin_pcap_no_exige_pcap (test_estado_global_calidad.TestCalidadEnDictamen.test_registrador_sin_pcap_no_exige_pcap) ... ok
+test_resultado_dns_antiguo_sin_clasificacion_no_aprueba_sueltos (test_estado_global_calidad.TestCalidadEnDictamen.test_resultado_dns_antiguo_sin_clasificacion_no_aprueba_sueltos) ... ok
+test_sin_comprobador_de_copias_es_indeterminada (test_estado_global_calidad.TestCalidadEnDictamen.test_sin_comprobador_de_copias_es_indeterminada) ... ok
+test_sin_contraste_dns_es_indeterminada (test_estado_global_calidad.TestCalidadEnDictamen.test_sin_contraste_dns_es_indeterminada) ... ok
+test_sin_registro_de_sondas_es_indeterminado (test_estado_global_calidad.TestCalidadEnDictamen.test_sin_registro_de_sondas_es_indeterminado) ... ok
+test_sin_sondeo_nunca_es_sin_perdidas (test_estado_global_calidad.TestCalidadEnDictamen.test_sin_sondeo_nunca_es_sin_perdidas) ... ok
+test_solo_sondas_explicadas_aprueba (test_estado_global_calidad.TestCalidadEnDictamen.test_solo_sondas_explicadas_aprueba) ... ok
+test_sonda_con_registro_reconstruido_no_aprueba (test_estado_global_calidad.TestCalidadEnDictamen.test_sonda_con_registro_reconstruido_no_aprueba) ... ok
+test_sonda_en_periodo_util_es_fallo (test_estado_global_calidad.TestCalidadEnDictamen.test_sonda_en_periodo_util_es_fallo) ... ok
+test_sondas_explicadas_por_firma_ya_no_aprueban (test_estado_global_calidad.TestCalidadEnDictamen.test_sondas_explicadas_por_firma_ya_no_aprueban) ... ok
+test_sondas_explicadas_por_registro_reconstruido_no_aprueban (test_estado_global_calidad.TestCalidadEnDictamen.test_sondas_explicadas_por_registro_reconstruido_no_aprueban) ... ok
+test_sondeo_con_hueco_y_con_descartes (test_estado_global_calidad.TestCalidadEnDictamen.test_sondeo_con_hueco_y_con_descartes) ... ok
+test_todo_completo_aprueba (test_estado_global_calidad.TestCalidadEnDictamen.test_todo_completo_aprueba) ... ok
+test_transaccion_no_comprobada_es_indeterminada (test_estado_global_calidad.TestCalidadEnDictamen.test_transaccion_no_comprobada_es_indeterminada) ... ok
+test_comparar_modos_cli (test_extraccion.ExtraccionTest.test_comparar_modos_cli) ... ok
+test_copia_posterior_al_cierre_no_modifica_fila_anterior (test_extraccion.ExtraccionTest.test_copia_posterior_al_cierre_no_modifica_fila_anterior) ... ok
+test_espejo_una_o_dos_copias (test_extraccion.ExtraccionTest.test_espejo_una_o_dos_copias) ... ok
+test_flujo_cruza_frontera_y_compara_modos (test_extraccion.ExtraccionTest.test_flujo_cruza_frontera_y_compara_modos) ... ok
+test_flujo_largo_usa_el_horizonte_del_motor (test_extraccion.ExtraccionTest.test_flujo_largo_usa_el_horizonte_del_motor)
+Piloto 24-nov: un flujo de aplicacion vivo >230 s daba flow_duration_mean_30s = 223 s ... ok
+test_frontera_etiqueta_y_marca (test_extraccion.ExtraccionTest.test_frontera_etiqueta_y_marca) ... ok
+test_guarda_cubre_horizonte_y_frontera (test_extraccion.ExtraccionTest.test_guarda_cubre_horizonte_y_frontera) ... ok
+test_indice_del_verificador_conserva_las_28_caracteristicas (test_extraccion.ExtraccionTest.test_indice_del_verificador_conserva_las_28_caracteristicas) ... ok
+test_poblacion_descarta_gestion_antes_de_atribuir (test_extraccion.ExtraccionTest.test_poblacion_descarta_gestion_antes_de_atribuir) ... ok
+test_sin_futuro_y_paridad_motor (test_extraccion.ExtraccionTest.test_sin_futuro_y_paridad_motor) ... ok
+test_tramos_igual_a_procesado_completo (test_extraccion.ExtraccionTest.test_tramos_igual_a_procesado_completo) ... ok
+test_completas_cabeceras_y_descartes (test_extracto.ExtractoTest.test_completas_cabeceras_y_descartes) ... ok
+test_eve (test_extracto_experimento.Extracto.test_eve) ... ok
+test_filtra_conserva_y_seudonimiza (test_extracto_experimento.Extracto.test_filtra_conserva_y_seudonimiza) ... C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\tests\test_extracto_experimento.py:28: ResourceWarning: unclosed GzipFile
+  (gzip.open if comprimir else open)(ruta, "wb").write(datos)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_salida_gz_conserva_nombre_y_contenido (test_extracto_experimento.Extracto.test_salida_gz_conserva_nombre_y_contenido) ... ok
+test_saneado (test_extracto_saneado.Extracto.test_saneado) ... C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\operacion\extracto_saneado.py:72: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\markp\\AppData\\Local\\Temp\\tmpv_crzyk8\\pruebas\\V2-X\\generador\\V2-X\\transacciones-P1.jsonl' mode='r' encoding='utf-8'>
+  for linea in open(f, encoding="utf-8", errors="replace"):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_dos_respuestas_en_un_socket (test_generador_v3.TestClientePersistente.test_dos_respuestas_en_un_socket) ... ok
+test_corte_y_resiembra (test_generador_v3.TestGenerador.test_corte_y_resiembra) ... ok
+test_media_pausas_por_nivel (test_generador_v3.TestGenerador.test_media_pausas_por_nivel) ... ok
+test_nivel_no_altera_tamanos (test_generador_v3.TestGenerador.test_nivel_no_altera_tamanos) ... ok
+test_p2_alterna_y_reutiliza (test_generador_v3.TestGenerador.test_p2_alterna_y_reutiliza) ... ok
+test_p4_secuencia (test_generador_v3.TestGenerador.test_p4_secuencia) ... ok
+test_p6_on_off_y_cruce (test_generador_v3.TestGenerador.test_p6_on_off_y_cruce) ... ok
+test_parada (test_generador_v3.TestGenerador.test_parada) ... ok
+test_calendario (test_generador_v3.TestPrograma.test_calendario) ... ok
+test_comprobar (test_generador_v3.TestPrograma.test_comprobar) ... ok
+test_piloto_integrado_con_historia_y_siete_patrones (test_generador_v3.TestPrograma.test_piloto_integrado_con_historia_y_siete_patrones) ... ok
+test_rechazos_y_bordes (test_generador_v3.TestPrograma.test_rechazos_y_bordes) ... ok
+test_ventanas_exactas_de_las_siete_jornadas (test_generador_v3.TestPrograma.test_ventanas_exactas_de_las_siete_jornadas)
+Contrasta inicios, fines y perfiles con �3 Jornadas�, filas 6�11 del contrato Excel. ... ok
+test_fronteras_desde_programa_y_arranque (test_metadatos.TestMetadatos.test_fronteras_desde_programa_y_arranque) ... ok
+test_trazabilidad_y_exclusiones (test_metadatos.TestMetadatos.test_trazabilidad_y_exclusiones) ... C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\tests\test_metadatos.py:72: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\markp\\AppData\\Local\\Temp\\tmpvie60bc4\\x\\ventanas_meta.csv' mode='r' encoding='cp1252'>
+  meta = list(csv.DictReader(open(x / "ventanas_meta.csv", newline="")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cli_tanda_fallida_conserva_salida_y_senaliza (test_ntp_comun.NTPComun.test_cli_tanda_fallida_conserva_salida_y_senaliza) ... ok
+test_cota_temporal_y_continuidad_explicitas (test_ntp_comun.NTPComun.test_cota_temporal_y_continuidad_explicitas) ... ok
+test_fallo_de_precision_no_se_convierte_en_aprobacion (test_ntp_comun.NTPComun.test_fallo_de_precision_no_se_convierte_en_aprobacion) ... ok
+test_kod_y_originate_distinto_se_rechazan (test_ntp_comun.NTPComun.test_kod_y_originate_distinto_se_rechazan) ... ok
+test_salto_de_reloj_no_certifica_cota (test_ntp_comun.NTPComun.test_salto_de_reloj_no_certifica_cota) ... ok
+test_seleccion_usa_deriva_de_ambos_relojes (test_ntp_comun.NTPComun.test_seleccion_usa_deriva_de_ambos_relojes) ... ok
+test_vigilancia_entre_tandas_y_fallos (test_ntp_comun.NTPComun.test_vigilancia_entre_tandas_y_fallos) ... ok
+test_cambio_identidad_y_carp (test_ntp_dos_vip.DosVip.test_cambio_identidad_y_carp) ... ok
+test_evidencia_ausente_y_serie_indeterminada (test_ntp_dos_vip.DosVip.test_evidencia_ausente_y_serie_indeterminada) ... ok
+test_identidad_valida_y_modo_anterior_intacto (test_ntp_dos_vip.DosVip.test_identidad_valida_y_modo_anterior_intacto) ... ok
+test_incertidumbre_superior_y_evidencia_faltante (test_ntp_dos_vip.DosVip.test_incertidumbre_superior_y_evidencia_faltante) ... ok
+test_relojes_distintos_o_socket_de_otro_daemon (test_ntp_dos_vip.DosVip.test_relojes_distintos_o_socket_de_otro_daemon) ... ok
+test_historico_sin_anclas_y_nuevo_con_anclas_en_cada_condicion (test_piloto_extraccion.TestPilotoExtraccion.test_historico_sin_anclas_y_nuevo_con_anclas_en_cada_condicion) ... ok
+test_anillo_al_dia (test_preflight_anillo.PreflightAnillo.test_anillo_al_dia) ... ok
+test_anillo_parado_aunque_la_unidad_siga_activa (test_preflight_anillo.PreflightAnillo.test_anillo_parado_aunque_la_unidad_siga_activa) ... ok
+test_anillo_vacio (test_preflight_anillo.PreflightAnillo.test_anillo_vacio) ... ok
+test_cambio_material_y_control_siguen_fallando (test_recalcular_csv.RecalcularCsvTest.test_cambio_material_y_control_siguen_fallando) ... ok
+test_fila_ausente_no_se_tolera (test_recalcular_csv.RecalcularCsvTest.test_fila_ausente_no_se_tolera) ... ok
+test_un_ulp_se_registra_sin_perder_la_comparacion (test_recalcular_csv.RecalcularCsvTest.test_un_ulp_se_registra_sin_perder_la_comparacion) ... ok
+test_consulta_y_respuesta (test_registro_dns.TestRegistroDNS.test_consulta_y_respuesta) ... ok
+test_nxdomain (test_registro_dns.TestRegistroDNS.test_nxdomain) ... ok
+test_pcap_nanosegundos (test_registro_dns.TestRegistroDNS.test_pcap_nanosegundos) ... C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\tests\test_registro_dns.py:46: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\markp\\AppData\\Local\\Temp\\tmpsetymtmi\\x.pcap'>
+  b = open(ruta, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_trama_con_y_sin_vlan (test_registro_dns.TestRegistroDNS.test_trama_con_y_sin_vlan) ... ok
+test_cota_ausente_o_cambiada_es_indeterminada (test_regla_temporal_prospectiva.ConstructorReal.test_cota_ausente_o_cambiada_es_indeterminada) ... ok
+test_entrada_desde_campos_reales_con_hash_y_poblacion_completa (test_regla_temporal_prospectiva.ConstructorReal.test_entrada_desde_campos_reales_con_hash_y_poblacion_completa) ... ok
+test_fijacion_posterior_y_filas_fuera_no_se_descartan (test_regla_temporal_prospectiva.ConstructorReal.test_fijacion_posterior_y_filas_fuera_no_se_descartan) ... ok
+test_registro_previo_distinto_o_tardio_no_acredita_procedencia (test_regla_temporal_prospectiva.ConstructorReal.test_registro_previo_distinto_o_tardio_no_acredita_procedencia) ... ok
+test_fuentes_estructuradas_y_fallo_prevalente (test_regla_temporal_prospectiva.ContinuidadReal.test_fuentes_estructuradas_y_fallo_prevalente) ... ok
+test_enumera_preflight_y_hora_sin_elegir_tandas (test_regla_temporal_prospectiva.ManifiestoCompleto.test_enumera_preflight_y_hora_sin_elegir_tandas) ... ok
+test_025_historico_no_bloquea_comparacion_prospectiva (test_regla_temporal_prospectiva.ReglaProspectiva.test_025_historico_no_bloquea_comparacion_prospectiva) ... ok
+test_fallo_prevalece_y_ausencia_no_aprueba (test_regla_temporal_prospectiva.ReglaProspectiva.test_fallo_prevalece_y_ausencia_no_aprueba) ... ok
+test_tres_tandas_y_eventos_estructurados (test_regla_temporal_prospectiva.ReglaProspectiva.test_tres_tandas_y_eventos_estructurados) ... ok
+test_captura_definitiva_exige_prolongadas_aunque_sea_corta (test_revisar_criterios.Integracion.test_captura_definitiva_exige_prolongadas_aunque_sea_corta) ... ok
+test_corta_no_cuenta_lo_prolongado_y_lo_conserva_aparte (test_revisar_criterios.Integracion.test_corta_no_cuenta_lo_prolongado_y_lo_conserva_aparte) ... ok
+test_criterio_revisado_que_falla_no_aprueba (test_revisar_criterios.Integracion.test_criterio_revisado_que_falla_no_aprueba) ... ok
+test_lanzador_exige_el_tipo_antes_de_nada (test_revisar_criterios.Integracion.test_lanzador_exige_el_tipo_antes_de_nada) ... ok
+test_larga_lo_prolongado_sigue_pendiente (test_revisar_criterios.Integracion.test_larga_lo_prolongado_sigue_pendiente) ... ok
+test_piloto_final_exige_las_otras_comprobaciones (test_revisar_criterios.Integracion.test_piloto_final_exige_las_otras_comprobaciones) ... ok
+test_tipo_desconocido_no_aprueba (test_revisar_criterios.Integracion.test_tipo_desconocido_no_aprueba) ... ok
+test_tipo_inferido_en_lanzamientos_anteriores (test_revisar_criterios.Integracion.test_tipo_inferido_en_lanzamientos_anteriores) ... ok
+test_verificacion_dirigida_declarada (test_revisar_criterios.Integracion.test_verificacion_dirigida_declarada) ... ok
+test_c10_sin_ntp_final_de_un_equipo_queda_sin_decidir (test_revisar_criterios.Revisar.test_c10_sin_ntp_final_de_un_equipo_queda_sin_decidir) ... ok
+test_c13_aislamiento_al_final (test_revisar_criterios.Revisar.test_c13_aislamiento_al_final) ... ok
+test_c9_delta_de_drops (test_revisar_criterios.Revisar.test_c9_delta_de_drops) ... ok
+test_c9_delta_fuera_de_la_captura_con_sondeo_limpio_vd4 (test_revisar_criterios.Revisar.test_c9_delta_fuera_de_la_captura_con_sondeo_limpio_vd4) ... ok
+test_c9_segundos_sin_sondeo_es_falta_no_fallo (test_revisar_criterios.Revisar.test_c9_segundos_sin_sondeo_es_falta_no_fallo) ... ok
+test_reglas_de_ok (test_revisar_criterios.Revisar.test_reglas_de_ok) ... ok
+test_filtra_y_seudonimiza (test_sanear_pcap_tcp.Saneado.test_filtra_y_seudonimiza) ... ok
+test_consulta_512_bytes (test_servidor.TestServidorV3.test_consulta_512_bytes) ... ok
+test_contenido_conexion_persistente (test_servidor.TestServidorV3.test_contenido_conexion_persistente) ... ok
+test_contenido_invalido (test_servidor.TestServidorV3.test_contenido_invalido) ... ok
+test_contenido_tamanos_exactos_y_deterministas (test_servidor.TestServidorV3.test_contenido_tamanos_exactos_y_deterministas) ... ok
+test_corte_del_cliente_queda_incompleta (test_servidor.TestServidorV3.test_corte_del_cliente_queda_incompleta) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 11105)
+Traceback (most recent call last):
+  File "C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] Se ha forzado la interrupci�n de una conexi�n existente por el host remoto
+----------------------------------------
+ok
+test_envio_siempre_201_y_sha256 (test_servidor.TestServidorV3.test_envio_siempre_201_y_sha256) ... ok
+test_envio_sin_longitud_e_incompleto (test_servidor.TestServidorV3.test_envio_sin_longitud_e_incompleto) ... ok
+test_limite_bps (test_servidor.TestServidorV3.test_limite_bps) ... ok
+test_limite_bps_contenido (test_servidor.TestServidorV3.test_limite_bps_contenido) ... ok
+test_respuestas_como_v1_y_registro (test_servidor.TestServidorV3.test_respuestas_como_v1_y_registro) ... ok
+test_descartes_nuevos_con_c7_verdadero_son_fallo (test_suricata_stats.C9.test_descartes_nuevos_con_c7_verdadero_son_fallo) ... ok
+test_distingue_atribuible_y_ampliado_en_la_misma_serie (test_suricata_stats.C9.test_distingue_atribuible_y_ampliado_en_la_misma_serie) ... ok
+test_dos_muestras_sin_uptime_que_acotan_no_aprueban (test_suricata_stats.C9.test_dos_muestras_sin_uptime_que_acotan_no_aprueban) ... ok
+test_incremento_tras_la_ultima_supervision_lo_detecta_c9_y_el_dictamen (test_suricata_stats.C9.test_incremento_tras_la_ultima_supervision_lo_detecta_c9_y_el_dictamen) ... ok
+test_perdida_con_hueco_de_24_s_es_fallo_y_manda_sobre_la_falta (test_suricata_stats.C9.test_perdida_con_hueco_de_24_s_es_fallo_y_manda_sobre_la_falta) ... ok
+test_perdida_solo_en_el_intervalo_ampliado_no_se_atribuye_ni_se_aprueba (test_suricata_stats.C9.test_perdida_solo_en_el_intervalo_ampliado_no_se_atribuye_ni_se_aprueba) ... ok
+test_publicado_aparte_y_ventana_no_se_duplican (test_suricata_stats.C9.test_publicado_aparte_y_ventana_no_se_duplican) ... ok
+test_recorte_interior_solo_es_insuficiente_y_la_ventana_lo_acota (test_suricata_stats.C9.test_recorte_interior_solo_es_insuficiente_y_la_ventana_lo_acota) ... ok
+test_sin_uptime_no_certifica_cero (test_suricata_stats.C9.test_sin_uptime_no_certifica_cero) ... ok
+test_una_muestra_sin_uptime_basta_para_no_certificar (test_suricata_stats.C9.test_una_muestra_sin_uptime_basta_para_no_certificar) ... ok
+test_ausente_y_sin_eventos (test_suricata_stats.Suficiencia.test_ausente_y_sin_eventos) ... ok
+test_hueco_mayor_de_16_s_no_certifica_aunque_el_contador_sea_cero (test_suricata_stats.Suficiencia.test_hueco_mayor_de_16_s_no_certifica_aunque_el_contador_sea_cero) ... ok
+test_periodo_acotado_con_cero_es_presente (test_suricata_stats.Suficiencia.test_periodo_acotado_con_cero_es_presente) ... ok
+test_reinicio_es_fallo_y_cuenta_lo_que_localiza (test_suricata_stats.Suficiencia.test_reinicio_es_fallo_y_cuenta_lo_que_localiza) ... ok
+test_reinicio_por_uptime_discontinuo_aunque_no_retroceda (test_suricata_stats.Suficiencia.test_reinicio_por_uptime_discontinuo_aunque_no_retroceda) ... ok
+test_sin_periodo_no_certifica (test_suricata_stats.Suficiencia.test_sin_periodo_no_certifica) ... ok
+test_solo_muestras_interiores_no_certifican_los_bordes (test_suricata_stats.Suficiencia.test_solo_muestras_interiores_no_certifican_los_bordes) ... ok
+test_una_sola_muestra_no_certifica (test_suricata_stats.Suficiencia.test_una_sola_muestra_no_certifica) ... ok
+test_ventana_convarias_fuentes_conserva_orden_y_bytes (test_suricata_stats.Suficiencia.test_ventana_convarias_fuentes_conserva_orden_y_bytes) ... ok
+test_ventana_desordenada_conserva_semantica_anterior (test_suricata_stats.Suficiencia.test_ventana_desordenada_conserva_semantica_anterior) ... ok
+test_ventana_toma_la_eve_completa_con_margen (test_suricata_stats.Suficiencia.test_ventana_toma_la_eve_completa_con_margen) ... ok
+test_incremento_invalida (test_suricata_stats.Vigia.test_incremento_invalida) ... ok
+test_lectura_fallida_no_es_cero (test_suricata_stats.Vigia.test_lectura_fallida_no_es_cero) ... ok
+test_lectura_obsoleta_no_se_usa (test_suricata_stats.Vigia.test_lectura_obsoleta_no_se_usa) ... ok
+test_leer_stats_distingue_estados (test_suricata_stats.Vigia.test_leer_stats_distingue_estados) ... ok
+test_reinicio_invalida_y_rehace_la_base (test_suricata_stats.Vigia.test_reinicio_invalida_y_rehace_la_base) ... ok
+test_sin_uptime_no_vale_como_lectura_pero_un_aumento_invalida (test_suricata_stats.Vigia.test_sin_uptime_no_vale_como_lectura_pero_un_aumento_invalida) ... ok
+test_supervision_obsoleta_deja_el_dictamen_sin_datos (test_suricata_stats.Vigia.test_supervision_obsoleta_deja_el_dictamen_sin_datos) ... ok
+test_uptime_que_salta_hacia_delante_es_reinicio (test_suricata_stats.Vigia.test_uptime_que_salta_hacia_delante_es_reinicio) ... ok
+test_gracia_y_caducidad_con_reloj_inyectado (test_vigia.TestHombreMuerto.test_gracia_y_caducidad_con_reloj_inyectado) ... ok
+test_aislamiento_parcial_no_se_convierte_en_cero (test_vigia.TestVigia.test_aislamiento_parcial_no_se_convierte_en_cero) ... ok
+test_aislamiento_periodico_positivo_invalida_y_para (test_vigia.TestVigia.test_aislamiento_periodico_positivo_invalida_y_para) ... ok
+test_drops_crecientes_invalidan_sin_parar (test_vigia.TestVigia.test_drops_crecientes_invalidan_sin_parar) ... ok
+test_enlace_100_para (test_vigia.TestVigia.test_enlace_100_para) ... ok
+test_estado_fallo_para (test_vigia.TestVigia.test_estado_fallo_para) ... ok
+test_fin_real_escribe_hasta_y_sigue_hasta_archivador (test_vigia.TestVigia.test_fin_real_escribe_hasta_y_sigue_hasta_archivador) ... ok
+test_latido_viejo_para (test_vigia.TestVigia.test_latido_viejo_para) ... ok
+test_permiso_sano_se_renueva (test_vigia.TestVigia.test_permiso_sano_se_renueva) ... ok
+test_tres_ssh_caidos_paran (test_vigia.TestVigia.test_tres_ssh_caidos_paran) ... ok
+
+----------------------------------------------------------------------
+Ran 396 tests in 23.524s
+
+OK (skipped=12)
+{"estado": "manifiesto_ilegible", "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+{"total": {"n": 1, "conexion": 1, "peticion": 0, "respuesta": 1, "completas": 1, "bytes_esperados": 4, "bytes_vistos": 4, "fraccion": 1.0, "no_comparables": 0, "no_verificables": 0, "copias_espejo": 0, "retransmisiones": 0, "huecos": 0, "reutilizadas": 0}, "errores": []}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 1}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"resultado_global": "incompleto", "denominadores": {"tramas_leidas": 0, "tramas_en_ventana": 0, "tramas_en_poblacion": 0, "eventos": 0, "eventos_por_clase": {}}, "integridad_entrada": {"problemas": [{"tipo": "ausente", "fichero": "live-20250101000005.pcap", "primer_paquete_epoch": 105, "ultimo_paquete_epoch": 109}], "ficheros_esperados": 2, "ficheros_con_problemas": 1}}
+{"filas_totales": 46, "filas_identicas": 44, "filas_distintas": 2, "columnas_afectadas": {"flow_attempt_rate_10s": 1, "flow_duration_mean_30s": 2, "protocol_diversity_30s": 1, "unique_dst_ip_ratio_30s": 1, "unique_dst_port_ratio_30s": 1}, "distintas_fuera_de_guarda": 0, "distancia_maxima_frontera_ancla_s": 100.0, "guarda_estado_s": 230.0}
+{"fronteras": 1, "dispersion_t0_s": 0.0}
+{"ventanas": 4, "trazabilidad_ok": true, "excluidas": 4, "exclusion_por_regla": {"E1": 7, "E3": 1, "E5": 1}}

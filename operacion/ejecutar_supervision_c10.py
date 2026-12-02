@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auditar_ntp_kernel  # noqa: E402
 import auditar_serie_ntp_c10  # noqa: E402
+import regla_temporal_prospectiva  # noqa: E402
 
 SENSOR = "sensor1"
 DC1 = "dcadmin@10.10.10.20"
@@ -123,7 +124,7 @@ def esperar(epoch, procesos, base):
 
 
 def tanda(base, previsto, procesos, referencia, referencia_dc1=None,
-          modo="misma_ip"):
+          modo="misma_ip", regla="historica_025"):
     # El SSH de ambos hosts debe estar listo antes del ancla UTC. Si se lanza
     # al llegar a ella, sus arranques desiguales impiden formar pares de 20 ms.
     esperar(previsto - 5, procesos, base)
@@ -175,7 +176,16 @@ def tanda(base, previsto, procesos, referencia, referencia_dc1=None,
             resultado = auditar_ntp_kernel.auditar(
                 s, d, modo=modo, evidencia_vips=identidad)
             guardar(auditoria, resultado)
-            if resultado["estado_tanda"] == "precision_condicionada":
+            if regla == "prospectiva_v1":
+                operativa = regla_temporal_prospectiva.evaluar_tanda(resultado, s, d)
+                guardar(base / f"tanda-{n}-operativa.json", operativa)
+                estado["estado_operativo"] = operativa["estado"]
+                conforme = operativa["estado"] == "apta_para_diagnostico"
+            elif regla == "historica_025":
+                conforme = resultado["estado_tanda"] == "precision_condicionada"
+            else:
+                raise ValueError("regla temporal desconocida")
+            if conforme:
                 estado["rc_auditoria"] = 0
             else:
                 estado["motivo"] = "tanda_no_conforme"
@@ -191,7 +201,8 @@ def tanda(base, previsto, procesos, referencia, referencia_dc1=None,
     vigilantes_sanos(procesos, base, time.time())
 
 
-def verificar_serie(base, desde, hasta, salida, modo="misma_ip"):
+def verificar_serie(base, desde, hasta, salida, modo="misma_ip",
+                   regla="historica_025", eventos=None):
     tandas = []
     for t in range(int(desde), int(hasta) + 1, 60):
         tandas.append({"previsto_epoch": t,
@@ -199,15 +210,34 @@ def verificar_serie(base, desde, hasta, salida, modo="misma_ip"):
                        "dc1": json.loads((base / f"tanda-{t}-dc1.json").read_text())})
     leer_vig = lambda nombre: [json.loads(x) for x in
         (base / f"vigilante-{nombre}.jsonl").read_text().splitlines() if x.strip()]
-    resultado = auditar_serie_ntp_c10.auditar_serie(
-        tandas, leer_vig("sensor"), leer_vig("dc1"), desde, hasta,
-        modo=modo, vigilancia_vips=leer_vig("vips") if modo == "vip_mismo_reloj" else None)
+    if regla == "prospectiva_v1":
+        tandas_prospectivas = []
+        for t in tandas:
+            n = int(t["previsto_epoch"])
+            tandas_prospectivas.append({**t, "auditoria": json.loads(
+                (base / f"tanda-{n}-auditoria.json").read_text(encoding="utf-8-sig"))})
+        resultado = regla_temporal_prospectiva.evaluar_serie(
+            tandas_prospectivas, leer_vig("sensor"), leer_vig("dc1"),
+            leer_vig("vips"), eventos, desde, hasta)
+    elif regla == "historica_025":
+        resultado = auditar_serie_ntp_c10.auditar_serie(
+            tandas, leer_vig("sensor"), leer_vig("dc1"), desde, hasta,
+            modo=modo, vigilancia_vips=leer_vig("vips") if modo == "vip_mismo_reloj" else None)
+    else:
+        raise ValueError("regla temporal desconocida")
     guardar(base / salida, resultado)
-    if resultado["estado"] != "condicionada_no_certifica":
-        raise RuntimeError(f"serie_no_conforme:{salida}:{resultado.get('problemas')}")
+    esperado = "apta_para_diagnostico" if regla == "prospectiva_v1" else "condicionada_no_certifica"
+    if resultado["estado"] != esperado:
+        motivos = resultado.get("problemas", []) + resultado.get("fallos", []) + resultado.get("insuficiencias", [])
+        raise RuntimeError(f"serie_no_conforme:{salida}:{motivos}")
 
 
-def ejecutar(base, desde, hasta, preflight_desde, referencia):
+def ejecutar(base, desde, hasta, preflight_desde, referencia,
+            modo="misma_ip", regla="historica_025"):
+    if regla not in ("historica_025", "prospectiva_v1") or (
+            regla == "prospectiva_v1" and (modo != "vip_mismo_reloj" or
+                                          referencia != "10.10.60.1")):
+        raise ValueError("regla prospectiva requiere Sensor1→VIP60 y DC1→VIP10")
     if base.exists():
         raise ValueError("directorio de evidencia ya existe; no se sobrescribe")
     if (int(desde) != desde or int(hasta) != hasta or int(preflight_desde) != preflight_desde
@@ -221,6 +251,10 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia):
     try:
         capturar_instantaneas(base, "inicio")
         verificar_scripts(base)
+        if regla == "prospectiva_v1":
+            import ejecutar_tres_tandas_ntp as tres
+            tres.preflight_dos_vip(base)
+            eventos_inicio = tres.capturar_marcadores(base, "inicio")
         for nombre, host, remoto in (("sensor", SENSOR, REMOTE_SENSOR),
                                       ("dc1", DC1, REMOTE_DC1)):
             out = (base / f"vigilante-{nombre}.jsonl").open("x", encoding="utf-8", newline="\n")
@@ -230,30 +264,70 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia):
                 ssh(host, "python3", f"{remoto}/vigilar_reloj_c10.py", "-",
                     "--hasta-epoch", str(hasta + 32)), stdin=subprocess.DEVNULL,
                 stdout=out, stderr=err)
+        if regla == "prospectiva_v1":
+            out = (base / "vigilante-vips.jsonl").open("x", encoding="utf-8", newline="\n")
+            err = (base / "vigilante-vips.stderr.txt").open("x", encoding="utf-8", newline="\n")
+            archivos.extend((out, err))
+            procesos["vips"] = subprocess.Popen(
+                [sys.executable, str(Path(__file__).with_name("validar_reloj_vips.py")),
+                 "--hasta-epoch", str(hasta + 32)], stdin=subprocess.DEVNULL,
+                stdout=out, stderr=err)
         guardar(base / "control.json", {"desde_epoch": desde, "hasta_epoch": hasta,
                "periodo_s": 60, "duracion_tanda_s": 32,
                "preflight_desde_epoch": preflight_desde, "referencia": referencia,
+               "referencia_dc1": "10.10.10.1" if regla == "prospectiva_v1" else referencia,
+               "modo": modo, "regla": regla,
                "pid_supervisor": __import__("os").getpid(),
                "pid_vigilante_sensor": procesos["sensor"].pid,
-               "pid_vigilante_dc1": procesos["dc1"].pid})
+               "pid_vigilante_dc1": procesos["dc1"].pid,
+               "pid_vigilante_vips": procesos["vips"].pid if regla == "prospectiva_v1" else None})
         evento(base, "inicio", desde_epoch=desde, hasta_epoch=hasta)
         for t in (preflight_desde, preflight_desde + 60, preflight_desde + 120):
-            tanda(base, t, procesos, referencia)
+            if regla == "prospectiva_v1":
+                tanda(base, t, procesos, referencia, "10.10.10.1", modo, regla)
+            else:
+                tanda(base, t, procesos, referencia)
             capturar_instantaneas(base, f"tanda-{int(t)}")
+            if regla == "prospectiva_v1":
+                tres.fuentes_vigentes(base, f"tanda-{int(t)}")
         # La última lectura requerida es a +32 s, no al terminar la octava consulta (+28 s).
         esperar(preflight_desde + 120 + 33, procesos, base)
-        verificar_serie(base, preflight_desde, preflight_desde + 120,
-                        "serie-preflight.json")
+        if regla == "prospectiva_v1":
+            delta = tres.leer_eventos(base, eventos_inicio, "preflight-fin")
+            revision = tres.verificar_eventos(delta)
+            guardar(base / "eventos-evaluados-preflight.json", revision)
+            if any(x["eventos"] for x in revision.values()):
+                raise RuntimeError("evento_carp_ntpd_preflight")
+            verificar_serie(base, preflight_desde, preflight_desde + 120,
+                            "serie-preflight.json", modo, regla, revision)
+            eventos_hora = tres.capturar_marcadores(base, "hora-inicio")
+        else:
+            verificar_serie(base, preflight_desde, preflight_desde + 120,
+                            "serie-preflight.json")
         guardar(base / "preflight-aprobado.json",
-                {"estado": "aprobado", "tandas": 3, "ultima_epoch": preflight_desde + 120})
+                {"estado": "aprobado", "tandas": 3, "regla": regla,
+                 "ultima_epoch": preflight_desde + 120})
         evento(base, "preflight_aprobado")
         for t in range(int(desde), int(hasta) + 1, 60):
-            tanda(base, t, procesos, referencia)
+            if regla == "prospectiva_v1":
+                tanda(base, t, procesos, referencia, "10.10.10.1", modo, regla)
+            else:
+                tanda(base, t, procesos, referencia)
             capturar_instantaneas(base, f"tanda-{int(t)}")
+            if regla == "prospectiva_v1":
+                tres.fuentes_vigentes(base, f"tanda-{int(t)}")
         for proc in procesos.values():
             if proc.wait(timeout=12) != 0:
                 raise RuntimeError("vigilante finalizó con código no cero")
-        verificar_serie(base, desde, hasta, "serie-hora.json")
+        if regla == "prospectiva_v1":
+            delta = tres.leer_eventos(base, eventos_hora, "hora-fin")
+            revision = tres.verificar_eventos(delta)
+            guardar(base / "eventos-evaluados-hora.json", revision)
+            if any(x["eventos"] for x in revision.values()):
+                raise RuntimeError("evento_carp_ntpd_hora")
+            verificar_serie(base, desde, hasta, "serie-hora.json", modo, regla, revision)
+        else:
+            verificar_serie(base, desde, hasta, "serie-hora.json")
         guardar(base / "fin.json", {"estado": "completo", "epoch": time.time()})
         evento(base, "fin", estado="completo")
         return 0
@@ -290,6 +364,9 @@ if __name__ == "__main__":
     p.add_argument("--hasta-epoch", type=float, required=True)
     p.add_argument("--preflight-desde-epoch", type=float, required=True)
     p.add_argument("--referencia", default="10.10.10.1")
+    p.add_argument("--modo", choices=("misma_ip", "vip_mismo_reloj"), default="misma_ip")
+    p.add_argument("--regla", choices=("historica_025", "prospectiva_v1"),
+                   default="historica_025")
     a = p.parse_args()
     sys.exit(ejecutar(a.directorio, a.desde_epoch, a.hasta_epoch,
-                     a.preflight_desde_epoch, a.referencia))
+                     a.preflight_desde_epoch, a.referencia, a.modo, a.regla))

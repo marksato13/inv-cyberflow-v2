@@ -56,6 +56,22 @@ class TestControlTemporal(unittest.TestCase):
         self.assertFalse(r["ok"])
         self.assertEqual(r["motivo"], "preflight_temporal_ausente")
 
+    def test_regla_prospectiva_exige_vip_y_conserva_tanda_historica_fallida(self):
+        control = json.loads((self.base / "control.json").read_text())
+        control.update(regla="prospectiva_v1", modo="vip_mismo_reloj",
+                       pid_vigilante_vips=14)
+        self.guardar("control.json", control)
+        self.guardar("serie-preflight.json", {"estado": "apta_para_diagnostico"})
+        self.guardar("tanda-1000-auditoria.json", {"estado_tanda": "no_pasa"})
+        self.guardar("tanda-1000-estado.json", {"rc_sensor": 0, "rc_dc1": 0,
+                     "rc_auditoria": 0, "estado_operativo": "apta_para_diagnostico"})
+        self.guardar("tanda-1000-operativa.json", {"estado": "apta_para_diagnostico",
+                     "estado_puerta_025_original": "no_pasa"})
+        self.guardar("vigilante-vips.jsonl", {"wall_ns": int(self.ahora * 1e9)})
+        self.assertTrue(self.comprobar()["ok"])
+        (self.base / "vigilante-vips.jsonl").unlink()
+        self.assertEqual(self.comprobar()["motivo"], "vigilante_ausente")
+
     def test_alerta_prevalece_sobre_muerte_del_vigilante(self):
         self.guardar("vigilante-sensor.jsonl",
                      {"wall_ns": int(self.ahora * 1e9), "alerta": ["salto"]})
@@ -125,6 +141,19 @@ class TestControlTemporal(unittest.TestCase):
         self.assertIn("carp: cambio", tres_tandas.verificar_eventos(delta)
                       ["a"]["eventos"])
 
+    def test_fuente_efectiva_se_comprueba_despues_de_cada_tanda(self):
+        ruta = self.base / "instantanea-tanda-1.json"
+        dato = {"consultas": [
+            {"equipo": "sensor", "stdout": "Server: 10.10.60.1 x"},
+            {"equipo": "dc1", "stdout": "^* 10.10.10.1  2"},
+            {"equipo": "a", "stdout": "sync_ntp leap_none"}]}
+        self.guardar(ruta.name, dato)
+        tres_tandas.fuentes_vigentes(self.base, "tanda-1")
+        dato["consultas"][1]["stdout"] = "^* 10.10.10.9  2"
+        self.guardar(ruta.name, dato)
+        with self.assertRaisesRegex(RuntimeError, "dc1_fuente_distinta"):
+            tres_tandas.fuentes_vigentes(self.base, "tanda-1")
+
     def test_instantaneas_registran_error_de_consulta(self):
         with patch.object(supervisor.subprocess, "run", side_effect=OSError("sin SSH")):
             with self.assertRaisesRegex(RuntimeError, "instantanea_incompleta"):
@@ -157,6 +186,35 @@ class TestControlTemporal(unittest.TestCase):
         self.assertEqual(orden, ["inicio", "aborto"])
         self.assertTrue((base / "instantanea-aborto.json").exists())
         self.assertEqual(len(list(base.glob("tanda-*-estado.json"))), 0)
+
+    def test_hora_prospectiva_prepara_vip_y_control_sin_trafico(self):
+        base = self.base / "hora-prospectiva"
+        proc = SimpleNamespace(pid=123, poll=lambda: 0, wait=lambda timeout: 0,
+                               terminate=lambda: None)
+        eventos = {"a": {"eventos": []}, "b": {"eventos": []}}
+        with patch.object(supervisor.time, "time", return_value=0), \
+             patch.object(supervisor, "capturar_instantaneas"), \
+             patch.object(supervisor, "verificar_scripts"), \
+             patch.object(supervisor, "esperar"), \
+             patch.object(supervisor.subprocess, "Popen", return_value=proc), \
+             patch.object(tres_tandas, "preflight_dos_vip"), \
+             patch.object(tres_tandas, "fuentes_vigentes"), \
+             patch.object(tres_tandas, "capturar_marcadores", return_value={}), \
+             patch.object(tres_tandas, "leer_eventos", return_value={}), \
+             patch.object(tres_tandas, "verificar_eventos", return_value=eventos), \
+             patch.object(supervisor, "tanda") as tanda, \
+             patch.object(supervisor, "verificar_serie") as serie:
+            rc = supervisor.ejecutar(base, 600, 4200, 300, "10.10.60.1",
+                                    "vip_mismo_reloj", "prospectiva_v1")
+        self.assertEqual(rc, 0)
+        self.assertEqual(tanda.call_count, 64)
+        self.assertEqual(tanda.call_args_list[0].args[3:],
+                         ("10.10.60.1", "10.10.10.1", "vip_mismo_reloj", "prospectiva_v1"))
+        self.assertEqual(serie.call_args_list[0].args[4:6],
+                         ("vip_mismo_reloj", "prospectiva_v1"))
+        self.assertEqual(json.loads((base / "control.json").read_text())["regla"],
+                         "prospectiva_v1")
+        self.assertEqual(json.loads((base / "preflight-aprobado.json").read_text())["tandas"], 3)
 
     def test_supervisor_hora_registra_aborto_tras_fallo(self):
         base = self.base / "hora"

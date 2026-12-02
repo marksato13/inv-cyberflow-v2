@@ -38,8 +38,12 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         cfg = _leer(ruta)
         desde, hasta = float(cfg["desde_epoch"]), float(cfg["hasta_epoch"])
         duracion_tanda = float(cfg["duracion_tanda_s"])
+        regla = cfg.get("regla", "historica_025")
         if hasta <= desde or int(cfg["periodo_s"]) != 60 or not 0 < duracion_tanda <= 60:
             raise ValueError("intervalo o periodo inválido")
+        if regla not in ("historica_025", "prospectiva_v1") or (
+                regla == "prospectiva_v1" and cfg.get("modo") != "vip_mismo_reloj"):
+            raise ValueError("regla o modo temporal inválido")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return _fallo("control_ilegible", ruta, exc)
     fallo = base / "fallo.json"
@@ -61,7 +65,9 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         return _fallo("evidencia_ilegible", pre, exc)
     serie_pre = base / "serie-preflight.json"
     try:
-        if _leer(serie_pre).get("estado") != "condicionada_no_certifica":
+        esperado = ("apta_para_diagnostico" if regla == "prospectiva_v1"
+                    else "condicionada_no_certifica")
+        if _leer(serie_pre).get("estado") != esperado:
             return _fallo("preflight_temporal_no_aprobado", serie_pre)
     except FileNotFoundError:
         return _fallo("preflight_temporal_ausente", serie_pre)
@@ -77,7 +83,7 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
             return _fallo("evidencia_ilegible", fin, exc)
         serie_hora = base / "serie-hora.json"
         try:
-            if _leer(serie_hora).get("estado") != "condicionada_no_certifica":
+            if _leer(serie_hora).get("estado") != esperado:
                 return _fallo("supervision_incompleta", serie_hora)
         except FileNotFoundError:
             return _fallo("supervision_ausente", serie_hora)
@@ -86,7 +92,8 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
     elif ahora > fin_control:
         return _fallo("supervision_ausente", fin)
     if not fin.exists() and ahora <= hasta + duracion_tanda + 2:
-        for nombre in ("sensor", "dc1"):
+        for nombre in (("sensor", "dc1", "vips") if regla == "prospectiva_v1"
+                       else ("sensor", "dc1")):
             path = base / f"vigilante-{nombre}.jsonl"
             try:
                 lineas = path.read_text(encoding="utf-8-sig").splitlines()
@@ -107,6 +114,8 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         if ahora <= hasta + duracion_tanda + 2:
             vivos += [("vigilante_sensor", cfg.get("pid_vigilante_sensor")),
                       ("vigilante_dc1", cfg.get("pid_vigilante_dc1"))]
+            if regla == "prospectiva_v1":
+                vivos.append(("vigilante_vips", cfg.get("pid_vigilante_vips")))
         for nombre, pid in vivos:
             if not vivo(pid):
                 return _fallo("proceso_muerto", ruta, nombre)
@@ -128,7 +137,12 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
                     _leer(evidencia)
                 except (OSError, ValueError) as exc:
                     return _fallo("evidencia_ilegible", evidencia, exc)
-            if _leer(base / f"tanda-{n}-auditoria.json").get("estado_tanda") != "precision_condicionada":
+            if regla == "prospectiva_v1":
+                operativa = base / f"tanda-{n}-operativa.json"
+                if (_leer(operativa).get("estado") != "apta_para_diagnostico" or
+                        estado.get("estado_operativo") != "apta_para_diagnostico"):
+                    return _fallo("tanda_no_conforme", operativa)
+            elif _leer(base / f"tanda-{n}-auditoria.json").get("estado_tanda") != "precision_condicionada":
                 return _fallo("tanda_no_conforme", base / f"tanda-{n}-auditoria.json")
         except FileNotFoundError:
             return _fallo("tanda_ausente", ruta)
@@ -147,7 +161,8 @@ def cancelar(base: Path, motivo: str):
     if not ruta.exists():
         ruta.write_text(json.dumps({"motivo": motivo, "epoch": time.time()}) + "\n",
                         encoding="utf-8")
-    for k in ("pid_vigilante_sensor", "pid_vigilante_dc1", "pid_supervisor"):
+    for k in ("pid_vigilante_sensor", "pid_vigilante_dc1",
+              "pid_vigilante_vips", "pid_supervisor"):
         pid = cfg.get(k)
         if _vivo(pid):
             os.kill(pid, signal.SIGTERM)
