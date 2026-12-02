@@ -1,0 +1,292 @@
+{
+  "tipo": "sondas técnicas reales; fuera del conjunto de investigación",
+  "limite_diagnostico_ms": 0.25,
+  "deriva_asumida_ppm_por_reloj": 1000,
+  "intentos_conservados": {
+    "intento1": {
+      "sensor": {
+        "ruta": "evidencias/bloque4/fuente-comun-dc1-2026-12-02/intento1/tanda-1796187180-sensor.json",
+        "validas": 8,
+        "total": 8,
+        "errores": [],
+        "incertidumbre_por_muestra_ms": [
+          0.22780895233154297,
+          0.1652240753173828,
+          0.1634359359741211,
+          0.17714500427246094,
+          0.1628398895263672,
+          0.2142190933227539,
+          0.14495849609375,
+          0.15819072723388672
+        ],
+        "incertidumbre_min_med_max_ms": [
+          0.14495849609375,
+          0.16433000564575195,
+          0.22780895233154297
+        ],
+        "strata": [
+          2
+        ],
+        "refids": [
+          "c8a007c4"
+        ]
+      },
+      "dc1": {
+        "ruta": "evidencias/bloque4/fuente-comun-dc1-2026-12-02/intento1/tanda-1796187180-dc1.json",
+        "validas": 8,
+        "total": 8,
+        "errores": [],
+        "incertidumbre_por_muestra_ms": [
+          0.17273426055908203,
+          0.24116039276123047,
+          0.16391277313232422,
+          0.2561807632446289,
+          0.217437744140625,
+          0.2129077911376953,
+          0.21505355834960938,
+          0.15842914581298828
+        ],
+        "incertidumbre_min_med_max_ms": [
+          0.15842914581298828,
+          0.21398067474365234,
+          0.2561807632446289
+        ],
+        "strata": [
+          2
+        ],
+        "refids": [
+          "c8a007c4"
+        ]
+      }
+    },
+    "intento2": {
+      "sensor": {
+        "ruta": "evidencias/bloque4/fuente-comun-dc1-2026-12-02/intento2/tanda-1796187720-sensor.json",
+        "validas": 8,
+        "total": 8,
+        "errores": [],
+        "incertidumbre_por_muestra_ms": [
+          0.20515918731689453,
+          0.16188621520996094,
+          0.21469593048095703,
+          0.1456737518310547,
+          0.1342296600341797,
+          0.18286705017089844,
+          0.14531612396240234,
+          0.15676021575927734
+        ],
+        "incertidumbre_min_med_max_ms": [
+          0.1342296600341797,
+          0.15932321548461914,
+          0.21469593048095703
+        ],
+        "strata": [
+          2
+        ],
+        "refids": [
+          "c8a007c4"
+        ]
+      },
+      "dc1": {
+        "ruta": "evidencias/bloque4/fuente-comun-dc1-2026-12-02/intento2/tanda-1796187720-dc1.json",
+        "validas": 8,
+        "total": 8,
+        "errores": [],
+        "incertidumbre_por_muestra_ms": [
+          0.125885009765625,
+          0.10669231414794922,
+          0.14162063598632812,
+          0.19168853759765625,
+          0.18668174743652344,
+          0.20945072174072266,
+          0.12314319610595703,
+          0.23686885833740234
+        ],
+        "incertidumbre_min_med_max_ms": [
+          0.10669231414794922,
+          0.16415119171142578,
+          0.23686885833740234
+        ],
+        "strata": [
+          2
+        ],
+        "refids": [
+          "c8a007c4"
+        ]
+      },
+      "pares_20ms": [
+        {
+          "sensor_i": 0,
+          "dc1_i": 0,
+          "sensor_red_ms": 0.20515918731689453,
+          "dc1_red_ms": 0.125885009765625,
+          "separacion_s": 9.5367431640625e-06,
+          "deriva_ms": 1.9073486328125e-05,
+          "total_ms": 0.33106327056884766
+        },
+        {
+          "sensor_i": 1,
+          "dc1_i": 1,
+          "sensor_red_ms": 0.16188621520996094,
+          "dc1_red_ms": 0.10669231414794922,
+          "separacion_s": 0.00016832351684570312,
+          "deriva_ms": 0.00033664703369140625,
+          "total_ms": 0.26891517639160156
+        },
+        {
+          "sensor_i": 2,
+          "dc1_i": 2,
+          "sensor_red_ms": 0.21469593048095703,
+          "dc1_red_ms": 0.14162063598632812,
+          "separacion_s": 0.0002880096435546875,
+          "deriva_ms": 0.000576019287109375,
+          "total_ms": 0.35689258575439453
+        },
+        {
+          "sensor_i": 3,
+          "dc1_i": 3,
+          "sensor_red_ms": 0.1456737518310547,
+          "dc1_red_ms": 0.19168853759765625,
+          "separacion_s": 0.0003681182861328125,
+          "deriva_ms": 0.000736236572265625,
+          "total_ms": 0.33809852600097656
+        },
+        {
+          "sensor_i": 4,
+          "dc1_i": 4,
+          "sensor_red_ms": 0.1342296600341797,
+          "dc1_red_ms": 0.18668174743652344,
+          "separacion_s": 0.00038051605224609375,
+          "deriva_ms": 0.0007610321044921875,
+          "total_ms": 0.3216724395751953
+        },
+        {
+          "sensor_i": 5,
+          "dc1_i": 5,
+          "sensor_red_ms": 0.18286705017089844,
+          "dc1_red_ms": 0.20945072174072266,
+          "separacion_s": 0.00040149688720703125,
+          "deriva_ms": 0.0008029937744140625,
+          "total_ms": 0.39312076568603516
+        },
+        {
+          "sensor_i": 6,
+          "dc1_i": 6,
+          "sensor_red_ms": 0.14531612396240234,
+          "dc1_red_ms": 0.12314319610595703,
+          "separacion_s": 0.0003771781921386719,
+          "deriva_ms": 0.0007543563842773438,
+          "total_ms": 0.2692136764526367
+        },
+        {
+          "sensor_i": 7,
+          "dc1_i": 7,
+          "sensor_red_ms": 0.15676021575927734,
+          "dc1_red_ms": 0.23686885833740234,
+          "separacion_s": 0.0003733634948730469,
+          "deriva_ms": 0.0007467269897460938,
+          "total_ms": 0.3943758010864258
+        }
+      ]
+    }
+  },
+  "serie_acotada": {
+    "sensor-vip60": {
+      "ruta": "evidencias/bloque4/diagnostico-ntp-2026-12-02/rutas/sensor-vip60.json",
+      "validas": 8,
+      "total": 8,
+      "errores": [],
+      "incertidumbre_por_muestra_ms": [
+        0.14472007751464844,
+        0.16045570373535156,
+        0.3197193145751953,
+        0.09274482727050781,
+        0.16260147094726562,
+        0.17070770263671875,
+        0.11932849884033203,
+        0.09226799011230469
+      ],
+      "incertidumbre_min_med_max_ms": [
+        0.09226799011230469,
+        0.152587890625,
+        0.3197193145751953
+      ],
+      "strata": [
+        2
+      ],
+      "refids": [
+        "bac09e92"
+      ]
+    },
+    "sensor-vip10": {
+      "ruta": "evidencias/bloque4/diagnostico-ntp-2026-12-02/rutas/sensor-vip10.json",
+      "validas": 8,
+      "total": 8,
+      "errores": [],
+      "incertidumbre_por_muestra_ms": [
+        0.15723705291748047,
+        0.24557113647460938,
+        0.194549560546875,
+        0.1741647720336914,
+        0.19657611846923828,
+        0.21898746490478516,
+        0.20253658294677734,
+        0.19097328186035156
+      ],
+      "incertidumbre_min_med_max_ms": [
+        0.15723705291748047,
+        0.19556283950805664,
+        0.24557113647460938
+      ],
+      "strata": [
+        2
+      ],
+      "refids": [
+        "bac09e92"
+      ]
+    },
+    "dc1-vip10": {
+      "ruta": "evidencias/bloque4/diagnostico-ntp-2026-12-02/rutas/dc1-vip10.json",
+      "validas": 8,
+      "total": 8,
+      "errores": [],
+      "incertidumbre_por_muestra_ms": [
+        0.14269351959228516,
+        0.19633769989013672,
+        0.18453598022460938,
+        0.20396709442138672,
+        0.13208389282226562,
+        0.21326541900634766,
+        0.240325927734375,
+        0.22327899932861328
+      ],
+      "incertidumbre_min_med_max_ms": [
+        0.13208389282226562,
+        0.20015239715576172,
+        0.240325927734375
+      ],
+      "strata": [
+        2
+      ],
+      "refids": [
+        "bac09e92"
+      ]
+    }
+  },
+  "tx_software": {
+    "sensor": {
+      "host": "cyberflow-sensor",
+      "referencia": "10.10.10.1",
+      "validas": 0,
+      "error": "marca TX=True RX=False software ausente",
+      "metodo_solicitado": "TX_SOFTWARE/RX_SOFTWARE, una solicitud"
+    },
+    "dc1": {
+      "host": "VM-AD-DC",
+      "referencia": "10.10.10.1",
+      "validas": 0,
+      "error": "marca TX=True RX=False software ausente",
+      "metodo_solicitado": "TX_SOFTWARE/RX_SOFTWARE, una solicitud"
+    }
+  }
+}

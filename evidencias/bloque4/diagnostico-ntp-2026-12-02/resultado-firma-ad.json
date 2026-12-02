@@ -1,0 +1,31 @@
+{
+  "tipo": "prueba funcional MS-SNTP y salud local AD, sin tráfico V2",
+  "solicitud_utc": "2026-12-02T05:53:27Z",
+  "revalidacion_digest_utc": "2026-12-02T06:07:14Z",
+  "cliente": "bastion 10.10.10.30",
+  "servidor": "DC1 10.10.10.20:123",
+  "operacion": "solicitud MS-SNTP de 68 B con RID 1000 de la cuenta máquina vigente de DC1; respuesta de 68 B; comparación MD5(NTOWFv1 de esa cuenta || primeros 48 B de respuesta) en DC1",
+  "request_sha256": "049033897f95b306636dd2e8f8cc5e39caf893be8155791d64d84148b73ec1c1",
+  "response_sha256_bastion_y_dc1": "ed672ab58ec1fc45aa8544e611c6ab5aebd84522f8675379ad46e9c0450263e9",
+  "respuesta_origen_y_originate_correctos": true,
+  "respuesta_modo_servidor": true,
+  "digest_criptografico_valido": true,
+  "control_negativo_mensaje_alterado_aceptado": false,
+  "secreto": "solo leído en memoria de sam.ldb bajo sudo de DC1; no publicado ni copiado",
+  "originales_privados": "bastión /home/gadmin/respaldos-cyberflow/b4-firma-dc1-20261202; respuesta cotejada también en DC1; copia privada local",
+  "limite_reproduccion_publica": "sin el secreto de cuenta máquina, el lector puede comprobar estructura, código y hashes, pero no recalcular el digest del paquete privado",
+  "ad": {
+    "samba_ad_dc_y_chrony": "active/active",
+    "testparm_server_role": "active directory domain controller",
+    "testparm_realm": "AD.FRANCOS-SAC.COM",
+    "ldbsearch_rootdse": "defaultNamingContext DC=ad,DC=francos-sac,DC=com; 1 entrada, 0 referrals",
+    "dns_srv_ldap_kerberos": "ambos servicios anuncian DC1 y DC2",
+    "dbcheck_cross_ncs": "4060 objetos, 0 errores, rc 0; sin --fix",
+    "dbcheck_original_privado_sha256": "72badb739459608d284cd447baec44c2445b2c964d096845ab4f25be42299911",
+    "replicacion": "no verificada: drs showrepl no concluyó y DC2 no respondió en la comprobación TCP; no se atribuye al cambio horario"
+  },
+  "intentos_no_concluyentes": [
+    "primer acceso Python a sam.ldb sin LoadParm produjo Type mismatch; se corrigió la llamada local, sin enviar NTP",
+    "ldapsearch no instalado; rootDSE se comprobó con ldbsearch"
+  ]
+}

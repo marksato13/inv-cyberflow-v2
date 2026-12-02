@@ -1,0 +1,24 @@
+comando=python -m unittest tests.test_control_temporal_c10 tests.test_ntp_comun -v
+rc=0
+test_alerta_prevalece_sobre_muerte_del_vigilante (tests.test_control_temporal_c10.TestControlTemporal.test_alerta_prevalece_sobre_muerte_del_vigilante) ... ok
+test_error_de_instantanea_en_aborto_no_tapa_fallo_original (tests.test_control_temporal_c10.TestControlTemporal.test_error_de_instantanea_en_aborto_no_tapa_fallo_original) ... ok
+test_fallos_invalidan_y_paran_sin_trafico (tests.test_control_temporal_c10.TestControlTemporal.test_fallos_invalidan_y_paran_sin_trafico) ... ok
+test_instantaneas_registran_error_de_consulta (tests.test_control_temporal_c10.TestControlTemporal.test_instantaneas_registran_error_de_consulta) ... ok
+test_preflight_obligatorio (tests.test_control_temporal_c10.TestControlTemporal.test_preflight_obligatorio) ... ok
+test_sano (tests.test_control_temporal_c10.TestControlTemporal.test_sano) ... ok
+test_sondas_se_lanzan_antes_del_ancla_utc (tests.test_control_temporal_c10.TestControlTemporal.test_sondas_se_lanzan_antes_del_ancla_utc) ... ok
+test_supervisor_detecta_alerta_antes_de_rc (tests.test_control_temporal_c10.TestControlTemporal.test_supervisor_detecta_alerta_antes_de_rc) ... ok
+test_supervisor_hora_registra_aborto_tras_fallo (tests.test_control_temporal_c10.TestControlTemporal.test_supervisor_hora_registra_aborto_tras_fallo) ... ok
+test_tres_tandas_abortan_y_guardan_instantanea_sin_perder_motivo (tests.test_control_temporal_c10.TestControlTemporal.test_tres_tandas_abortan_y_guardan_instantanea_sin_perder_motivo) ... ok
+test_cli_tanda_fallida_conserva_salida_y_senaliza (tests.test_ntp_comun.NTPComun.test_cli_tanda_fallida_conserva_salida_y_senaliza) ... ok
+test_cota_temporal_y_continuidad_explicitas (tests.test_ntp_comun.NTPComun.test_cota_temporal_y_continuidad_explicitas) ... ok
+test_fallo_de_precision_no_se_convierte_en_aprobacion (tests.test_ntp_comun.NTPComun.test_fallo_de_precision_no_se_convierte_en_aprobacion) ... ok
+test_kod_y_originate_distinto_se_rechazan (tests.test_ntp_comun.NTPComun.test_kod_y_originate_distinto_se_rechazan) ... ok
+test_salto_de_reloj_no_certifica_cota (tests.test_ntp_comun.NTPComun.test_salto_de_reloj_no_certifica_cota) ... ok
+test_seleccion_usa_deriva_de_ambos_relojes (tests.test_ntp_comun.NTPComun.test_seleccion_usa_deriva_de_ambos_relojes) ... ok
+test_vigilancia_entre_tandas_y_fallos (tests.test_ntp_comun.NTPComun.test_vigilancia_entre_tandas_y_fallos) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.408s
+
+OK

@@ -1,0 +1,25 @@
+{
+  "plan_previo": "docs/BLOQUE4-PLAN-ACOTADO-NTP-2026-12-02.md",
+  "plan_sha256_previo": "3b273ed0b5b3fc7e40ef3a0acf1718b5715f7bc69dd7082105a16fe6507a9de4",
+  "plan_registrado_bastion_utc": "2026-12-02T05:52:44Z",
+  "serie_utc": ["2026-12-02T05:56:56Z", "2026-12-02T05:58:24Z"],
+  "metodo": "8 solicitudes por ruta a 4 s, TX_SCHED/RX_SOFTWARE; luego una solicitud TX_SOFTWARE por host",
+  "ejecuciones": 1,
+  "reintentos": 0,
+  "sello_sonda_desplegada_sensor_y_dc1_sha256": "145dd493b75bdd36455e5a003796ac5d89e2f533ed776556545eb2baf13671c2",
+  "runner_bastion_sha256": "029e7edcae7afbd790b6b7e185fe63bd8bf8be44a9268e3797b8ef1a41b54bf8",
+  "wrapper_tx_software_sha256": "cf475f1e54d3e06ffb5e4f9f47b528af8b30dd12d0f237f5f59fc5f1e96a6f31",
+  "control_original_privado_sha256": "b77c5d946c54d1811314541126258e9414b5ea0bae249cc1d0c4c2d6aff63131",
+  "rutas": {
+    "sensor_vip60": "10.10.60.1 dev ens34 src 10.10.60.11, directa",
+    "sensor_vip10": "10.10.10.1 via 10.10.60.1 dev ens34 src 10.10.60.11",
+    "dc1_vip10": "10.10.10.1 dev ens224 src 10.10.10.20, directa"
+  },
+  "interfaces": {
+    "sensor_ens34": "VMXNET3, qdisc mq/fq_codel, ethtool: software-receive y software-system-clock, sin timestamp TX anunciado; RX/TX drops acumulados 0",
+    "dc1_ens224": "VMXNET3, qdisc mq; ethtool y tc no instalados; RX drops acumulados 76 antes de la serie y 76 al final, sin aumento atribuible; TX drops 0"
+  },
+  "tx_software": "una respuesta NTP válida por host, pero ambos informaron marca TX ausente; no sustituye el método vigente",
+  "referencia": "stratum 2 y refid bac09e92 en las 24 muestras válidas; no demuestra por sí solo identidad de daemon",
+  "limites": "sondas secuenciales y sin carga V2; no miden asimetría de ida/vuelta, cola qdisc por paquete, CPU concurrente ni continuidad de una hora"
+}

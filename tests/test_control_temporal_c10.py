@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "operacion"))
 import control_temporal_c10 as ct  # noqa: E402
 import ejecutar_supervision_c10 as supervisor  # noqa: E402
+import ejecutar_tres_tandas_ntp as tres_tandas  # noqa: E402
 import vigia_v2 as vg  # noqa: E402
 
 
@@ -86,6 +87,77 @@ class TestControlTemporal(unittest.TestCase):
         esperar.assert_called_once_with(295, procesos, self.base)
         self.assertEqual(len(ordenes), 2)
         self.assertTrue(all(orden[-2:] == ["--inicio-epoch", "300"] for orden in ordenes))
+
+    def test_instantaneas_registran_error_de_consulta(self):
+        with patch.object(supervisor.subprocess, "run", side_effect=OSError("sin SSH")):
+            with self.assertRaisesRegex(RuntimeError, "instantanea_incompleta"):
+                supervisor.capturar_instantaneas(self.base, "prueba")
+        dato = json.loads((self.base / "instantanea-prueba.json").read_text())
+        self.assertEqual({x["equipo"] for x in dato["consultas"]},
+                         {"sensor", "dc1", "a"})
+        self.assertTrue(all(x["rc"] is None and "sin SSH" in x["stderr"]
+                            for x in dato["consultas"]))
+
+    def test_tres_tandas_abortan_y_guardan_instantanea_sin_perder_motivo(self):
+        base = self.base / "tres-tandas"
+        orden = []
+
+        def instantanea(ruta, etiqueta):
+            if etiqueta == "aborto":
+                motivo = json.loads((ruta / "fallo.json").read_text())["motivo"]
+                self.assertIn("tanda_no_conforme", motivo)
+            orden.append(etiqueta)
+            supervisor.guardar(ruta / f"instantanea-{etiqueta}.json", {"consultas": []})
+
+        proc = SimpleNamespace(poll=lambda: None, terminate=lambda: None,
+                               wait=lambda timeout: 0)
+        with patch.object(tres_tandas.time, "time", return_value=0), \
+             patch.object(supervisor, "capturar_instantaneas", side_effect=instantanea), \
+             patch.object(supervisor, "verificar_scripts"), \
+             patch.object(tres_tandas.subprocess, "Popen", return_value=proc), \
+             patch.object(supervisor, "tanda", side_effect=RuntimeError("tanda_no_conforme:300")):
+            self.assertEqual(tres_tandas.ejecutar(base, 300), 3)
+        self.assertEqual(orden, ["inicio", "aborto"])
+        self.assertTrue((base / "instantanea-aborto.json").exists())
+        self.assertEqual(len(list(base.glob("tanda-*-estado.json"))), 0)
+
+    def test_supervisor_hora_registra_aborto_tras_fallo(self):
+        base = self.base / "hora"
+        orden = []
+
+        def instantanea(ruta, etiqueta):
+            if etiqueta == "aborto":
+                self.assertEqual(json.loads((ruta / "fallo.json").read_text())["motivo"],
+                                 "tanda_no_conforme")
+            orden.append(etiqueta)
+
+        proc = SimpleNamespace(pid=10, poll=lambda: None, terminate=lambda: None)
+        with patch.object(supervisor.time, "time", return_value=0), \
+             patch.object(supervisor, "capturar_instantaneas", side_effect=instantanea), \
+             patch.object(supervisor, "verificar_scripts"), \
+             patch.object(supervisor.subprocess, "Popen", return_value=proc), \
+             patch.object(supervisor, "tanda", side_effect=RuntimeError("tanda_no_conforme:900")):
+            self.assertEqual(supervisor.ejecutar(base, 1200, 4800, 900, "10.10.10.1"), 3)
+        self.assertEqual(orden, ["inicio", "aborto"])
+
+    def test_error_de_instantanea_en_aborto_no_tapa_fallo_original(self):
+        base = self.base / "aborto-sin-ssh"
+
+        def instantanea(_ruta, etiqueta):
+            if etiqueta == "aborto":
+                raise RuntimeError("instantanea_incompleta:dc1")
+
+        proc = SimpleNamespace(poll=lambda: None, terminate=lambda: None,
+                               wait=lambda timeout: 0)
+        with patch.object(tres_tandas.time, "time", return_value=0), \
+             patch.object(supervisor, "capturar_instantaneas", side_effect=instantanea), \
+             patch.object(supervisor, "verificar_scripts"), \
+             patch.object(tres_tandas.subprocess, "Popen", return_value=proc), \
+             patch.object(supervisor, "tanda", side_effect=RuntimeError("tanda_no_conforme:300")):
+            self.assertEqual(tres_tandas.ejecutar(base, 300), 3)
+        self.assertEqual(json.loads((base / "fallo.json").read_text())["motivo"],
+                         "tanda_no_conforme:300")
+        self.assertIn("instantanea_aborto_fallida", (base / "registro.jsonl").read_text())
 
     def test_fallos_invalidan_y_paran_sin_trafico(self):
         for caso, motivo in (("alerta", "alerta_reloj"),

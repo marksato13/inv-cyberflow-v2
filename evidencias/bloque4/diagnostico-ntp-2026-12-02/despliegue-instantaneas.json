@@ -1,0 +1,22 @@
+{
+  "bastion": "10.10.10.30",
+  "respaldo_privado": "/home/gadmin/respaldos-cyberflow/b4-snapshot-20261202/ejecutar_supervision_c10.py.antes",
+  "sha256_anterior": "7fdc339a2b44ebcb490fc94a93df3b6c0498533ea9c4de667a7144891a291591",
+  "supervisor_desplegado_sha256": "68944fad8862a969f855578629ca530e853099509c1f85e4f776ccbf86d30627",
+  "runner_tres_tandas_nuevo_sha256": "d8a4a0c264c9482cc73199811ec8986fd45235c981fb368846c02c91e5b581e9",
+  "py_compile": "ok",
+  "unittest_desplegado": "9 pruebas, rc 0",
+  "pruebas_desplegadas_original_privado_sha256": "729a4ffcfc9745265674520e688aea53b5957bdeeff971f654023c492e11af40",
+  "unittest_desplegado_final": "10 pruebas, rc 0; añade fallo original simultáneo con instantánea de aborto fallida",
+  "pruebas_desplegadas_final_sha256": "79e64a9ad69185ebacd6b6fa5afb677e5ccc29c6a5bca108f01ef081288cc323",
+  "unittest_local_final": "17 pruebas dirigidas, rc 0; se conserva la pasada previa de 16",
+  "smoke_sin_v2_utc": "2026-12-02T06:05:05Z a 06:05:06Z",
+  "smoke_original_privado_sha256": "aa116ec900190f4cca0e60d466ea1cf267e4720729a1c2319abd68a01395c05a",
+  "smoke_resultado": {
+    "sensor": "rc 0, NTPSynchronized yes, fuente 10.10.60.1",
+    "dc1": "rc 0, fuente única seleccionada 10.10.10.1, reach 377",
+    "pfsense_a": "rc 0, ntpq sync_ntp"
+  },
+  "semantica": "instantánea inicial, tras cada tanda correcta y tras fallo; fallo.json se escribe antes de la instantánea de aborto; una consulta fallida conserva su rc y bloquea la ejecución",
+  "alcance": "solo scripts del bastión; sin cambios de fuentes, relojes o servicios"
+}

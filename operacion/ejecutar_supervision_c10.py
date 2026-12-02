@@ -6,6 +6,7 @@ termina con fallo al primer problema. vigia_v2 consume control.json y los
 registros para detener el generador si aparece un fallo tras su arranque.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import subprocess
@@ -38,6 +39,37 @@ def evento(base, tipo, **datos):
 def ssh(host, *args):
     return ["ssh", "-n", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
             host, *args]
+
+
+def capturar_instantaneas(base, etiqueta):
+    """Conserva fuente y reloj, incluso si una tanda obliga a parar."""
+    consultas = (
+        ("sensor", SENSOR, "date -u +%FT%TZ && timedatectl show -p NTPSynchronized && timedatectl timesync-status --no-pager"),
+        ("dc1", DC1, "date -u +%FT%TZ && chronyc -n sources && chronyc -n tracking"),
+        ("a", "admin@10.10.10.2", "date -u +%FT%TZ && ntpq -c rv && ntpq -pn"),
+    )
+
+    def leer(fila):
+        nombre, host, orden = fila
+        try:
+            r = subprocess.run(ssh(host, orden), stdin=subprocess.DEVNULL,
+                               capture_output=True, text=True, timeout=15)
+            return {"equipo": nombre, "rc": r.returncode,
+                    "stdout": r.stdout, "stderr": r.stderr}
+        except subprocess.TimeoutExpired as exc:
+            return {"equipo": nombre, "rc": 124, "stdout": str(exc.stdout or ""),
+                    "stderr": "timeout"}
+        except Exception as exc:
+            return {"equipo": nombre, "rc": None, "stdout": "",
+                    "stderr": str(exc)}
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        filas = list(pool.map(leer, consultas))
+    guardar(base / f"instantanea-{etiqueta}.json",
+            {"epoch_bastion": time.time(), "consultas": filas})
+    fallidos = [x["equipo"] for x in filas if x["rc"] != 0]
+    if fallidos:
+        raise RuntimeError("instantanea_incompleta:" + ",".join(fallidos))
 
 
 def verificar_scripts(base):
@@ -176,6 +208,7 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia):
     procesos = {}
     archivos = []
     try:
+        capturar_instantaneas(base, "inicio")
         verificar_scripts(base)
         for nombre, host, remoto in (("sensor", SENSOR, REMOTE_SENSOR),
                                       ("dc1", DC1, REMOTE_DC1)):
@@ -195,6 +228,7 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia):
         evento(base, "inicio", desde_epoch=desde, hasta_epoch=hasta)
         for t in (preflight_desde, preflight_desde + 60, preflight_desde + 120):
             tanda(base, t, procesos, referencia)
+            capturar_instantaneas(base, f"tanda-{int(t)}")
         # La última lectura requerida es a +32 s, no al terminar la octava consulta (+28 s).
         esperar(preflight_desde + 120 + 33, procesos, base)
         verificar_serie(base, preflight_desde, preflight_desde + 120,
@@ -204,6 +238,7 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia):
         evento(base, "preflight_aprobado")
         for t in range(int(desde), int(hasta) + 1, 60):
             tanda(base, t, procesos, referencia)
+            capturar_instantaneas(base, f"tanda-{int(t)}")
         for proc in procesos.values():
             if proc.wait(timeout=12) != 0:
                 raise RuntimeError("vigilante finalizó con código no cero")
@@ -223,6 +258,11 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia):
             guardar(base / "fallo.json", {"motivo": motivo,
                     "detalle": str(exc)[:500], "epoch": time.time()})
         evento(base, "fallo", detalle=str(exc)[:500])
+        try:
+            capturar_instantaneas(base, "aborto")
+        except Exception as instantanea_error:
+            evento(base, "instantanea_aborto_fallida",
+                   detalle=str(instantanea_error)[:500])
         return 3
     finally:
         for proc in procesos.values():

@@ -1,0 +1,12 @@
+Registro retrospectivo del primer intento de la prueba local de instantáneas.
+La salida completa no se redirigió a un archivo en ese intento; este resumen
+conserva el error observado en la consola, sin presentarlo como log original.
+
+Comando: python -m unittest tests.test_control_temporal_c10 -v
+Resultado: Ran 9 tests; FAILED (errors=1).
+Caso: test_tres_tandas_abortan_y_guardan_instantanea_sin_perder_motivo
+Error: AttributeError: 'types.SimpleNamespace' object has no attribute 'wait'
+Ubicación: ejecutor de tres tandas, finally, proc.wait(timeout=5).
+Causa: el doble de proceso del test no implementaba wait; no hubo ejecución
+remota ni tráfico NTP/V2 en esta prueba. Se añadió wait al doble y se repitió
+la suite dirigida: 9/9. El código operativo no se alteró para ocultar el error.
