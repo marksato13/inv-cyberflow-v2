@@ -94,8 +94,47 @@ else
     ok sensor1_codigo no_verificado "VERSION/SSH rc=$rc: $s"
 fi
 
-# Clientes: sin generadores
-remote_pgrep clientes_procesos clientes '[c]lientes_lab_v2|[v]2ctl'
+# Clientes: resolver identidad vigente por nombre y VMX; nunca confiar en un VMID histórico.
+inventario=$($SSH esxi-hv-datos 'vim-cmd vmsvc/getallvms' 2>&1)
+rc=$?
+if [ "$rc" -ne 0 ]; then
+    ok clientes_esxi no_verificado "inventario/SSH rc=$rc: $inventario"
+else
+    vmid=$(python3 -c '
+import re, sys
+coincidencias = []
+for linea in sys.stdin:
+    m = re.match(r"^\s*(\d+)\s+(.*?)\s+\[[^]]+\]\s+(\S+)(?:\s|$)", linea)
+    if not m:
+        continue
+    vmid, nombre, vmx = m.groups()
+    nombre = nombre.lstrip("-").strip()
+    if nombre == "LAB-CLIENTES" or vmx == "LAB-CLIENTES/LAB-CLIENTES.vmx":
+        coincidencias.append((vmid, nombre, vmx))
+if len(coincidencias) != 1 or coincidencias[0][1:] != ("LAB-CLIENTES", "LAB-CLIENTES/LAB-CLIENTES.vmx"):
+    print("identidad ausente, ambigua o nombre/VMX discordantes", file=sys.stderr)
+    sys.exit(2)
+print(coincidencias[0][0])
+' <<< "$inventario" 2>&1)
+    rc=$?
+    if [ "$rc" -ne 0 ]; then
+        ok clientes_esxi no_verificado "inventario ilegible rc=$rc: $vmid"
+    else
+        energia=$($SSH esxi-hv-datos "vim-cmd vmsvc/power.getstate $vmid" 2>&1)
+        rc=$?
+        case "$rc:$energia" in
+            "0:"$'Retrieved runtime info\nPowered off')
+                ok clientes_esxi ok "LAB-CLIENTES VMID=$vmid VMX=LAB-CLIENTES/LAB-CLIENTES.vmx; Powered off"
+                ok clientes_procesos ok "VM apagada; sin ejecución del invitado"
+                ;;
+            "0:"$'Retrieved runtime info\nPowered on')
+                ok clientes_esxi ok "LAB-CLIENTES VMID=$vmid VMX=LAB-CLIENTES/LAB-CLIENTES.vmx; Powered on"
+                remote_pgrep clientes_procesos clientes '[c]lientes_lab_v2|[v]2ctl'
+                ;;
+            *) ok clientes_esxi no_verificado "energia/SSH rc=$rc VMID=$vmid: $energia" ;;
+        esac
+    fi
+fi
 
 # srv-dmz: sin tcpdump de referencia de V2
 remote_pgrep srvdmz_tcpdump_v2 srvdmz '[t]cpdump .*V2-'

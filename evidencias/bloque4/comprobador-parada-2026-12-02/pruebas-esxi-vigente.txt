@@ -1,0 +1,20 @@
+inicio_utc=2026-12-02T04:11:17Z
+fin_utc=2026-12-02T04:11:23Z
+exit_code=0
+test_encendida_con_proceso (__main__.ComprobarParadoTest.test_encendida_con_proceso) ... ok
+test_encendida_sin_procesos (__main__.ComprobarParadoTest.test_encendida_sin_procesos) ... ok
+test_energia_inaccesible_o_ilegible (__main__.ComprobarParadoTest.test_energia_inaccesible_o_ilegible) ... ok
+test_error_local_no_es_ausencia (__main__.ComprobarParadoTest.test_error_local_no_es_ausencia) ... ok
+test_error_remoto_pgrep_no_es_ausencia (__main__.ComprobarParadoTest.test_error_remoto_pgrep_no_es_ausencia) ... ok
+test_error_systemctl_dc1_no_es_ausencia (__main__.ComprobarParadoTest.test_error_systemctl_dc1_no_es_ausencia) ... ok
+test_error_systemctl_sensor_no_es_fallo_demostrado (__main__.ComprobarParadoTest.test_error_systemctl_sensor_no_es_fallo_demostrado) ... ok
+test_esxi_sin_acceso_con_fallo_demostrado (__main__.ComprobarParadoTest.test_esxi_sin_acceso_con_fallo_demostrado) ... ok
+test_fallo_demostrado_prevalece_sobre_no_verificado (__main__.ComprobarParadoTest.test_fallo_demostrado_prevalece_sobre_no_verificado) ... ok
+test_identidad_ausente_ambigua_o_discordante (__main__.ComprobarParadoTest.test_identidad_ausente_ambigua_o_discordante) ... ok
+test_ningun_proceso (__main__.ComprobarParadoTest.test_ningun_proceso) ... ok
+test_proceso_presente (__main__.ComprobarParadoTest.test_proceso_presente) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.009s
+
+OK

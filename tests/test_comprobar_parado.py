@@ -14,7 +14,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "operacion" / "comprobar_parado.s
 
 @unittest.skipUnless(os.name != "nt" and shutil.which("bash"), "requiere bash")
 class ComprobarParadoTest(unittest.TestCase):
-    def ejecutar(self, local="ninguno", clientes="ninguno", sensor="ninguno", dc1="ninguno", sensor_servicios="activos"):
+    def ejecutar(self, local="ninguno", clientes="ninguno", sensor="ninguno", dc1="ninguno", sensor_servicios="activos", esxi="apagada"):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "cyberflow-v2").mkdir()
             binario = Path(tmp) / "bin"
@@ -37,6 +37,27 @@ class ComprobarParadoTest(unittest.TestCase):
                 "      *'python3 -c'*) echo 0;;\n"
                 "      *'systemctl show'*) echo not-found;;\n"
                 "      *'cat '~*) echo VERSION;;\n"
+                "      *) exit 2;;\n"
+                "    esac;;\n"
+                "  *' esxi-hv-datos '*)\n"
+                "    case \"$*\" in\n"
+                "      *'vmsvc/getallvms'*)\n"
+                "        case \"$CF_TEST_ESXI\" in\n"
+                "          inventario_error) echo 'SSH al ESXi falló' >&2; exit 255;;\n"
+                "          ausente) echo 'Vmid Name File'; echo '7 OTRA [datastore1] OTRA/OTRA.vmx ubuntu64Guest';;\n"
+                "          ambiguo) echo 'Vmid Name File'; echo '42 ---LAB-CLIENTES [datastore1] LAB-CLIENTES/LAB-CLIENTES.vmx ubuntu64Guest'; echo '43 LAB-CLIENTES [datastore2] LAB-CLIENTES/LAB-CLIENTES.vmx ubuntu64Guest';;\n"
+                "          vmx_errado) echo 'Vmid Name File'; echo '42 ---LAB-CLIENTES [datastore1] OTRA/OTRA.vmx ubuntu64Guest';;\n"
+                "          nombre_errado) echo 'Vmid Name File'; echo '42 OTRA [datastore1] LAB-CLIENTES/LAB-CLIENTES.vmx ubuntu64Guest';;\n"
+                "          ilegible) echo 'LAB-CLIENTES sin tabla interpretable';;\n"
+                "          *) echo 'Vmid Name File'; echo '42 ---LAB-CLIENTES [datastore1] LAB-CLIENTES/LAB-CLIENTES.vmx ubuntu64Guest';;\n"
+                "        esac;;\n"
+                "      *'vmsvc/power.getstate '*)\n"
+                "        case \"$CF_TEST_ESXI\" in\n"
+                "          energia_error) echo 'consulta de energía falló' >&2; exit 255;;\n"
+                "          energia_ilegible) printf 'Retrieved runtime info\\nUnknown\\n';;\n"
+                "          encendida) printf 'Retrieved runtime info\\nPowered on\\n';;\n"
+                "          *) printf 'Retrieved runtime info\\nPowered off\\n';;\n"
+                "        esac;;\n"
                 "      *) exit 2;;\n"
                 "    esac;;\n"
                 "  *' clientes '*)\n"
@@ -72,16 +93,33 @@ class ComprobarParadoTest(unittest.TestCase):
                 CF_TEST_SENSOR=sensor,
                 CF_TEST_DC1=dc1,
                 CF_TEST_SENSOR_SERVICIOS=sensor_servicios,
+                CF_TEST_ESXI=esxi,
             )
             result = subprocess.run(["bash", str(SCRIPT)], env=env, text=True, capture_output=True)
             rows = [json.loads(line) for line in result.stdout.splitlines()]
             return result.returncode, {row.get("comprobacion", "global"): row for row in rows}
 
     def test_ningun_proceso(self):
-        rc, rows = self.ejecutar()
+        rc, rows = self.ejecutar(clientes="inaccesible")
         self.assertEqual(rc, 0)
         self.assertEqual(rows["bastion_procesos"]["resultado"], "ok")
+        self.assertIn("VMID=42", rows["clientes_esxi"]["detalle"])
+        self.assertEqual(rows["clientes_procesos"]["resultado"], "ok")
+        self.assertIn("VM apagada", rows["clientes_procesos"]["detalle"])
         self.assertEqual(rows["global"]["parado"], "si")
+
+    def test_encendida_sin_procesos(self):
+        rc, rows = self.ejecutar(esxi="encendida")
+        self.assertEqual(rc, 0)
+        self.assertIn("Powered on", rows["clientes_esxi"]["detalle"])
+        self.assertEqual(rows["clientes_procesos"]["resultado"], "ok")
+        self.assertEqual(rows["global"]["parado"], "si")
+
+    def test_encendida_con_proceso(self):
+        rc, rows = self.ejecutar(esxi="encendida", clientes="activo")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(rows["clientes_procesos"]["resultado"], "fallo")
+        self.assertEqual(rows["global"]["parado"], "no")
 
     def test_proceso_presente(self):
         rc, rows = self.ejecutar(local="activo")
@@ -97,7 +135,7 @@ class ComprobarParadoTest(unittest.TestCase):
         self.assertEqual(rows["global"]["parado"], "indeterminado")
 
     def test_fallo_demostrado_prevalece_sobre_no_verificado(self):
-        rc, rows = self.ejecutar(local="activo", clientes="inaccesible")
+        rc, rows = self.ejecutar(local="activo", esxi="encendida", clientes="inaccesible")
         self.assertNotEqual(rc, 0)
         self.assertEqual(rows["bastion_procesos"]["resultado"], "fallo")
         self.assertEqual(rows["clientes_procesos"]["resultado"], "no_verificado")
@@ -105,11 +143,38 @@ class ComprobarParadoTest(unittest.TestCase):
         self.assertEqual(rows["global"]["no_verificados"], 1)
 
     def test_error_remoto_pgrep_no_es_ausencia(self):
-        rc, rows = self.ejecutar(clientes="error", sensor="error")
+        rc, rows = self.ejecutar(esxi="encendida", clientes="error", sensor="error")
         self.assertNotEqual(rc, 0)
         self.assertEqual(rows["clientes_procesos"]["resultado"], "no_verificado")
         self.assertEqual(rows["sensor1_procesos_v2"]["resultado"], "no_verificado")
         self.assertEqual(rows["global"]["parado"], "indeterminado")
+
+    def test_esxi_sin_acceso_con_fallo_demostrado(self):
+        rc, rows = self.ejecutar(local="activo", esxi="inventario_error")
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(rows["clientes_esxi"]["resultado"], "no_verificado")
+        self.assertNotIn("clientes_procesos", rows)
+        self.assertEqual(rows["global"]["parado"], "no")
+        self.assertEqual(rows["global"]["fallos"], 1)
+        self.assertEqual(rows["global"]["no_verificados"], 1)
+
+    def test_identidad_ausente_ambigua_o_discordante(self):
+        for caso in ("ausente", "ambiguo", "vmx_errado", "nombre_errado", "ilegible"):
+            with self.subTest(caso=caso):
+                rc, rows = self.ejecutar(esxi=caso)
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(rows["clientes_esxi"]["resultado"], "no_verificado")
+                self.assertNotIn("clientes_procesos", rows)
+                self.assertEqual(rows["global"]["parado"], "indeterminado")
+
+    def test_energia_inaccesible_o_ilegible(self):
+        for caso in ("energia_error", "energia_ilegible"):
+            with self.subTest(caso=caso):
+                rc, rows = self.ejecutar(esxi=caso)
+                self.assertNotEqual(rc, 0)
+                self.assertEqual(rows["clientes_esxi"]["resultado"], "no_verificado")
+                self.assertNotIn("clientes_procesos", rows)
+                self.assertEqual(rows["global"]["parado"], "indeterminado")
 
     def test_error_systemctl_dc1_no_es_ausencia(self):
         rc, rows = self.ejecutar(dc1="error")
