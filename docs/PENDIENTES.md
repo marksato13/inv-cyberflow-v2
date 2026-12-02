@@ -1,4 +1,6 @@
-# Estado de cada elemento (base 24-nov-2026; actualización 1-dic)
+# Estado de cada elemento (base 24-nov-2026; actualización 2-dic)
+
+> **Corte 2-dic 02:11 UTC:** la [consulta administrativa del Host Client y la nueva parada global](BLOQUE4-PARADA-INSPECCION-2026-12-02.md) confirman `LAB-CLIENTES` en HV-DATA, VMID vigente 6, **apagada**, con dos NIC en `PG-VLAN20-CLIENTES`. No se encendió ni se habilitó TSM-SSH. El comprobador desplegado permanece `parado:indeterminado` por SSH inaccesible al invitado, con 0 fallos y 1 no verificado; V1 permanece activo. Antes de una nueva generación autorizada hacen falta el arranque operativo de Clientes, su inspección interna y preflight efectivo. DC1 no cambió; la hora dirigida y las 49 h siguen sin autorización. Las entradas siguientes conservan sus cortes históricos.
 
 > **Control final 1-dic 18:16 UTC:** [B sigue sincronizado, sin calificación temporal](BLOQUE4-NAT-NTP-CORRECCION-2026-12-01.md). Dispersión raíz 21,716 ms y offset de `ntpq` −14,135 ms tras el ajuste automático; no se deduce aptitud de 0,25 ms ni cumplimiento de C10. A MASTER/B BACKUP, pfsync correcto, NAT NTP persistente, V2 detenido y V1 activo. La fuente común y la prueba dirigida siguen pendientes.
 

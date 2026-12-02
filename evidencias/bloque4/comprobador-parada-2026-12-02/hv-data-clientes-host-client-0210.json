@@ -1,0 +1,20 @@
+{
+  "intervalo_observacion_utc": "2026-12-02T02:06:00Z/2026-12-02T02:11:00Z",
+  "fuente": "ESXi Host Client, sesión administrativa aportada por el usuario; consulta de solo lectura",
+  "hipervisor": "HV-DATA",
+  "host_client": "localhost.lim.upeu.edu.pe",
+  "gestion_host": "172.17.25.3",
+  "version_esxi": "8.0 Update 3",
+  "vm": "LAB-CLIENTES",
+  "vmid_vigente": 6,
+  "estado_energia": "Apagada",
+  "evidencia_estado": "Inventario actual del Host Client: LAB-CLIENTES, enlace /ui/#/host/vms/6, descripción Apagada; ficha: acción Encender disponible, CPU 0 MHz y memoria 0 B",
+  "adaptadores_configurados": [
+    {"numero": 1, "portgroup": "PG-VLAN20-CLIENTES", "estado_configuracion": "Conectado"},
+    {"numero": 2, "portgroup": "PG-VLAN20-CLIENTES", "estado_configuracion": "Conectado"}
+  ],
+  "ip_invitado_actual": "no_verificada; VM apagada",
+  "procesos_v2_invitado": "no_verificados por SSH; no se encendió la VM",
+  "cambios_en_hipervisor": "ninguno; TSM-SSH no se habilitó porque la lectura administrativa fue suficiente",
+  "nota": "Conectado describe la configuración virtual de cada NIC, no conectividad del invitado apagado. La captura de pantalla original y la sesión administrativa permanecen privadas; este extracto omite URL pública y credenciales."
+}
