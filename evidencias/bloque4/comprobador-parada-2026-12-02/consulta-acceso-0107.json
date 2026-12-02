@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-02T01:07:27Z",
+  "hipervisor": "esxi-hv-datos",
+  "direccion_gestion": "172.17.25.3",
+  "consulta": "ssh -n -o BatchMode=yes -o ConnectTimeout=6 esxi-hv-datos vim-cmd vmsvc/getallvms",
+  "resultado": "ssh: connect to host 172.17.25.3 port 22: Connection refused",
+  "https_desde_bastion": "TCP/443 abierto",
+  "vmid_vigente": "no_verificado",
+  "energia": "no_verificada",
+  "nic_vigentes": "no_verificadas",
+  "procesos_clientes": "no_verificados"
+}
