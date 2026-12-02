@@ -1,0 +1,47 @@
+{
+  "id": "NTP-PROSP-RELOJ-20261202T2345",
+  "registrado_epoch": 1796255014.8049865,
+  "t0": 1796255280,
+  "tandas": [
+    1796255280,
+    1796255340,
+    1796255400
+  ],
+  "commit": "ca3697af5bafb9bfe7109e101348b6d6daf1ce55",
+  "modo": "vip_mismo_reloj",
+  "regla": "prospectiva_v1",
+  "max_bracket_ns": 50000,
+  "max_gap_s": 1.2,
+  "max_ppm": 100,
+  "cotas_causales": null,
+  "despliegue": [
+    {
+      "host": "localhost",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "respaldo": "/home/gadmin/cyberflow-v2/respaldos/NTP-PROSP-RELOJ-20261202T2345/vigilar_reloj_c10.py",
+      "antes": "ced0c5ddfa09e080c9435b19210c801a496b166f8329e03a9704de918295cac1",
+      "despues": "b8ce163195e1fa497f7677de8f7426d863a6bca4a55d59c9e8361fd9e5c24765"
+    },
+    {
+      "host": "localhost",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/auditar_serie_ntp_c10.py",
+      "respaldo": "/home/gadmin/cyberflow-v2/respaldos/NTP-PROSP-RELOJ-20261202T2345/auditar_serie_ntp_c10.py",
+      "antes": "a1db95b48dbe2b3b062f4b97a1a5d4cbcbf9d102f8b9ea8b73a7291b87387d61",
+      "despues": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e"
+    },
+    {
+      "host": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "respaldo": "/home/m4rk/cyberflow-v2/respaldos/NTP-PROSP-RELOJ-20261202T2345/vigilar_reloj_c10.py",
+      "antes": "ced0c5ddfa09e080c9435b19210c801a496b166f8329e03a9704de918295cac1",
+      "despues": "b8ce163195e1fa497f7677de8f7426d863a6bca4a55d59c9e8361fd9e5c24765"
+    },
+    {
+      "host": "dcadmin@10.10.10.20",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "respaldo": "/home/dcadmin/cyberflow-v2/respaldos/NTP-PROSP-RELOJ-20261202T2345/vigilar_reloj_c10.py",
+      "antes": "ced0c5ddfa09e080c9435b19210c801a496b166f8329e03a9704de918295cac1",
+      "despues": "b8ce163195e1fa497f7677de8f7426d863a6bca4a55d59c9e8361fd9e5c24765"
+    }
+  ]
+}
