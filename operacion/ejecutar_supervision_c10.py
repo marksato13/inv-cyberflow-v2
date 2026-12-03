@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Sondas NTP y vigilantes para una futura hora diagnóstica autorizada.
+"""Sondas NTP y vigilantes para una futura hora diagnÃ³stica autorizada.
 
-No genera tráfico V2. Se inicia antes del lanzador; conserva cada salida y
+No genera trÃ¡fico V2. Se inicia antes del lanzador; conserva cada salida y
 termina con fallo al primer problema. vigia_v2 consume control.json y los
 registros para detener el generador si aparece un fallo tras su arranque.
 """
 import argparse
+import os
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -162,7 +163,7 @@ def tanda(base, previsto, procesos, referencia, referencia_dc1=None,
     auditoria = base / f"tanda-{n}-auditoria.json"
     identidad = None
     if modo == "vip_mismo_reloj":
-        # El último corte debe quedar después de la última muestra de la tanda.
+        # El Ãºltimo corte debe quedar despuÃ©s de la Ãºltima muestra de la tanda.
         esperar(previsto + 34, procesos, base)
         lecturas = auditar_serie_ntp_c10.leer_jsonl(base / "vigilante-vips.jsonl")
         identidad = auditar_serie_ntp_c10.cargar_validador_vips().validar(
@@ -237,14 +238,14 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia,
     if regla not in ("historica_025", "prospectiva_v1") or (
             regla == "prospectiva_v1" and (modo != "vip_mismo_reloj" or
                                           referencia != "10.10.60.1")):
-        raise ValueError("regla prospectiva requiere Sensor1→VIP60 y DC1→VIP10")
+        raise ValueError("regla prospectiva requiere Sensor1â†’VIP60 y DC1â†’VIP10")
     if base.exists():
         raise ValueError("directorio de evidencia ya existe; no se sobrescribe")
     if (int(desde) != desde or int(hasta) != hasta or int(preflight_desde) != preflight_desde
             or desde % 60 or preflight_desde % 60 or hasta - desde != 3600
             or preflight_desde + 3 * 60 + 32 > desde - 30
             or preflight_desde < time.time() + 3):
-        raise ValueError("plan UTC inválido o sin margen de preflight")
+        raise ValueError("plan UTC invÃ¡lido o sin margen de preflight")
     base.mkdir(parents=True)
     procesos = {}
     archivos = []
@@ -262,7 +263,7 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia,
             archivos.extend((out, err))
             procesos[nombre] = subprocess.Popen(
                 ssh(host, "python3", f"{remoto}/vigilar_reloj_c10.py", "-",
-                    "--hasta-epoch", str(hasta + 32)), stdin=subprocess.DEVNULL,
+                    "--hasta-epoch", str(hasta + 32), "--adquirente", os.environ.get("CF_ADQUIRENTE_RELOJ", "python")), stdin=subprocess.DEVNULL,
                 stdout=out, stderr=err)
         if regla == "prospectiva_v1":
             out = (base / "vigilante-vips.jsonl").open("x", encoding="utf-8", newline="\n")
@@ -290,7 +291,7 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia,
             capturar_instantaneas(base, f"tanda-{int(t)}")
             if regla == "prospectiva_v1":
                 tres.fuentes_vigentes(base, f"tanda-{int(t)}")
-        # La última lectura requerida es a +32 s, no al terminar la octava consulta (+28 s).
+        # La Ãºltima lectura requerida es a +32 s, no al terminar la octava consulta (+28 s).
         esperar(preflight_desde + 120 + 33, procesos, base)
         if regla == "prospectiva_v1":
             delta = tres.leer_eventos(base, eventos_inicio, "preflight-fin")
@@ -318,7 +319,7 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia,
                 tres.fuentes_vigentes(base, f"tanda-{int(t)}")
         for proc in procesos.values():
             if proc.wait(timeout=12) != 0:
-                raise RuntimeError("vigilante finalizó con código no cero")
+                raise RuntimeError("vigilante finalizÃ³ con cÃ³digo no cero")
         if regla == "prospectiva_v1":
             delta = tres.leer_eventos(base, eventos_hora, "hora-fin")
             revision = tres.verificar_eventos(delta)

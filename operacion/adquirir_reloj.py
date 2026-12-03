@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def cargar():
-    lib = ctypes.CDLL(str(Path(__file__).with_name('adquirir_reloj.so')), use_errno=True)
+    lib = ctypes.CDLL(str(Path(__file__).with_name('libcf_reloj.so')), use_errno=True)
     fn = lib.cf_clock_read
     fn.argtypes = [ctypes.POINTER(ctypes.c_int64)]
     fn.restype = ctypes.c_int
@@ -16,3 +16,4 @@ def leer(fn):
     if fn(valores) != 0:
         raise OSError(ctypes.get_errno(), 'clock_gettime nativo falló')
     return tuple(valores)
+

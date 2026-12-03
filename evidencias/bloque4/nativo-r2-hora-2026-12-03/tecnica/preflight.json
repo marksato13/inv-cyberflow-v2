@@ -1,0 +1,14 @@
+[
+  {
+    "host": "sensor1",
+    "rc": 0,
+    "stdout": "{\n  \"estado\": \"compatible\",\n  \"arquitectura\": \"x86_64\",\n  \"python\": \"3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\",\n  \"dependencias\": \"\\tlinux-vdso.so.1 (0x00007ffe549f6000)\\n\\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000748773e00000)\\n\\t/lib64/ld-linux-x86-64.so.2 (0x000074877408f000)\\n\",\n  \"tipos\": \"int64_t[3], retorno int\",\n  \"lectura\": [\n    381668514786043,\n    1796273135565675083,\n    381668514786156\n  ],\n  \"bracket_ns\": 113,\n  \"limite\": \"integracion ABI, no certifica estabilidad\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "host": "dcadmin@10.10.10.20",
+    "rc": 0,
+    "stdout": "{\n  \"estado\": \"compatible\",\n  \"arquitectura\": \"x86_64\",\n  \"python\": \"3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]\",\n  \"dependencias\": \"\\tlinux-vdso.so.1 (0x00007ff6bc610000)\\n\\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ff6bc40c000)\\n\\t/lib64/ld-linux-x86-64.so.2 (0x00007ff6bc612000)\\n\",\n  \"tipos\": \"int64_t[3], retorno int\",\n  \"lectura\": [\n    916214141252904,\n    1796273136281483413,\n    916214141252995\n  ],\n  \"bracket_ns\": 91,\n  \"limite\": \"integracion ABI, no certifica estabilidad\"\n}\n",
+    "stderr": ""
+  }
+]

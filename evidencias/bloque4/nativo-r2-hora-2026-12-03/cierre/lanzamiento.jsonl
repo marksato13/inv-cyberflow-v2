@@ -1,0 +1,17 @@
+{"utc":"2026-12-03T05:01:14.392Z","paso":"identificador","detalle":"V2-D60-20261203T050114Z programa=diagnostico-c10-60m.json sha256=3b33964d2e9b5541a79a3e8ca30387bcbebf52a16fc229f53c94b3c77eaccfc7 duracion=3600 tope_inicial=1796285144 retraso_prueba=0 "}
+{"utc":"2026-12-03T05:01:14.477Z","paso":"candado","detalle":"creado (/home/gadmin/cyberflow-v2/CAPTURA_EN_CURSO) "}
+{"utc":"2026-12-03T05:01:15.404Z","paso":"exclusion_v1","detalle":"{cubierto: true, regla: *@2026-12-03T04:51:14+00:00/2026-12-03T08:15:44+00:00, cambio: true, respaldo: /home/m4rk/cyberflow/configs/cyberflow.local.toml.antes-v2-20261203T050115Z} "}
+{"utc":"2026-12-03T05:01:24.588Z","paso":"preflight","detalle":"ok "}
+{"utc":"2026-12-03T05:01:26.830Z","paso":"relojes","detalle":"srvdmz y dc1 "}
+{"utc":"2026-12-03T05:01:32.627Z","paso":"contadores","detalle":"inicio "}
+{"utc":"2026-12-03T05:01:32.879Z","paso":"registro_dns","detalle":"cf-v2-dns-v2-d60-20261203t050114z "}
+{"utc":"2026-12-03T05:01:35.597Z","paso":"extremo","detalle":"srvdmz /home/adminsrvdmz/cyberflow-v2/extremo/V2-D60-20261203T050114Z.pcap filtro=poblacion<->10.10.30.10:80/443 "}
+{"utc":"2026-12-03T05:01:37.622Z","paso":"sondeo_span","detalle":"pid 3848878 "}
+{"utc":"2026-12-03T05:02:18.170Z","paso":"sondas","detalle":"{ejecucion: V2-D60-20261203T050114Z, ok: true, sondas: 5, ultima_sonda_fin_epoch: 1796274137.773749, margen_sonda_s: 240.0, generador_no_antes_de_epoch: 1796274377.773749, fallos: []} "}
+{"utc":"2026-12-03T05:02:18.917Z","paso":"exclusion_v1_confirmada","detalle":"{cubierto: true, regla: *@2026-12-03T04:46:31+00:00/2026-12-03T08:06:31+00:00, cambio: false} "}
+{"utc":"2026-12-03T05:02:27.348Z","paso":"preflight_efectivo","detalle":"ok "}
+{"utc":"2026-12-03T05:02:27.419Z","paso":"control_temporal","detalle":"preflight aprobado; /home/gadmin/cyberflow-v2/diagnostico-c10/NATIVO-HORA-20261203/control "}
+{"utc":"2026-12-03T05:02:27.426Z","paso":"archivador","detalle":"ok confirmado=1796274136 inicio=1796274480 tope=1796281800 "}
+{"utc":"2026-12-03T05:02:29.453Z","paso":"referencias","detalle":"vigilancia pid 3849505 "}
+{"utc":"2026-12-03T05:08:05.818Z","paso":"generador","detalle":"{ejecucion: V2-D60-20261203T050114Z, directorio: /home/adminclientes/cyberflow-v2/ejecuciones/V2-D60-20261203T050114Z, supervisor_pid: 3972, programa_sha256: 3b33964d2e9b5541a79a3e8ca30387bcbebf52a16fc229f53c94b3c77eaccfc7, inicio_utc: 2026-12-03T05:08:05.767158Z} "}
+{"utc":"2026-12-03T05:08:05.830Z","paso":"vigia","detalle":"pid 3851792 "}

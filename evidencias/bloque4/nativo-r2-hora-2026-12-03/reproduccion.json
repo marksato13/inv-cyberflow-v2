@@ -1,0 +1,43 @@
+{
+  "tecnica": {
+    "sensor": {
+      "duracion_s": 610.000098198,
+      "lecturas": 611,
+      "continuidad": {
+        "ok": true,
+        "problemas": [],
+        "lecturas": 611,
+        "max_gap_s": 1.000824485,
+        "equipo": "cyberflow-sensor",
+        "max_ppm_observado": 13.023108735385296,
+        "max_ppm_admitido": 100
+      }
+    },
+    "dc1": {
+      "duracion_s": 610.000126132,
+      "lecturas": 611,
+      "continuidad": {
+        "ok": true,
+        "problemas": [],
+        "lecturas": 611,
+        "max_gap_s": 1.000781491,
+        "equipo": "VM-AD-DC",
+        "max_ppm_observado": 7.929287619049806,
+        "max_ppm_admitido": 100
+      }
+    }
+  },
+  "tanda_durante_generacion": {
+    "estado": "indeterminado",
+    "fallos": [],
+    "insuficiencias": [
+      "continuidad local no acreditada",
+      "dc1: ocho muestras \u00c3\u00adntegras ausentes",
+      "dc1: continuidad local no acreditada"
+    ],
+    "incertidumbre_total_ms": 0.19846200942993164,
+    "estado_puerta_025_original": "no_pasa",
+    "limite": "no certifica C10 ni atribuye causa"
+  },
+  "dictamen_global": "fallido"
+}

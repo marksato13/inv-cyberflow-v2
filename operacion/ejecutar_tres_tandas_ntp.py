@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Tres tandas NTP vigiladas, sin tráfico V2; aborta al primer fallo."""
+"""Tres tandas NTP vigiladas, sin trÃ¡fico V2; aborta al primer fallo."""
 import argparse
+import os
 import json
 import re
 import shutil
@@ -129,7 +130,7 @@ def ejecutar(base, t0, modo="misma_ip", regla="historica_025"):
         if modo == "vip_mismo_reloj":
             preflight_dos_vip(base)
             eventos_inicio = capturar_marcadores(base, "inicio")
-        hasta = t0 + 160  # al menos T0+152; margen para la última auditoría
+        hasta = t0 + 160  # al menos T0+152; margen para la Ãºltima auditorÃ­a
         sup.guardar(base / "control.json", {"id": base.name, "t0": t0,
                     "hasta_vigilantes": hasta, "modo": modo, "regla": regla,
                     "referencia_sensor": "10.10.60.1" if modo == "vip_mismo_reloj" else "10.10.10.1",
@@ -143,7 +144,7 @@ def ejecutar(base, t0, modo="misma_ip", regla="historica_025"):
                  (base / f"vigilante-{nombre}.stderr.txt").open("x") as error:
                 procesos[nombre] = subprocess.Popen(
                     sup.ssh(host, "python3", f"{remoto}/vigilar_reloj_c10.py",
-                            "-", "--hasta-epoch", str(hasta)),
+                            "-", "--hasta-epoch", str(hasta), "--adquirente", os.environ.get("CF_ADQUIRENTE_RELOJ", "python")),
                     stdin=subprocess.DEVNULL, stdout=salida, stderr=error)
         if modo == "vip_mismo_reloj":
             with (base / "vigilante-vips.jsonl").open("x") as salida, \
