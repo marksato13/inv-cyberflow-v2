@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sonda NTP diagnóstica con marcas TX_SCHED/RX del kernel Linux."""
+"""Sonda NTP diagnÃƒÂ³stica con marcas TX_SCHED/RX del kernel Linux."""
 import argparse
 import json
 import socket
@@ -32,14 +32,53 @@ def kernel_sello(anc):
     return None
 
 
-def una(s, ip, i):
+def comparar_adquisiciones(a, b):
+    lo = b[0] - a[2]
+    hi = b[2] - a[0]
+    wall = b[1] - a[1]
+    residual = [wall-hi, wall-lo]
+    # Conserva umbral histÃ³rico de 50 us; no inventa una cota fÃ­sica de deriva.
+    estado = ("discontinuidad_demostrada" if residual[0] > 50_000 or residual[1] < -50_000
+              else "insuficiente" if lo <= 0 or a[2]-a[0] > 50_000 or b[2]-b[0] > 50_000
+              or residual[0] < -50_000 or residual[1] > 50_000 else "valida")
+    return dict(estado=estado,delta_raw_intervalo_ns=[lo,hi],delta_realtime_ns=wall,
+                residual_intervalo_ns=residual,limite_ns=50_000,
+                deriva_fisica_justificada_ppm=None,
+                alcance="umbral operativo histÃ³rico, no cota fÃ­sica de deriva")
+
+
+class Rechazo(ValueError):
+    def __init__(self, motivo, evidencia):
+        super().__init__(motivo)
+        self.evidencia = evidencia
+
+
+def una(s, ip, i, adquirir=None):
+    evidencia = {"i": i}
+    try:
+        return _una(s, ip, i, adquirir, evidencia)
+    except (OSError, ValueError) as exc:
+        raise Rechazo(str(exc), evidencia) from exc
+
+
+def _una(s, ip, i, adquirir, evidencia):
     p = bytearray(48)
     p[0] = 0x23
-    antes_ns, antes_mono = time.time_ns(), time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
+    if adquirir is None:
+        from adquirir_reloj import cargar, leer
+        lib, fn = cargar()
+        adquirir = lambda: leer(fn)
+    antes = adquirir()
+    antes_ns, antes_mono = antes[1], (antes[0]+antes[2])//2
+    evidencia["adquisicion_inicio_ns"] = list(antes)
     p[40:48] = ntp_sello(antes_ns)
     s.sendto(p, (ip, 123))
     respuesta, anc_rx, _, origen = s.recvmsg(512, 512)
-    despues_ns, despues_mono = time.time_ns(), time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
+    evidencia.update(respuesta_hex=respuesta.hex(), origen=list(origen), consulta_hex=bytes(p).hex())
+    despues = adquirir()
+    despues_ns, despues_mono = despues[1], (despues[0]+despues[2])//2
+    evidencia.update(adquisicion_fin_ns=list(despues),respuesta_hex=respuesta.hex(),
+                     origen=list(origen),consulta_hex=bytes(p).hex())
     tx = None
     s.setblocking(False)
     try:
@@ -54,19 +93,25 @@ def una(s, ip, i):
     finally:
         s.settimeout(.8)
     rx = kernel_sello(anc_rx)
+    evidencia.update(t1_usuario_ns=antes_ns,t4_usuario_ns=despues_ns,
+                     t1_raw_ns=antes_mono,t4_raw_ns=despues_mono,
+                     bracket_inicio_ns=antes[2]-antes[0],bracket_fin_ns=despues[2]-despues[0],
+                     diferencia_nominal_ns=(despues_ns-antes_ns)-(despues_mono-antes_mono),
+                     tx_kernel_ns=tx,rx_kernel_ns=rx,
+                     comparacion_relojes=comparar_adquisiciones(antes, despues))
     if tx is None or rx is None:
         raise ValueError("marca TX=%s RX=%s software ausente" %
                          (tx is None, rx is None))
-    if abs((despues_ns-antes_ns)-(despues_mono-antes_mono)) > 50_000:
-        raise ValueError("salto de reloj durante consulta")
+    if evidencia["comparacion_relojes"]["estado"] != "valida":
+        raise ValueError("comparacion_relojes:" + evidencia["comparacion_relojes"]["estado"])
     if not (antes_ns <= tx <= rx <= despues_ns):
-        raise ValueError("orden de marcas local inválido")
+        raise ValueError("orden de marcas local invÃƒÂ¡lido")
     if origen[0] != ip or len(respuesta) < 48 or respuesta[0] & 7 != 4:
-        raise ValueError("respuesta NTP inválida")
+        raise ValueError("respuesta NTP invÃƒÂ¡lida")
     if respuesta[1] == 0:
         raise ValueError("KoD NTP %s" % respuesta[12:16].decode("ascii", "replace"))
     if respuesta[0] >> 6 == 3 or not 1 <= respuesta[1] <= 15:
-        raise ValueError("leap/stratum NTP inválido")
+        raise ValueError("leap/stratum NTP invÃƒÂ¡lido")
     if respuesta[24:32] != p[40:48]:
         raise ValueError("originate no coincide")
     if respuesta[32:40] == bytes(8) or respuesta[40:48] == bytes(8):
@@ -74,12 +119,12 @@ def una(s, ip, i):
     t2, t3 = ntp_leer(respuesta[32:40]), ntp_leer(respuesta[40:48])
     t1, t4 = tx / 1e9, rx / 1e9
     if t3 < t2 or t3-t2 > .1:
-        raise ValueError("procesamiento NTP inválido")
+        raise ValueError("procesamiento NTP invÃƒÂ¡lido")
     rtt = (t4-t1)-(t3-t2)
     if rtt < 0 or rtt > .8:
-        raise ValueError("retardo NTP inválido")
+        raise ValueError("retardo NTP invÃƒÂ¡lido")
     lower, upper = (t3-t4)*1000, (t2-t1)*1000
-    return {"i": i, "t1_kernel": t1, "t2": t2, "t3": t3, "t4_kernel": t4,
+    return {**evidencia, "i": i, "t1_kernel": t1, "t2": t2, "t3": t3, "t4_kernel": t4,
             "t1_usuario": antes_ns/1e9, "t4_usuario": despues_ns/1e9,
             "t1_usuario_ns": antes_ns, "t1_raw_ns": antes_mono,
             "t4_usuario_ns": despues_ns, "t4_raw_ns": despues_mono,
@@ -106,7 +151,7 @@ def medir(host, n, intervalo, espera, inicio_epoch=None):
             try:
                 muestras.append(una(s, ip, i))
             except (OSError, ValueError) as exc:
-                muestras.append({"i": i, "error": str(exc)})
+                muestras.append({**getattr(exc, "evidencia", {}), "i": i, "error": str(exc)})
             if i+1 < n:
                 time.sleep(intervalo)
     validas = [x for x in muestras if "error" not in x]
