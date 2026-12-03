@@ -128,3 +128,8 @@ La [revisión de selección y componentes](BLOQUE4-C10-SELECCION-SUPERVISION-202
 ### Actualización temporal B4 del 1-dic-2026
 
 R1.4, R1.6 y R2.5 siguen **parciales**. La [matriz única vigente](MATRIZ-B1-B4-V4A-2026-11-30.md) enlaza las 72 muestras NTP preregistradas, el dictamen de calidad frente a upstream de A/B, los logs continuos y el origen Ansible de DC1 preparado pero no aplicado. El intento de marcador duplicado se conserva: falló en fixture y se corrigió antes de cualquier ejecución en DC1. No se han demostrado aún fuente común seleccionada por ambos clientes, tres tandas vigiladas de 0,25 ms, comportamiento de la hora dirigida ni C10 formal en las 49 h. El piloto y su dictamen no se modifican.
+
+
+## 3-dic: cadena incremental y aborto previo a la hora
+
+R1.4/R1.6/R2.5: [evidencia y reproduccion](../evidencias/bloque4/sonda-incremental-2026-12-03/README.md). Preparacion comprobada: conservacion incremental NTP, 449 pruebas/65 subcasos aprobados (12 omitidas Windows), despliegue coordinado y ABI nativa Sensor1/DC1. Tres tandas frescas aptas y preflight laboratorio efectivo aprobado. Alerta posterior Sensor1, bracket 61394 ns >50000 ns: lectura insuficiente, no salto fisico demostrado. Control temporal bloquea arranque; V2-D60-20261203T140809Z no_aprobada, generacion 0 s, cinco sondas previas separadas. V2 detenido, Clientes encendida sin generadores, V1 activo. B1/B2/B3 conservan lo ya verificado; B4 no acredita hora, C10 ni cierre completo. Cotas causales null/atribucion indeterminada. No se cierran observaciones completas ni requisitos de 49 h. Condicion de continuacion: revisar la insuficiencia y nueva autorizacion, sin repetir automaticamente ni cambiar limites. Originales privados y dictamen anterior intactos.

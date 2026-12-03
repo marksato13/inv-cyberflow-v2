@@ -1,0 +1,32 @@
+{
+  "scripts": [
+    {
+      "host": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py",
+      "esperado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "observado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "rc": 0
+    },
+    {
+      "host": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "esperado": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603",
+      "observado": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603",
+      "rc": 0
+    },
+    {
+      "host": "dcadmin@10.10.10.20",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py",
+      "esperado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "observado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "rc": 0
+    },
+    {
+      "host": "dcadmin@10.10.10.20",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "esperado": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603",
+      "observado": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603",
+      "rc": 0
+    }
+  ]
+}

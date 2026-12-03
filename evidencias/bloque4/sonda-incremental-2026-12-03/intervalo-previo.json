@@ -1,0 +1,23 @@
+{
+  "preflight_epoch": 1796306700,
+  "desde_epoch": 1796307300,
+  "hasta_epoch": 1796310900,
+  "cmd": [
+    "python3",
+    "/home/gadmin/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py",
+    "/home/gadmin/cyberflow-v2/diagnostico-c10/INCREMENTAL-20261203T140233Z/control",
+    "--desde-epoch",
+    "1796307300",
+    "--hasta-epoch",
+    "1796310900",
+    "--preflight-desde-epoch",
+    "1796306700",
+    "--referencia",
+    "10.10.60.1",
+    "--modo",
+    "vip_mismo_reloj",
+    "--regla",
+    "prospectiva_v1"
+  ],
+  "CF_ADQUIRENTE_RELOJ": "nativo"
+}

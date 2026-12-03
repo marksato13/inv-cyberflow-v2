@@ -1,0 +1,611 @@
+{
+  "origen": "VM-AD-DC",
+  "referencia": "10.10.10.1",
+  "metodo": "NTP t1 TX_SCHED y t4 RX_SOFTWARE, SO_TIMESTAMPING; sin ajuste",
+  "muestras": [
+    {
+      "i": 0,
+      "adquisicion_inicio_ns": [
+        949897609975575,
+        1796306820009261066,
+        949897609975703
+      ],
+      "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eebbf604025eeee7",
+      "destino": [
+        "10.10.10.1",
+        123
+      ],
+      "adquirente": "nativo",
+      "envio_bytes": 48,
+      "rx_kernel_ns": 1796306820010033159,
+      "respuesta_hex": "240203e900001e5600000581bac09e92eebbf5d1c1efd69beebbf604025eeee7eebbf6040283723aeebbf60402879f7c",
+      "origen": [
+        "10.10.10.1",
+        123
+      ],
+      "adquisicion_fin_ns": [
+        949897610796851,
+        1796306820010082338,
+        949897610796963
+      ],
+      "tx_kernel_ns": 1796306820009341685,
+      "t1_usuario_ns": 1796306820009261066,
+      "t4_usuario_ns": 1796306820010082338,
+      "t1_raw_ns": 949897609975639,
+      "t4_raw_ns": 949897610796907,
+      "bracket_inicio_ns": 128,
+      "bracket_fin_ns": 112,
+      "diferencia_nominal_ns": 4,
+      "comparacion_relojes": {
+        "estado": "valida",
+        "delta_raw_intervalo_ns": [
+          821148,
+          821388
+        ],
+        "delta_realtime_ns": 821272,
+        "residual_intervalo_ns": [
+          -116,
+          124
+        ],
+        "limite_ns": 50000,
+        "deriva_fisica_justificada_ppm": null,
+        "salto_fisico_demostrado": null,
+        "alcance": "exceso del umbral operativo no demuestra un salto fisico"
+      },
+      "t1_kernel": 1796306820.0093417,
+      "t2": 1796306820.0098183,
+      "t3": 1796306820.009882,
+      "t4_kernel": 1796306820.0100331,
+      "t1_usuario": 1796306820.0092611,
+      "t4_usuario": 1796306820.0100822,
+      "mitad_local_epoch": 1796306820.0096874,
+      "intervalo_offset_ms": [
+        -0.15115737915039062,
+        0.47659873962402344
+      ],
+      "offset_servidor_menos_cliente_ms": 0.1627206802368164,
+      "retardo_red_ms": 0.6277561187744141,
+      "incertidumbre_red_ms": 0.31387805938720703,
+      "stratum": 2,
+      "leap": 0,
+      "refid_hex": "bac09e92"
+    },
+    {
+      "i": 1,
+      "adquisicion_inicio_ns": [
+        949901611395792,
+        1796306824010710823,
+        949901611395904
+      ],
+      "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eebbf60802bdf1ca",
+      "destino": [
+        "10.10.10.1",
+        123
+      ],
+      "adquirente": "nativo",
+      "envio_bytes": 48,
+      "rx_kernel_ns": 1796306824011258330,
+      "respuesta_hex": "240203e900001e5600000585bac09e92eebbf5d1c1efd69beebbf60802bdf1caeebbf60802cbcd46eebbf60802d74778",
+      "origen": [
+        "10.10.10.1",
+        123
+      ],
+      "adquisicion_fin_ns": [
+        949901611982629,
+        1796306824011297660,
+        949901611982731
+      ],
+      "tx_kernel_ns": 1796306824010770589,
+      "t1_usuario_ns": 1796306824010710823,
+      "t4_usuario_ns": 1796306824011297660,
+      "t1_raw_ns": 949901611395848,
+      "t4_raw_ns": 949901611982680,
+      "bracket_inicio_ns": 112,
+      "bracket_fin_ns": 102,
+      "diferencia_nominal_ns": 5,
+      "comparacion_relojes": {
+        "estado": "valida",
+        "delta_raw_intervalo_ns": [
+          586725,
+          586939
+        ],
+        "delta_realtime_ns": 586837,
+        "residual_intervalo_ns": [
+          -102,
+          112
+        ],
+        "limite_ns": 50000,
+        "deriva_fisica_justificada_ppm": null,
+        "salto_fisico_demostrado": null,
+        "alcance": "exceso del umbral operativo no demuestra un salto fisico"
+      },
+      "t1_kernel": 1796306824.0107708,
+      "t2": 1796306824.0109222,
+      "t3": 1796306824.0110974,
+      "t4_kernel": 1796306824.0112584,
+      "t1_usuario": 1796306824.0107107,
+      "t4_usuario": 1796306824.0112975,
+      "mitad_local_epoch": 1796306824.0110145,
+      "intervalo_offset_ms": [
+        -0.1609325408935547,
+        0.1513957977294922
+      ],
+      "offset_servidor_menos_cliente_ms": -0.00476837158203125,
+      "retardo_red_ms": 0.3123283386230469,
+      "incertidumbre_red_ms": 0.15616416931152344,
+      "stratum": 2,
+      "leap": 0,
+      "refid_hex": "bac09e92"
+    },
+    {
+      "i": 2,
+      "adquisicion_inicio_ns": [
+        949905612577762,
+        1796306828011922348,
+        949905612577874
+      ],
+      "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eebbf60c030d57ce",
+      "destino": [
+        "10.10.10.1",
+        123
+      ],
+      "adquirente": "nativo",
+      "envio_bytes": 48,
+      "rx_kernel_ns": 1796306828012528021,
+      "respuesta_hex": "240203e900001e5600000589bac09e92eebbf5d1c1efd69beebbf60c030d57ceeebbf60c031fbf79eebbf60c03282511",
+      "origen": [
+        "10.10.10.1",
+        123
+      ],
+      "adquisicion_fin_ns": [
+        949905613219717,
+        1796306828012564307,
+        949905613219829
+      ],
+      "tx_kernel_ns": 1796306828011976944,
+      "t1_usuario_ns": 1796306828011922348,
+      "t4_usuario_ns": 1796306828012564307,
+      "t1_raw_ns": 949905612577818,
+      "t4_raw_ns": 949905613219773,
+      "bracket_inicio_ns": 112,
+      "bracket_fin_ns": 112,
+      "diferencia_nominal_ns": 4,
+      "comparacion_relojes": {
+        "estado": "valida",
+        "delta_raw_intervalo_ns": [
+          641843,
+          642067
+        ],
+        "delta_realtime_ns": 641959,
+        "residual_intervalo_ns": [
+          -108,
+          116
+        ],
+        "limite_ns": 50000,
+        "deriva_fisica_justificada_ppm": null,
+        "salto_fisico_demostrado": null,
+        "alcance": "exceso del umbral operativo no demuestra un salto fisico"
+      },
+      "t1_kernel": 1796306828.011977,
+      "t2": 1796306828.0122032,
+      "t3": 1796306828.0123312,
+      "t4_kernel": 1796306828.0125282,
+      "t1_usuario": 1796306828.0119224,
+      "t4_usuario": 1796306828.0125642,
+      "mitad_local_epoch": 1796306828.0122526,
+      "intervalo_offset_ms": [
+        -0.19693374633789062,
+        0.2262592315673828
+      ],
+      "offset_servidor_menos_cliente_ms": 0.014662742614746094,
+      "retardo_red_ms": 0.42319297790527344,
+      "incertidumbre_red_ms": 0.21159648895263672,
+      "stratum": 2,
+      "leap": 0,
+      "refid_hex": "bac09e92"
+    },
+    {
+      "i": 3,
+      "adquisicion_inicio_ns": [
+        949909613693518,
+        1796306832013067699,
+        949909613693672
+      ],
+      "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eebbf6100358679b",
+      "destino": [
+        "10.10.10.1",
+        123
+      ],
+      "adquirente": "nativo",
+      "envio_bytes": 48,
+      "rx_kernel_ns": 1796306832013577672,
+      "respuesta_hex": "240203e900001e560000058dbac09e92eebbf5d1c1efd69beebbf6100358679beebbf6100369eb93eebbf6100371821c",
+      "origen": [
+        "10.10.10.1",
+        123
+      ],
+      "adquisicion_fin_ns": [
+        949909614240665,
+        1796306832013614807,
+        949909614240776
+      ],
+      "tx_kernel_ns": 1796306832013126102,
+      "t1_usuario_ns": 1796306832013067699,
+      "t4_usuario_ns": 1796306832013614807,
+      "t1_raw_ns": 949909613693595,
+      "t4_raw_ns": 949909614240720,
+      "bracket_inicio_ns": 154,
+      "bracket_fin_ns": 111,
+      "diferencia_nominal_ns": -17,
+      "comparacion_relojes": {
+        "estado": "valida",
+        "delta_raw_intervalo_ns": [
+          546993,
+          547258
+        ],
+        "delta_realtime_ns": 547108,
+        "residual_intervalo_ns": [
+          -150,
+          115
+        ],
+        "limite_ns": 50000,
+        "deriva_fisica_justificada_ppm": null,
+        "salto_fisico_demostrado": null,
+        "alcance": "exceso del umbral operativo no demuestra un salto fisico"
+      },
+      "t1_kernel": 1796306832.0131261,
+      "t2": 1796306832.013335,
+      "t3": 1796306832.0134509,
+      "t4_kernel": 1796306832.0135777,
+      "t1_usuario": 1796306832.0130677,
+      "t4_usuario": 1796306832.013615,
+      "mitad_local_epoch": 1796306832.013352,
+      "intervalo_offset_ms": [
+        -0.12683868408203125,
+        0.20885467529296875
+      ],
+      "offset_servidor_menos_cliente_ms": 0.04100799560546875,
+      "retardo_red_ms": 0.335693359375,
+      "incertidumbre_red_ms": 0.1678466796875,
+      "stratum": 2,
+      "leap": 0,
+      "refid_hex": "bac09e92"
+    },
+    {
+      "i": 4,
+      "adquisicion_inicio_ns": [
+        949913614623602,
+        1796306836014027294,
+        949913614623717
+      ],
+      "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eebbf61403974af0",
+      "destino": [
+        "10.10.10.1",
+        123
+      ],
+      "adquirente": "nativo",
+      "envio_bytes": 48,
+      "rx_kernel_ns": 1796306836014751014,
+      "respuesta_hex": "240203e900001e5600000591bac09e92eebbf5d1c1efd69beebbf61403974af0eebbf61403a970e1eebbf61403b135fc",
+      "origen": [
+        "10.10.10.1",
+        123
+      ],
+      "adquisicion_fin_ns": [
+        949913615382737,
+        1796306836014786430,
+        949913615382838
+      ],
+      "tx_kernel_ns": 1796306836014086484,
+      "t1_usuario_ns": 1796306836014027294,
+      "t4_usuario_ns": 1796306836014786430,
+      "t1_raw_ns": 949913614623659,
+      "t4_raw_ns": 949913615382787,
+      "bracket_inicio_ns": 115,
+      "bracket_fin_ns": 101,
+      "diferencia_nominal_ns": 8,
+      "comparacion_relojes": {
+        "estado": "valida",
+        "delta_raw_intervalo_ns": [
+          759020,
+          759236
+        ],
+        "delta_realtime_ns": 759136,
+        "residual_intervalo_ns": [
+          -100,
+          116
+        ],
+        "limite_ns": 50000,
+        "deriva_fisica_justificada_ppm": null,
+        "salto_fisico_demostrado": null,
+        "alcance": "exceso del umbral operativo no demuestra un salto fisico"
+      },
+      "t1_kernel": 1796306836.0140865,
+      "t2": 1796306836.0143042,
+      "t3": 1796306836.0144227,
+      "t4_kernel": 1796306836.014751,
+      "t1_usuario": 1796306836.0140274,
+      "t4_usuario": 1796306836.0147862,
+      "mitad_local_epoch": 1796306836.0144186,
+      "intervalo_offset_ms": [
+        -0.32830238342285156,
+        0.21767616271972656
+      ],
+      "offset_servidor_menos_cliente_ms": -0.0553131103515625,
+      "retardo_red_ms": 0.5459785461425781,
+      "incertidumbre_red_ms": 0.27298927307128906,
+      "stratum": 2,
+      "leap": 0,
+      "refid_hex": "bac09e92"
+    },
+    {
+      "i": 5,
+      "adquisicion_inicio_ns": [
+        949917616197761,
+        1796306840015631142,
+        949917616198126
+      ],
+      "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eebbf6180400670b",
+      "destino": [
+        "10.10.10.1",
+        123
+      ],
+      "adquirente": "nativo",
+      "envio_bytes": 48,
+      "rx_kernel_ns": 1796306840016214647,
+      "respuesta_hex": "240203e900001e5600000595bac09e92eebbf5d1c1efd69beebbf6180400670beebbf6180418ccedeebbf618041ce802",
+      "origen": [
+        "10.10.10.1",
+        123
+      ],
+      "adquisicion_fin_ns": [
+        949917616864940,
+        1796306840016298286,
+        949917616865210
+      ],
+      "tx_kernel_ns": 1796306840015767343,
+      "t1_usuario_ns": 1796306840015631142,
+      "t4_usuario_ns": 1796306840016298286,
+      "t1_raw_ns": 949917616197943,
+      "t4_raw_ns": 949917616865075,
+      "bracket_inicio_ns": 365,
+      "bracket_fin_ns": 270,
+      "diferencia_nominal_ns": 12,
+      "comparacion_relojes": {
+        "estado": "valida",
+        "delta_raw_intervalo_ns": [
+          666814,
+          667449
+        ],
+        "delta_realtime_ns": 667144,
+        "residual_intervalo_ns": [
+          -305,
+          330
+        ],
+        "limite_ns": 50000,
+        "deriva_fisica_justificada_ppm": null,
+        "salto_fisico_demostrado": null,
+        "alcance": "exceso del umbral operativo no demuestra un salto fisico"
+      },
+      "t1_kernel": 1796306840.0157673,
+      "t2": 1796306840.0160034,
+      "t3": 1796306840.016066,
+      "t4_kernel": 1796306840.0162146,
+      "t1_usuario": 1796306840.0156312,
+      "t4_usuario": 1796306840.0162983,
+      "mitad_local_epoch": 1796306840.015991,
+      "intervalo_offset_ms": [
+        -0.14853477478027344,
+        0.23603439331054688
+      ],
+      "offset_servidor_menos_cliente_ms": 0.04374980926513672,
+      "retardo_red_ms": 0.3845691680908203,
+      "incertidumbre_red_ms": 0.19228458404541016,
+      "stratum": 2,
+      "leap": 0,
+      "refid_hex": "bac09e92"
+    },
+    {
+      "i": 6,
+      "adquisicion_inicio_ns": [
+        949921617562714,
+        1796306844017025519,
+        949921617562832
+      ],
+      "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eebbf61c045bc8cf",
+      "destino": [
+        "10.10.10.1",
+        123
+      ],
+      "adquirente": "nativo",
+      "envio_bytes": 48,
+      "rx_kernel_ns": 1796306844017363700,
+      "respuesta_hex": "240203e900001e5600000599bac09e92eebbf5d1c1efd69beebbf61c045bc8cfeebbf61c0465ea1ceebbf61c046b414d",
+      "origen": [
+        "10.10.10.1",
+        123
+      ],
+      "adquisicion_fin_ns": [
+        949921617940504,
+        1796306844017403312,
+        949921617940612
+      ],
+      "tx_kernel_ns": 1796306844017084435,
+      "t1_usuario_ns": 1796306844017025519,
+      "t4_usuario_ns": 1796306844017403312,
+      "t1_raw_ns": 949921617562773,
+      "t4_raw_ns": 949921617940558,
+      "bracket_inicio_ns": 118,
+      "bracket_fin_ns": 108,
+      "diferencia_nominal_ns": 8,
+      "comparacion_relojes": {
+        "estado": "valida",
+        "delta_raw_intervalo_ns": [
+          377672,
+          377898
+        ],
+        "delta_realtime_ns": 377793,
+        "residual_intervalo_ns": [
+          -105,
+          121
+        ],
+        "limite_ns": 50000,
+        "deriva_fisica_justificada_ppm": null,
+        "salto_fisico_demostrado": null,
+        "alcance": "exceso del umbral operativo no demuestra un salto fisico"
+      },
+      "t1_kernel": 1796306844.0170844,
+      "t2": 1796306844.0171802,
+      "t3": 1796306844.0172615,
+      "t4_kernel": 1796306844.0173638,
+      "t1_usuario": 1796306844.0170255,
+      "t4_usuario": 1796306844.0174034,
+      "mitad_local_epoch": 1796306844.017224,
+      "intervalo_offset_ms": [
+        -0.10228157043457031,
+        0.09584426879882812
+      ],
+      "offset_servidor_menos_cliente_ms": -0.0032186508178710938,
+      "retardo_red_ms": 0.19812583923339844,
+      "incertidumbre_red_ms": 0.09906291961669922,
+      "stratum": 2,
+      "leap": 0,
+      "refid_hex": "bac09e92"
+    },
+    {
+      "i": 7,
+      "adquisicion_inicio_ns": [
+        949925618345286,
+        1796306848017837656,
+        949925618345444
+      ],
+      "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eebbf62004910235",
+      "destino": [
+        "10.10.10.1",
+        123
+      ],
+      "adquirente": "nativo",
+      "envio_bytes": 48,
+      "rx_kernel_ns": 1796306848018478110,
+      "respuesta_hex": "240203e900001e560000059dbac09e92eebbf5d1c1efd69beebbf62004910235eebbf62004ab2322eebbf62004b03674",
+      "origen": [
+        "10.10.10.1",
+        123
+      ],
+      "adquisicion_fin_ns": [
+        949925619026126,
+        1796306848018518481,
+        949925619026241
+      ],
+      "tx_kernel_ns": 1796306848017897563,
+      "t1_usuario_ns": 1796306848017837656,
+      "t4_usuario_ns": 1796306848018518481,
+      "t1_raw_ns": 949925618345365,
+      "t4_raw_ns": 949925619026183,
+      "bracket_inicio_ns": 158,
+      "bracket_fin_ns": 115,
+      "diferencia_nominal_ns": 7,
+      "comparacion_relojes": {
+        "estado": "valida",
+        "delta_raw_intervalo_ns": [
+          680682,
+          680955
+        ],
+        "delta_realtime_ns": 680825,
+        "residual_intervalo_ns": [
+          -130,
+          143
+        ],
+        "limite_ns": 50000,
+        "deriva_fisica_justificada_ppm": null,
+        "salto_fisico_demostrado": null,
+        "alcance": "exceso del umbral operativo no demuestra un salto fisico"
+      },
+      "t1_kernel": 1796306848.0178974,
+      "t2": 1796306848.0182364,
+      "t3": 1796306848.018314,
+      "t4_kernel": 1796306848.0184782,
+      "t1_usuario": 1796306848.0178375,
+      "t4_usuario": 1796306848.0185184,
+      "mitad_local_epoch": 1796306848.0181878,
+      "intervalo_offset_ms": [
+        -0.16427040100097656,
+        0.3390312194824219
+      ],
+      "offset_servidor_menos_cliente_ms": 0.08738040924072266,
+      "retardo_red_ms": 0.5033016204833984,
+      "incertidumbre_red_ms": 0.2516508102416992,
+      "stratum": 2,
+      "leap": 0,
+      "refid_hex": "bac09e92"
+    }
+  ],
+  "validas": 8,
+  "mejor_retardo": {
+    "i": 6,
+    "adquisicion_inicio_ns": [
+      949921617562714,
+      1796306844017025519,
+      949921617562832
+    ],
+    "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eebbf61c045bc8cf",
+    "destino": [
+      "10.10.10.1",
+      123
+    ],
+    "adquirente": "nativo",
+    "envio_bytes": 48,
+    "rx_kernel_ns": 1796306844017363700,
+    "respuesta_hex": "240203e900001e5600000599bac09e92eebbf5d1c1efd69beebbf61c045bc8cfeebbf61c0465ea1ceebbf61c046b414d",
+    "origen": [
+      "10.10.10.1",
+      123
+    ],
+    "adquisicion_fin_ns": [
+      949921617940504,
+      1796306844017403312,
+      949921617940612
+    ],
+    "tx_kernel_ns": 1796306844017084435,
+    "t1_usuario_ns": 1796306844017025519,
+    "t4_usuario_ns": 1796306844017403312,
+    "t1_raw_ns": 949921617562773,
+    "t4_raw_ns": 949921617940558,
+    "bracket_inicio_ns": 118,
+    "bracket_fin_ns": 108,
+    "diferencia_nominal_ns": 8,
+    "comparacion_relojes": {
+      "estado": "valida",
+      "delta_raw_intervalo_ns": [
+        377672,
+        377898
+      ],
+      "delta_realtime_ns": 377793,
+      "residual_intervalo_ns": [
+        -105,
+        121
+      ],
+      "limite_ns": 50000,
+      "deriva_fisica_justificada_ppm": null,
+      "salto_fisico_demostrado": null,
+      "alcance": "exceso del umbral operativo no demuestra un salto fisico"
+    },
+    "t1_kernel": 1796306844.0170844,
+    "t2": 1796306844.0171802,
+    "t3": 1796306844.0172615,
+    "t4_kernel": 1796306844.0173638,
+    "t1_usuario": 1796306844.0170255,
+    "t4_usuario": 1796306844.0174034,
+    "mitad_local_epoch": 1796306844.017224,
+    "intervalo_offset_ms": [
+      -0.10228157043457031,
+      0.09584426879882812
+    ],
+    "offset_servidor_menos_cliente_ms": -0.0032186508178710938,
+    "retardo_red_ms": 0.19812583923339844,
+    "incertidumbre_red_ms": 0.09906291961669922,
+    "stratum": 2,
+    "leap": 0,
+    "refid_hex": "bac09e92"
+  }
+}

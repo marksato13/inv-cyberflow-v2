@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "bash",
+    "/home/gadmin/cyberflow-v2/codigo/operacion/preflight_lab.sh",
+    "1796306560",
+    "1796317360",
+    "10"
+  ],
+  "rc": 0,
+  "stdout": "{\"comprobacion\":\"span_sesion\",\"resultado\":\"ok\",\"detalle\":\"Gi1/0/23,Gi2/0/23 both -> Gi2/0/19 \"}\n{\"comprobacion\":\"span_destino_velocidad\",\"resultado\":\"ok\",\"detalle\":\"Gi2/0/19     SPAN:SONDA-SPAN:NI monitoring   999        a-full a-1000 10/100/1000BaseTX \"}\n{\"comprobacion\":\"span_destino_mtu\",\"resultado\":\"ok\",\"detalle\":\"MTU 9198 \"}\n{\"comprobacion\":\"vmnic2_velocidad\",\"resultado\":\"ok\",\"detalle\":\"1000 \"}\n{\"comprobacion\":\"ens37\",\"resultado\":\"ok\",\"detalle\":\"UP PROMISC \"}\n{\"comprobacion\":\"sensor1_servicios\",\"resultado\":\"ok\",\"detalle\":\"captura, suricata, limpieza \"}\n{\"comprobacion\":\"sensor1_espacio\",\"resultado\":\"ok\",\"detalle\":\"libre 112 GB >= necesario 10 + 4 GB \"}\n{\"comprobacion\":\"ntp_sensor1\",\"resultado\":\"ok\",\"detalle\":\"yes \"}\n{\"comprobacion\":\"sensor1_anillo\",\"resultado\":\"ok\",\"detalle\":\"ultimo PCAP hace 1 s \"}\n{\"comprobacion\":\"exclusion_v1\",\"resultado\":\"ok\",\"detalle\":\"*@2026-12-03T13:52:40+00:00/2026-12-03T17:12:40+00:00 \"}\n{\"comprobacion\":\"servidor_v2\",\"resultado\":\"ok\",\"detalle\":\"http y https con registro y limite 5 MB/s \"}\n{\"comprobacion\":\"srvdmz_sets_vacios\",\"resultado\":\"ok\",\"detalle\":\"limitados y bloqueados vacios \"}\n{\"comprobacion\":\"agente_v1_sombra\",\"resultado\":\"ok\",\"detalle\":\"sin --aplicar \"}\n{\"comprobacion\":\"ntp_srvdmz\",\"resultado\":\"ok\",\"detalle\":\"yes \"}\n{\"comprobacion\":\"dc1_sin_restricciones\",\"resultado\":\"ok\",\"detalle\":\"nft vacio \"}\n{\"comprobacion\":\"ntp_dc1\",\"resultado\":\"ok\",\"detalle\":\"yes \"}\n{\"comprobacion\":\"ntp_clientes\",\"resultado\":\"ok\",\"detalle\":\"yes \"}\n{\"comprobacion\":\"clientes_libre\",\"resultado\":\"ok\",\"detalle\":\"sin generadores vivos \"}\n{\"preflight\":\"ok\",\"fallos\":0}\n",
+  "stderr": "",
+  "epoch": 1796306568.7402182
+}
