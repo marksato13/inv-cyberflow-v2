@@ -1,0 +1,176 @@
+{
+  "alcance": "analisis offline; propuesta no adoptada; historicos intactos",
+  "fuentes": [
+    {
+      "fuente": "evidencias/bloque4/nativo-r2-hora-2026-12-03/tecnica/sensor.jsonl",
+      "sha256": "ba23aa29bdff2e7ee44fb058b25c86b67fa02c3229dd63807e6bea73482b85e5",
+      "lecturas": 611,
+      "duracion_observada_s": 610.000098198,
+      "bracket_mediano_ns": 202,
+      "bracket_max_ns": 622,
+      "mayores_50000": 0,
+      "alertas": []
+    },
+    {
+      "fuente": "evidencias/bloque4/nativo-r2-hora-2026-12-03/tecnica/dc1.jsonl",
+      "sha256": "beb01ccc7da91018314ba55d3f0bc82cb5fc8da2e46976991b12f6ee7cb1eb46",
+      "lecturas": 611,
+      "duracion_observada_s": 610.000126132,
+      "bracket_mediano_ns": 375,
+      "bracket_max_ns": 506,
+      "mayores_50000": 0,
+      "alertas": []
+    },
+    {
+      "fuente": "evidencias/bloque4/nativo-r2-hora-2026-12-03/temporal/vigilante-sensor.jsonl",
+      "sha256": "b4ef09d253c5536a57a2961fe6aa9577efc28bfa9c6487621ba582964ba56efb",
+      "lecturas": 702,
+      "duracion_observada_s": 701.000014513,
+      "bracket_mediano_ns": 194.0,
+      "bracket_max_ns": 515,
+      "mayores_50000": 0,
+      "alertas": []
+    },
+    {
+      "fuente": "evidencias/bloque4/nativo-r2-hora-2026-12-03/temporal/vigilante-dc1.jsonl",
+      "sha256": "0b2a9c6b98cc9153354fb2123358e262a178c56be831619a014bb89c4aaef04f",
+      "lecturas": 702,
+      "duracion_observada_s": 701.000039477,
+      "bracket_mediano_ns": 240.0,
+      "bracket_max_ns": 647,
+      "mayores_50000": 0,
+      "alertas": []
+    },
+    {
+      "fuente": "evidencias/bloque4/sonda-incremental-2026-12-03/temporal/vigilante-sensor.jsonl",
+      "sha256": "93b5986efe61143a1f4552ef3162de6d59b46424a5d65b73c35100b9f46e5253",
+      "lecturas": 332,
+      "duracion_observada_s": 331.000146182,
+      "bracket_mediano_ns": 189.0,
+      "bracket_max_ns": 61394,
+      "mayores_50000": 1,
+      "alertas": [
+        {
+          "equipo": "cyberflow-sensor",
+          "wall_ns": 1796306906847140527,
+          "raw_ns": 415439360162767,
+          "lectura_bracket_ns": 61394,
+          "raw_antes_ns": 415439360132070,
+          "raw_despues_ns": 415439360193464,
+          "estado_lectura": "insuficiente",
+          "alerta": [
+            "lectura local demasiado lenta"
+          ]
+        }
+      ]
+    },
+    {
+      "fuente": "evidencias/bloque4/sonda-incremental-2026-12-03/temporal/vigilante-dc1.jsonl",
+      "sha256": "7dfa94f694b6ca0e1091e00033ac0b66d0fe0be06516c30a7af69f2445922265",
+      "lecturas": 332,
+      "duracion_observada_s": 331.000058835,
+      "bracket_mediano_ns": 179.0,
+      "bracket_max_ns": 631,
+      "mayores_50000": 0,
+      "alertas": []
+    }
+  ],
+  "arista_historica": {
+    "L_ns": 1000082412,
+    "U_ns": 1000143994,
+    "W_ns": 1000095579,
+    "residual_ns": [
+      -48415,
+      13167
+    ],
+    "ppm_intervalo": [
+      -48.40802953419525,
+      13.165914970615441
+    ],
+    "comparacion": "compatible_observacional",
+    "cobertura_observacional": true
+  },
+  "lectura_historica": "insuficiente; sin muestra siguiente; no reaprobar",
+  "ejemplos_sinteticos": {
+    "compatible": {
+      "L_ns": 999999900,
+      "U_ns": 1000000100,
+      "W_ns": 1000000000,
+      "residual_ns": [
+        -100,
+        100
+      ],
+      "ppm_intervalo": [
+        -0.099999990000001,
+        0.100000010000001
+      ],
+      "comparacion": "compatible_observacional",
+      "cobertura_observacional": true
+    },
+    "lenta_compatible": {
+      "L_ns": 999999900,
+      "U_ns": 1000060000,
+      "W_ns": 1000030000,
+      "residual_ns": [
+        -30000,
+        30100
+      ],
+      "ppm_intervalo": [
+        -29.99820010799352,
+        30.1000030100003
+      ],
+      "comparacion": "compatible_observacional",
+      "cobertura_observacional": true
+    },
+    "ambigua": {
+      "L_ns": 999999900,
+      "U_ns": 1000060000,
+      "W_ns": 1000120000,
+      "residual_ns": [
+        60000,
+        120100
+      ],
+      "ppm_intervalo": [
+        59.99640021598704,
+        120.1000120100012
+      ],
+      "comparacion": "insuficiente",
+      "cobertura_observacional": true
+    },
+    "exceso_con_lectura_lenta": {
+      "L_ns": 999999900,
+      "U_ns": 1000060000,
+      "W_ns": 1002000000,
+      "residual_ns": [
+        1940000,
+        2000100
+      ],
+      "ppm_intervalo": [
+        1939.8836069835809,
+        2000.10020001002
+      ],
+      "comparacion": "exceso_operativo_demostrado",
+      "cobertura_observacional": true
+    },
+    "hueco": {
+      "L_ns": 1999999900,
+      "U_ns": 2000000100,
+      "W_ns": 2000000000,
+      "residual_ns": [
+        -100,
+        100
+      ],
+      "ppm_intervalo": [
+        -0.04999999750000012,
+        0.050000002500000126
+      ],
+      "comparacion": "compatible_observacional",
+      "cobertura_observacional": false
+    }
+  },
+  "lecturas_planificadas_dos_hosts_sin_margenes": {
+    "1h": 7202,
+    "49h": 352802
+  },
+  "limitacion": "no se estima probabilidad de fallo: series cortas y censuradas al abortar"
+}

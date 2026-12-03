@@ -69,3 +69,8 @@ El objetivo es comprobar juntos los seis perfiles, sus respuestas y pausas, siet
 ## Actualizacion 3-dic: sonda incremental
 
 Estado vigente R1.4/R1.6/R2.5: [matriz B4](MATRIZ-B1-B4-V4A-2026-11-30.md) e [informe](../evidencias/bloque4/sonda-incremental-2026-12-03/README.md). Codigo/despliegue comprobados; tres tandas aptas, pero vigilancia posterior insuficiente (Sensor1 61394 ns). Arranque bloqueado, 0 s de generacion, intento no_aprobada. Cierre de aborto y parada comprobados; hora, C10 y cierre integrado siguen pendientes, sin resolver observaciones completas. V1 activo, Clientes encendida sin generadores.
+
+
+## 3-dic: revisión de viabilidad del control local, sin nueva ejecución
+
+R1.4/R1.6/R2.5: [propuesta prospectiva](BLOQUE4-VIABILIDAD-LECTURAS-2026-12-03.md) y [análisis offline reproducible](../evidencias/bloque4/viabilidad-lecturas-2026-12-03/resultado.json). Origen de 50 µs rastreado a afc4de0 (residual de sonda) y 9ba7c7c (bracket del vigilante); sin derivación documentada desde C10. Nativo no acredita todas las lecturas ≤50 µs durante 1 h/49 h; lectura 61394 ns permanece insuficiente bajo protocolo vigente, intento no_aprobada intacto. Propuesta de comparación observacional por intervalos conserva muestras y separa calidad, cobertura e integridad; pendiente de aprobación, implementación y validación, sin despliegue. Cotas causales desconocidas siguen null; no se inventa continuidad entre anclas. B1–B3 conservados; B4 bloqueado para nueva hora/49 h. No se cierra una observación completa por esta propuesta.
