@@ -32,7 +32,12 @@ def cargar_vigilante():
 
 
 def continuidad_entre_tandas(muestras, desde, hasta, max_gap_s=1.2,
-                              max_ppm=100, max_bracket_ns=50_000):
+                              max_ppm=100, max_bracket_ns=50_000, regla="historica"):
+    if regla == "observacion_intervalos_v2":
+        from observacion_intervalos import auditar
+        return auditar(muestras, desde, hasta, exigir_cierre=True)
+    if regla != "historica":
+        raise ValueError("regla desconocida")
     problemas = []
     if len(muestras) < 2:
         return {"ok": False, "problemas": ["menos de dos lecturas"]}

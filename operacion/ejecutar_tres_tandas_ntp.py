@@ -117,21 +117,23 @@ def verificar_eventos(delta):
 def ejecutar(base, t0, modo="misma_ip", regla="historica_025"):
     if modo not in ("misma_ip", "vip_mismo_reloj"):
         raise ValueError("modo NTP desconocido")
-    if regla not in ("historica_025", "prospectiva_v1") or (
-            regla == "prospectiva_v1" and modo != "vip_mismo_reloj"):
+    if regla not in ("historica_025", "prospectiva_v1", "observacion_intervalos_v2") or (
+            regla in ("prospectiva_v1", "observacion_intervalos_v2") and modo != "vip_mismo_reloj"):
         raise ValueError("regla prospectiva requiere dos VIP")
+    if regla == "observacion_intervalos_v2" and os.environ.get("CF_ADQUIRENTE_RELOJ") != "nativo":
+        raise ValueError("observacion_intervalos_v2 requiere CF_ADQUIRENTE_RELOJ=nativo")
     if base.exists() or t0 % 60 or t0 < time.time() + 180:
         raise ValueError("ID existente o T0 sin al menos 180 s de margen")
     base.mkdir(parents=True)
     procesos = {}
     try:
         sup.capturar_instantaneas(base, "inicio")
-        sup.verificar_scripts(base)
+        sup.verificar_scripts(base, regla)
         if modo == "vip_mismo_reloj":
             preflight_dos_vip(base)
             eventos_inicio = capturar_marcadores(base, "inicio")
         hasta = t0 + 160  # al menos T0+152; margen para la Ãºltima auditorÃ­a
-        sup.guardar(base / "control.json", {"id": base.name, "t0": t0,
+        sup.guardar(base / "control.json", {"id": base.name, "t0": t0, "iniciado_epoch": time.time(),
                     "hasta_vigilantes": hasta, "modo": modo, "regla": regla,
                     "referencia_sensor": "10.10.60.1" if modo == "vip_mismo_reloj" else "10.10.10.1",
                     "referencia_dc1": "10.10.10.1",
@@ -144,7 +146,8 @@ def ejecutar(base, t0, modo="misma_ip", regla="historica_025"):
                  (base / f"vigilante-{nombre}.stderr.txt").open("x") as error:
                 procesos[nombre] = subprocess.Popen(
                     sup.ssh(host, "python3", f"{remoto}/vigilar_reloj_c10.py",
-                            "-", "--hasta-epoch", str(hasta), "--adquirente", os.environ.get("CF_ADQUIRENTE_RELOJ", "python")),
+                            "-", "--hasta-epoch", str(hasta), "--adquirente", os.environ.get("CF_ADQUIRENTE_RELOJ", "python"),
+                    *(["--regla", "observacion_intervalos_v2", "--desde-epoch", str(t0)] if regla == "observacion_intervalos_v2" else [])),
                     stdin=subprocess.DEVNULL, stdout=salida, stderr=error)
         if modo == "vip_mismo_reloj":
             with (base / "vigilante-vips.jsonl").open("x") as salida, \
@@ -158,12 +161,12 @@ def ejecutar(base, t0, modo="misma_ip", regla="historica_025"):
             argumentos = (base, t, procesos,
                           "10.10.60.1" if modo == "vip_mismo_reloj" else "10.10.10.1",
                           "10.10.10.1", modo)
-            if regla == "prospectiva_v1":
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
                 sup.tanda(*argumentos, regla=regla)
             else:
                 sup.tanda(*argumentos)
             sup.capturar_instantaneas(base, f"tanda-{t}")
-            if regla == "prospectiva_v1":
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
                 fuentes_vigentes(base, f"tanda-{t}")
         for nombre, proc in procesos.items():
             if proc.wait(timeout=20):
@@ -176,7 +179,7 @@ def ejecutar(base, t0, modo="misma_ip", regla="historica_025"):
             sup.guardar(base / "eventos-evaluados.json", revision)
             if any(x["eventos"] for x in revision.values()):
                 raise RuntimeError("evento_carp_ntpd_durante_tandas")
-        if regla == "prospectiva_v1":
+        if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
             tandas = [{"previsto_epoch": t, **{nombre: json.loads(
                 (base / f"tanda-{t}-{archivo}.json").read_text(encoding="utf-8-sig"))
                 for nombre, archivo in (("sensor1", "sensor"), ("dc1", "dc1"),
@@ -186,16 +189,16 @@ def ejecutar(base, t0, modo="misma_ip", regla="historica_025"):
                 base / f"vigilante-{nombre}.jsonl")
             resultado = prospectiva.evaluar_serie(
                 tandas, leer("sensor"), leer("dc1"), leer("vips"),
-                revision, t0, t0 + 120)
+                revision, t0, t0 + 120, regla, exigir_cierre=regla == "observacion_intervalos_v2")
             sup.guardar(base / "serie-tres-tandas.json", resultado)
-            if resultado["estado"] != "apta_para_diagnostico":
+            if resultado["estado"] != prospectiva.estado_apto(regla):
                 raise RuntimeError("serie_prospectiva_no_conforme:" + resultado["estado"])
         sup.guardar(base / "fin.json", {"estado": "condicionada_no_certifica",
                     "fin_bastion_epoch": time.time()})
         sup.evento(base, "fin", estado="condicionada_no_certifica")
         return 0
     except Exception as exc:
-        sup.guardar(base / "fallo.json", {"motivo": str(exc)[:500],
+        sup.guardar(base / "fallo.json", {**({"observaciones": exc.resultados} if hasattr(exc, "resultados") else {}), "motivo": str(exc)[:500],
                     "epoch_bastion": time.time()})
         sup.evento(base, "fallo", detalle=str(exc)[:500])
         try:
@@ -224,7 +227,7 @@ if __name__ == "__main__":
     p.add_argument("directorio", type=Path)
     p.add_argument("--t0", type=int, required=True)
     p.add_argument("--modo", choices=("misma_ip", "vip_mismo_reloj"), default="misma_ip")
-    p.add_argument("--regla", choices=("historica_025", "prospectiva_v1"),
+    p.add_argument("--regla", choices=("historica_025", "prospectiva_v1", "observacion_intervalos_v2"),
                    default="historica_025")
     a = p.parse_args()
     sys.exit(ejecutar(a.directorio, a.t0, a.modo, a.regla))

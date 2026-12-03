@@ -1,0 +1,640 @@
+{
+  "tipo": "simulacion_tecnica_no_investigacion",
+  "plataforma": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "replay_codigo_final": "coincide_en_16_archivos",
+  "resultados": [
+    {
+      "caso": "fallo",
+      "host": "sensor",
+      "duracion_sintetica_s": 3600,
+      "lecturas": 3601,
+      "bytes": 2780430,
+      "sha256": "600295b4c672a18378ec28527de1818bc92fa848182189c11c3e3eb5d472bd0a",
+      "escritura_y_evaluacion_s": 0.055160899995826185,
+      "cpu_escritura_y_evaluacion_s": 0.0625,
+      "replay_s": 0.12222609994933009,
+      "cpu_replay_s": 0.125,
+      "max_paso_escritura_s": 0.00028799998108297586,
+      "consulta_incremental_sin_novedad_media_s": 0.00011773800011724233,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23367680,
+        "working_set_bytes": 23367680,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23412736,
+        "working_set_bytes": 23412736,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "fallo",
+        "ok": false,
+        "fallos": [
+          "exceso_operativo_100ppm"
+        ],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "sensor",
+        "lecturas": 3601,
+        "lecturas_lentas": 6,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "1h-fallo"
+    },
+    {
+      "caso": "fallo",
+      "host": "dc1",
+      "duracion_sintetica_s": 3600,
+      "lecturas": 3601,
+      "bytes": 2769341,
+      "sha256": "c6cb7dfc8d86a638654bee4eb7f2714f604f60119b0bee0c699c4476ce84d1fa",
+      "escritura_y_evaluacion_s": 0.05589910002890974,
+      "cpu_escritura_y_evaluacion_s": 0.0625,
+      "replay_s": 0.1173244999954477,
+      "cpu_replay_s": 0.109375,
+      "max_paso_escritura_s": 0.00016549997963011265,
+      "consulta_incremental_sin_novedad_media_s": 0.00010918500018306077,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23416832,
+        "working_set_bytes": 23416832,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23433216,
+        "working_set_bytes": 23433216,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "dc1",
+        "lecturas": 3601,
+        "lecturas_lentas": 6,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "1h-fallo"
+    },
+    {
+      "caso": "hueco",
+      "host": "sensor",
+      "duracion_sintetica_s": 3600,
+      "lecturas": 3601,
+      "bytes": 2780147,
+      "sha256": "99e369959eb82840a3687a5c71e36372f4bc35f7ddb4d3ff4ab9d975be2e1481",
+      "escritura_y_evaluacion_s": 0.052830500062555075,
+      "cpu_escritura_y_evaluacion_s": 0.03125,
+      "replay_s": 0.13193440006580204,
+      "cpu_replay_s": 0.140625,
+      "max_paso_escritura_s": 0.00019970000721514225,
+      "consulta_incremental_sin_novedad_media_s": 0.00015899199992418288,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23310336,
+        "working_set_bytes": 23310336,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23355392,
+        "working_set_bytes": 23355392,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "sensor",
+        "lecturas": 3601,
+        "lecturas_lentas": 6,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "1h-hueco"
+    },
+    {
+      "caso": "hueco",
+      "host": "dc1",
+      "duracion_sintetica_s": 3600,
+      "lecturas": 3600,
+      "bytes": 2797368,
+      "sha256": "dd3acac495c4d41dc9a9a63c9234c107dcf2d4f5e06c2aced0e947b2b89618d2",
+      "escritura_y_evaluacion_s": 0.06059799995273352,
+      "cpu_escritura_y_evaluacion_s": 0.0625,
+      "replay_s": 0.1449399000266567,
+      "cpu_replay_s": 0.140625,
+      "max_paso_escritura_s": 0.0002215999411419034,
+      "consulta_incremental_sin_novedad_media_s": 0.00022373500047251582,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23355392,
+        "working_set_bytes": 23355392,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23371776,
+        "working_set_bytes": 23371776,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "insuficiente",
+        "ok": false,
+        "fallos": [],
+        "insuficiencias": [
+          "hueco_temporal"
+        ],
+        "pendiente": null,
+        "equipo": "dc1",
+        "lecturas": 3600,
+        "lecturas_lentas": 6,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "1h-hueco"
+    },
+    {
+      "caso": "lentas",
+      "host": "sensor",
+      "duracion_sintetica_s": 3600,
+      "lecturas": 3601,
+      "bytes": 2780147,
+      "sha256": "99e369959eb82840a3687a5c71e36372f4bc35f7ddb4d3ff4ab9d975be2e1481",
+      "escritura_y_evaluacion_s": 0.05363859992939979,
+      "cpu_escritura_y_evaluacion_s": 0.0625,
+      "replay_s": 0.12303909996990114,
+      "cpu_replay_s": 0.125,
+      "max_paso_escritura_s": 0.00016059994231909513,
+      "consulta_incremental_sin_novedad_media_s": 0.00016265499987639487,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23642112,
+        "working_set_bytes": 23642112,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23678976,
+        "working_set_bytes": 23678976,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "sensor",
+        "lecturas": 3601,
+        "lecturas_lentas": 6,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "1h-lentas"
+    },
+    {
+      "caso": "lentas",
+      "host": "dc1",
+      "duracion_sintetica_s": 3600,
+      "lecturas": 3601,
+      "bytes": 2769341,
+      "sha256": "c6cb7dfc8d86a638654bee4eb7f2714f604f60119b0bee0c699c4476ce84d1fa",
+      "escritura_y_evaluacion_s": 0.061115400050766766,
+      "cpu_escritura_y_evaluacion_s": 0.0625,
+      "replay_s": 0.10537469992414117,
+      "cpu_replay_s": 0.109375,
+      "max_paso_escritura_s": 0.00020460004452615976,
+      "consulta_incremental_sin_novedad_media_s": 0.00010572500061243772,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23687168,
+        "working_set_bytes": 23687168,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23695360,
+        "working_set_bytes": 23695360,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "dc1",
+        "lecturas": 3601,
+        "lecturas_lentas": 6,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "1h-lentas"
+    },
+    {
+      "caso": "limpio",
+      "host": "sensor",
+      "duracion_sintetica_s": 3600,
+      "lecturas": 3601,
+      "bytes": 2779607,
+      "sha256": "c5623b37400cf8f5fcedd5b1941d3b5a9c4dbab08ad5426525b7108d601c4d26",
+      "escritura_y_evaluacion_s": 0.04284919996280223,
+      "cpu_escritura_y_evaluacion_s": 0.03125,
+      "replay_s": 0.09033949999138713,
+      "cpu_replay_s": 0.078125,
+      "max_paso_escritura_s": 0.0001957999775186181,
+      "consulta_incremental_sin_novedad_media_s": 0.00010501099983230233,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23281664,
+        "working_set_bytes": 23281664,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23326720,
+        "working_set_bytes": 23326720,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "sensor",
+        "lecturas": 3601,
+        "lecturas_lentas": 0,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "1h-limpio"
+    },
+    {
+      "caso": "limpio",
+      "host": "dc1",
+      "duracion_sintetica_s": 3600,
+      "lecturas": 3601,
+      "bytes": 2768801,
+      "sha256": "02495abd13c5a6b3ec326c15dc48f0cb7a176e09cc87e59de1afe1a8953acf11",
+      "escritura_y_evaluacion_s": 0.0415692999958992,
+      "cpu_escritura_y_evaluacion_s": 0.046875,
+      "replay_s": 0.09124779992271215,
+      "cpu_replay_s": 0.078125,
+      "max_paso_escritura_s": 0.00018019997514784336,
+      "consulta_incremental_sin_novedad_media_s": 9.173500002361834e-05,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23326720,
+        "working_set_bytes": 23326720,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23343104,
+        "working_set_bytes": 23343104,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "dc1",
+        "lecturas": 3601,
+        "lecturas_lentas": 0,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "1h-limpio"
+    },
+    {
+      "caso": "fallo",
+      "host": "sensor",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176401,
+      "bytes": 139280336,
+      "sha256": "dc81f26ccd9bdce3c970d9d860754f810bb006e031b1a2718e07cbdc9aee77d6",
+      "escritura_y_evaluacion_s": 2.923400399973616,
+      "cpu_escritura_y_evaluacion_s": 2.859375,
+      "replay_s": 9.237316699931398,
+      "cpu_replay_s": 9.03125,
+      "max_paso_escritura_s": 0.00041960005182772875,
+      "consulta_incremental_sin_novedad_media_s": 0.0003919579996727407,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23306240,
+        "working_set_bytes": 23306240,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23347200,
+        "working_set_bytes": 23347200,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "fallo",
+        "ok": false,
+        "fallos": [
+          "exceso_operativo_100ppm"
+        ],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "sensor",
+        "lecturas": 176401,
+        "lecturas_lentas": 294,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "49h-fallo"
+    },
+    {
+      "caso": "fallo",
+      "host": "dc1",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176401,
+      "bytes": 138750847,
+      "sha256": "e540ba29a727829bdf3fc8574f40f10ff8f78a699a99ca60923355592ebfe29c",
+      "escritura_y_evaluacion_s": 4.986381100025028,
+      "cpu_escritura_y_evaluacion_s": 4.828125,
+      "replay_s": 7.231387400068343,
+      "cpu_replay_s": 7.09375,
+      "max_paso_escritura_s": 0.00219890009611845,
+      "consulta_incremental_sin_novedad_media_s": 0.00011841000057756901,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23351296,
+        "working_set_bytes": 23351296,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23388160,
+        "working_set_bytes": 23388160,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "dc1",
+        "lecturas": 176401,
+        "lecturas_lentas": 294,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "49h-fallo"
+    },
+    {
+      "caso": "hueco",
+      "host": "sensor",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176401,
+      "bytes": 139280053,
+      "sha256": "61104bd157c1f3ceb572a6312f2c1e0c0678b74099a29580edcd65b0c0290b75",
+      "escritura_y_evaluacion_s": 2.7511970999184996,
+      "cpu_escritura_y_evaluacion_s": 2.640625,
+      "replay_s": 6.170933000044897,
+      "cpu_replay_s": 5.953125,
+      "max_paso_escritura_s": 0.003574599977582693,
+      "consulta_incremental_sin_novedad_media_s": 0.00011485500028356909,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23379968,
+        "working_set_bytes": 23379968,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23515136,
+        "working_set_bytes": 23515136,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "sensor",
+        "lecturas": 176401,
+        "lecturas_lentas": 294,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "49h-hueco"
+    },
+    {
+      "caso": "hueco",
+      "host": "dc1",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176400,
+      "bytes": 140161258,
+      "sha256": "7d257a3ee87f17e45eb2b72706063bde384ddfd5e20bcc90322240375b17c653",
+      "escritura_y_evaluacion_s": 3.0784790000179783,
+      "cpu_escritura_y_evaluacion_s": 3.015625,
+      "replay_s": 6.316908899927512,
+      "cpu_replay_s": 6.203125,
+      "max_paso_escritura_s": 0.0005062000127509236,
+      "consulta_incremental_sin_novedad_media_s": 0.0003225640009623021,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23515136,
+        "working_set_bytes": 23515136,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23531520,
+        "working_set_bytes": 23531520,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "insuficiente",
+        "ok": false,
+        "fallos": [],
+        "insuficiencias": [
+          "hueco_temporal"
+        ],
+        "pendiente": null,
+        "equipo": "dc1",
+        "lecturas": 176400,
+        "lecturas_lentas": 294,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "49h-hueco"
+    },
+    {
+      "caso": "lentas",
+      "host": "sensor",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176401,
+      "bytes": 139280053,
+      "sha256": "61104bd157c1f3ceb572a6312f2c1e0c0678b74099a29580edcd65b0c0290b75",
+      "escritura_y_evaluacion_s": 2.5027387000154704,
+      "cpu_escritura_y_evaluacion_s": 2.46875,
+      "replay_s": 6.1819766999688,
+      "cpu_replay_s": 6.0625,
+      "max_paso_escritura_s": 0.0005148999625816941,
+      "consulta_incremental_sin_novedad_media_s": 0.00011788300005719066,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23330816,
+        "working_set_bytes": 23330816,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23371776,
+        "working_set_bytes": 23371776,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "sensor",
+        "lecturas": 176401,
+        "lecturas_lentas": 294,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "49h-lentas"
+    },
+    {
+      "caso": "lentas",
+      "host": "dc1",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176401,
+      "bytes": 138750847,
+      "sha256": "e540ba29a727829bdf3fc8574f40f10ff8f78a699a99ca60923355592ebfe29c",
+      "escritura_y_evaluacion_s": 2.7500760999973863,
+      "cpu_escritura_y_evaluacion_s": 2.671875,
+      "replay_s": 6.232718699960969,
+      "cpu_replay_s": 6.140625,
+      "max_paso_escritura_s": 0.0003899999428540468,
+      "consulta_incremental_sin_novedad_media_s": 0.0002978630003053695,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23371776,
+        "working_set_bytes": 23371776,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23388160,
+        "working_set_bytes": 23388160,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "dc1",
+        "lecturas": 176401,
+        "lecturas_lentas": 294,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "49h-lentas"
+    },
+    {
+      "caso": "limpio",
+      "host": "sensor",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176401,
+      "bytes": 138960829,
+      "sha256": "2aa6cccfd12f40a1bdbf0700c41ca4c9337a7bab5aeb09020bf485a34c32da43",
+      "escritura_y_evaluacion_s": 2.117343300022185,
+      "cpu_escritura_y_evaluacion_s": 2.109375,
+      "replay_s": 6.791816600016318,
+      "cpu_replay_s": 6.640625,
+      "max_paso_escritura_s": 0.00046309991739690304,
+      "consulta_incremental_sin_novedad_media_s": 0.00010800800053402782,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23367680,
+        "working_set_bytes": 23367680,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23408640,
+        "working_set_bytes": 23408640,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "sensor",
+        "lecturas": 176401,
+        "lecturas_lentas": 0,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "49h-limpio"
+    },
+    {
+      "caso": "limpio",
+      "host": "dc1",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176401,
+      "bytes": 138431623,
+      "sha256": "46aed93744a97dd12cfa849708bcb25c845adfc92cffbc0ee6f40c612f16ba19",
+      "escritura_y_evaluacion_s": 3.010895699961111,
+      "cpu_escritura_y_evaluacion_s": 2.890625,
+      "replay_s": 6.196101400069892,
+      "cpu_replay_s": 6.03125,
+      "max_paso_escritura_s": 0.000998099916614592,
+      "consulta_incremental_sin_novedad_media_s": 0.00014972300035879016,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23408640,
+        "working_set_bytes": 23408640,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23425024,
+        "working_set_bytes": 23425024,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "dc1",
+        "lecturas": 176401,
+        "lecturas_lentas": 0,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      },
+      "secuencia": "49h-limpio"
+    }
+  ]
+}

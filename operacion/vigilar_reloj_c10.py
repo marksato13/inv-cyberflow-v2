@@ -85,8 +85,64 @@ def evaluar_lectura(dato, anterior=None, max_gap_s=1.2,
             "alertas": alertas}
 
 
+def vigilar_observacion(hasta_epoch, salida, desde_epoch=None, intervalo_s=1.0):
+    from observacion_intervalos import Maquina, MODO
+    if _lector_nativo is None:
+        raise ValueError("observacion_intervalos_v2 requiere adquirente nativo explicito")
+    inicio_wall, inicio_mono = time.time(), time.monotonic()
+    desde = inicio_wall if desde_epoch is None else desde_epoch
+    import math
+    if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in (desde, hasta_epoch)) or intervalo_s != 1.0 or not inicio_wall < hasta_epoch or desde >= hasta_epoch:
+        raise ValueError("periodo observacional invalido")
+    maquina = Maquina()
+    siguiente = inicio_mono
+    tope = inicio_mono + (hasta_epoch-inicio_wall) + 1.2
+    ultima_recepcion = None
+    extra = False
+    destino = nullcontext(sys.stdout) if salida == Path("-") else salida.open("x", encoding="utf-8", newline="\n")
+    with destino as f:
+        def emitir(d):
+            try:
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
+                f.flush()
+            except (OSError, ValueError) as exc:
+                sys.stderr.write(json.dumps({"protocolo": MODO, "error_escritura": str(exc), "registro_no_guardado": d}) + "\n")
+                raise
+        while True:
+            ahora = time.monotonic()
+            if ahora > tope or ultima_recepcion is not None and ahora-ultima_recepcion > 1.2:
+                maquina.insuficiencias.add("plazo_lectura_vencido")
+                break
+            try:
+                dato = muestra()
+            except (OSError, ValueError) as exc:
+                dato = {"equipo": socket.gethostname(), "error_adquisicion": str(exc)}
+            dato["observacion"] = maquina.observar(dato)
+            emitir(dato)
+            ultima_recepcion = time.monotonic()
+            r = maquina.resumen(final=False)
+            if r["fallos"] or maquina.insuficiencias:
+                break
+            if extra:
+                break  # una muestra ordinaria posterior al extremo; nunca buscar un mínimo
+            if maquina.ultima is not None and maquina.ultima[1]/1e9 >= hasta_epoch:
+                if maquina.pendiente is None:
+                    break
+                extra = True
+            siguiente += intervalo_s
+            time.sleep(max(0, siguiente-time.monotonic()))
+        resumen = maquina.resumen(desde, hasta_epoch, final=True)
+        emitir({"tipo": "cierre_observacion", "protocolo": MODO,
+                "desde_epoch": desde, "hasta_epoch": hasta_epoch, "resumen": resumen})
+        return 0 if resumen["ok"] else 3
+
+
 def vigilar(hasta_epoch, salida: Path, intervalo_s=1.0,
-            max_gap_s=1.2, max_ppm=100):
+            max_gap_s=1.2, max_ppm=100, regla="historica", desde_epoch=None):
+    if regla == "observacion_intervalos_v2":
+        return vigilar_observacion(hasta_epoch, salida, desde_epoch, intervalo_s)
+    if regla != "historica":
+        raise ValueError("regla desconocida")
     if intervalo_s <= 0 or hasta_epoch <= time.time():
         raise ValueError("intervalo y hasta_epoch deben ser futuros y positivos")
     siguiente = time.monotonic()
@@ -118,9 +174,11 @@ if __name__ == "__main__":
     p.add_argument("--hasta-epoch", type=float, required=True)
     p.add_argument("--intervalo-s", type=float, default=1.0)
     p.add_argument("--adquirente", choices=("python", "nativo"), default="python")
+    p.add_argument("--regla", choices=("historica", "observacion_intervalos_v2"), default="historica")
+    p.add_argument("--desde-epoch", type=float)
     a = p.parse_args()
     if a.adquirente == "nativo":
         from adquirir_reloj import cargar, leer
         _biblioteca, _funcion = cargar()
         _lector_nativo = lambda: leer(_funcion)
-    sys.exit(vigilar(a.hasta_epoch, a.salida, a.intervalo_s))
+    sys.exit(vigilar(a.hasta_epoch, a.salida, a.intervalo_s, regla=a.regla, desde_epoch=a.desde_epoch))

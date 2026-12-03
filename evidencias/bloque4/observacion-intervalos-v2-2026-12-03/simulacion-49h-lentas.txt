@@ -1,0 +1,84 @@
+{
+  "tipo": "simulacion_tecnica_no_investigacion",
+  "plataforma": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "limitacion": "no mide scheduling real, transporte SSH, captura ni estabilidad temporal del laboratorio",
+  "resultados": [
+    {
+      "host": "sensor",
+      "caso": "lentas",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176401,
+      "bytes": 139280053,
+      "sha256": "61104bd157c1f3ceb572a6312f2c1e0c0678b74099a29580edcd65b0c0290b75",
+      "escritura_y_evaluacion_s": 2.5027387000154704,
+      "cpu_escritura_y_evaluacion_s": 2.46875,
+      "replay_s": 6.1819766999688,
+      "cpu_replay_s": 6.0625,
+      "max_paso_escritura_s": 0.0005148999625816941,
+      "consulta_incremental_sin_novedad_media_s": 0.00011788300005719066,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23330816,
+        "working_set_bytes": 23330816,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23371776,
+        "working_set_bytes": 23371776,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "sensor",
+        "lecturas": 176401,
+        "lecturas_lentas": 294,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      }
+    },
+    {
+      "host": "dc1",
+      "caso": "lentas",
+      "duracion_sintetica_s": 176400,
+      "lecturas": 176401,
+      "bytes": 138750847,
+      "sha256": "e540ba29a727829bdf3fc8574f40f10ff8f78a699a99ca60923355592ebfe29c",
+      "escritura_y_evaluacion_s": 2.7500760999973863,
+      "cpu_escritura_y_evaluacion_s": 2.671875,
+      "replay_s": 6.232718699960969,
+      "cpu_replay_s": 6.140625,
+      "max_paso_escritura_s": 0.0003899999428540468,
+      "consulta_incremental_sin_novedad_media_s": 0.0002978630003053695,
+      "memoria_tras_escritura": {
+        "pico_proceso_bytes": 23371776,
+        "working_set_bytes": 23371776,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "memoria_tras_replay": {
+        "pico_proceso_bytes": 23388160,
+        "working_set_bytes": 23388160,
+        "metodo": "GetProcessMemoryInfo; pico acumulado del proceso, incluye interprete"
+      },
+      "resultado": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa_con_incidencias",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "dc1",
+        "lecturas": 176401,
+        "lecturas_lentas": 294,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "tipo": "comprobacion_formato_no_prueba_laboratorio",
+  "comando": "git diff --cached --check",
+  "rc": 2,
+  "causa": "CRLF de salidas originales Windows interpretado como trailing whitespace; commit no ejecutado",
+  "resolucion": "verificar con cr-at-eol local al comando, sin alterar logs originales ni configuracion Git permanente"
+}

@@ -111,6 +111,8 @@ class Vigia:
                            detalle=resultado["detalle"])
             self.parar("tiempo_c10_" + resultado["motivo"])
             return False
+        if resultado.get("conforme_observacional") is False:
+            self.registrar("control_temporal_pendiente", **resultado)
         self.ultimo_control_temporal = ahora
         return True
 

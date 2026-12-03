@@ -10,13 +10,20 @@ import math
 from pathlib import Path
 
 import auditar_serie_ntp_c10 as serie
+from observacion_intervalos import MODO, auditar
+
+
+def estado_apto(regla):
+    return "apta_observacional" if regla == MODO else "apta_para_diagnostico"
 
 
 def finito(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
-def evaluar_tanda(auditoria, sensor, dc1):
+def evaluar_tanda(auditoria, sensor, dc1, regla="prospectiva_v1"):
+    if regla not in ("prospectiva_v1", MODO):
+        raise ValueError("regla desconocida")
     fallos, insuficiencias = [], []
     c = auditoria.get("comparacion") or {}
     identidad = c.get("identidad_vips") or {}
@@ -36,7 +43,14 @@ def evaluar_tanda(auditoria, sensor, dc1):
                 any(not isinstance(m, dict) or "error" in m for m in muestras) or
                 estado.get("validas") != 8 or estado.get("total") != 8):
             insuficiencias.append(nombre + ": ocho muestras íntegras ausentes")
-        if estado.get("continua") is not True:
+        if regla == MODO:
+            from auditar_ntp_kernel import continuidad_estructurada
+            comprobacion = continuidad_estructurada(bruto)
+            fallos.extend(nombre + ": " + x for x in comprobacion["fallos"])
+            insuficiencias.extend(nombre + ": " + x for x in comprobacion["insuficiencias"])
+            if estado.get("continua") is not True:
+                insuficiencias.append(nombre + ": comparacion local de la sonda no acreditada")
+        elif estado.get("continua") is not True:
             motivo = str(estado.get("motivo", "")).lower()
             if any(x in motivo for x in ("salto", "deriva superior", "stratum cambió",
                                          "marcas no crecientes")):
@@ -57,14 +71,17 @@ def evaluar_tanda(auditoria, sensor, dc1):
             c["pares"] < 1 or not finito(elegido.get("separacion_s")) or
             elegido["separacion_s"] > .02 or elegido["separacion_s"] < 0):
         insuficiencias.append("comparación pareada finita y recalculable ausente")
-    estado = "fallo" if fallos else "indeterminado" if insuficiencias else "apta_para_diagnostico"
-    return {"estado": estado, "fallos": fallos, "insuficiencias": insuficiencias,
+    estado = "fallo" if fallos else "indeterminado" if insuficiencias else estado_apto(regla)
+    return {**({"regla": MODO, "continuidad_fisica_garantizada": False} if regla == MODO else {}),
+            "estado": estado, "fallos": fallos, "insuficiencias": insuficiencias,
             "incertidumbre_total_ms": total if finito(total) else None,
             "estado_puerta_025_original": auditoria.get("estado_tanda"),
             "limite": "no certifica C10 ni atribuye causa"}
 
 
-def evaluar_serie(tandas, vig_sensor, vig_dc1, vig_vips, eventos, desde, hasta):
+def evaluar_serie(tandas, vig_sensor, vig_dc1, vig_vips, eventos, desde, hasta, regla="prospectiva_v1", exigir_cierre=False):
+    if regla not in ("prospectiva_v1", MODO):
+        raise ValueError("regla desconocida")
     fallos, insuficiencias = [], []
     if (not all(finito(x) for x in (desde, hasta)) or hasta < desde or
             (hasta - desde) % 60 != 0):
@@ -75,9 +92,10 @@ def evaluar_serie(tandas, vig_sensor, vig_dc1, vig_vips, eventos, desde, hasta):
     resultados = []
     referencias, stratum, refids = set(), set(), set()
     vigilantes = {}
+    observaciones = {}
     for t in tandas:
         try:
-            r = evaluar_tanda(t["auditoria"], t["sensor1"], t["dc1"])
+            r = evaluar_tanda(t["auditoria"], t["sensor1"], t["dc1"], regla)
             resultados.append({"previsto_epoch": t["previsto_epoch"], **r})
             for nombre in ("sensor1", "dc1"):
                 datos = t[nombre]
@@ -101,6 +119,15 @@ def evaluar_serie(tandas, vig_sensor, vig_dc1, vig_vips, eventos, desde, hasta):
         insuficiencias.append("stratum o refid no uniformes")
     for nombre, datos in (("sensor1", vig_sensor), ("dc1", vig_dc1)):
         try:
+            if regla == MODO:
+                r = auditar(datos, desde, hasta+32, exigir_cierre=exigir_cierre)
+                observaciones[nombre] = r
+                vigilantes[nombre] = r.get("equipo")
+                fallos.extend(nombre + ": " + x for x in r["fallos"])
+                insuficiencias.extend(nombre + ": " + x for x in r["insuficiencias"])
+                if not r["ok"] and not r["fallos"] and not r["insuficiencias"]:
+                    insuficiencias.append(nombre + ": observacion_pendiente")
+                continue
             r = serie.continuidad_entre_tandas(datos, desde, hasta + 32)
             vigilantes[nombre] = r.get("equipo")
             if not r["ok"]:
@@ -132,8 +159,9 @@ def evaluar_serie(tandas, vig_sensor, vig_dc1, vig_vips, eventos, desde, hasta):
         fallos.append("una tanda falló")
     if any(x["estado"] == "indeterminado" for x in resultados):
         insuficiencias.append("una tanda insuficiente")
-    estado = "no_apta" if fallos else "indeterminada" if insuficiencias else "apta_para_diagnostico"
-    return {"regla": "temporal-prospectiva-v1", "estado": estado,
+    estado = "no_apta" if fallos else "indeterminada" if insuficiencias else estado_apto(regla)
+    return {**({"vigilancia_observacional": observaciones, "continuidad_fisica_garantizada": False} if regla == MODO else {}),
+            "regla": MODO if regla == MODO else "temporal-prospectiva-v1", "estado": estado,
             "fallos": sorted(set(fallos)), "insuficiencias": sorted(set(insuficiencias)),
             "tandas": resultados,
             "c10_formal": "no_evaluado_ni_modificado",
@@ -155,7 +183,8 @@ if __name__ == "__main__":
     leer = lambda n: serie.leer_jsonl(base / f"vigilante-{n}.jsonl")
     eventos = json.loads((base / "eventos-evaluados.json").read_text(encoding="utf-8-sig"))
     resultado = evaluar_serie(tandas, leer("sensor"), leer("dc1"), leer("vips"),
-                              eventos, tiempos[0], tiempos[-1])
+                              eventos, tiempos[0], tiempos[-1], cfg.get("regla", "prospectiva_v1"),
+                              exigir_cierre=cfg.get("regla") == MODO)
     a.salida.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n",
                         encoding="utf-8", newline="\n")
-    raise SystemExit(0 if resultado["estado"] == "apta_para_diagnostico" else 3)
+    raise SystemExit(0 if resultado["estado"] == estado_apto(cfg.get("regla")) else 3)

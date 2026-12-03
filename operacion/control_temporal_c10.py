@@ -5,6 +5,7 @@ import json
 import os
 import signal
 import time
+from regla_temporal_prospectiva import estado_apto
 from pathlib import Path
 
 
@@ -31,7 +32,7 @@ def _fallo(motivo, evidencia, detalle=""):
             "detalle": str(detalle)[:300]}
 
 
-def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
+def _comprobar_base(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
     ahora = time.time() if ahora is None else ahora
     ruta = base / "control.json"
     try:
@@ -39,10 +40,15 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         desde, hasta = float(cfg["desde_epoch"]), float(cfg["hasta_epoch"])
         duracion_tanda = float(cfg["duracion_tanda_s"])
         regla = cfg.get("regla", "historica_025")
+        if regla == "observacion_intervalos_v2":
+            import math
+            valores = [cfg[k] for k in ("desde_epoch", "hasta_epoch", "preflight_desde_epoch", "duracion_tanda_s", "periodo_s")] + [ahora]
+            if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in valores):
+                raise ValueError("configuracion temporal no finita")
         if hasta <= desde or int(cfg["periodo_s"]) != 60 or not 0 < duracion_tanda <= 60:
             raise ValueError("intervalo o periodo inválido")
-        if regla not in ("historica_025", "prospectiva_v1") or (
-                regla == "prospectiva_v1" and cfg.get("modo") != "vip_mismo_reloj"):
+        if regla not in ("historica_025", "prospectiva_v1", "observacion_intervalos_v2") or (
+                regla in ("prospectiva_v1", "observacion_intervalos_v2") and cfg.get("modo") != "vip_mismo_reloj"):
             raise ValueError("regla o modo temporal inválido")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return _fallo("control_ilegible", ruta, exc)
@@ -57,6 +63,8 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
     pre = base / "preflight-aprobado.json"
     try:
         p = _leer(pre)
+        if regla == "observacion_intervalos_v2" and p.get("regla") != regla:
+            return _fallo("regla_preflight_distinta", pre)
         if p.get("estado") != "aprobado" or p.get("tandas") != 3:
             return _fallo("preflight_temporal_no_aprobado", pre)
     except FileNotFoundError:
@@ -65,7 +73,7 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         return _fallo("evidencia_ilegible", pre, exc)
     serie_pre = base / "serie-preflight.json"
     try:
-        esperado = ("apta_para_diagnostico" if regla == "prospectiva_v1"
+        esperado = (estado_apto(regla) if regla in ("prospectiva_v1", "observacion_intervalos_v2")
                     else "condicionada_no_certifica")
         if _leer(serie_pre).get("estado") != esperado:
             return _fallo("preflight_temporal_no_aprobado", serie_pre)
@@ -92,8 +100,10 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
     elif ahora > fin_control:
         return _fallo("supervision_ausente", fin)
     if not fin.exists() and ahora <= hasta + duracion_tanda + 2:
-        for nombre in (("sensor", "dc1", "vips") if regla == "prospectiva_v1"
+        for nombre in (("sensor", "dc1", "vips") if regla in ("prospectiva_v1", "observacion_intervalos_v2")
                        else ("sensor", "dc1")):
+            if regla == "observacion_intervalos_v2" and nombre in ("sensor", "dc1"):
+                continue
             path = base / f"vigilante-{nombre}.jsonl"
             try:
                 lineas = path.read_text(encoding="utf-8-sig").splitlines()
@@ -114,7 +124,7 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         if ahora <= hasta + duracion_tanda + 2:
             vivos += [("vigilante_sensor", cfg.get("pid_vigilante_sensor")),
                       ("vigilante_dc1", cfg.get("pid_vigilante_dc1"))]
-            if regla == "prospectiva_v1":
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
                 vivos.append(("vigilante_vips", cfg.get("pid_vigilante_vips")))
         for nombre, pid in vivos:
             if not vivo(pid):
@@ -137,10 +147,10 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
                     _leer(evidencia)
                 except (OSError, ValueError) as exc:
                     return _fallo("evidencia_ilegible", evidencia, exc)
-            if regla == "prospectiva_v1":
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
                 operativa = base / f"tanda-{n}-operativa.json"
-                if (_leer(operativa).get("estado") != "apta_para_diagnostico" or
-                        estado.get("estado_operativo") != "apta_para_diagnostico"):
+                if (_leer(operativa).get("estado") != estado_apto(regla) or
+                        estado.get("estado_operativo") != estado_apto(regla)):
                     return _fallo("tanda_no_conforme", operativa)
             elif _leer(base / f"tanda-{n}-auditoria.json").get("estado_tanda") != "precision_condicionada":
                 return _fallo("tanda_no_conforme", base / f"tanda-{n}-auditoria.json")
@@ -153,6 +163,38 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
     return {"ok": True, "estado": "vigilando" if ahora <= fin_control else "completo",
             "ultima_tanda_comprobada": ultimo, "desde_epoch": desde,
             "hasta_epoch": hasta}
+
+
+def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
+    ahora = time.time() if ahora is None else ahora
+    try:
+        cfg = _leer(base / "control.json")
+    except (OSError, ValueError):
+        return _comprobar_base(base, ahora, vivo, solo_preflight)
+    if cfg.get("regla") != "observacion_intervalos_v2":
+        return _comprobar_base(base, ahora, vivo, solo_preflight)
+    from observacion_intervalos import comprobar_archivo, auditar
+    observaciones = {}
+    for nombre in ("sensor", "dc1"):
+        ruta = base / f"vigilante-{nombre}.jsonl"
+        if (base / "fin.json").exists():
+            try:
+                with ruta.open(encoding="utf-8") as f:
+                    r = auditar((json.loads(l) for l in f), cfg["desde_epoch"], cfg["hasta_epoch"]+32, exigir_cierre=True)
+            except (OSError, ValueError, KeyError, TypeError):
+                r = {"ok": False, "fallos": [], "insuficiencias": ["vigilancia_ilegible"]}
+        else:
+            r = comprobar_archivo(ruta, ahora, solo_preflight)
+        observaciones[nombre] = r
+    resultado = _comprobar_base(base, ahora, vivo, solo_preflight)
+    fallos = {n: r.get("fallos", []) for n, r in observaciones.items() if r.get("fallos")}
+    insuficientes = [n for n, r in observaciones.items() if not r["ok"]]
+    if fallos or insuficientes:
+        resultado = {**_fallo("exceso_observado" if fallos else "observacion_insuficiente", base, json.dumps(observaciones)),
+                     "control_comun": resultado}
+    return {**resultado, "observaciones": observaciones,
+            "continuidad_fisica_garantizada": False,
+            "conforme_observacional": resultado["ok"] and all(r.get("estado") != "pendiente" for r in observaciones.values())}
 
 
 def cancelar(base: Path, motivo: str):

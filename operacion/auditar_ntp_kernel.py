@@ -39,6 +39,40 @@ def continuidad(datos, max_ppm=1000):
             "max_ppm_admitido": max_ppm}
 
 
+def continuidad_estructurada(datos, max_ppm=1000):
+    """Clasifica evidencia sin inferir causas a partir de mensajes históricos."""
+    muestras = datos.get("muestras") if isinstance(datos, dict) else None
+    fallos, faltas = set(), set()
+    anterior = None
+    estratos = set()
+    if not isinstance(muestras, list):
+        muestras = []
+    if len(muestras) != 8:
+        faltas.add("ocho_muestras_ausentes")
+    for m in muestras:
+        if (not isinstance(m, dict) or "error" in m or
+                any(not isinstance(m.get(k), int) or isinstance(m.get(k), bool)
+                    for k in ("t1_usuario_ns", "t1_raw_ns", "stratum"))):
+            faltas.add("muestra_insuficiente")
+            anterior = None
+            continue
+        estratos.add(m["stratum"])
+        if anterior is not None:
+            raw = m["t1_raw_ns"] - anterior["t1_raw_ns"]
+            wall = m["t1_usuario_ns"] - anterior["t1_usuario_ns"]
+            if raw <= 0 or wall <= 0:
+                fallos.add("marcas_no_crecientes")
+            elif abs(wall-raw)*1_000_000 >= raw*max_ppm:
+                fallos.add("exceso_operativo_1000ppm")
+        anterior = m
+    if len(estratos) > 1:
+        fallos.add("stratum_cambiado")
+    if not estratos:
+        faltas.add("stratum_ausente")
+    return {"fallos": sorted(fallos), "insuficiencias": sorted(faltas),
+            "continuidad_fisica_garantizada": False}
+
+
 def auditar(sensor, dc1, max_ppm=1000, max_separacion_s=.02,
             modo="misma_ip", evidencia_vips=None):
     cs, cd = continuidad(sensor, max_ppm), continuidad(dc1, max_ppm)

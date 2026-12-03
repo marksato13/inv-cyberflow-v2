@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 def crear(control, directorio, salida):
-    if control.get("regla") != "prospectiva_v1" or control.get("modo") != "vip_mismo_reloj":
+    if control.get("regla") not in ("prospectiva_v1", "observacion_intervalos_v2") or control.get("modo") != "vip_mismo_reloj":
         raise ValueError("control no usa la regla prospectiva de dos VIP")
     valores = [control[k] for k in
                ("preflight_desde_epoch", "desde_epoch", "hasta_epoch")]
