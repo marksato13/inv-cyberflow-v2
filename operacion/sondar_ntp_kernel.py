@@ -43,8 +43,8 @@ def comparar_adquisiciones(a, b):
               or residual[0] < -50_000 or residual[1] > 50_000 else "valida")
     return dict(estado=estado,delta_raw_intervalo_ns=[lo,hi],delta_realtime_ns=wall,
                 residual_intervalo_ns=residual,limite_ns=50_000,
-                deriva_fisica_justificada_ppm=None,
-                alcance="umbral operativo histÃ³rico, no cota fÃ­sica de deriva")
+                deriva_fisica_justificada_ppm=None, salto_fisico_demostrado=None,
+                alcance="exceso del umbral operativo no demuestra un salto fisico")
 
 
 class Rechazo(ValueError):
@@ -72,9 +72,11 @@ def _una(s, ip, i, adquirir, evidencia):
     antes_ns, antes_mono = antes[1], (antes[0]+antes[2])//2
     evidencia["adquisicion_inicio_ns"] = list(antes)
     p[40:48] = ntp_sello(antes_ns)
-    s.sendto(p, (ip, 123))
+    evidencia.update(consulta_hex=bytes(p).hex(), destino=[ip,123], adquirente="nativo")
+    evidencia["envio_bytes"] = s.sendto(p, (ip, 123))
     respuesta, anc_rx, _, origen = s.recvmsg(512, 512)
-    evidencia.update(respuesta_hex=respuesta.hex(), origen=list(origen), consulta_hex=bytes(p).hex())
+    evidencia["rx_kernel_ns"] = kernel_sello(anc_rx)
+    evidencia.update(respuesta_hex=respuesta.hex(), origen=list(origen))
     despues = adquirir()
     despues_ns, despues_mono = despues[1], (despues[0]+despues[2])//2
     evidencia.update(adquisicion_fin_ns=list(despues),respuesta_hex=respuesta.hex(),
@@ -86,13 +88,14 @@ def _una(s, ip, i, adquirir, evidencia):
             try:
                 _, anc_tx, _, _ = s.recvmsg(512, 512, socket.MSG_ERRQUEUE | socket.MSG_DONTWAIT)
                 tx = kernel_sello(anc_tx)
+                evidencia["tx_kernel_ns"] = tx
                 if tx is not None:
                     break
             except BlockingIOError:
                 time.sleep(0.001)
     finally:
         s.settimeout(.8)
-    rx = kernel_sello(anc_rx)
+    rx = evidencia["rx_kernel_ns"]
     evidencia.update(t1_usuario_ns=antes_ns,t4_usuario_ns=despues_ns,
                      t1_raw_ns=antes_mono,t4_raw_ns=despues_mono,
                      bracket_inicio_ns=antes[2]-antes[0],bracket_fin_ns=despues[2]-despues[0],

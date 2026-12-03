@@ -17,6 +17,8 @@ class AdquisicionSonda(unittest.TestCase):
   with self.assertRaises(m.Rechazo) as ctx:
    m.una(Socket(),'127.0.0.1',0,lambda:(1,1000000000,2))
   self.assertEqual(ctx.exception.evidencia['adquisicion_inicio_ns'],[1,1000000000,2])
+  self.assertEqual(len(bytes.fromhex(ctx.exception.evidencia['consulta_hex'])),48)
+  self.assertNotIn('envio_bytes',ctx.exception.evidencia)
  def test_respuesta_invalida_conserva_bytes_y_kernel(self):
   class Socket:
    def sendto(self,*args): pass
@@ -31,3 +33,31 @@ class AdquisicionSonda(unittest.TestCase):
    self.assertEqual(ctx.exception.evidencia['respuesta_hex'],b'bad'.hex())
    self.assertEqual(ctx.exception.evidencia['tx_kernel_ns'],1000000050)
   finally:m.kernel_sello=old
+
+ def test_timeout_conserva_peticion_y_envio(self):
+  class Socket:
+   def sendto(self,p,dest): return len(p)
+   def recvmsg(self,*args): raise TimeoutError('timeout')
+  with self.assertRaises(m.Rechazo) as ctx:m.una(Socket(),'127.0.0.1',0,lambda:(1,1000000000,2))
+  e=ctx.exception.evidencia
+  self.assertEqual(e['envio_bytes'],48)
+  self.assertEqual(len(bytes.fromhex(e['consulta_hex'])),48)
+  self.assertNotIn('rx_kernel_ns',e)
+  self.assertNotIn('adquisicion_fin_ns',e)
+ def test_fallo_adquisicion_final_conserva_rx(self):
+  class Socket:
+   def sendto(self,p,dest): return len(p)
+   def recvmsg(self,*args): return (b'respuesta',[],0,('127.0.0.1',123))
+  with patch.object(m,'kernel_sello',return_value=1000000050):
+   with self.assertRaises(m.Rechazo) as ctx:
+    adquirir=unittest.mock.Mock(side_effect=[(1,1000000000,2),OSError('reloj final')])
+    m.una(Socket(),'127.0.0.1',0,adquirir)
+  e=ctx.exception.evidencia
+  self.assertEqual(e['rx_kernel_ns'],1000000050)
+  self.assertEqual(e['respuesta_hex'],b'respuesta'.hex())
+  self.assertNotIn('adquisicion_fin_ns',e)
+
+ def test_umbral_no_demuestra_salto_fisico(self):
+  r=m.comparar_adquisiciones((0,1000000,100),(1000000000,1002000000,1000000100))
+  self.assertEqual(r["estado"],"discontinuidad_demostrada")
+  self.assertIsNone(r["salto_fisico_demostrado"])

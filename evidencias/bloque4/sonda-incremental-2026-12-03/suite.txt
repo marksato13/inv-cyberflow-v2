@@ -1,0 +1,1127 @@
+...................................................FFFF..... [ 13%]
+..........................................ssssssssssss.................. [ 28%]
+................................................................... [ 43%]
+........................................................................................................... [ 66%]
+...................................FFF............................... [ 81%]
+..FF.FFFFFFF.................................................... [ 95%]
+.....................                                                    [100%]
+================================== FAILURES ===================================
+_____ FragmentoCerrar.test_fragmento_eve_ausente_registra_rc4_y_continua ______
+
+self = <test_cierre_ventana.FragmentoCerrar testMethod=test_fragmento_eve_ausente_registra_rc4_y_continua>
+
+    def test_fragmento_eve_ausente_registra_rc4_y_continua(self):
+        r, log, P, S1 = self.correr(eve_presente=False, manifiesto=self.manifiesto())
+>       self.assertEqual(r.returncode, 0, r.stderr)
+E       AssertionError: 3221225794 != 0 :       0 [main] bash (19372) C:\Program Files\Git\bin\..\usr\bin\bash.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+
+tests\test_cierre_ventana.py:195: AssertionError
+______________ FragmentoCerrar.test_fragmento_extrae_y_c9_lo_usa ______________
+
+self = <test_cierre_ventana.FragmentoCerrar testMethod=test_fragmento_extrae_y_c9_lo_usa>
+
+    def test_fragmento_extrae_y_c9_lo_usa(self):
+        self.escribir(104 + 16)
+        r, log, P, S1 = self.correr(manifiesto=self.manifiesto())
+>       self.assertEqual(r.returncode, 0, r.stderr)
+E       AssertionError: 3221225794 != 0 :       0 [main] bash (39848) C:\Program Files\Git\bin\..\usr\bin\bash.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+
+tests\test_cierre_ventana.py:182: AssertionError
+_ FragmentoCerrar.test_fragmento_manifiesto_ilegible_registra_rc5_y_continua __
+
+self = <test_cierre_ventana.FragmentoCerrar testMethod=test_fragmento_manifiesto_ilegible_registra_rc5_y_continua>
+
+    def test_fragmento_manifiesto_ilegible_registra_rc5_y_continua(self):
+        self.escribir(120)
+        r, log, P, S1 = self.correr(manifiesto="{roto")
+>       self.assertEqual(r.returncode, 0, r.stderr)
+E       AssertionError: 3221225794 != 0 :       0 [main] bash (13792) C:\Program Files\Git\bin\..\usr\bin\bash.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+
+tests\test_cierre_ventana.py:203: AssertionError
+_____________ FragmentoCerrar.test_sintaxis_de_todos_los_guiones ______________
+
+self = <test_cierre_ventana.FragmentoCerrar testMethod=test_sintaxis_de_todos_los_guiones>
+
+    def test_sintaxis_de_todos_los_guiones(self):
+        # la 7.� revisi�n dej� un `log` pegado a un comentario: bash -n lo habr�a detectado
+        for g in sorted((RAIZ / "operacion").glob("*.sh")):
+            r = subprocess.run([bash(), "-n", ruta(g)], capture_output=True, stdin=subprocess.DEVNULL, text=True)
+>           self.assertEqual(r.returncode, 0, "%s: %s" % (g.name, r.stderr))
+E           AssertionError: 3221225794 != 0 : ampliar_sensor1_180g.sh:       0 [main] bash (31360) C:\Program Files\Git\bin\..\usr\bin\bash.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+
+tests\test_cierre_ventana.py:211: AssertionError
+_____________________ PreflightAnillo.test_anillo_al_dia ______________________
+
+self = <test_preflight_anillo.PreflightAnillo testMethod=test_anillo_al_dia>
+
+    def test_anillo_al_dia(self):
+        self.pcap(60)
+        self.pcap(2)
+>       x = self.correr()
+            ^^^^^^^^^^^^^
+
+tests\test_preflight_anillo.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_preflight_anillo.py:49: in correr
+    self.assertEqual(r.returncode, 0, r.stderr)
+E   AssertionError: 3221225794 != 0 :       0 [main] bash (2616) C:\Program Files\Git\bin\..\usr\bin\bash.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+_______ PreflightAnillo.test_anillo_parado_aunque_la_unidad_siga_activa _______
+
+self = <test_preflight_anillo.PreflightAnillo testMethod=test_anillo_parado_aunque_la_unidad_siga_activa>
+
+    def test_anillo_parado_aunque_la_unidad_siga_activa(self):
+        self.pcap(40)
+>       x = self.correr()
+            ^^^^^^^^^^^^^
+
+tests\test_preflight_anillo.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_preflight_anillo.py:49: in correr
+    self.assertEqual(r.returncode, 0, r.stderr)
+E   AssertionError: 3221225794 != 0 :       0 [main] bash (41116) C:\Program Files\Git\bin\..\usr\bin\bash.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+______________________ PreflightAnillo.test_anillo_vacio ______________________
+
+self = <test_preflight_anillo.PreflightAnillo testMethod=test_anillo_vacio>
+
+    def test_anillo_vacio(self):
+>       x = self.correr()
+            ^^^^^^^^^^^^^
+
+tests\test_preflight_anillo.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_preflight_anillo.py:49: in correr
+    self.assertEqual(r.returncode, 0, r.stderr)
+E   AssertionError: 3221225794 != 0 :       0 [main] bash (7236) C:\Program Files\Git\bin\..\usr\bin\bash.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+___________________ TestServidorV3.test_consulta_512_bytes ____________________
+
+self = <test_servidor.TestServidorV3 testMethod=test_consulta_512_bytes>
+
+    def test_consulta_512_bytes(self):
+        c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+>       c.request("GET", "/app/consulta?ref=" + "a" * 80)
+
+tests\test_servidor.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19986), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+_____________ TestServidorV3.test_contenido_conexion_persistente ______________
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_conexion_persistente>
+
+    def test_contenido_conexion_persistente(self):
+        c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+        try:
+            for n in (1, 100, 200):
+>               c.request("GET", f"/contenido/{n}")
+
+tests\test_servidor.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19988), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+_____________ TestServidorV3.test_contenido_invalido (valor='0') ______________
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_invalido>
+
+    def test_contenido_invalido(self):
+        for valor in ("0", "5000001", "abc", "-1"):
+            with self.subTest(valor=valor):
+>               codigo, cuerpo = self.pedir("GET", "/contenido/" + valor)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_servidor.py:36: in pedir
+    c.request(metodo, ruta, body=cuerpo)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19990), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+__________ TestServidorV3.test_contenido_invalido (valor='5000001') ___________
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_invalido>
+
+    def test_contenido_invalido(self):
+        for valor in ("0", "5000001", "abc", "-1"):
+            with self.subTest(valor=valor):
+>               codigo, cuerpo = self.pedir("GET", "/contenido/" + valor)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_servidor.py:36: in pedir
+    c.request(metodo, ruta, body=cuerpo)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19990), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+____________ TestServidorV3.test_contenido_invalido (valor='abc') _____________
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_invalido>
+
+    def test_contenido_invalido(self):
+        for valor in ("0", "5000001", "abc", "-1"):
+            with self.subTest(valor=valor):
+>               codigo, cuerpo = self.pedir("GET", "/contenido/" + valor)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_servidor.py:36: in pedir
+    c.request(metodo, ruta, body=cuerpo)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19990), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+_____________ TestServidorV3.test_contenido_invalido (valor='-1') _____________
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_invalido>
+
+    def test_contenido_invalido(self):
+        for valor in ("0", "5000001", "abc", "-1"):
+            with self.subTest(valor=valor):
+>               codigo, cuerpo = self.pedir("GET", "/contenido/" + valor)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_servidor.py:36: in pedir
+    c.request(metodo, ruta, body=cuerpo)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19990), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+_____ TestServidorV3.test_contenido_tamanos_exactos_y_deterministas (n=1) _____
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_tamanos_exactos_y_deterministas>
+
+    def test_contenido_tamanos_exactos_y_deterministas(self):
+        for n in (1, 100, 1_999_999, 5_000_000):
+            with self.subTest(n=n):
+                datos = []
+                for tipo in ("archivo", "principal"):
+                    c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+>                   c.request("GET", f"/contenido/{n}?tipo={tipo}")
+
+tests\test_servidor.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19995), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+____ TestServidorV3.test_contenido_tamanos_exactos_y_deterministas (n=100) ____
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_tamanos_exactos_y_deterministas>
+
+    def test_contenido_tamanos_exactos_y_deterministas(self):
+        for n in (1, 100, 1_999_999, 5_000_000):
+            with self.subTest(n=n):
+                datos = []
+                for tipo in ("archivo", "principal"):
+                    c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+>                   c.request("GET", f"/contenido/{n}?tipo={tipo}")
+
+tests\test_servidor.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19995), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+__ TestServidorV3.test_contenido_tamanos_exactos_y_deterministas (n=1999999) __
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_tamanos_exactos_y_deterministas>
+
+    def test_contenido_tamanos_exactos_y_deterministas(self):
+        for n in (1, 100, 1_999_999, 5_000_000):
+            with self.subTest(n=n):
+                datos = []
+                for tipo in ("archivo", "principal"):
+                    c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+>                   c.request("GET", f"/contenido/{n}?tipo={tipo}")
+
+tests\test_servidor.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19995), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+__ TestServidorV3.test_contenido_tamanos_exactos_y_deterministas (n=5000000) __
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_tamanos_exactos_y_deterministas>
+
+    def test_contenido_tamanos_exactos_y_deterministas(self):
+        for n in (1, 100, 1_999_999, 5_000_000):
+            with self.subTest(n=n):
+                datos = []
+                for tipo in ("archivo", "principal"):
+                    c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+>                   c.request("GET", f"/contenido/{n}?tipo={tipo}")
+
+tests\test_servidor.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 19995), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+________ TestServidorV3.test_contenido_tamanos_exactos_y_deterministas ________
+
+self = <test_servidor.TestServidorV3 testMethod=test_contenido_tamanos_exactos_y_deterministas>
+
+    def test_contenido_tamanos_exactos_y_deterministas(self):
+        for n in (1, 100, 1_999_999, 5_000_000):
+            with self.subTest(n=n):
+                datos = []
+                for tipo in ("archivo", "principal"):
+                    c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+                    c.request("GET", f"/contenido/{n}?tipo={tipo}")
+                    r = c.getresponse()
+                    self.assertEqual((r.status, r.getheader("Content-Length"), r.getheader("Content-Type")),
+                                     (200, str(n), "application/octet-stream"))
+                    datos.append(r.read())
+                    c.close()
+                bloque = random.Random("cyberflow-v2-contenido").randbytes(1 << 20)
+                esperado = (bloque * (n // len(bloque) + 1))[:n]
+                self.assertEqual(len(datos[0]), n)
+                self.assertEqual(hashlib.sha256(datos[0]).digest(), hashlib.sha256(esperado).digest())
+                self.assertEqual(hashlib.sha256(datos[0]).digest(), hashlib.sha256(datos[1]).digest())
+        L = [x for x in self.lineas() if x.get("ruta", "").startswith("/contenido/")]
+>       self.assertEqual([x["bytes_cuerpo_esperados"] for x in L],
+                         [n for n in (1, 100, 1_999_999, 5_000_000) for _ in range(2)])
+E       AssertionError: Lists differ: [] != [1, 1, 100, 100, 1999999, 1999999, 5000000, 5000000]
+E       
+E       Second list contains 8 additional elements.
+E       First extra element 0:
+E       1
+E       
+E       - []
+E       + [1, 1, 100, 100, 1999999, 1999999, 5000000, 5000000]
+
+tests\test_servidor.py:99: AssertionError
+---------------------------- Captured stdout call -----------------------------
+uuuu
+___________ TestServidorV3.test_corte_del_cliente_queda_incompleta ____________
+
+self = <test_servidor.TestServidorV3 testMethod=test_corte_del_cliente_queda_incompleta>
+
+    def test_corte_del_cliente_queda_incompleta(self):
+>       sk = socket.create_connection(("127.0.0.1", self.puerto))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 20000), timeout = <object object at 0x00000198503214E0>
+source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+_______________ TestServidorV3.test_envio_siempre_201_y_sha256 ________________
+
+self = <test_servidor.TestServidorV3 testMethod=test_envio_siempre_201_y_sha256>
+
+    def test_envio_siempre_201_y_sha256(self):
+        for n in range(50):
+            cuerpo = bytes(range(n))
+>           codigo, datos = self.pedir("POST", "/app/envio", cuerpo)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_servidor.py:36: in pedir
+    c.request(metodo, ruta, body=cuerpo)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 20002), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+_____________ TestServidorV3.test_envio_sin_longitud_e_incompleto _____________
+
+self = <test_servidor.TestServidorV3 testMethod=test_envio_sin_longitud_e_incompleto>
+
+    def test_envio_sin_longitud_e_incompleto(self):
+>       sk = socket.create_connection(("127.0.0.1", self.puerto))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 20004), timeout = <object object at 0x00000198503214E0>
+source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+_______________________ TestServidorV3.test_limite_bps ________________________
+
+self = <test_servidor.TestServidorV3 testMethod=test_limite_bps>
+
+    def test_limite_bps(self):
+        self.srv.cfg["limite_bps"] = 1_000_000
+        t0 = time.monotonic()
+>       st, d = self.pedir("GET", "/estatico/512k")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_servidor.py:36: in pedir
+    c.request(metodo, ruta, body=cuerpo)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 20006), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+__________________ TestServidorV3.test_limite_bps_contenido ___________________
+
+self = <test_servidor.TestServidorV3 testMethod=test_limite_bps_contenido>
+
+    def test_limite_bps_contenido(self):
+        self.srv.cfg["limite_bps"] = 2_000_000
+        t0 = time.monotonic()
+>       codigo, cuerpo = self.pedir("GET", "/contenido/1000000")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_servidor.py:36: in pedir
+    c.request(metodo, ruta, body=cuerpo)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 20008), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+______________ TestServidorV3.test_respuestas_como_v1_y_registro ______________
+
+self = <test_servidor.TestServidorV3 testMethod=test_respuestas_como_v1_y_registro>
+
+    def test_respuestas_como_v1_y_registro(self):
+>       self.assertEqual(self.pedir("GET", "/estatico/64k"), (200, (s.RELLENO * (65536 // len(s.RELLENO) + 1))[:65536]))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_servidor.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_servidor.py:36: in pedir
+    c.request(metodo, ruta, body=cuerpo)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1358: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1404: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1353: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1113: in _send_output
+    self.send(msg)
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1057: in send
+    self.connect()
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py:1023: in connect
+    self.sock = self._create_connection(
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:870: in create_connection
+    raise exceptions[0]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('127.0.0.1', 20010), timeout = 10, source_address = None
+
+    def create_connection(address, timeout=_GLOBAL_DEFAULT_TIMEOUT,
+                          source_address=None, *, all_errors=False):
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        A host of '' or port 0 tells the OS to use the default. When a connection
+        cannot be created, raises the last error if *all_errors* is False,
+        and an ExceptionGroup of all errors if *all_errors* is True.
+        """
+    
+        host, port = address
+        exceptions = []
+        for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket(af, socktype, proto)
+                if timeout is not _GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               PermissionError: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso
+
+C:\Users\markp\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:855: PermissionError
+registro completo de esta pasada: C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\tests\_registros_pytest\20261203T135050Z-5564
+=========================== short test summary info ===========================
+FAILED tests/test_cierre_ventana.py::FragmentoCerrar::test_fragmento_eve_ausente_registra_rc4_y_continua
+FAILED tests/test_cierre_ventana.py::FragmentoCerrar::test_fragmento_extrae_y_c9_lo_usa
+FAILED tests/test_cierre_ventana.py::FragmentoCerrar::test_fragmento_manifiesto_ilegible_registra_rc5_y_continua
+FAILED tests/test_cierre_ventana.py::FragmentoCerrar::test_sintaxis_de_todos_los_guiones
+FAILED tests/test_preflight_anillo.py::PreflightAnillo::test_anillo_al_dia - ...
+FAILED tests/test_preflight_anillo.py::PreflightAnillo::test_anillo_parado_aunque_la_unidad_siga_activa
+FAILED tests/test_preflight_anillo.py::PreflightAnillo::test_anillo_vacio - A...
+FAILED tests/test_servidor.py::TestServidorV3::test_consulta_512_bytes - Perm...
+FAILED tests/test_servidor.py::TestServidorV3::test_contenido_conexion_persistente
+SUBFAILED(valor='0') tests/test_servidor.py::TestServidorV3::test_contenido_invalido
+SUBFAILED(valor='5000001') tests/test_servidor.py::TestServidorV3::test_contenido_invalido
+SUBFAILED(valor='abc') tests/test_servidor.py::TestServidorV3::test_contenido_invalido
+SUBFAILED(valor='-1') tests/test_servidor.py::TestServidorV3::test_contenido_invalido
+SUBFAILED(n=1) tests/test_servidor.py::TestServidorV3::test_contenido_tamanos_exactos_y_deterministas
+SUBFAILED(n=100) tests/test_servidor.py::TestServidorV3::test_contenido_tamanos_exactos_y_deterministas
+SUBFAILED(n=1999999) tests/test_servidor.py::TestServidorV3::test_contenido_tamanos_exactos_y_deterministas
+SUBFAILED(n=5000000) tests/test_servidor.py::TestServidorV3::test_contenido_tamanos_exactos_y_deterministas
+FAILED tests/test_servidor.py::TestServidorV3::test_contenido_tamanos_exactos_y_deterministas
+FAILED tests/test_servidor.py::TestServidorV3::test_corte_del_cliente_queda_incompleta
+FAILED tests/test_servidor.py::TestServidorV3::test_envio_siempre_201_y_sha256
+FAILED tests/test_servidor.py::TestServidorV3::test_envio_sin_longitud_e_incompleto
+FAILED tests/test_servidor.py::TestServidorV3::test_limite_bps - PermissionEr...
+FAILED tests/test_servidor.py::TestServidorV3::test_limite_bps_contenido - Pe...
+FAILED tests/test_servidor.py::TestServidorV3::test_respuestas_como_v1_y_registro
+24 failed, 432 passed, 12 skipped, 57 subtests passed in 111.38s (0:01:51)
