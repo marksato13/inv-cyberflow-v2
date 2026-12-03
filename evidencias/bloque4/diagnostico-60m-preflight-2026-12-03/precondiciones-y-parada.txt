@@ -1,0 +1,19 @@
+Thu Dec  3 02:28:33 AM UTC 2026
+91c96f6b0f532bbe75f22bf05f91fa68db27786743ae309aaa650f57ee03ecbb  /home/gadmin/cyberflow-v2/codigo/operacion/lanzar_v2.sh
+67af4ea9a58787b2179bd43815237d62bf116e7407330113571192bc749a7b9f  /home/gadmin/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py
+ls: cannot access '/home/gadmin/cyberflow-v2/codigo/programas/diagnostico-c10-60m.json': No such file or directory
+jue 03 dic 2026 02:28:34 UTC
+NTPSynchronized=yes
+078d3bf
+{"comprobacion":"bastion_candado","resultado":"ok","detalle":"sin candado"}
+{"comprobacion":"bastion_procesos","resultado":"ok","detalle":"ninguno"}
+{"comprobacion":"sensor1_procesos_v2","resultado":"ok","detalle":"ninguno"}
+{"comprobacion":"sensor1_v1_servicios","resultado":"ok","detalle":"ppi-motor-capture, suricata, limpieza activos"}
+{"comprobacion":"sensor1_anillo","resultado":"ok","detalle":"ultimo PCAP hace 0 s"}
+{"comprobacion":"sensor1_unidad_tcpdump_ring","resultado":"ok","detalle":"LoadState not-found (no es el anillo; solo informativo)"}
+{"comprobacion":"sensor1_codigo","resultado":"ok","detalle":"078d3bf"}
+{"comprobacion":"clientes_esxi","resultado":"ok","detalle":"LAB-CLIENTES VMID=6 VMX=LAB-CLIENTES/LAB-CLIENTES.vmx; Powered on"}
+{"comprobacion":"clientes_procesos","resultado":"ok","detalle":"ninguno"}
+{"comprobacion":"srvdmz_tcpdump_v2","resultado":"ok","detalle":"ninguno"}
+{"comprobacion":"dc1_registro_dns","resultado":"ok","detalle":"ninguna unidad cf-v2-dns-* activa"}
+{"parado":"si","fallos":0,"no_verificados":0}
