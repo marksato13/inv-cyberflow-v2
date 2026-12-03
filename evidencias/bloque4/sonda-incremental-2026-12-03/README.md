@@ -6,7 +6,7 @@ Validacion final: 449 pruebas y 65 subcasos aprobados; 12 omitidas por Windows (
 
 Despliegue: bastion, Sensor1 y DC1, respaldos integros operacion-antes.tar.gz en respaldos/SONDA-INCREMENTAL-20261203-R2 por host. Hashes en despliegue.jsonl. Biblioteca recompilada en Sensor1 y copiada a DC1; ABI, carga ctypes, relojes y ldd compatibles en ambos. Primer intento de preparacion fallo antes de modificar codigo al exigir hashes de archivos nuevos en bastion; conserva su respaldo y registro.
 
-Ejecucion reservada: INCREMENTAL-20261203T140233Z. Protocolo prospectivo nativo, limites intactos. Preflight laboratorio aprobado, ventana prevista 14:15-15:15 UTC, tres tandas frescas desde 14:05 UTC. Resultado pendiente; esta preparacion no acredita generacion ni cierre.
+Ejecucion reservada: INCREMENTAL-20261203T140233Z. Protocolo prospectivo nativo, limites intactos. Preflight laboratorio aprobado, ventana prevista 14:15-15:15 UTC, tres tandas frescas desde 14:05 UTC. Era el intervalo prospectivo registrado; el resultado final fue aborto previo al arranque, detallado debajo.
 
 Originales y respaldos privados permanecen en cada equipo; no se publican configuraciones completas. Los datos tecnicos no pertenecen al conjunto de investigacion. Intento anterior V2-D60-20261203T050114Z no_aprobada intacto.
 
@@ -27,3 +27,5 @@ Parada final: parado si, cero fallos/no_verificados; vigilantes remotos pgrep rc
 Desde un clon: `python evidencias/bloque4/sonda-incremental-2026-12-03/reproducir.py`. Recalcula las tres auditorias y sus prefijos disponibles en ese instante, los brackets de sonda, la serie al aprobarse, la serie completa posterior NO APTA, alerta, bloqueo y generacion ausente. Intentos fallidos del reproductor quedan en reproduccion-intento1.txt; se corrigio la seleccion temporal del reproductor, no los resultados. Codigo operativo b43c29d; superposicion sobre VERSION base desplegada 078d3bf, no un despliegue completo de main. Fuentes y biblioteca identificadas en los manifiestos de hashes.
 
 Se publican muestras NTP completas, vigilancia numerica y estados de identidad/CARP saneados, comandos, planes previos, registros y hashes. Originales privados conservados en bastion, Sensor1, DC1 y srv-dmz: configuraciones, salidas completas de interfaces, logs crudos CARP/ntpd, PCAP/EVE y referencias. La revision publica recalcula decisiones numericas; no puede autenticar por si sola la adquisicion en los equipos ni reevaluar paquetes privados. No se transfirieron capturas. La revision automatica rechazo una copia recursiva potencialmente sensible; se sustituyo por 45 archivos de texto enumerados/saneados (457208 B) con hashes verificados.
+
+Verificacion desde clon limpio remoto en fa8bcb68521df6b369fe9c0fab983e2bdd870603: reproduccion identica, 64 hashes correctos y ocho regresiones unittest aprobadas. Registro: verificacion-clon-limpio.json. No se necesitaron originales privados ni archivos locales adicionales.
