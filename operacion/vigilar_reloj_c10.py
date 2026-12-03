@@ -9,10 +9,16 @@ import time
 from pathlib import Path
 
 
+_lector_nativo = None
+
+
 def muestra():
-    antes = time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
-    wall = time.time_ns()
-    despues = time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
+    if _lector_nativo is None:
+        antes = time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
+        wall = time.time_ns()
+        despues = time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
+    else:
+        antes, wall, despues = _lector_nativo()
     return {"equipo": socket.gethostname(), "wall_ns": wall,
             "raw_ns": (antes + despues) // 2,
             "lectura_bracket_ns": despues - antes,
@@ -111,5 +117,10 @@ if __name__ == "__main__":
     p.add_argument("salida", type=Path)
     p.add_argument("--hasta-epoch", type=float, required=True)
     p.add_argument("--intervalo-s", type=float, default=1.0)
+    p.add_argument("--adquirente", choices=("python", "nativo"), default="python")
     a = p.parse_args()
+    if a.adquirente == "nativo":
+        from adquirir_reloj import cargar, leer
+        _biblioteca, _funcion = cargar()
+        _lector_nativo = lambda: leer(_funcion)
     sys.exit(vigilar(a.hasta_epoch, a.salida, a.intervalo_s))

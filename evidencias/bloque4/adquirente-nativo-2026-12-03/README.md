@@ -1,0 +1,11 @@
+# Adquirente nativo: implementación y validación detenida
+
+Implementado `operacion/adquirir_reloj.c`: tres llamadas consecutivas RAW → REALTIME → RAW, conversión entera ns posterior, sin serialización, instrumentación, retries ni selección de mínimos dentro del intervalo. Wrapper ctypes con modo explícito `--adquirente nativo`; modo Python anterior permanece por defecto, sin fallback si falla la carga nativa. Compilación Sensor1: `gcc -O2 -Wall -Wextra -Werror -fPIC -shared adquirir_reloj.c -o adquirir_reloj.so`. DC1 carece de compilador; se copió el binario x86_64 compilado en Sensor1. Su compatibilidad operativa en DC1 **no quedó validada**.
+
+Desplegados wrapper, fuente, biblioteca y vigilante en Sensor1/DC1. Respaldos del vigilante anterior en `respaldos/NATIVO-20261203`; hashes en despliegue.json. Auditor sin cambios. Las 23 regresiones existentes de vigilante, continuidad y regla prospectiva pasan; no sustituyen validación de adquisición nativa en ambos nodos.
+
+Plan previo: duración mínima 600 s, margen de arranque 10 s, frecuencia 1 s, 50000 ns/1,2 s/100 ppm intactos. Instrumentación propuesta `/usr/bin/time -v` exterior a la adquisición para CPU/memoria/context switches del proceso; serialización exterior al bracket. **Fallo de arranque:** DC1 no tiene /usr/bin/time, rc127; coordinador termina SSH de Sensor1 (rc255). No se repitió. Coste de instrumentación **no medido**; no hay 10 minutos aceptados ni prueba de estabilidad. Esta dependencia debió comprobarse antes del arranque; no se presenta como fallo del reloj ni del adquirente.
+
+Se comprobó que no quedaban procesos vigilar_reloj_c10 en ambos equipos y parada global si, cero fallos/no verificados. Clientes encendida sin generadores; V1 activo. Sin nuevas tandas, hora, ataques ni 49 h. Histórico NO APTO intacto. Archivos de prueba, plan, resultados y lecturas conservados en este directorio y bastión `despliegues/NATIVO-20261203`.
+
+Pendiente antes de nueva ejecución autorizada: resolver instrumentación portable (por ejemplo resource.getrusage fuera de adquisición, con coste declarado), verificar carga/ABI nativa en ambos equipos y añadir prueba nativa de integración. No se modificaron prioridades, recursos ni relojes. La secuencia queda detenida por fallo de esta etapa; no está autorizada una repetición automática para obtener aprobación.

@@ -1,0 +1,12 @@
+{
+  "registrado_epoch": 1796271574.5642464,
+  "hasta_epoch": 1796272184,
+  "duracion_minima_s": 600,
+  "intervalo_s": 1,
+  "max_bracket_ns": 50000,
+  "max_gap_s": 1.2,
+  "max_ppm": 100,
+  "aceptacion": "ambos rc0, cobertura >=600s, ninguna alerta, continuidad auditada",
+  "instrumentacion": "time -v externo al bracket; serializacion fuera del bracket",
+  "generadores": false
+}
