@@ -45,3 +45,9 @@ Corrección pendiente propuesta: representar la primera lectura íntegra como ar
 `python evidencias/bloque4/conciliacion-v2-2026-12-04/reproducir.py` verifica 72 hashes, recalcula los dos cierres de 600 s y reproduce el aborto del supervisor con las primeras lecturas reales y la hora conservada. `reproduccion-local.txt` conserva un primer fallo de permisos del directorio temporal Windows; `reproduccion-permisos-locales.txt` es la pasada posterior satisfactoria. Ese fallo de entorno no pertenece al laboratorio ni se sustituye silenciosamente.
 
 Se publican todas las lecturas, supervisión, recursos, planes previos, estados, instantáneas y comandos de estas etapas. Los tres tar de respaldo completos permanecen privados en sus equipos, con hashes y verificación de miembros publicada; no se puede revisar su contenido completo desde el repositorio. Los datos son exclusivamente diagnóstico técnico, fuera del conjunto de investigación. Ninguna conclusión de estabilidad de una hora, C10 o 49 h queda acreditada por estos 600 s.
+
+## Revisión desde clon limpio
+
+Commit de evidencia `3065d2d2261d768880db19d8cdf10815bb57f19c`: [registro satisfactorio](clon-limpio-ruta-corta.txt). Reproduce los 72 hashes desplegados, ambos dictámenes de 600 s y el aborto inicial; 61 hashes de evidencia coinciden. [Primer intento](clon-limpio.txt) conserva el fallo de checkout por rutas largas de Windows; la segunda comprobación usa ruta corta, sin modificar configuración global ni repetir mediciones reales.
+
+Incidencia de publicación: `eventos-inicio-marcadores.json` coincidía con la regla genérica `eve*.json`. Se revisó su contenido: únicamente inode y tamaño de logs system/ntpd de A/B, sin EVE ni contenidos privados. Se publicó exclusivamente ese archivo sin cambiar la regla general. Los originales y el manifiesto de la detención R1 permanecen intactos.
