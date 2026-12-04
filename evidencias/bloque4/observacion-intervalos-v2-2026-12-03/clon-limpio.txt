@@ -1,0 +1,296 @@
+COMANDO ['git', '-c', 'core.autocrlf=false', 'clone', '--no-local', '--quiet', 'C:\\Users\\markp\\Desktop\\PY-MEGATRON\\PY - PERSONAL\\TESIS\\CYBERFLOW\\cyberflow-v2', 'C:\\Users\\markp\\Desktop\\PY-MEGATRON\\PY - PERSONAL\\TESIS\\CYBERFLOW\\cyberflow-v2\\.verificacion-observacion-v2']
+RC 0
+COMMIT b7a6ecbd7d94a7cfe7c0dae9324b4fc3b45f25e5
+HASHES codigo: coinciden
+COMANDO ['C:\\Users\\markp\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe', '-m', 'pytest', 'tests/test_observacion_intervalos.py', 'tests/test_regla_temporal_prospectiva.py', '-q']
+........................................                              [100%]
+registro completo de esta pasada: C:\Users\markp\Desktop\PY-MEGATRON\PY - PERSONAL\TESIS\CYBERFLOW\cyberflow-v2\.verificacion-observacion-v2\tests\_registros_pytest\20261203T171705Z-25296
+40 passed, 3 subtests passed in 0.87s
+RC 0
+COMANDO ['C:\\Users\\markp\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe', 'evidencias/bloque4/sonda-incremental-2026-12-03/reproducir.py']
+{
+  "tandas": [
+    {
+      "epoch": 1796306700,
+      "estado": "apta_para_diagnostico",
+      "comparacion_historica": {
+        "referencia": "10.10.60.1",
+        "referencia_dc1": "10.10.10.1",
+        "modo": "vip_mismo_reloj",
+        "identidad_vips": {
+          "estado": "valido",
+          "problemas": [],
+          "insuficiencias": [],
+          "lecturas": 74,
+          "desde_epoch": 1796306700,
+          "hasta_epoch": 1796306730,
+          "anclas": {
+            "a": [
+              "pfsense-a.ninjasec.lab",
+              1796103874,
+              79147,
+              "Tue Dec  1 00:45:06 2026",
+              "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+            ],
+            "b": [
+              "pfsense-b.ninjasec.lab",
+              1795356759,
+              69003,
+              "Sun Nov 22 09:13:23 2026",
+              "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+            ]
+          }
+        },
+        "hallazgos": [],
+        "pares": 8,
+        "muestras_validas": {
+          "sensor1": 8,
+          "dc1": 8
+        },
+        "par_elegido": {
+          "sensor1_i": 3,
+          "dc1_i": 3,
+          "separacion_s": 0.001260519027709961
+        },
+        "dc1_menos_sensor_aprox_ms": -0.014543533325195312,
+        "intervalo_sin_deriva_ms": [
+          -0.24938583374023438,
+          0.22029876708984375
+        ],
+        "incertidumbre_red_minima_ms": 0.23484230041503906,
+        "deriva_max_ppm_por_reloj_asumida": 1000,
+        "deriva_relativa_max_ppm": 2000,
+        "continuidad_relojes_comprobada": true,
+        "incertidumbre_separacion_temporal_ms": 0.002521038055419922,
+        "incertidumbre_total_ms": 0.23736333847045898,
+        "objetivo_diagnostico_ms": 0.25,
+        "estado": "viable_condicionado",
+        "motivo": "cota bajo 0,25 ms si se mantiene continuidad"
+      },
+      "validas_sensor": 8,
+      "validas_dc1": 8
+    },
+    {
+      "epoch": 1796306760,
+      "estado": "apta_para_diagnostico",
+      "comparacion_historica": {
+        "referencia": "10.10.60.1",
+        "referencia_dc1": "10.10.10.1",
+        "modo": "vip_mismo_reloj",
+        "identidad_vips": {
+          "estado": "valido",
+          "problemas": [],
+          "insuficiencias": [],
+          "lecturas": 102,
+          "desde_epoch": 1796306760,
+          "hasta_epoch": 1796306790,
+          "anclas": {
+            "a": [
+              "pfsense-a.ninjasec.lab",
+              1796103874,
+              79147,
+              "Tue Dec  1 00:45:06 2026",
+              "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+            ],
+            "b": [
+              "pfsense-b.ninjasec.lab",
+              1795356759,
+              69003,
+              "Sun Nov 22 09:13:23 2026",
+              "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+            ]
+          }
+        },
+        "hallazgos": [],
+        "pares": 8,
+        "muestras_validas": {
+          "sensor1": 8,
+          "dc1": 8
+        },
+        "par_elegido": {
+          "sensor1_i": 6,
+          "dc1_i": 6,
+          "separacion_s": 0.006340503692626953
+        },
+        "dc1_menos_sensor_aprox_ms": -0.05733966827392578,
+        "intervalo_sin_deriva_ms": [
+          -0.3845691680908203,
+          0.26988983154296875
+        ],
+        "incertidumbre_red_minima_ms": 0.32722949981689453,
+        "deriva_max_ppm_por_reloj_asumida": 1000,
+        "deriva_relativa_max_ppm": 2000,
+        "continuidad_relojes_comprobada": true,
+        "incertidumbre_separacion_temporal_ms": 0.012681007385253906,
+        "incertidumbre_total_ms": 0.33991050720214844,
+        "objetivo_diagnostico_ms": 0.25,
+        "estado": "no_viable",
+        "motivo": "cota total excede 0,25 ms"
+      },
+      "validas_sensor": 8,
+      "validas_dc1": 8
+    },
+    {
+      "epoch": 1796306820,
+      "estado": "apta_para_diagnostico",
+      "comparacion_historica": {
+        "referencia": "10.10.60.1",
+        "referencia_dc1": "10.10.10.1",
+        "modo": "vip_mismo_reloj",
+        "identidad_vips": {
+          "estado": "valido",
+          "problemas": [],
+          "insuficiencias": [],
+          "lecturas": 130,
+          "desde_epoch": 1796306820,
+          "hasta_epoch": 1796306850,
+          "anclas": {
+            "a": [
+              "pfsense-a.ninjasec.lab",
+              1796103874,
+              79147,
+              "Tue Dec  1 00:45:06 2026",
+              "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+            ],
+            "b": [
+              "pfsense-b.ninjasec.lab",
+              1795356759,
+              69003,
+              "Sun Nov 22 09:13:23 2026",
+              "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+            ]
+          }
+        },
+        "hallazgos": [],
+        "pares": 8,
+        "muestras_validas": {
+          "sensor1": 8,
+          "dc1": 8
+        },
+        "par_elegido": {
+          "sensor1_i": 1,
+          "dc1_i": 1,
+          "separacion_s": 0.0006937980651855469
+        },
+        "dc1_menos_sensor_aprox_ms": -0.02968311309814453,
+        "intervalo_sin_deriva_ms": [
+          -0.2830028533935547,
+          0.22363662719726562
+        ],
+        "incertidumbre_red_minima_ms": 0.25331974029541016,
+        "deriva_max_ppm_por_reloj_asumida": 1000,
+        "deriva_relativa_max_ppm": 2000,
+        "continuidad_relojes_comprobada": true,
+        "incertidumbre_separacion_temporal_ms": 0.0013875961303710938,
+        "incertidumbre_total_ms": 0.25470733642578125,
+        "objetivo_diagnostico_ms": 0.25,
+        "estado": "no_viable",
+        "motivo": "cota total excede 0,25 ms"
+      },
+      "validas_sensor": 8,
+      "validas_dc1": 8
+    }
+  ],
+  "serie_preflight": {
+    "regla": "temporal-prospectiva-v1",
+    "estado": "apta_para_diagnostico",
+    "fallos": [],
+    "insuficiencias": [],
+    "tandas": [
+      {
+        "previsto_epoch": 1796306700,
+        "estado": "apta_para_diagnostico",
+        "fallos": [],
+        "insuficiencias": [],
+        "incertidumbre_total_ms": 0.23736333847045898,
+        "estado_puerta_025_original": "precision_condicionada",
+        "limite": "no certifica C10 ni atribuye causa"
+      },
+      {
+        "previsto_epoch": 1796306760,
+        "estado": "apta_para_diagnostico",
+        "fallos": [],
+        "insuficiencias": [],
+        "incertidumbre_total_ms": 0.33991050720214844,
+        "estado_puerta_025_original": "no_pasa",
+        "limite": "no certifica C10 ni atribuye causa"
+      },
+      {
+        "previsto_epoch": 1796306820,
+        "estado": "apta_para_diagnostico",
+        "fallos": [],
+        "insuficiencias": [],
+        "incertidumbre_total_ms": 0.25470733642578125,
+        "estado_puerta_025_original": "no_pasa",
+        "limite": "no certifica C10 ni atribuye causa"
+      }
+    ],
+    "c10_formal": "no_evaluado_ni_modificado",
+    "atribucion_causal": "no_evaluada"
+  },
+  "serie_con_alerta_posterior": {
+    "regla": "temporal-prospectiva-v1",
+    "estado": "no_apta",
+    "fallos": [
+      "sensor1: alerta o salto del vigilante"
+    ],
+    "insuficiencias": [],
+    "tandas": [
+      {
+        "previsto_epoch": 1796306700,
+        "estado": "apta_para_diagnostico",
+        "fallos": [],
+        "insuficiencias": [],
+        "incertidumbre_total_ms": 0.23736333847045898,
+        "estado_puerta_025_original": "precision_condicionada",
+        "limite": "no certifica C10 ni atribuye causa"
+      },
+      {
+        "previsto_epoch": 1796306760,
+        "estado": "apta_para_diagnostico",
+        "fallos": [],
+        "insuficiencias": [],
+        "incertidumbre_total_ms": 0.33991050720214844,
+        "estado_puerta_025_original": "no_pasa",
+        "limite": "no certifica C10 ni atribuye causa"
+      },
+      {
+        "previsto_epoch": 1796306820,
+        "estado": "apta_para_diagnostico",
+        "fallos": [],
+        "insuficiencias": [],
+        "incertidumbre_total_ms": 0.25470733642578125,
+        "estado_puerta_025_original": "no_pasa",
+        "limite": "no certifica C10 ni atribuye causa"
+      }
+    ],
+    "c10_formal": "no_evaluado_ni_modificado",
+    "atribucion_causal": "no_evaluada"
+  },
+  "alerta": {
+    "estado": "insuficiente",
+    "alertas": [
+      "lectura local demasiado lenta"
+    ]
+  },
+  "fallo": {
+    "motivo": "alerta_reloj",
+    "detalle": "vigilante_sensor_alerta:['lectura local demasiado lenta']",
+    "epoch": 1796306906.9635012
+  },
+  "generacion_s": 0,
+  "c10": "no evaluado",
+  "atribucion": "indeterminada"
+}
+RC 0
+COMANDO ['C:\\Users\\markp\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe', 'evidencias/bloque4/observacion-intervalos-v2-2026-12-03/reproducir.py', 'C:\\Users\\markp\\Desktop\\PY-MEGATRON\\PY - PERSONAL\\TESIS\\CYBERFLOW\\cyberflow-v2\\.verificacion-observacion-v2\\_simulaciones_reproducidas']
+1h-limpio: hashes y dictámenes coinciden
+1h-lentas: hashes y dictámenes coinciden
+1h-hueco: hashes y dictámenes coinciden
+1h-fallo: hashes y dictámenes coinciden
+49h-limpio: hashes y dictámenes coinciden
+49h-lentas: hashes y dictámenes coinciden
+49h-hueco: hashes y dictámenes coinciden
+49h-fallo: hashes y dictámenes coinciden
+Simulaciones técnicas; no acreditan ejecución real ni C10.
+RC 0
