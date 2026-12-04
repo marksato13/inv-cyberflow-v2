@@ -153,3 +153,8 @@ Corte posterior a la propuesta, sin sustituir antecedentes. [Protocolo y evidenc
 | B4: causalidad e investigación; R1.4/R2.5 | Compatibilidad etiquetada observacional; cotas desconocidas null; asociación DNS por marcas originales | C10 formal ≤5 ms intacto | Atribución no demostrada; simulación separada del conjunto de investigación | Cotas fundadas y evidencia real para atribución; 49 h/ataques no autorizados |
 
 R1.4, R1.6 y R2.5 permanecen **parciales**. Ninguna observación completa queda cerrada por implementar/desplegar un modo ni por simular 49 h. Estado de parada del laboratorio: se conserva el último comprobado; no se afirma una nueva verificación remota en esta entrega.
+
+
+## 4-dic: despliegue v2 detenido en precondición de hash
+
+R1.4/R1.6/R2.5 siguen parciales. [OBS-V2-20261204-R1](../evidencias/bloque4/observacion-v2-real-2026-12-04/README.md): parada inicial/final comprobadas, V1 activo y Clientes encendida sin generadores. Hash de Vigía en Sensor1 coincide con versión histórica 1ee111c, distinta del manifiesto previo esperado; secuencia detenida antes de respaldos nuevos e instalación, sin sobrescribir código. DC1 aún no inspeccionado en esta fase. 600 s, tres tandas y hora no iniciados; generación 0 s. No se infiere defecto histórico del controlador del bastión. Pendiente: conciliar manifiesto por función/equipo, respaldar/desplegar y validar bajo nuevo ID tras revisar la detención. B1–B3 y C10 intactos; ninguna evidencia longitudinal nueva, 49 h no autorizadas.

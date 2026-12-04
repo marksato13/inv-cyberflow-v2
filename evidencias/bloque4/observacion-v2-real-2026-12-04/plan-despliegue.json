@@ -1,0 +1,90 @@
+{
+  "commit": "22fd7618a85a462e4e007c93d2384adcab4d500b",
+  "codigo": "b7a6ecb",
+  "regla": "observacion_intervalos_v2",
+  "limite_bracket_ns": 50000,
+  "max_gap_s": 1.2,
+  "ppm": 100,
+  "duracion_s": 600,
+  "reintentos": 0,
+  "cotas_causales": null,
+  "utc": "2026-12-04T05:21:27.053690+00:00",
+  "manifest": {
+    "adquirir_reloj.c": {
+      "nuevo": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8",
+      "anterior": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8"
+    },
+    "adquirir_reloj.py": {
+      "nuevo": "4eba3c4bf6c74e60b3e332537e1e2f8f4337e6c86c6f25a0da2fefc038bc4e4c",
+      "anterior": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89"
+    },
+    "anotar_observacion_dns.py": {
+      "nuevo": "3807cbb829271a6f2e67cf2e6c104bf7997ef2d2195ab83cbb15ac8dda04f871",
+      "anterior": null
+    },
+    "auditar_ntp_kernel.py": {
+      "nuevo": "5c849ab1dc8b8d0fedcd82f43d9f1df70fcbd43836ccb48d62fe05c937b38432",
+      "anterior": "b34d07e888e322f8e714b17f2358d52e743cccae66e9d6561347ccae2ddf28b8"
+    },
+    "auditar_serie_ntp_c10.py": {
+      "nuevo": "ddb207b5a413ffce2a07fa3af2ec5a066f96507fdb9539dee154f053c720d512",
+      "anterior": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e"
+    },
+    "control_temporal_c10.py": {
+      "nuevo": "8b62ce02c14c82b450e0363fe22a0489d533dc4559fb380381328694f98c8d41",
+      "anterior": "efc7bfa16862163bcff742dfc9321504fd04ba5e5fc10fca3540488025c68611"
+    },
+    "crear_manifiesto_anclas_c10.py": {
+      "nuevo": "376257dbfd5ffaaf512bbe2697e031301e4b04342c63e93ad78326019726c5b9",
+      "anterior": "fb06a76795f54f76217f07f42d4f8cb6e384f57e5c24a979854a2ae1e1643166"
+    },
+    "ejecutar_supervision_c10.py": {
+      "nuevo": "cbbf5a8190826bdb6eb310a7c90db7a90435d59d97cfb440b75609663385c2a6",
+      "anterior": "86b0870918c1ff4f1dc5c1c056da73082b33dfcd891ce171114830b9d320b0f3"
+    },
+    "ejecutar_tres_tandas_ntp.py": {
+      "nuevo": "ebba55e8b7aa9f9788d678513bce782470996e093f5424d8cca94fa85be99e97",
+      "anterior": "89645ed0138b3e710f1c67bc1a2ca4680eb3cd2a2557fcde6a150fc483236bb5"
+    },
+    "evaluar_ntp_comun.py": {
+      "nuevo": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f",
+      "anterior": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f"
+    },
+    "medir_recursos_reloj.py": {
+      "nuevo": "02883718367c087130e62efc1888c687ae8fa371d11ce70957015951aa85a946",
+      "anterior": "aec1f9c878703704537f039bfa196da4d97b120422ec6cea8d310e93b2df1e5e"
+    },
+    "observacion_intervalos.py": {
+      "nuevo": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+      "anterior": null
+    },
+    "preflight_nativo.py": {
+      "nuevo": "34e57decd9729b2b9df63cef8585cd145311235d90d6ebc3146dfa7e0e1a5250",
+      "anterior": "16fbdcc5ed373aa4cfbb47a02c5031d17d92ffd088035743500240ec4d7ff121"
+    },
+    "preparar_continuidad_atribucion_c10.py": {
+      "nuevo": "efc53f86ed214fcd89e9d4dbc757c775d14dfb670569ab3e62cc19d7e0d87b8f",
+      "anterior": "9d50d2954d7e2af6354eeb7730325dfc0ea27d247637a4f2fee7e1427e744638"
+    },
+    "regla_temporal_prospectiva.py": {
+      "nuevo": "7c1b784743acc176bdb76328bdd0e55faaadf604d1fb3e147637066e57e7e980",
+      "anterior": "29baa018ce65b4aa094e4763c44981e72d292d50904d48712ed4c2e3e1afb690"
+    },
+    "sondar_ntp_kernel.py": {
+      "nuevo": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "anterior": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a"
+    },
+    "validar_reloj_vips.py": {
+      "nuevo": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523",
+      "anterior": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523"
+    },
+    "vigia_v2.py": {
+      "nuevo": "bb6ab315f002c90eebebebd0cb2d5118f066e6f524ca9e40d99fed4507f8e5d5",
+      "anterior": "241af8779261260a351bdb3a4339f047f65a8c8ec02f1656894e1d0d9b3d16c6"
+    },
+    "vigilar_reloj_c10.py": {
+      "nuevo": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+      "anterior": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603"
+    }
+  }
+}
