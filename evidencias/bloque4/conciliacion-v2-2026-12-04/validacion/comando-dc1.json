@@ -1,0 +1,14 @@
+{
+  "cmd": [
+    "ssh",
+    "-n",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "dcadmin@10.10.10.20",
+    "python3 /home/dcadmin/cyberflow-v2/codigo/operacion/medir_recursos_reloj.py /home/dcadmin/cyberflow-v2/OBS-V2-600-20261204-R2-recursos.json python3 /home/dcadmin/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py - --desde-epoch 1796365360 --hasta-epoch 1796365960 --adquirente nativo --regla observacion_intervalos_v2"
+  ],
+  "pid": 32601,
+  "epoch": 1796365345.00292
+}

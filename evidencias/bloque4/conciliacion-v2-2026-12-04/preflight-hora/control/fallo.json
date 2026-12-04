@@ -1,0 +1,41 @@
+{
+  "motivo": "observacion_no_conforme",
+  "detalle": "observacion_no_conforme: {\"sensor\": {\"protocolo\": \"observacion_intervalos_v2\", \"estado\": \"insuficiente\", \"ok\": false, \"fallos\": [], \"insuficiencias\": [\"comparaciones_ausentes\"], \"pendiente\": null, \"equipo\": \"cyberflow-sensor\", \"lecturas\": 1, \"lecturas_lentas\": 0, \"alcance\": \"compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal\", \"continuidad_fisica_garantizada\": false, \"atribucion_causal\": \"no_evaluada\", \"motivo\": \"vigilancia_no_conforme\"}, \"dc1\": {\"protocolo\": \"o",
+  "epoch": 1796366056.4484086,
+  "observaciones": {
+    "sensor": {
+      "protocolo": "observacion_intervalos_v2",
+      "estado": "insuficiente",
+      "ok": false,
+      "fallos": [],
+      "insuficiencias": [
+        "comparaciones_ausentes"
+      ],
+      "pendiente": null,
+      "equipo": "cyberflow-sensor",
+      "lecturas": 1,
+      "lecturas_lentas": 0,
+      "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+      "continuidad_fisica_garantizada": false,
+      "atribucion_causal": "no_evaluada",
+      "motivo": "vigilancia_no_conforme"
+    },
+    "dc1": {
+      "protocolo": "observacion_intervalos_v2",
+      "estado": "insuficiente",
+      "ok": false,
+      "fallos": [],
+      "insuficiencias": [
+        "comparaciones_ausentes"
+      ],
+      "pendiente": null,
+      "equipo": "VM-AD-DC",
+      "lecturas": 1,
+      "lecturas_lentas": 0,
+      "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+      "continuidad_fisica_garantizada": false,
+      "atribucion_causal": "no_evaluada",
+      "motivo": "vigilancia_no_conforme"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "OBS-V2-600-20261204-R2",
+  "epoch_registro": 1796365345.00072,
+  "desde_epoch": 1796365360,
+  "hasta_epoch": 1796365960,
+  "duracion_evaluada_s": 600,
+  "adquirente": "nativo",
+  "regla": "observacion_intervalos_v2",
+  "intervalo_s": 1,
+  "max_gap_s": 1.2,
+  "max_ppm": 100,
+  "max_bracket_ns": 50000,
+  "frescura_s": 3,
+  "muestreo_control_s": 0.2,
+  "aceptacion": "ambos cierres completos, aristas integras, sin fallo ni insuficiencia obligatoria ni dependencia pendiente",
+  "limite": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+  "generadores": false,
+  "ntp_tandas": false,
+  "reintentos": 0,
+  "cotas_causales": null,
+  "version": "22fd761",
+  "hashes": {
+    "vigilar_reloj_c10.py": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+    "observacion_intervalos.py": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+    "adquirir_reloj.py": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+    "medir_recursos_reloj.py": "aec1f9c878703704537f039bfa196da4d97b120422ec6cea8d310e93b2df1e5e"
+  }
+}

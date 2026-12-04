@@ -94,3 +94,18 @@ R1.4, R1.6 y R2.5 permanecen **parciales**. Ninguna observación completa queda 
 ## 4-dic: despliegue v2 detenido en precondición de hash
 
 R1.4/R1.6/R2.5 siguen parciales. [OBS-V2-20261204-R1](../evidencias/bloque4/observacion-v2-real-2026-12-04/README.md): parada inicial/final comprobadas, V1 activo y Clientes encendida sin generadores. Hash de Vigía en Sensor1 coincide con versión histórica 1ee111c, distinta del manifiesto previo esperado; secuencia detenida antes de respaldos nuevos e instalación, sin sobrescribir código. DC1 aún no inspeccionado en esta fase. 600 s, tres tandas y hora no iniciados; generación 0 s. No se infiere defecto histórico del controlador del bastión. Pendiente: conciliar manifiesto por función/equipo, respaldar/desplegar y validar bajo nuevo ID tras revisar la detención. B1–B3 y C10 intactos; ninguna evidencia longitudinal nueva, 49 h no autorizadas.
+
+
+## 4-dic: conciliación completa, 600 s aprobados y aborto inicial posterior
+
+[Informe y evidencias](../evidencias/bloque4/conciliacion-v2-2026-12-04/README.md), [inventario de 72 entradas](../evidencias/bloque4/conciliacion-v2-2026-12-04/INVENTARIO.md). R1.4/R1.6/R2.5 siguen **parciales**.
+
+| Requisito | Preparación comprobada | Versión / evidencia | Pendiente / condición de cierre |
+| --- | --- | --- | --- |
+| B1–B3 y C10 / históricos | Conservados, no reevaluados | Código formal y originales intactos; manifiesto R1 preservado | Cierre integrado y requisitos longitudinales no acreditados |
+| B4 despliegue por función | 24 archivos por equipo inspeccionados, procedencia conocida, respaldos verificados, 25 instalaciones con hashes objetivo | Manifiesto por equipo de conciliación R2; código b7a6ecb / referencia 22fd761; no usar VERSION global antiguo como versión de todos los archivos | Instalación completa; copia histórica Vigía Sensor1 documentada fuera de función |
+| B4 adquisición/vigilante | 600 s evaluados, 616 lecturas/host, cero lentas/incidencias, ambos cierres reproducidos | OBS-V2-600-20261204-R2; máximo bracket 426 ns Sensor1 y 521 ns DC1; recursos publicados | Solo funcionamiento inicial: no hora/49 h ni continuidad física garantizada |
+| B4 supervisor operativo | Programa y preflight laboratorio correctos; aborto conservado con una lectura/host | OBS-V2-HORA-20261204T063352Z; comparaciones_ausentes en transición inicial; cero tandas/generación | Defecto de arranque reproducido: primera lectura íntegra debe permanecer pendiente sin aprobar; corrección/regresiones pendientes antes de otro intento |
+| B4 parada y fuentes permanentes | V2 parado, pgrep temporal rc=1 sin errores, V1 activo; Clientes encendida sin generadores | parada-final-original.json; exclusión V1 con respaldo conservada | No nuevas mediciones automáticas; C10 y atribución causal no evaluados, 49 h no autorizadas |
+
+No se confunde la aprobación de 600 s con preparación integrada terminada. No se repitió la medición ni se alteraron límites o dictámenes históricos.

@@ -1,0 +1,1429 @@
+{
+  "version": "conciliacion-v2-r2",
+  "codigo": "b7a6ecb",
+  "referencia": "22fd761",
+  "archivos": [
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/adquirir_reloj.c",
+      "nombre": "adquirir_reloj.c",
+      "rc": 0,
+      "stdout": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8  /home/gadmin/cyberflow-v2/codigo/operacion/adquirir_reloj.c\n",
+      "stderr": "",
+      "epoch": 1796364984.5476303,
+      "hash_actual": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "fuente nativa, no recompilar",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/adquirir_reloj.py",
+      "nombre": "adquirir_reloj.py",
+      "rc": 0,
+      "stdout": "4eba3c4bf6c74e60b3e332537e1e2f8f4337e6c86c6f25a0da2fefc038bc4e4c  /home/gadmin/cyberflow-v2/codigo/operacion/adquirir_reloj.py\n",
+      "stderr": "",
+      "epoch": 1796364984.5531301,
+      "hash_actual": "4eba3c4bf6c74e60b3e332537e1e2f8f4337e6c86c6f25a0da2fefc038bc4e4c",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "carga ctypes/adquisicion; fuente de despliegue/contraste de hashes remotos",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/anotar_observacion_dns.py",
+      "nombre": "anotar_observacion_dns.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364984.5550277,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "3807cbb829271a6f2e67cf2e6c104bf7997ef2d2195ab83cbb15ac8dda04f871",
+      "accion": "instalar",
+      "ausencia": "nuevo_previsto_se_instalara",
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/auditar_ntp_kernel.py",
+      "nombre": "auditar_ntp_kernel.py",
+      "rc": 0,
+      "stdout": "b34d07e888e322f8e714b17f2358d52e743cccae66e9d6561347ccae2ddf28b8  /home/gadmin/cyberflow-v2/codigo/operacion/auditar_ntp_kernel.py\n",
+      "stderr": "",
+      "epoch": 1796364984.560219,
+      "hash_actual": "b34d07e888e322f8e714b17f2358d52e743cccae66e9d6561347ccae2ddf28b8",
+      "procedencia": {
+        "commit": "f6cf1353a933661eca535a903934be90ad76a3b7",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "5c849ab1dc8b8d0fedcd82f43d9f1df70fcbd43836ccb48d62fe05c937b38432",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/auditar_serie_ntp_c10.py",
+      "nombre": "auditar_serie_ntp_c10.py",
+      "rc": 0,
+      "stdout": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e  /home/gadmin/cyberflow-v2/codigo/operacion/auditar_serie_ntp_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364984.565452,
+      "hash_actual": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e",
+      "procedencia": {
+        "commit": "ca3697af5bafb9bfe7109e101348b6d6daf1ce55",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "ddb207b5a413ffce2a07fa3af2ec5a066f96507fdb9539dee154f053c720d512",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/comprobar_parado.sh",
+      "nombre": "comprobar_parado.sh",
+      "rc": 0,
+      "stdout": "d298f44a28e687043a537cdf1e1a5ad5dda4610a580d96884d8dd1eb18fca1cf  /home/gadmin/cyberflow-v2/codigo/operacion/comprobar_parado.sh\n",
+      "stderr": "",
+      "epoch": 1796364984.570324,
+      "hash_actual": "d298f44a28e687043a537cdf1e1a5ad5dda4610a580d96884d8dd1eb18fca1cf",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "parada global desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "d298f44a28e687043a537cdf1e1a5ad5dda4610a580d96884d8dd1eb18fca1cf",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/control_temporal_c10.py",
+      "nombre": "control_temporal_c10.py",
+      "rc": 0,
+      "stdout": "efc7bfa16862163bcff742dfc9321504fd04ba5e5fc10fca3540488025c68611  /home/gadmin/cyberflow-v2/codigo/operacion/control_temporal_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364984.5753698,
+      "hash_actual": "efc7bfa16862163bcff742dfc9321504fd04ba5e5fc10fca3540488025c68611",
+      "procedencia": {
+        "commit": "7bb9bc2ba7417fda4916c7762c228d096a1f2a65",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "8b62ce02c14c82b450e0363fe22a0489d533dc4559fb380381328694f98c8d41",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/crear_manifiesto_anclas_c10.py",
+      "nombre": "crear_manifiesto_anclas_c10.py",
+      "rc": 0,
+      "stdout": "fb06a76795f54f76217f07f42d4f8cb6e384f57e5c24a979854a2ae1e1643166  /home/gadmin/cyberflow-v2/codigo/operacion/crear_manifiesto_anclas_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364984.5805187,
+      "hash_actual": "fb06a76795f54f76217f07f42d4f8cb6e384f57e5c24a979854a2ae1e1643166",
+      "procedencia": {
+        "commit": "7bb9bc2ba7417fda4916c7762c228d096a1f2a65",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "376257dbfd5ffaaf512bbe2697e031301e4b04342c63e93ad78326019726c5b9",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py",
+      "nombre": "ejecutar_supervision_c10.py",
+      "rc": 0,
+      "stdout": "86b0870918c1ff4f1dc5c1c056da73082b33dfcd891ce171114830b9d320b0f3  /home/gadmin/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364984.586152,
+      "hash_actual": "86b0870918c1ff4f1dc5c1c056da73082b33dfcd891ce171114830b9d320b0f3",
+      "procedencia": {
+        "commit": "7f1d1f77cc9b36f4091cf250e653f10eb3fe8879",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "cbbf5a8190826bdb6eb310a7c90db7a90435d59d97cfb440b75609663385c2a6",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/ejecutar_tres_tandas_ntp.py",
+      "nombre": "ejecutar_tres_tandas_ntp.py",
+      "rc": 0,
+      "stdout": "89645ed0138b3e710f1c67bc1a2ca4680eb3cd2a2557fcde6a150fc483236bb5  /home/gadmin/cyberflow-v2/codigo/operacion/ejecutar_tres_tandas_ntp.py\n",
+      "stderr": "",
+      "epoch": 1796364984.5918427,
+      "hash_actual": "89645ed0138b3e710f1c67bc1a2ca4680eb3cd2a2557fcde6a150fc483236bb5",
+      "procedencia": {
+        "commit": "7f1d1f77cc9b36f4091cf250e653f10eb3fe8879",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "ebba55e8b7aa9f9788d678513bce782470996e093f5424d8cca94fa85be99e97",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/evaluar_ntp_comun.py",
+      "nombre": "evaluar_ntp_comun.py",
+      "rc": 0,
+      "stdout": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f  /home/gadmin/cyberflow-v2/codigo/operacion/evaluar_ntp_comun.py\n",
+      "stderr": "",
+      "epoch": 1796364984.5981266,
+      "hash_actual": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/lanzar_v2.sh",
+      "nombre": "lanzar_v2.sh",
+      "rc": 0,
+      "stdout": "91c96f6b0f532bbe75f22bf05f91fa68db27786743ae309aaa650f57ee03ecbb  /home/gadmin/cyberflow-v2/codigo/operacion/lanzar_v2.sh\n",
+      "stderr": "",
+      "epoch": 1796364984.604633,
+      "hash_actual": "91c96f6b0f532bbe75f22bf05f91fa68db27786743ae309aaa650f57ee03ecbb",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "lanzador bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "91c96f6b0f532bbe75f22bf05f91fa68db27786743ae309aaa650f57ee03ecbb",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/libcf_reloj.so",
+      "nombre": "libcf_reloj.so",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364984.6082497,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "biblioteca adquirente",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/medir_recursos_reloj.py",
+      "nombre": "medir_recursos_reloj.py",
+      "rc": 0,
+      "stdout": "02883718367c087130e62efc1888c687ae8fa371d11ce70957015951aa85a946  /home/gadmin/cyberflow-v2/codigo/operacion/medir_recursos_reloj.py\n",
+      "stderr": "",
+      "epoch": 1796364984.614929,
+      "hash_actual": "02883718367c087130e62efc1888c687ae8fa371d11ce70957015951aa85a946",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "recursos hijo; fuente de despliegue/contraste de hashes remotos",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "aec1f9c878703704537f039bfa196da4d97b120422ec6cea8d310e93b2df1e5e",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/observacion_intervalos.py",
+      "nombre": "observacion_intervalos.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364984.616926,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "estados y auditor",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+      "accion": "instalar",
+      "ausencia": "nuevo_previsto_se_instalara",
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/preflight_lab.sh",
+      "nombre": "preflight_lab.sh",
+      "rc": 0,
+      "stdout": "05752f7d300b1bbbf5e15f86164e6727c253a83998f0fb4853cf540b54517fc5  /home/gadmin/cyberflow-v2/codigo/operacion/preflight_lab.sh\n",
+      "stderr": "",
+      "epoch": 1796364984.623106,
+      "hash_actual": "05752f7d300b1bbbf5e15f86164e6727c253a83998f0fb4853cf540b54517fc5",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "preflight global",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "05752f7d300b1bbbf5e15f86164e6727c253a83998f0fb4853cf540b54517fc5",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/preflight_nativo.py",
+      "nombre": "preflight_nativo.py",
+      "rc": 0,
+      "stdout": "34e57decd9729b2b9df63cef8585cd145311235d90d6ebc3146dfa7e0e1a5250  /home/gadmin/cyberflow-v2/codigo/operacion/preflight_nativo.py\n",
+      "stderr": "",
+      "epoch": 1796364984.6280103,
+      "hash_actual": "34e57decd9729b2b9df63cef8585cd145311235d90d6ebc3146dfa7e0e1a5250",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "verificacion ABI; fuente de despliegue/contraste de hashes remotos",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "16fbdcc5ed373aa4cfbb47a02c5031d17d92ffd088035743500240ec4d7ff121",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/preparar_continuidad_atribucion_c10.py",
+      "nombre": "preparar_continuidad_atribucion_c10.py",
+      "rc": 0,
+      "stdout": "9d50d2954d7e2af6354eeb7730325dfc0ea27d247637a4f2fee7e1427e744638  /home/gadmin/cyberflow-v2/codigo/operacion/preparar_continuidad_atribucion_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364984.632887,
+      "hash_actual": "9d50d2954d7e2af6354eeb7730325dfc0ea27d247637a4f2fee7e1427e744638",
+      "procedencia": {
+        "commit": "7bb9bc2ba7417fda4916c7762c228d096a1f2a65",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "efc53f86ed214fcd89e9d4dbc757c775d14dfb670569ab3e62cc19d7e0d87b8f",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/regla_temporal_prospectiva.py",
+      "nombre": "regla_temporal_prospectiva.py",
+      "rc": 0,
+      "stdout": "29baa018ce65b4aa094e4763c44981e72d292d50904d48712ed4c2e3e1afb690  /home/gadmin/cyberflow-v2/codigo/operacion/regla_temporal_prospectiva.py\n",
+      "stderr": "",
+      "epoch": 1796364984.6379917,
+      "hash_actual": "29baa018ce65b4aa094e4763c44981e72d292d50904d48712ed4c2e3e1afb690",
+      "procedencia": {
+        "commit": "7bb9bc2ba7417fda4916c7762c228d096a1f2a65",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "7c1b784743acc176bdb76328bdd0e55faaadf604d1fb3e147637066e57e7e980",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py",
+      "nombre": "sondar_ntp_kernel.py",
+      "rc": 0,
+      "stdout": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a  /home/gadmin/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py\n",
+      "stderr": "",
+      "epoch": 1796364984.642837,
+      "hash_actual": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "sonda NTP TX/RX",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/suricata_stats.py",
+      "nombre": "suricata_stats.py",
+      "rc": 0,
+      "stdout": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a  /home/gadmin/cyberflow-v2/codigo/operacion/suricata_stats.py\n",
+      "stderr": "",
+      "epoch": 1796364984.647945,
+      "hash_actual": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "dependencia Vigia",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/validar_reloj_vips.py",
+      "nombre": "validar_reloj_vips.py",
+      "rc": 0,
+      "stdout": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523  /home/gadmin/cyberflow-v2/codigo/operacion/validar_reloj_vips.py\n",
+      "stderr": "",
+      "epoch": 1796364984.6527498,
+      "hash_actual": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/vigia_v2.py",
+      "nombre": "vigia_v2.py",
+      "rc": 0,
+      "stdout": "241af8779261260a351bdb3a4339f047f65a8c8ec02f1656894e1d0d9b3d16c6  /home/gadmin/cyberflow-v2/codigo/operacion/vigia_v2.py\n",
+      "stderr": "",
+      "epoch": 1796364984.6579466,
+      "hash_actual": "241af8779261260a351bdb3a4339f047f65a8c8ec02f1656894e1d0d9b3d16c6",
+      "procedencia": {
+        "commit": "e36e63d52e12e86ba5a16b33ee507cfab2c231d6",
+        "representacion": "git"
+      },
+      "funcion": "parada desde bastion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "bb6ab315f002c90eebebebd0cb2d5118f066e6f524ca9e40d99fed4507f8e5d5",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "bastion",
+      "ruta": "/home/gadmin/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "nombre": "vigilar_reloj_c10.py",
+      "rc": 0,
+      "stdout": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603  /home/gadmin/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364984.6626232,
+      "hash_actual": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603",
+      "procedencia": {
+        "commit": "deabb7e765c0e637b5350922226acfa60d8b495c",
+        "representacion": "git"
+      },
+      "funcion": "vigilante local; fuente de despliegue/contraste de hashes remotos",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/adquirir_reloj.c",
+      "nombre": "adquirir_reloj.c",
+      "rc": 0,
+      "stdout": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8  /home/m4rk/cyberflow-v2/codigo/operacion/adquirir_reloj.c\n",
+      "stderr": "",
+      "epoch": 1796364985.4899833,
+      "hash_actual": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "fuente nativa, no recompilar",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/adquirir_reloj.py",
+      "nombre": "adquirir_reloj.py",
+      "rc": 0,
+      "stdout": "4eba3c4bf6c74e60b3e332537e1e2f8f4337e6c86c6f25a0da2fefc038bc4e4c  /home/m4rk/cyberflow-v2/codigo/operacion/adquirir_reloj.py\n",
+      "stderr": "",
+      "epoch": 1796364985.813927,
+      "hash_actual": "4eba3c4bf6c74e60b3e332537e1e2f8f4337e6c86c6f25a0da2fefc038bc4e4c",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "carga ctypes/adquisicion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/anotar_observacion_dns.py",
+      "nombre": "anotar_observacion_dns.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364986.1327248,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/auditar_ntp_kernel.py",
+      "nombre": "auditar_ntp_kernel.py",
+      "rc": 0,
+      "stdout": "b34d07e888e322f8e714b17f2358d52e743cccae66e9d6561347ccae2ddf28b8  /home/m4rk/cyberflow-v2/codigo/operacion/auditar_ntp_kernel.py\n",
+      "stderr": "",
+      "epoch": 1796364986.4508877,
+      "hash_actual": "b34d07e888e322f8e714b17f2358d52e743cccae66e9d6561347ccae2ddf28b8",
+      "procedencia": {
+        "commit": "f6cf1353a933661eca535a903934be90ad76a3b7",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "b34d07e888e322f8e714b17f2358d52e743cccae66e9d6561347ccae2ddf28b8",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/auditar_serie_ntp_c10.py",
+      "nombre": "auditar_serie_ntp_c10.py",
+      "rc": 0,
+      "stdout": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e  /home/m4rk/cyberflow-v2/codigo/operacion/auditar_serie_ntp_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364986.788287,
+      "hash_actual": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e",
+      "procedencia": {
+        "commit": "ca3697af5bafb9bfe7109e101348b6d6daf1ce55",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/comprobar_parado.sh",
+      "nombre": "comprobar_parado.sh",
+      "rc": 0,
+      "stdout": "d926040842e8804f8c15b3aea739fcef46b13a390f22efb85ec52c0aa8c2127e  /home/m4rk/cyberflow-v2/codigo/operacion/comprobar_parado.sh\n",
+      "stderr": "",
+      "epoch": 1796364987.116178,
+      "hash_actual": "d926040842e8804f8c15b3aea739fcef46b13a390f22efb85ec52c0aa8c2127e",
+      "procedencia": {
+        "commit": "4a4bf0bb2fdc1695ea7450c3ea52786f1b80018c",
+        "representacion": "git"
+      },
+      "funcion": "parada global desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "d926040842e8804f8c15b3aea739fcef46b13a390f22efb85ec52c0aa8c2127e",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/control_temporal_c10.py",
+      "nombre": "control_temporal_c10.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364987.4451003,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/crear_manifiesto_anclas_c10.py",
+      "nombre": "crear_manifiesto_anclas_c10.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364987.7958527,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py",
+      "nombre": "ejecutar_supervision_c10.py",
+      "rc": 0,
+      "stdout": "86b0870918c1ff4f1dc5c1c056da73082b33dfcd891ce171114830b9d320b0f3  /home/m4rk/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364988.118141,
+      "hash_actual": "86b0870918c1ff4f1dc5c1c056da73082b33dfcd891ce171114830b9d320b0f3",
+      "procedencia": {
+        "commit": "7f1d1f77cc9b36f4091cf250e653f10eb3fe8879",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "86b0870918c1ff4f1dc5c1c056da73082b33dfcd891ce171114830b9d320b0f3",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/ejecutar_tres_tandas_ntp.py",
+      "nombre": "ejecutar_tres_tandas_ntp.py",
+      "rc": 0,
+      "stdout": "89645ed0138b3e710f1c67bc1a2ca4680eb3cd2a2557fcde6a150fc483236bb5  /home/m4rk/cyberflow-v2/codigo/operacion/ejecutar_tres_tandas_ntp.py\n",
+      "stderr": "",
+      "epoch": 1796364988.4380596,
+      "hash_actual": "89645ed0138b3e710f1c67bc1a2ca4680eb3cd2a2557fcde6a150fc483236bb5",
+      "procedencia": {
+        "commit": "7f1d1f77cc9b36f4091cf250e653f10eb3fe8879",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "89645ed0138b3e710f1c67bc1a2ca4680eb3cd2a2557fcde6a150fc483236bb5",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/evaluar_ntp_comun.py",
+      "nombre": "evaluar_ntp_comun.py",
+      "rc": 0,
+      "stdout": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f  /home/m4rk/cyberflow-v2/codigo/operacion/evaluar_ntp_comun.py\n",
+      "stderr": "",
+      "epoch": 1796364988.7671661,
+      "hash_actual": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/lanzar_v2.sh",
+      "nombre": "lanzar_v2.sh",
+      "rc": 0,
+      "stdout": "8ce92eeeb3b37ccec9d29dd9f19ad928ca6fbe2b64d021059768750cff1fee48  /home/m4rk/cyberflow-v2/codigo/operacion/lanzar_v2.sh\n",
+      "stderr": "",
+      "epoch": 1796364989.0944004,
+      "hash_actual": "8ce92eeeb3b37ccec9d29dd9f19ad928ca6fbe2b64d021059768750cff1fee48",
+      "procedencia": {
+        "commit": "92327419dd6a496222d32ad2c1031e728b5ae264",
+        "representacion": "git"
+      },
+      "funcion": "lanzador bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "8ce92eeeb3b37ccec9d29dd9f19ad928ca6fbe2b64d021059768750cff1fee48",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/libcf_reloj.so",
+      "nombre": "libcf_reloj.so",
+      "rc": 0,
+      "stdout": "c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f  /home/m4rk/cyberflow-v2/codigo/operacion/libcf_reloj.so\n",
+      "stderr": "",
+      "epoch": 1796364989.4201987,
+      "hash_actual": "c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f",
+      "procedencia": {
+        "evidencia": "sonda-incremental-2026-12-03/despliegue.jsonl",
+        "tipo": "binario historico verificado"
+      },
+      "funcion": "biblioteca adquirente",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/medir_recursos_reloj.py",
+      "nombre": "medir_recursos_reloj.py",
+      "rc": 0,
+      "stdout": "02883718367c087130e62efc1888c687ae8fa371d11ce70957015951aa85a946  /home/m4rk/cyberflow-v2/codigo/operacion/medir_recursos_reloj.py\n",
+      "stderr": "",
+      "epoch": 1796364989.763013,
+      "hash_actual": "02883718367c087130e62efc1888c687ae8fa371d11ce70957015951aa85a946",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "recursos hijo",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "aec1f9c878703704537f039bfa196da4d97b120422ec6cea8d310e93b2df1e5e",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/observacion_intervalos.py",
+      "nombre": "observacion_intervalos.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364990.0982428,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "estados y auditor",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+      "accion": "instalar",
+      "ausencia": "nuevo_previsto_se_instalara",
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/preflight_lab.sh",
+      "nombre": "preflight_lab.sh",
+      "rc": 0,
+      "stdout": "05752f7d300b1bbbf5e15f86164e6727c253a83998f0fb4853cf540b54517fc5  /home/m4rk/cyberflow-v2/codigo/operacion/preflight_lab.sh\n",
+      "stderr": "",
+      "epoch": 1796364990.4236786,
+      "hash_actual": "05752f7d300b1bbbf5e15f86164e6727c253a83998f0fb4853cf540b54517fc5",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "preflight global",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "05752f7d300b1bbbf5e15f86164e6727c253a83998f0fb4853cf540b54517fc5",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/preflight_nativo.py",
+      "nombre": "preflight_nativo.py",
+      "rc": 0,
+      "stdout": "34e57decd9729b2b9df63cef8585cd145311235d90d6ebc3146dfa7e0e1a5250  /home/m4rk/cyberflow-v2/codigo/operacion/preflight_nativo.py\n",
+      "stderr": "",
+      "epoch": 1796364990.7613137,
+      "hash_actual": "34e57decd9729b2b9df63cef8585cd145311235d90d6ebc3146dfa7e0e1a5250",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "verificacion ABI",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "16fbdcc5ed373aa4cfbb47a02c5031d17d92ffd088035743500240ec4d7ff121",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/preparar_continuidad_atribucion_c10.py",
+      "nombre": "preparar_continuidad_atribucion_c10.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364991.0919268,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/regla_temporal_prospectiva.py",
+      "nombre": "regla_temporal_prospectiva.py",
+      "rc": 0,
+      "stdout": "29baa018ce65b4aa094e4763c44981e72d292d50904d48712ed4c2e3e1afb690  /home/m4rk/cyberflow-v2/codigo/operacion/regla_temporal_prospectiva.py\n",
+      "stderr": "",
+      "epoch": 1796364991.4273715,
+      "hash_actual": "29baa018ce65b4aa094e4763c44981e72d292d50904d48712ed4c2e3e1afb690",
+      "procedencia": {
+        "commit": "7bb9bc2ba7417fda4916c7762c228d096a1f2a65",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "29baa018ce65b4aa094e4763c44981e72d292d50904d48712ed4c2e3e1afb690",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py",
+      "nombre": "sondar_ntp_kernel.py",
+      "rc": 0,
+      "stdout": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a  /home/m4rk/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py\n",
+      "stderr": "",
+      "epoch": 1796364991.7816033,
+      "hash_actual": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "sonda NTP TX/RX",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/suricata_stats.py",
+      "nombre": "suricata_stats.py",
+      "rc": 0,
+      "stdout": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a  /home/m4rk/cyberflow-v2/codigo/operacion/suricata_stats.py\n",
+      "stderr": "",
+      "epoch": 1796364992.1093044,
+      "hash_actual": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "dependencia Vigia",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/validar_reloj_vips.py",
+      "nombre": "validar_reloj_vips.py",
+      "rc": 0,
+      "stdout": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523  /home/m4rk/cyberflow-v2/codigo/operacion/validar_reloj_vips.py\n",
+      "stderr": "",
+      "epoch": 1796364992.4401286,
+      "hash_actual": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/vigia_v2.py",
+      "nombre": "vigia_v2.py",
+      "rc": 0,
+      "stdout": "3e1f95faf044eed077ea3d3c73ec982740fe94cda3ec0e2d5aa697b080c8b483  /home/m4rk/cyberflow-v2/codigo/operacion/vigia_v2.py\n",
+      "stderr": "",
+      "epoch": 1796364992.7597356,
+      "hash_actual": "3e1f95faf044eed077ea3d3c73ec982740fe94cda3ec0e2d5aa697b080c8b483",
+      "procedencia": {
+        "commit": "1ee111c705096d7e971a9c03ce6dd4ff148ff9d1",
+        "representacion": "git"
+      },
+      "funcion": "parada desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "3e1f95faf044eed077ea3d3c73ec982740fe94cda3ec0e2d5aa697b080c8b483",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "nombre": "vigilar_reloj_c10.py",
+      "rc": 0,
+      "stdout": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603  /home/m4rk/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364993.0822837,
+      "hash_actual": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603",
+      "procedencia": {
+        "commit": "deabb7e765c0e637b5350922226acfa60d8b495c",
+        "representacion": "git"
+      },
+      "funcion": "vigilante local",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/adquirir_reloj.c",
+      "nombre": "adquirir_reloj.c",
+      "rc": 0,
+      "stdout": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8  /home/dcadmin/cyberflow-v2/codigo/operacion/adquirir_reloj.c\n",
+      "stderr": "",
+      "epoch": 1796364993.6219027,
+      "hash_actual": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "fuente nativa, no recompilar",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "bf49299a245cfc590ebed607b07190e5acd549005a90eef859c2d03346d768c8",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/adquirir_reloj.py",
+      "nombre": "adquirir_reloj.py",
+      "rc": 0,
+      "stdout": "4eba3c4bf6c74e60b3e332537e1e2f8f4337e6c86c6f25a0da2fefc038bc4e4c  /home/dcadmin/cyberflow-v2/codigo/operacion/adquirir_reloj.py\n",
+      "stderr": "",
+      "epoch": 1796364993.7939892,
+      "hash_actual": "4eba3c4bf6c74e60b3e332537e1e2f8f4337e6c86c6f25a0da2fefc038bc4e4c",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "carga ctypes/adquisicion",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/anotar_observacion_dns.py",
+      "nombre": "anotar_observacion_dns.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364993.9710789,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/auditar_ntp_kernel.py",
+      "nombre": "auditar_ntp_kernel.py",
+      "rc": 0,
+      "stdout": "b34d07e888e322f8e714b17f2358d52e743cccae66e9d6561347ccae2ddf28b8  /home/dcadmin/cyberflow-v2/codigo/operacion/auditar_ntp_kernel.py\n",
+      "stderr": "",
+      "epoch": 1796364994.1544662,
+      "hash_actual": "b34d07e888e322f8e714b17f2358d52e743cccae66e9d6561347ccae2ddf28b8",
+      "procedencia": {
+        "commit": "f6cf1353a933661eca535a903934be90ad76a3b7",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "b34d07e888e322f8e714b17f2358d52e743cccae66e9d6561347ccae2ddf28b8",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/auditar_serie_ntp_c10.py",
+      "nombre": "auditar_serie_ntp_c10.py",
+      "rc": 0,
+      "stdout": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e  /home/dcadmin/cyberflow-v2/codigo/operacion/auditar_serie_ntp_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364994.3223124,
+      "hash_actual": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e",
+      "procedencia": {
+        "commit": "ca3697af5bafb9bfe7109e101348b6d6daf1ce55",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "c53fae72d143362ae631db9cdecd994ce4e340abe2aa93019fdecfca5bed1b8e",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/comprobar_parado.sh",
+      "nombre": "comprobar_parado.sh",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364994.4869266,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "parada global desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/control_temporal_c10.py",
+      "nombre": "control_temporal_c10.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364994.6621287,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/crear_manifiesto_anclas_c10.py",
+      "nombre": "crear_manifiesto_anclas_c10.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364994.8403702,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py",
+      "nombre": "ejecutar_supervision_c10.py",
+      "rc": 0,
+      "stdout": "86b0870918c1ff4f1dc5c1c056da73082b33dfcd891ce171114830b9d320b0f3  /home/dcadmin/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364995.0299027,
+      "hash_actual": "86b0870918c1ff4f1dc5c1c056da73082b33dfcd891ce171114830b9d320b0f3",
+      "procedencia": {
+        "commit": "7f1d1f77cc9b36f4091cf250e653f10eb3fe8879",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "86b0870918c1ff4f1dc5c1c056da73082b33dfcd891ce171114830b9d320b0f3",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/ejecutar_tres_tandas_ntp.py",
+      "nombre": "ejecutar_tres_tandas_ntp.py",
+      "rc": 0,
+      "stdout": "89645ed0138b3e710f1c67bc1a2ca4680eb3cd2a2557fcde6a150fc483236bb5  /home/dcadmin/cyberflow-v2/codigo/operacion/ejecutar_tres_tandas_ntp.py\n",
+      "stderr": "",
+      "epoch": 1796364995.2164555,
+      "hash_actual": "89645ed0138b3e710f1c67bc1a2ca4680eb3cd2a2557fcde6a150fc483236bb5",
+      "procedencia": {
+        "commit": "7f1d1f77cc9b36f4091cf250e653f10eb3fe8879",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "89645ed0138b3e710f1c67bc1a2ca4680eb3cd2a2557fcde6a150fc483236bb5",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/evaluar_ntp_comun.py",
+      "nombre": "evaluar_ntp_comun.py",
+      "rc": 0,
+      "stdout": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f  /home/dcadmin/cyberflow-v2/codigo/operacion/evaluar_ntp_comun.py\n",
+      "stderr": "",
+      "epoch": 1796364995.4041643,
+      "hash_actual": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/lanzar_v2.sh",
+      "nombre": "lanzar_v2.sh",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364995.5709622,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "lanzador bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/libcf_reloj.so",
+      "nombre": "libcf_reloj.so",
+      "rc": 0,
+      "stdout": "c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f  /home/dcadmin/cyberflow-v2/codigo/operacion/libcf_reloj.so\n",
+      "stderr": "",
+      "epoch": 1796364995.7495701,
+      "hash_actual": "c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f",
+      "procedencia": {
+        "evidencia": "sonda-incremental-2026-12-03/despliegue.jsonl",
+        "tipo": "binario historico verificado"
+      },
+      "funcion": "biblioteca adquirente",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/medir_recursos_reloj.py",
+      "nombre": "medir_recursos_reloj.py",
+      "rc": 0,
+      "stdout": "02883718367c087130e62efc1888c687ae8fa371d11ce70957015951aa85a946  /home/dcadmin/cyberflow-v2/codigo/operacion/medir_recursos_reloj.py\n",
+      "stderr": "",
+      "epoch": 1796364995.9053774,
+      "hash_actual": "02883718367c087130e62efc1888c687ae8fa371d11ce70957015951aa85a946",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "recursos hijo",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "aec1f9c878703704537f039bfa196da4d97b120422ec6cea8d310e93b2df1e5e",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/observacion_intervalos.py",
+      "nombre": "observacion_intervalos.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364996.0662413,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "estados y auditor",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+      "accion": "instalar",
+      "ausencia": "nuevo_previsto_se_instalara",
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/preflight_lab.sh",
+      "nombre": "preflight_lab.sh",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364996.2463408,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "preflight global",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/preflight_nativo.py",
+      "nombre": "preflight_nativo.py",
+      "rc": 0,
+      "stdout": "34e57decd9729b2b9df63cef8585cd145311235d90d6ebc3146dfa7e0e1a5250  /home/dcadmin/cyberflow-v2/codigo/operacion/preflight_nativo.py\n",
+      "stderr": "",
+      "epoch": 1796364996.4094446,
+      "hash_actual": "34e57decd9729b2b9df63cef8585cd145311235d90d6ebc3146dfa7e0e1a5250",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "verificacion ABI",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "16fbdcc5ed373aa4cfbb47a02c5031d17d92ffd088035743500240ec4d7ff121",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/preparar_continuidad_atribucion_c10.py",
+      "nombre": "preparar_continuidad_atribucion_c10.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364996.5743265,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/regla_temporal_prospectiva.py",
+      "nombre": "regla_temporal_prospectiva.py",
+      "rc": 0,
+      "stdout": "29baa018ce65b4aa094e4763c44981e72d292d50904d48712ed4c2e3e1afb690  /home/dcadmin/cyberflow-v2/codigo/operacion/regla_temporal_prospectiva.py\n",
+      "stderr": "",
+      "epoch": 1796364996.7579963,
+      "hash_actual": "29baa018ce65b4aa094e4763c44981e72d292d50904d48712ed4c2e3e1afb690",
+      "procedencia": {
+        "commit": "7bb9bc2ba7417fda4916c7762c228d096a1f2a65",
+        "representacion": "git"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "29baa018ce65b4aa094e4763c44981e72d292d50904d48712ed4c2e3e1afb690",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py",
+      "nombre": "sondar_ntp_kernel.py",
+      "rc": 0,
+      "stdout": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a  /home/dcadmin/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py\n",
+      "stderr": "",
+      "epoch": 1796364996.9348776,
+      "hash_actual": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "sonda NTP TX/RX",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/suricata_stats.py",
+      "nombre": "suricata_stats.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364997.1020386,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "dependencia Vigia",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/validar_reloj_vips.py",
+      "nombre": "validar_reloj_vips.py",
+      "rc": 0,
+      "stdout": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523  /home/dcadmin/cyberflow-v2/codigo/operacion/validar_reloj_vips.py\n",
+      "stderr": "",
+      "epoch": 1796364997.271725,
+      "hash_actual": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523",
+      "procedencia": {
+        "commit": "22fd761",
+        "representacion": "bytes locales; identidad exacta tras normalizar CRLF a LF"
+      },
+      "funcion": "orquestacion/auditoria/cierre desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523",
+      "accion": "conservar",
+      "ausencia": null,
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/vigia_v2.py",
+      "nombre": "vigia_v2.py",
+      "rc": 0,
+      "stdout": "AUSENTE\n",
+      "stderr": "",
+      "epoch": 1796364997.4311652,
+      "hash_actual": null,
+      "procedencia": {
+        "estado": "ausente"
+      },
+      "funcion": "parada desde bastion",
+      "se_ejecuta_o_importa_ahi": false,
+      "hash_objetivo": null,
+      "accion": "conservar",
+      "ausencia": "fuera_de_funcion_no_requerido",
+      "objetivo_procedencia": "conservar contenido examinado"
+    },
+    {
+      "equipo": "dc1",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "nombre": "vigilar_reloj_c10.py",
+      "rc": 0,
+      "stdout": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603  /home/dcadmin/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py\n",
+      "stderr": "",
+      "epoch": 1796364997.602039,
+      "hash_actual": "b429f19c47df1b5b663297b642f5847124f270fc6f51499e5a189c85c48ca603",
+      "procedencia": {
+        "commit": "deabb7e765c0e637b5350922226acfa60d8b495c",
+        "representacion": "git"
+      },
+      "funcion": "vigilante local",
+      "se_ejecuta_o_importa_ahi": true,
+      "hash_objetivo": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+      "accion": "instalar",
+      "ausencia": null,
+      "objetivo_procedencia": "22fd761 bytes Git LF"
+    }
+  ]
+}

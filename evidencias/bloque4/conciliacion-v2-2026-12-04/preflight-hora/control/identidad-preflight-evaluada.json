@@ -1,0 +1,24 @@
+{
+  "estado": "valido",
+  "problemas": [],
+  "insuficiencias": [],
+  "lecturas": 1,
+  "desde_epoch": 1796366055.7299206,
+  "hasta_epoch": 1796366055.7299206,
+  "anclas": {
+    "a": [
+      "pfsense-a.ninjasec.lab",
+      1796103874,
+      79147,
+      "Tue Dec  1 00:45:06 2026",
+      "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+    ],
+    "b": [
+      "pfsense-b.ninjasec.lab",
+      1795356759,
+      69003,
+      "Sun Nov 22 09:13:23 2026",
+      "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid"
+    ]
+  }
+}

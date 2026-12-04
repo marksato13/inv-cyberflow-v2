@@ -1,0 +1,48 @@
+{
+  "estado": "instalacion_completa_verificada",
+  "equipos": [
+    {
+      "equipo": "bastion",
+      "archivos_inspeccionados": 24,
+      "instalados": 15,
+      "hashes_finales": "coincidentes"
+    },
+    {
+      "equipo": "sensor1",
+      "archivos_inspeccionados": 24,
+      "instalados": 5,
+      "hashes_finales": "coincidentes"
+    },
+    {
+      "equipo": "dc1",
+      "archivos_inspeccionados": 24,
+      "instalados": 5,
+      "hashes_finales": "coincidentes"
+    }
+  ],
+  "respaldos": [
+    {
+      "ruta_privada": "/home/gadmin/cyberflow-v2/respaldos/OBS-V2-CONCILIACION-20261204-R2/operacion-antes.tar.gz",
+      "sha256": "7d467c3591517fcc6718d017129aa2226ff6f81aecfe9dddd724ba3737bc41dc",
+      "epoch": 1796365256.5225182
+    },
+    {
+      "ruta_privada": "/home/m4rk/cyberflow-v2/respaldos/OBS-V2-CONCILIACION-20261204-R2/operacion-antes.tar.gz",
+      "sha256": "9dfd284e32cd87b81060989e64a1fcd74a85cde5508b2558735d989bb748f8ed",
+      "epoch": 1796365257.058689
+    },
+    {
+      "ruta_privada": "/home/dcadmin/cyberflow-v2/respaldos/OBS-V2-CONCILIACION-20261204-R2/operacion-antes.tar.gz",
+      "sha256": "0214333f9fde8e6fc42741bca0ced4cfda34bd9c17b1a93177266c6a6da7a1ab",
+      "epoch": 1796365257.6834168
+    }
+  ],
+  "verificacion_respaldos": "cada archivo inspeccionado extraido del tar y SHA256 comparado contra manifiesto previo",
+  "version_codigo_revisada": "b7a6ecb",
+  "commit_referencia": "22fd761",
+  "modos_historicos_conservados": true,
+  "version_global_antigua": "no representa este despliegue parcial; usar manifiesto por archivo",
+  "parada_pre_validacion": "si",
+  "reversion_ejecutada": false,
+  "registro_utc": "2026-12-04T06:24:10.349089+00:00"
+}

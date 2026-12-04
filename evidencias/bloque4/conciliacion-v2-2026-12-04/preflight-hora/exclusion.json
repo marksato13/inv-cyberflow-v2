@@ -1,0 +1,12 @@
+{
+  "cmd": [
+    "ssh",
+    "-n",
+    "sensor1",
+    "python3 /home/m4rk/cyberflow-v2/codigo/operacion/exclusion_v1.py --desde 1796365440 --hasta 1796377440"
+  ],
+  "rc": 0,
+  "stdout": "{\"cubierto\": true, \"regla\": \"*@2026-12-04T06:24:00+00:00/2026-12-04T09:44:00+00:00\", \"cambio\": true, \"respaldo\": \"/home/m4rk/cyberflow/configs/cyberflow.local.toml.antes-v2-20261204T063400Z\"}\n",
+  "stderr": "",
+  "epoch": 1796366040.734703
+}
