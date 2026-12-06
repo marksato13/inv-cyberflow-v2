@@ -1,0 +1,1375 @@
+{
+  "generador": {
+    "codigos": {
+      "P1": 3,
+      "P2": 3,
+      "P3": 3,
+      "P4": 3,
+      "P5": 3,
+      "P6": 3
+    },
+    "ejecucion": "V2-ARRANQUE-D60-20261206T031336Z",
+    "entorno_fin": {
+      "codigo": {
+        "clientes_lab_v2.py": "4e54513d195f4289854b2d2cdba591a9db6a1ae596d2d7f8e31154638ae4448d",
+        "distribuciones.py": "3e8429a5b68f5b8cdd7c18834b07d689808cdfe3807f1f9fe3dd079665196649",
+        "programa.py": "4c86bdda6203d181d83b052a755f37b781e14ac7ffdb53b98e84b65cea013b2e",
+        "transacciones.py": "7eef88868e5e407bd1e65e4ceba319324253888eeb90013edae90708ba8e36a1",
+        "v2ctl.py": "5394d6d0df87c1fe12aa1430db524e605faa337c44faa08322d398f1d44f45d7"
+      },
+      "monotonic": 265404.441143431,
+      "ntp_sincronizado": "yes",
+      "python": "3.12.3",
+      "utc": "2026-12-06T04:10:36.084166Z"
+    },
+    "estado": "incompleta",
+    "ficheros": {
+      "eventos-P1.jsonl": "fd236e250ae23916f14b89c70b670f2aabba94292337925ce227630e7de9f388",
+      "eventos-P2.jsonl": "38e2d6afcb9331c107142ac233498118893c3a43df9c14a704761e86e6198baf",
+      "eventos-P3.jsonl": "d40635cf5de59e9c5bee8644a1ed897cd556239ea3cdf3ce7f671cebbfdd532b",
+      "eventos-P4.jsonl": "d232477a62c4f9ae6d5d4851a8d452b5372cc5c73b36dfff660bab6b3067fe3f",
+      "eventos-P5.jsonl": "5e8c1197b124e95f90574c0f74c5252bacea7fc17fabcb3e2b7376104424f6cf",
+      "eventos-P6.jsonl": "2c9fbd99ca1b9dbc7e99a4dc4a1a2916a497d1ec5f6be1f6e6ff0e803c01a33c",
+      "preflight.jsonl": "8c27e3f5b97908d406752c0beff40fbdb06bf4f491c641adeb2e3c5d38238dc0",
+      "transacciones-P1.jsonl": "ab3a19010d2d878a4b32b3156e9dc551e6d8025a116e09e9e0acb1109f3a1aed",
+      "transacciones-P2.jsonl": "0fb44add9de9031f175f3b58a8a6f433123ca321693c133d9c16c5e40e584ca7",
+      "transacciones-P3.jsonl": "50e7932013b83dffbd15b7d6293766a1f7c1638e3fb63f1649a34eca5b8c0d32",
+      "transacciones-P4.jsonl": "1d0a09e87f3dae110e101a8a82ba26d2a1e4b675c969ffb5c285c62ef2abd096",
+      "transacciones-P5.jsonl": "aac26a9a5a317b0a97d00fbd781d6d58f4e88bc4b6a638c39b61259fdf1fb866",
+      "transacciones-P6.jsonl": "f85ee62a8ea3248edb20eaa84214565d1533f029f9330bfbb4e13d29e096f29b"
+    },
+    "motivo": "secuencia_detenida"
+  },
+  "archivador": {
+    "delta_nic_rx_dropped": 47339,
+    "delta_nic_rx_packets": 1863722,
+    "ejecucion": "V2-ARRANQUE-D60-20261206T031336Z",
+    "estado": "incompleta",
+    "eve_bytes": 14158627,
+    "eve_completo": true,
+    "eve_corruptas": 0,
+    "eve_huecos": 0,
+    "eve_sha256": "e9b9bab319464b52ce88ec4fb6df3b853fe896584c1439d888c753daa1dad90c",
+    "fin": "2026-12-06T04:10:52.093777Z",
+    "hasta_efectivo_epoch": 1796530242.0518239,
+    "hasta_planificado_epoch": 0.0,
+    "inicio": "2026-12-06T03:14:38.004677Z",
+    "inventario_sha256": "d459243db46a8bd9d655f78868160c9f930b9a1f02fde73cf61c97ca9fcffa8f",
+    "motivo": "parada",
+    "pcap_bytes": 354634013,
+    "pcap_completo": true,
+    "pcap_ficheros": 675,
+    "pcap_huecos": 0,
+    "primer_paquete_epoch": 1796526847.757826,
+    "ubicacion": "/home/USUARIO/cyberflow-v2/capturas/V2-ARRANQUE-D60-20261206T031336Z",
+    "ultimo_paquete_epoch": 1796530245.924565
+  },
+  "global": {
+    "ejecucion": "V2-ARRANQUE-D60-20261206T031336Z",
+    "generador": "incompleta",
+    "archivador": "incompleta",
+    "vigia": "paro",
+    "supervision": "con_invalidaciones",
+    "espejo": "sin_descartes",
+    "calidad_copias": "completo",
+    "calidad_dns": "completo",
+    "calidad_extremo": "completo",
+    "calidad_sonda": "completo",
+    "referencias": "completo",
+    "transferencias": "sin_copias",
+    "analisis": "completo",
+    "exclusion_v1": "cubre",
+    "global": "no_aprobada",
+    "dictamen": "fallido",
+    "codigo_salida": 1,
+    "alcance": "verificacion_corta: aprobada se refiere SOLO a los requisitos aplicables; las comprobaciones de duración prolongada siguen pendientes aparte",
+    "tipo_ejecucion": "verificacion_dirigida",
+    "tipo_inferido_por_duracion": false,
+    "requisitos": {
+      "prolongadas": false,
+      "otra_comprobacion": false
+    },
+    "motivos": [
+      "generador:incompleta",
+      "archivador:incompleta",
+      "vigia:paro",
+      "supervision:con_invalidaciones",
+      "criterio:C1",
+      "criterio:C8"
+    ],
+    "pasos": {
+      "conciliar": "0",
+      "cobertura": "0",
+      "fronteras": "0",
+      "extraer": "0",
+      "verificar": "0",
+      "calidad_copias": "0",
+      "calidad_dns": "0",
+      "calidad_extremo": "0",
+      "metadatos": "0",
+      "calidad_sonda": "0"
+    },
+    "fuente_pasos": "pasos-analisis.jsonl",
+    "criterios_revisados": true,
+    "pendientes_duracion_prolongada": {
+      "C7": [
+        "cobertura de los 14 bloques y continuidad de la EVE dedicada durante 49 h"
+      ],
+      "C9": [
+        "contadores y uptime con supervisión continua durante 49 h"
+      ],
+      "C10": [
+        "deriva por bloque durante las 49 h (bloque 4)"
+      ],
+      "C11": [
+        "integridad y orden del EVE dedicado durante 49 h, incluidos truncados inesperados"
+      ],
+      "C12": [
+        "volumen y espacio medidos durante los 2940 minutos de 49 h"
+      ],
+      "C13": [
+        "aislamiento muestreado y regla V1 vigente durante 49 h"
+      ]
+    },
+    "pendientes_otra_comprobacion": {},
+    "exclusiones": {
+      "ventanas": 1766,
+      "excluidas": 42,
+      "guardas_planificadas": {
+        "E1": 20,
+        "E5": 42
+      },
+      "por_incidente": {},
+      "otras_reglas": {},
+      "invalidaciones_supervision": 1
+    }
+  },
+  "criterios": {
+    "C1": {
+      "ok": false,
+      "perfiles_terminados": 6,
+      "codigos": {
+        "P1": 3,
+        "P2": 3,
+        "P3": 3,
+        "P4": 3,
+        "P5": 3,
+        "P6": 3
+      },
+      "manifiesto": "incompleta"
+    },
+    "C2": {
+      "ok": true,
+      "nivel_distinto": 0,
+      "p6_en_off": 0,
+      "ejemplos": []
+    },
+    "C3": {
+      "ok": true,
+      "tramos_vacios": []
+    },
+    "C4": {
+      "ok": true,
+      "bloques": {
+        "P1": [
+          "D-B1"
+        ],
+        "P2": [
+          "D-B1"
+        ],
+        "P3": [
+          "D-B1"
+        ],
+        "P4": [
+          "D-B1"
+        ],
+        "P5": [
+          "D-B1"
+        ],
+        "P6": [
+          "D-B1"
+        ]
+      },
+      "semillas_coinciden": {
+        "P1": true,
+        "P2": true,
+        "P3": true,
+        "P4": true,
+        "P5": true,
+        "P6": true
+      }
+    },
+    "C5": {
+      "ok": true,
+      "transacciones": 1338,
+      "clases": {
+        "ok": 1338
+      }
+    },
+    "C6": {
+      "ok": true,
+      "resumen": {
+        "acciones": [
+          "consulta",
+          "dns",
+          "envio",
+          "obtener"
+        ],
+        "clases": {
+          "correcto": 1338
+        },
+        "errores_lectura": [],
+        "motivos_no_ok": {},
+        "por_accion": {
+          "consulta": {
+            "correcto": 197
+          },
+          "dns": {
+            "correcto": 419
+          },
+          "envio": {
+            "correcto": 98
+          },
+          "obtener": {
+            "correcto": 624
+          }
+        },
+        "por_perfil": {
+          "P1": {
+            "correcto": 176
+          },
+          "P2": {
+            "correcto": 486
+          },
+          "P3": {
+            "correcto": 26
+          },
+          "P4": {
+            "correcto": 394
+          },
+          "P5": {
+            "correcto": 50
+          },
+          "P6": {
+            "correcto": 206
+          }
+        },
+        "registro_dns_eventos": 899,
+        "registro_http_eventos": 923,
+        "total": 1338
+      }
+    },
+    "C7": {
+      "ok": null,
+      "revisar": true,
+      "resumen": {
+        "version": 2,
+        "por_accion": {
+          "consulta": {
+            "n": 197,
+            "conexion": 197,
+            "peticion": 197,
+            "respuesta": 197,
+            "completas": 197,
+            "bytes_esperados": 132581,
+            "bytes_vistos": 132581,
+            "fraccion": 1.0,
+            "no_comparables": 0,
+            "no_verificables": 0,
+            "copias_espejo": 1214,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 0
+          },
+          "dns": {
+            "n": 419,
+            "conexion": 0,
+            "peticion": 419,
+            "respuesta": 419,
+            "completas": 0,
+            "bytes_esperados": 0,
+            "bytes_vistos": 0,
+            "fraccion": null,
+            "no_comparables": 419,
+            "no_verificables": 0,
+            "copias_espejo": 0,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 0
+          },
+          "envio": {
+            "n": 98,
+            "conexion": 98,
+            "peticion": 98,
+            "respuesta": 98,
+            "completas": 98,
+            "bytes_esperados": 25278,
+            "bytes_vistos": 25278,
+            "fraccion": 1.0,
+            "no_comparables": 0,
+            "no_verificables": 0,
+            "copias_espejo": 842,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 0
+          },
+          "obtener": {
+            "n": 624,
+            "conexion": 624,
+            "peticion": 624,
+            "respuesta": 624,
+            "completas": 624,
+            "bytes_esperados": 34071479,
+            "bytes_vistos": 34072559,
+            "fraccion": 1.0000316980662918,
+            "no_comparables": 0,
+            "no_verificables": 0,
+            "copias_espejo": 27954,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 304
+          }
+        },
+        "por_perfil": {
+          "P1": {
+            "n": 176,
+            "conexion": 88,
+            "peticion": 176,
+            "respuesta": 176,
+            "completas": 88,
+            "bytes_esperados": 852338,
+            "bytes_vistos": 852338,
+            "fraccion": 1.0,
+            "no_comparables": 88,
+            "no_verificables": 0,
+            "copias_espejo": 1160,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 0
+          },
+          "P2": {
+            "n": 486,
+            "conexion": 395,
+            "peticion": 486,
+            "respuesta": 486,
+            "completas": 395,
+            "bytes_esperados": 5506355,
+            "bytes_vistos": 5507435,
+            "fraccion": 1.0001961370089651,
+            "no_comparables": 91,
+            "no_verificables": 0,
+            "copias_espejo": 5636,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 304
+          },
+          "P3": {
+            "n": 26,
+            "conexion": 13,
+            "peticion": 26,
+            "respuesta": 26,
+            "completas": 13,
+            "bytes_esperados": 26471607,
+            "bytes_vistos": 26471607,
+            "fraccion": 1.0,
+            "no_comparables": 13,
+            "no_verificables": 0,
+            "copias_espejo": 19467,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 0
+          },
+          "P4": {
+            "n": 394,
+            "conexion": 295,
+            "peticion": 394,
+            "respuesta": 394,
+            "completas": 295,
+            "bytes_esperados": 157859,
+            "bytes_vistos": 157859,
+            "fraccion": 1.0,
+            "no_comparables": 99,
+            "no_verificables": 0,
+            "copias_espejo": 2056,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 0
+          },
+          "P5": {
+            "n": 50,
+            "conexion": 25,
+            "peticion": 50,
+            "respuesta": 50,
+            "completas": 25,
+            "bytes_esperados": 306430,
+            "bytes_vistos": 306430,
+            "fraccion": 1.0,
+            "no_comparables": 25,
+            "no_verificables": 0,
+            "copias_espejo": 378,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 0
+          },
+          "P6": {
+            "n": 206,
+            "conexion": 103,
+            "peticion": 206,
+            "respuesta": 206,
+            "completas": 103,
+            "bytes_esperados": 934749,
+            "bytes_vistos": 934749,
+            "fraccion": 1.0,
+            "no_comparables": 103,
+            "no_verificables": 0,
+            "copias_espejo": 1313,
+            "retransmisiones": 0,
+            "huecos": 0,
+            "reutilizadas": 0
+          }
+        },
+        "total": {
+          "n": 1338,
+          "conexion": 919,
+          "peticion": 1338,
+          "respuesta": 1338,
+          "completas": 919,
+          "bytes_esperados": 34229338,
+          "bytes_vistos": 34230418,
+          "fraccion": 1.000031551881021,
+          "no_comparables": 419,
+          "no_verificables": 0,
+          "copias_espejo": 30010,
+          "retransmisiones": 0,
+          "huecos": 0,
+          "reutilizadas": 304
+        }
+      }
+    },
+    "C8": {
+      "ok": false,
+      "estado": "incompleta",
+      "motivo": "parada",
+      "pcap_huecos": 0,
+      "eve_huecos": 0,
+      "eve_corruptas": 0,
+      "pcap_ficheros": 675,
+      "eve_lineas": null
+    },
+    "C9": {
+      "ok": null,
+      "revisar": true,
+      "fuente": [
+        "registros/contadores-lab-inicio.txt",
+        "registros/contadores-lab-fin.txt"
+      ]
+    },
+    "C10": {
+      "ok": null,
+      "revisar": true,
+      "ntp_clientes_fin": "yes"
+    },
+    "C11": {
+      "ok": null,
+      "revisar": true,
+      "rc": {
+        "conciliar": "0",
+        "cobertura": "0",
+        "fronteras": "0",
+        "extraer": "0",
+        "verificar": "0",
+        "copias": "0",
+        "dns": "0",
+        "extremo": "0",
+        "metadatos": "0",
+        "sonda": "0"
+      },
+      "verificacion": {
+        "esquema_ok": true,
+        "sin_futuro_ok": true,
+        "paridad_motor_ok": true,
+        "camino_motor_mismas_funciones": true,
+        "deduplicacion": {
+          "extractor": "deduplicar_v2.deduplicar_espejo_v2",
+          "sha256_extractor": "6ec71ab60e8604605436d5ea73ffcd0e41f1246dcd93b4adf72f523168d04b2d",
+          "motor_referencia": "deduplicar_v2.deduplicar_espejo_v2",
+          "sha256_motor": "6ec71ab60e8604605436d5ea73ffcd0e41f1246dcd93b4adf72f523168d04b2d",
+          "motor_misma_funcion": true,
+          "motor_opcion": "--deduplicacion v2"
+        },
+        "referencia": "solo [t_fin - 230 s, t_fin], como el motor en operación",
+        "filas_muestreadas": "repartidas a lo largo de la ejecución",
+        "filas_verificadas": 40,
+        "filas_totales": 1766,
+        "copias_espejo_quitadas": 784097,
+        "paquetes_descartados_poblacion": 969510
+      },
+      "resumen_extraccion": {
+        "filas": 1766,
+        "orden_eve": {
+          "reordenados": 1,
+          "tardios_descartados": 0,
+          "desorden_max_s": 0.0011749267578125,
+          "ventana_s": 60.0
+        },
+        "orden_pcap": {
+          "reordenadas": 22740,
+          "tardias_descartadas": 0,
+          "desorden_max_s": 0.00694584846496582,
+          "ventana_s": 1.0
+        }
+      }
+    },
+    "C11b": {
+      "ok": true,
+      "ejecucion": "V2-ARRANQUE-D60-20261206T031336Z",
+      "ventanas": 1766,
+      "ids_unicos": true,
+      "uno_a_uno": true,
+      "entradas_columnas_ok": true,
+      "n_entradas": 28,
+      "metadatos_fuera_de_las_28": true,
+      "solape": [],
+      "obligatorios_vacios": {
+        "ventana_id": 0,
+        "ejecucion": 0,
+        "entidad_ip": 0,
+        "perfil": 0,
+        "ventana_cierre_utc": 0,
+        "bloque_id": 0,
+        "particion": 0,
+        "nivel": 0,
+        "eve_fichero": 0,
+        "cobertura_estado": 0,
+        "conciliacion_estado": 0,
+        "excluir_entrenamiento": 0
+      },
+      "obligatorios_ok": true,
+      "por_particion": {
+        "fuera": 39,
+        "prueba": 1727
+      },
+      "por_bloque": {
+        "D-B1": 1727,
+        "fuera": 39
+      },
+      "por_perfil": {
+        "P1": 334,
+        "P2": 296,
+        "P3": 265,
+        "P4": 298,
+        "P5": 279,
+        "P6": 294
+      },
+      "por_cobertura": {
+        "ok": 444,
+        "sin_transacciones": 1322
+      },
+      "por_conciliacion": {
+        "ok": 444,
+        "sin_transacciones": 1322
+      },
+      "excluidas": 42,
+      "exclusion_por_regla": {
+        "E1": 20,
+        "E5": 42
+      },
+      "dispersion_t0_s": 0.01,
+      "trazabilidad_ok": true
+    },
+    "C12": {
+      "ok": null,
+      "revisar": true,
+      "volumen_minutos": 57
+    },
+    "C13": {
+      "ok": null,
+      "revisar": true
+    }
+  },
+  "revisados": {
+    "version": 1,
+    "ejecucion": "V2-ARRANQUE-D60-20261206T031336Z",
+    "generado_utc": "2026-12-06T04:23:11.338661+00:00",
+    "nota": "evaluar_piloto.py deja estos criterios en revisión manual (ok None); aquí se revisan con evidencia. «requiere_duracion_prolongada» no cuenta en una verificación corta y se conserva aparte; «falta_evidencia» deja ok = None.",
+    "criterios": {
+      "C7": {
+        "ok": true,
+        "revision": "automatica (revisar_criterios.py)",
+        "comprobaciones": [
+          {
+            "que": "transacciones del generador presentes en la cobertura",
+            "ok": true,
+            "valor": [
+              1338,
+              1338
+            ],
+            "fuente": null
+          },
+          {
+            "que": "conexión vista (TCP con clase ok)",
+            "ok": true,
+            "valor": {
+              "aplica": 919,
+              "sin": []
+            },
+            "fuente": null
+          },
+          {
+            "que": "petición vista (clase ok)",
+            "ok": true,
+            "valor": {
+              "aplica": 1338,
+              "sin": []
+            },
+            "fuente": null
+          },
+          {
+            "que": "respuesta vista (clase ok)",
+            "ok": true,
+            "valor": {
+              "aplica": 1338,
+              "sin": []
+            },
+            "fuente": null
+          },
+          {
+            "que": "0 no verificables",
+            "ok": true,
+            "valor": 0,
+            "fuente": null
+          },
+          {
+            "que": "cobertura versión 2 (reparto por conexión persistente)",
+            "ok": true,
+            "valor": 2,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en total total",
+            "ok": true,
+            "valor": 1.000032,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en acción consulta",
+            "ok": true,
+            "valor": 1.0,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en acción envio",
+            "ok": true,
+            "valor": 1.0,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en acción obtener",
+            "ok": true,
+            "valor": 1.000032,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en perfil P1",
+            "ok": true,
+            "valor": 1.0,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en perfil P2",
+            "ok": true,
+            "valor": 1.000196,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en perfil P3",
+            "ok": true,
+            "valor": 1.0,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en perfil P4",
+            "ok": true,
+            "valor": 1.0,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en perfil P5",
+            "ok": true,
+            "valor": 1.0,
+            "fuente": null
+          },
+          {
+            "que": "bytes vistos / esperados >= 0.95 en perfil P6",
+            "ok": true,
+            "valor": 1.0,
+            "fuente": null
+          }
+        ],
+        "falta_evidencia": [],
+        "requiere_duracion_prolongada": [
+          "cobertura de los 14 bloques y continuidad de la EVE dedicada durante 49 h"
+        ],
+        "pendiente_otra_comprobacion": [],
+        "informativo": {
+          "transferencias_incompletas": 0,
+          "ejemplos": []
+        }
+      },
+      "C9": {
+        "ok": true,
+        "revision": "automatica (revisar_criterios.py)",
+        "comprobaciones": [
+          {
+            "que": "Δ output drops GigabitEthernet2/0/19",
+            "ok": true,
+            "valor": [
+              310733,
+              310733,
+              0
+            ],
+            "fuente": "contadores-lab-*"
+          },
+          {
+            "que": "Δ output drops GigabitEthernet1/0/23",
+            "ok": true,
+            "valor": [
+              0,
+              0,
+              0
+            ],
+            "fuente": "contadores-lab-*"
+          },
+          {
+            "que": "Δ output drops GigabitEthernet2/0/23",
+            "ok": true,
+            "valor": [
+              87,
+              87,
+              0
+            ],
+            "fuente": "contadores-lab-*"
+          },
+          {
+            "que": "Δ ens37_rx_missed_errors",
+            "ok": true,
+            "valor": [
+              0,
+              0,
+              0
+            ],
+            "fuente": "contadores-lab-*"
+          },
+          {
+            "que": "Δ ens37_rx_errors",
+            "ok": true,
+            "valor": [
+              0,
+              0,
+              0
+            ],
+            "fuente": "contadores-lab-*"
+          },
+          {
+            "que": "Δ softnet_dropped",
+            "ok": true,
+            "valor": [
+              0,
+              0,
+              0
+            ],
+            "fuente": "contadores-lab-*"
+          },
+          {
+            "que": "tcpdump del anillo: descartados por el núcleo",
+            "ok": true,
+            "valor": [
+              0,
+              0,
+              0
+            ],
+            "fuente": "journal de tcpdump en contadores-lab-*"
+          },
+          {
+            "que": "sondeo del destino del SPAN durante toda la captura",
+            "ok": true,
+            "valor": {
+              "sin_descartes": 3398.166738986969,
+              "con_descartes": 0.0,
+              "indeterminado": 0.0
+            },
+            "fuente": "calidad-espejo-sondeo.json"
+          },
+          {
+            "que": "tcpdump de srv-dmz: descartados por el núcleo",
+            "ok": true,
+            "valor": [
+              0,
+              0,
+              0
+            ],
+            "fuente": "extremo-captura.json"
+          },
+          {
+            "que": "Suricata capture.kernel_drops (eventos stats de la EVE dedicada)",
+            "ok": true,
+            "valor": {
+              "eventos": 429,
+              "intervalo_stats_s": 8,
+              "hueco_maximo_admitido_s": 16,
+              "periodo": [
+                1796526878.004677,
+                1796530252.093777
+              ],
+              "muestra_antes_s": 6.62,
+              "muestra_despues_s": 3.87,
+              "eventos_usados": 424,
+              "primero": "2026-12-06T03:14:31.384518+0000",
+              "ultimo": "2026-12-06T04:10:55.963483+0000",
+              "hueco_maximo_s": 8.004,
+              "delta_kernel_drops_atribuible": 0,
+              "delta_kernel_drops_ampliado": 0,
+              "intervalos_con_perdida": [],
+              "kernel_drops": [
+                0,
+                0
+              ],
+              "kernel_packets": [
+                106171269,
+                108039669
+              ],
+              "uptime": [
+                635285,
+                638669
+              ],
+              "errors": [
+                0,
+                0
+              ],
+              "delta_kernel_packets": 1868400,
+              "falta_evidencia": [],
+              "estado": "presente",
+              "delta_kernel_drops": 0
+            },
+            "fuente": "capturas/<ID>/eve (stats), registros/suricata-stats-ventana, manifiesto.json"
+          }
+        ],
+        "falta_evidencia": [],
+        "requiere_duracion_prolongada": [
+          "contadores y uptime con supervisión continua durante 49 h"
+        ],
+        "pendiente_otra_comprobacion": []
+      },
+      "C10": {
+        "ok": true,
+        "revision": "automatica (revisar_criterios.py)",
+        "comprobaciones": [
+          {
+            "que": "NTP sincronizado al inicio en sensor1",
+            "ok": true,
+            "valor": "ok",
+            "fuente": "preflight-lab.jsonl"
+          },
+          {
+            "que": "NTP sincronizado al inicio en clientes",
+            "ok": true,
+            "valor": "ok",
+            "fuente": "preflight-lab.jsonl"
+          },
+          {
+            "que": "NTP sincronizado al inicio en srvdmz",
+            "ok": true,
+            "valor": "ok",
+            "fuente": "preflight-lab.jsonl"
+          },
+          {
+            "que": "NTP sincronizado al inicio en dc1",
+            "ok": true,
+            "valor": "ok",
+            "fuente": "preflight-lab.jsonl"
+          },
+          {
+            "que": "NTP sincronizado al final en srvdmz",
+            "ok": true,
+            "valor": true,
+            "fuente": "relojes-fin / manifiesto-fin"
+          },
+          {
+            "que": "NTP sincronizado al final en dc1",
+            "ok": true,
+            "valor": true,
+            "fuente": "relojes-fin / manifiesto-fin"
+          },
+          {
+            "que": "NTP sincronizado al final en sensor1",
+            "ok": true,
+            "valor": true,
+            "fuente": "relojes-fin / manifiesto-fin"
+          },
+          {
+            "que": "NTP sincronizado al final en clientes",
+            "ok": true,
+            "valor": true,
+            "fuente": "relojes-fin / manifiesto-fin"
+          },
+          {
+            "que": "|desfase aparente| mediano <= 5 ms",
+            "ok": true,
+            "valor": {
+              "transacciones": 1338,
+              "mediana_absoluta_s": 0.00259
+            },
+            "fuente": "cobertura.json"
+          },
+          {
+            "que": "DC1-Sensor1: |desfase aparente| mediano <= 5 ms",
+            "ok": true,
+            "valor": {
+              "transacciones": 419,
+              "pares": 838,
+              "mediana_absoluta_s": 0.0002,
+              "mediana_firmada_s": -0.000132,
+              "primer_par_epoch": 1796527264.4627268,
+              "ultimo_par_epoch": 1796530234.2226279
+            },
+            "fuente": "calidad-contraste-dns.json / capturas/manifiesto.json"
+          }
+        ],
+        "falta_evidencia": [],
+        "requiere_duracion_prolongada": [
+          "deriva por bloque durante las 49 h (bloque 4)"
+        ],
+        "pendiente_otra_comprobacion": []
+      },
+      "C11": {
+        "ok": true,
+        "revision": "automatica (revisar_criterios.py)",
+        "comprobaciones": [
+          {
+            "que": "extraer rc 0",
+            "ok": true,
+            "valor": 0,
+            "fuente": "pasos-analisis.jsonl"
+          },
+          {
+            "que": "verificar rc 0",
+            "ok": true,
+            "valor": 0,
+            "fuente": "pasos-analisis.jsonl"
+          },
+          {
+            "que": "verificación 40/40 filas",
+            "ok": true,
+            "valor": 40,
+            "fuente": null
+          },
+          {
+            "que": "verificación sin diferencias",
+            "ok": true,
+            "valor": 0,
+            "fuente": null
+          },
+          {
+            "que": "historia del motor 230 s, sin futuro",
+            "ok": true,
+            "valor": "solo [t_fin - 230 s, t_fin], como el motor en operación",
+            "fuente": null
+          },
+          {
+            "que": "paridad con el motor",
+            "ok": true,
+            "valor": true,
+            "fuente": null
+          },
+          {
+            "que": "constantes justificadas",
+            "ok": true,
+            "valor": [
+              "icmp_ratio_10s",
+              "http_error_ratio_60s",
+              "dns_nxdomain_ratio_60s",
+              "fragment_ratio_10s",
+              "tcp_retransmission_ratio_10s",
+              "http_auth_failure_ratio_60s",
+              "tls_handshake_failure_ratio_60s",
+              "http_status_5xx_ratio_60s"
+            ],
+            "fuente": null
+          },
+          {
+            "que": "tardías EVE descartadas = 0",
+            "ok": true,
+            "valor": 0,
+            "fuente": null
+          },
+          {
+            "que": "tardías PCAP descartadas = 0",
+            "ok": true,
+            "valor": 0,
+            "fuente": null
+          },
+          {
+            "que": "inventario: todas las IP con regla",
+            "ok": true,
+            "valor": {
+              "ip": 142,
+              "sin_regla": 0
+            },
+            "fuente": null
+          }
+        ],
+        "falta_evidencia": [],
+        "requiere_duracion_prolongada": [
+          "integridad y orden del EVE dedicado durante 49 h, incluidos truncados inesperados"
+        ],
+        "pendiente_otra_comprobacion": []
+      },
+      "C12": {
+        "ok": true,
+        "revision": "automatica (revisar_criterios.py)",
+        "comprobaciones": [
+          {
+            "que": "volumen por minuto durante toda la captura",
+            "ok": true,
+            "valor": {
+              "minutos": 57,
+              "captura_s": 3398.2
+            },
+            "fuente": "volumen.jsonl"
+          },
+          {
+            "que": "volumen medido por fase",
+            "ok": true,
+            "valor": {
+              "previa": {
+                "minutos": 8,
+                "pcap_mb": 36.313,
+                "eve_mb": 1.383
+              },
+              "generacion": {
+                "minutos": 50,
+                "pcap_mb": 324.158,
+                "eve_mb": 13.034
+              },
+              "margen_final": {
+                "minutos": 1,
+                "pcap_mb": 4.465,
+                "eve_mb": 0.203
+              }
+            },
+            "fuente": null
+          },
+          {
+            "que": "GB/h de PCAP comprimido + EVE de esta ejecución",
+            "ok": true,
+            "valor": 0.3907,
+            "fuente": "manifiesto.json"
+          }
+        ],
+        "falta_evidencia": [],
+        "requiere_duracion_prolongada": [
+          "volumen y espacio medidos durante los 2940 minutos de 49 h"
+        ],
+        "pendiente_otra_comprobacion": []
+      },
+      "C13": {
+        "ok": true,
+        "revision": "automatica (revisar_criterios.py)",
+        "comprobaciones": [
+          {
+            "que": "al inicio: exclusion_v1",
+            "ok": true,
+            "valor": "*@2026-12-06T02:58:00+00:00/2026-12-06T06:18:00+00:00 ",
+            "fuente": "preflight-lab.jsonl"
+          },
+          {
+            "que": "al inicio: srvdmz_sets_vacios",
+            "ok": true,
+            "valor": "limitados y bloqueados vacios ",
+            "fuente": "preflight-lab.jsonl"
+          },
+          {
+            "que": "al inicio: agente_v1_sombra",
+            "ok": true,
+            "valor": "sin --aplicar ",
+            "fuente": "preflight-lab.jsonl"
+          },
+          {
+            "que": "al inicio: dc1_sin_restricciones",
+            "ok": true,
+            "valor": "nft vacio ",
+            "fuente": "preflight-lab.jsonl"
+          },
+          {
+            "que": "al final: srvdmz_limitados = 0",
+            "ok": true,
+            "valor": 0,
+            "fuente": null
+          },
+          {
+            "que": "al final: srvdmz_bloqueados = 0",
+            "ok": true,
+            "valor": 0,
+            "fuente": null
+          },
+          {
+            "que": "al final: agente_aplicar = 0",
+            "ok": true,
+            "valor": 0,
+            "fuente": null
+          },
+          {
+            "que": "al final: dc1_nft_lineas = 0",
+            "ok": true,
+            "valor": 0,
+            "fuente": null
+          },
+          {
+            "que": "la regla *@ cubre la ejecución real",
+            "ok": true,
+            "valor": "*@2026-12-06T02:58:00+00:00/2026-12-06T06:18:00+00:00",
+            "fuente": "exclusion-v1.json"
+          }
+        ],
+        "falta_evidencia": [],
+        "requiere_duracion_prolongada": [
+          "aislamiento muestreado y regla V1 vigente durante 49 h"
+        ],
+        "pendiente_otra_comprobacion": []
+      }
+    }
+  },
+  "pasos": [
+    {
+      "paso": "conciliar",
+      "rc": 0,
+      "inicio_epoch": 1796530286.3802404,
+      "fin_epoch": 1796530286.5723977,
+      "obligatorio": true,
+      "fallo_deliberado": false
+    },
+    {
+      "paso": "cobertura",
+      "rc": 0,
+      "inicio_epoch": 1796530286.5760362,
+      "fin_epoch": 1796530308.637192,
+      "obligatorio": true,
+      "fallo_deliberado": false
+    },
+    {
+      "paso": "fronteras",
+      "rc": 0,
+      "inicio_epoch": 1796530308.6407409,
+      "fin_epoch": 1796530308.784348,
+      "obligatorio": true,
+      "fallo_deliberado": false
+    },
+    {
+      "paso": "extraer",
+      "rc": 0,
+      "inicio_epoch": 1796530308.7896779,
+      "fin_epoch": 1796530571.7782037,
+      "obligatorio": true,
+      "fallo_deliberado": false
+    },
+    {
+      "paso": "verificar",
+      "rc": 0,
+      "inicio_epoch": 1796530571.78151,
+      "fin_epoch": 1796530860.6329145,
+      "obligatorio": true,
+      "fallo_deliberado": false
+    },
+    {
+      "paso": "calidad_copias",
+      "rc": 0,
+      "inicio_epoch": 1796530860.6366231,
+      "fin_epoch": 1796530915.6155517,
+      "obligatorio": false,
+      "fallo_deliberado": false
+    },
+    {
+      "paso": "calidad_dns",
+      "rc": 0,
+      "inicio_epoch": 1796530915.619644,
+      "fin_epoch": 1796530926.0530653,
+      "obligatorio": false,
+      "fallo_deliberado": false
+    },
+    {
+      "paso": "calidad_extremo",
+      "rc": 0,
+      "inicio_epoch": 1796530926.0572298,
+      "fin_epoch": 1796530956.541369,
+      "obligatorio": false,
+      "fallo_deliberado": false
+    },
+    {
+      "paso": "metadatos",
+      "rc": 0,
+      "inicio_epoch": 1796530956.545323,
+      "fin_epoch": 1796530957.0124798,
+      "obligatorio": true,
+      "fallo_deliberado": false
+    },
+    {
+      "paso": "calidad_sonda",
+      "rc": 0,
+      "inicio_epoch": 1796530957.0158937,
+      "fin_epoch": 1796530957.1430674,
+      "obligatorio": false,
+      "fallo_deliberado": false
+    }
+  ],
+  "cierre": [
+    {
+      "utc": "2026-12-06T04:11:00.863Z",
+      "paso": "manifiestos",
+      "detalle": "ok "
+    },
+    {
+      "utc": "2026-12-06T04:11:04.997Z",
+      "paso": "referencias",
+      "detalle": "completo [] "
+    },
+    {
+      "utc": "2026-12-06T04:11:06.128Z",
+      "paso": "sondeo_span",
+      "detalle": "analizar_sondeo rc=0 (0 sin descartes, 1 con descartes, 2 indeterminado, 3 sin registro) "
+    },
+    {
+      "utc": "2026-12-06T04:11:06.584Z",
+      "paso": "exclusion_v1",
+      "detalle": "{  cubierto: true,  regla: *@2026-12-06T02:58:00+00:00/2026-12-06T06:18:00+00:00,  cambio: false,  cubria_antes: true } "
+    },
+    {
+      "utc": "2026-12-06T04:11:12.562Z",
+      "paso": "contadores_fin",
+      "detalle": "antes de las copias del cierre "
+    },
+    {
+      "utc": "2026-12-06T04:11:12.873Z",
+      "paso": "registro_dns",
+      "detalle": "899 lineas "
+    },
+    {
+      "utc": "2026-12-06T04:11:13.100Z",
+      "paso": "registro_dns_pcap",
+      "detalle": "115010 bytes "
+    },
+    {
+      "utc": "2026-12-06T04:11:16.759Z",
+      "paso": "extremo",
+      "detalle": "{fichero_origen:/home/USUARIO/cyberflow-v2/extremo/V2-ARRANQUE-D60-20261206T031336Z.pcap,capturados:19372,recibidos_por_filtro:19372,descartados_nucleo:0,sha256_origen:d415a028c0e2c5f311814ff3c577a3dd60079607d740b0196ab898913ff0997b,bytes:36356134,sigue_vivo:false,estado:ok} "
+    },
+    {
+      "utc": "2026-12-06T04:11:18.783Z",
+      "paso": "extremo_copia",
+      "detalle": "sha256 coincide d415a028c0e2c5f311814ff3c577a3dd60079607d740b0196ab898913ff0997b "
+    },
+    {
+      "utc": "2026-12-06T04:11:18.966Z",
+      "paso": "transferencias",
+      "detalle": "sin_copias 0 rechazadas 0 "
+    },
+    {
+      "utc": "2026-12-06T04:11:19.040Z",
+      "paso": "candado",
+      "detalle": "quitado "
+    },
+    {
+      "utc": "2026-12-06T04:11:24.464Z",
+      "paso": "servidor",
+      "detalle": "923 lineas en ventana "
+    },
+    {
+      "utc": "2026-12-06T04:11:26.042Z",
+      "paso": "reunido",
+      "detalle": "/home/USUARIO/cyberflow-v2/pruebas/V2-ARRANQUE-D60-20261206T031336Z "
+    },
+    {
+      "utc": "2026-12-06T04:22:37.150Z",
+      "paso": "analisis",
+      "detalle": "conciliar rc=0 cobertura rc=0 fronteras rc=0 extraer rc=0 verificar rc=0 metadatos rc=0  "
+    },
+    {
+      "utc": "2026-12-06T04:23:10.466Z",
+      "paso": "suricata_stats_ventana",
+      "detalle": "rc=0 {salida: suricata-stats-ventana-V2-ARRANQUE-D60-20261206T031336Z.jsonl, eventos: 429, desde: 1796526878.004677, hasta: 1796530252.093777, margen_s: 30.0, sha256: 70e7c02e9bef3356fe88faf8a171b2e4fd9dd542672dd4df5b19de1694908fed, evaluacion: {eventos: 429, intervalo_stats_s: 8, hueco_maximo_admitido_s: 16, periodo: [1796526878.004677, 1796530252.093777], muestra_antes_s:  "
+    },
+    {
+      "utc": "2026-12-06T04:23:11.849Z",
+      "paso": "estado_global",
+      "detalle": "{ejecucion: V2-ARRANQUE-D60-20261206T031336Z, generador: incompleta, archivador: incompleta, vigia: paro, supervision: con_invalidaciones, espejo: sin_descartes, calidad_copias: completo, calidad_dns: completo, calidad_extremo: completo, calidad_sonda: completo, referencias: completo, transferencias: sin_copias, analisis: completo, exclusion_v1: cubre, global: no_aprobada, dictamen: fallido, codig"
+    },
+    {
+      "utc": "2026-12-06T04:23:13.620Z",
+      "paso": "hashes",
+      "detalle": "pruebas/V2-ARRANQUE-D60-20261206T031336Z/SHA256SUMS "
+    },
+    {
+      "utc": "2026-12-06T04:23:13.627Z",
+      "paso": "fin",
+      "detalle": "codigo_salida=1 "
+    }
+  ],
+  "secuencia": {
+    "generacion_iniciada": true,
+    "reintentos": 0,
+    "ejecucion": "V2-ARRANQUE-D60-20261206T031336Z",
+    "estado": "detenida",
+    "error": "supervisor fallo durante hora",
+    "cierre_rc": 1,
+    "parada_rc": 0
+  },
+  "conciliacion": {
+    "acciones": [
+      "consulta",
+      "dns",
+      "envio",
+      "obtener"
+    ],
+    "clases": {
+      "correcto": 1338
+    },
+    "errores_lectura": [],
+    "motivos_no_ok": {},
+    "por_accion": {
+      "consulta": {
+        "correcto": 197
+      },
+      "dns": {
+        "correcto": 419
+      },
+      "envio": {
+        "correcto": 98
+      },
+      "obtener": {
+        "correcto": 624
+      }
+    },
+    "por_perfil": {
+      "P1": {
+        "correcto": 176
+      },
+      "P2": {
+        "correcto": 486
+      },
+      "P3": {
+        "correcto": 26
+      },
+      "P4": {
+        "correcto": 394
+      },
+      "P5": {
+        "correcto": 50
+      },
+      "P6": {
+        "correcto": 206
+      }
+    },
+    "registro_dns_eventos": 899,
+    "registro_http_eventos": 923,
+    "total": 1338
+  }
+}
