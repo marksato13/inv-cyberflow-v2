@@ -11,12 +11,12 @@ import auditar_serie_ntp_c10 as serie
 def preparar(control, sensor, dc1, vips, eventos, eventos_delta, rutas):
     desde, hasta = control["desde_epoch"], control["hasta_epoch"]
     motivos, fallos = [], []
-    if control.get("regla") not in ("prospectiva_v1", "observacion_intervalos_v2") or control.get("modo") != "vip_mismo_reloj":
+    if control.get("regla") not in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3") or control.get("modo") != "vip_mismo_reloj":
         motivos.append("control temporal no usa la regla prospectiva de dos VIP")
     estados = {}
     for nombre, muestras in (("sensor", sensor), ("dc1", dc1)):
         try:
-            if control.get("regla") == "observacion_intervalos_v2":
+            if control.get("regla") in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
                 from observacion_intervalos import auditar
                 estados[nombre] = auditar(muestras, desde, hasta+32, exigir_cierre=True)
                 fallos.extend(nombre + ": " + x for x in estados[nombre]["fallos"])
@@ -57,7 +57,7 @@ def preparar(control, sensor, dc1, vips, eventos, eventos_delta, rutas):
             motivos.append("resumen de eventos no coincide con logs conservados")
     except (KeyError, TypeError, ValueError) as exc:
         motivos.append("logs de eventos ilegibles: " + str(exc))
-    if control.get("regla") == "observacion_intervalos_v2":
+    if control.get("regla") in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
         dc1 = [x for x in dc1 if not isinstance(x, dict) or x.get("tipo") != "cierre_observacion"]
     if not dc1 or any(not isinstance(x.get("wall_ns"), int) for x in dc1):
         motivos.append("eje temporal DC1 ausente")
@@ -69,7 +69,7 @@ def preparar(control, sensor, dc1, vips, eventos, eventos_delta, rutas):
             isinstance(dc1[-1].get("wall_ns"), int) else None,
             "evidencia": {k: {"ruta": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
                           for k, p in rutas.items()},
-            "limite": "no acredita continuidad fisica ni cota de deriva entre anclas" if control.get("regla") == "observacion_intervalos_v2" else "sin saltos observados; no acredita cota física de deriva entre anclas"}
+            "limite": "no acredita continuidad fisica ni cota de deriva entre anclas" if control.get("regla") in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") else "sin saltos observados; no acredita cota física de deriva entre anclas"}
 
 
 if __name__ == "__main__":

@@ -53,15 +53,15 @@ class Rechazo(ValueError):
         self.evidencia = evidencia
 
 
-def una(s, ip, i, adquirir=None):
+def una(s, ip, i, adquirir=None, regla="historica"):
     evidencia = {"i": i}
     try:
-        return _una(s, ip, i, adquirir, evidencia)
+        return _una(s, ip, i, adquirir, evidencia, regla)
     except (OSError, ValueError) as exc:
         raise Rechazo(str(exc), evidencia) from exc
 
 
-def _una(s, ip, i, adquirir, evidencia):
+def _una(s, ip, i, adquirir, evidencia, regla):
     p = bytearray(48)
     p[0] = 0x23
     if adquirir is None:
@@ -74,7 +74,8 @@ def _una(s, ip, i, adquirir, evidencia):
     p[40:48] = ntp_sello(antes_ns)
     evidencia.update(consulta_hex=bytes(p).hex(), destino=[ip,123], adquirente="nativo")
     evidencia["envio_bytes"] = s.sendto(p, (ip, 123))
-    respuesta, anc_rx, _, origen = s.recvmsg(512, 512)
+    respuesta, anc_rx, flags_rx, origen = s.recvmsg(512, 512)
+    evidencia["flags_rx"] = flags_rx
     evidencia["rx_kernel_ns"] = kernel_sello(anc_rx)
     evidencia.update(respuesta_hex=respuesta.hex(), origen=list(origen))
     despues = adquirir()
@@ -86,7 +87,8 @@ def _una(s, ip, i, adquirir, evidencia):
     try:
         for _ in range(50):
             try:
-                _, anc_tx, _, _ = s.recvmsg(512, 512, socket.MSG_ERRQUEUE | socket.MSG_DONTWAIT)
+                paquete_tx, anc_tx, flags_tx, _ = s.recvmsg(512, 512, socket.MSG_ERRQUEUE | socket.MSG_DONTWAIT)
+                evidencia.update(paquete_tx_hex=paquete_tx.hex(), flags_tx=flags_tx)
                 tx = kernel_sello(anc_tx)
                 evidencia["tx_kernel_ns"] = tx
                 if tx is not None:
@@ -102,6 +104,15 @@ def _una(s, ip, i, adquirir, evidencia):
                      diferencia_nominal_ns=(despues_ns-antes_ns)-(despues_mono-antes_mono),
                      tx_kernel_ns=tx,rx_kernel_ns=rx,
                      comparacion_relojes=comparar_adquisiciones(antes, despues))
+    if regla == "diagnostico_adquisicion_v3":
+        from diagnostico_ntp import validar, APTO
+        resultado = validar(evidencia, ip)
+        evidencia.update(resultado)
+        if resultado['estado_adquisicion'] != APTO:
+            raise ValueError(';'.join(resultado['motivos']))
+        return resultado
+    if regla != "historica":
+        raise ValueError("regla de sonda desconocida")
     if tx is None or rx is None:
         raise ValueError("marca TX=%s RX=%s software ausente" %
                          (tx is None, rx is None))
@@ -139,7 +150,7 @@ def _una(s, ip, i, adquirir, evidencia):
             "refid_hex": respuesta[12:16].hex()}
 
 
-def medir(host, n, intervalo, espera, inicio_epoch=None):
+def medir(host, n, intervalo, espera, inicio_epoch=None, regla="historica"):
     ip = socket.gethostbyname(host)
     muestras = []
     if inicio_epoch is not None:
@@ -152,7 +163,7 @@ def medir(host, n, intervalo, espera, inicio_epoch=None):
                      TX_SCHED | RX_SOFTWARE | SOFTWARE)
         for i in range(n):
             try:
-                muestras.append(una(s, ip, i))
+                muestras.append(una(s, ip, i, regla=regla))
             except (OSError, ValueError) as exc:
                 muestras.append({**getattr(exc, "evidencia", {}), "i": i, "error": str(exc)})
             if i+1 < n:
@@ -171,6 +182,7 @@ if __name__ == "__main__":
     p.add_argument("--intervalo", type=float, default=1.1)
     p.add_argument("--espera", type=float, default=.8)
     p.add_argument("--inicio-epoch", type=float)
+    p.add_argument("--regla", choices=("historica", "diagnostico_adquisicion_v3"), default="historica")
     a = p.parse_args()
     print(json.dumps(medir(a.host, a.muestras, a.intervalo, a.espera,
-                          a.inicio_epoch), indent=2))
+                          a.inicio_epoch, a.regla), indent=2))

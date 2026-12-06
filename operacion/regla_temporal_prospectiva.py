@@ -11,9 +11,12 @@ from pathlib import Path
 
 import auditar_serie_ntp_c10 as serie
 from observacion_intervalos import MODO, auditar
+import diagnostico_ntp as diagnostico
 
 
 def estado_apto(regla):
+    if regla == diagnostico.MODO:
+        return diagnostico.APTO
     return "apta_observacional" if regla == MODO else "apta_para_diagnostico"
 
 
@@ -22,8 +25,11 @@ def finito(x):
 
 
 def evaluar_tanda(auditoria, sensor, dc1, regla="prospectiva_v1"):
-    if regla not in ("prospectiva_v1", MODO):
+    if regla not in ("prospectiva_v1", MODO, diagnostico.MODO):
         raise ValueError("regla desconocida")
+    if regla == diagnostico.MODO:
+        c = auditoria.get("comparacion") or {}
+        return diagnostico.auditar(sensor, dc1, c.get("identidad_vips"), c.get("modo"))
     fallos, insuficiencias = [], []
     c = auditoria.get("comparacion") or {}
     identidad = c.get("identidad_vips") or {}
@@ -43,7 +49,7 @@ def evaluar_tanda(auditoria, sensor, dc1, regla="prospectiva_v1"):
                 any(not isinstance(m, dict) or "error" in m for m in muestras) or
                 estado.get("validas") != 8 or estado.get("total") != 8):
             insuficiencias.append(nombre + ": ocho muestras íntegras ausentes")
-        if regla == MODO:
+        if regla in (MODO, diagnostico.MODO):
             from auditar_ntp_kernel import continuidad_estructurada
             comprobacion = continuidad_estructurada(bruto)
             fallos.extend(nombre + ": " + x for x in comprobacion["fallos"])
@@ -72,7 +78,7 @@ def evaluar_tanda(auditoria, sensor, dc1, regla="prospectiva_v1"):
             elegido["separacion_s"] > .02 or elegido["separacion_s"] < 0):
         insuficiencias.append("comparación pareada finita y recalculable ausente")
     estado = "fallo" if fallos else "indeterminado" if insuficiencias else estado_apto(regla)
-    return {**({"regla": MODO, "continuidad_fisica_garantizada": False} if regla == MODO else {}),
+    return {**({"regla": MODO, "continuidad_fisica_garantizada": False} if regla in (MODO, diagnostico.MODO) else {}),
             "estado": estado, "fallos": fallos, "insuficiencias": insuficiencias,
             "incertidumbre_total_ms": total if finito(total) else None,
             "estado_puerta_025_original": auditoria.get("estado_tanda"),
@@ -80,7 +86,7 @@ def evaluar_tanda(auditoria, sensor, dc1, regla="prospectiva_v1"):
 
 
 def evaluar_serie(tandas, vig_sensor, vig_dc1, vig_vips, eventos, desde, hasta, regla="prospectiva_v1", exigir_cierre=False):
-    if regla not in ("prospectiva_v1", MODO):
+    if regla not in ("prospectiva_v1", MODO, diagnostico.MODO):
         raise ValueError("regla desconocida")
     fallos, insuficiencias = [], []
     if (not all(finito(x) for x in (desde, hasta)) or hasta < desde or
@@ -119,7 +125,7 @@ def evaluar_serie(tandas, vig_sensor, vig_dc1, vig_vips, eventos, desde, hasta, 
         insuficiencias.append("stratum o refid no uniformes")
     for nombre, datos in (("sensor1", vig_sensor), ("dc1", vig_dc1)):
         try:
-            if regla == MODO:
+            if regla in (MODO, diagnostico.MODO):
                 r = auditar(datos, desde, hasta+32, exigir_cierre=exigir_cierre)
                 observaciones[nombre] = r
                 vigilantes[nombre] = r.get("equipo")
@@ -160,12 +166,12 @@ def evaluar_serie(tandas, vig_sensor, vig_dc1, vig_vips, eventos, desde, hasta, 
     if any(x["estado"] == "indeterminado" for x in resultados):
         insuficiencias.append("una tanda insuficiente")
     estado = "no_apta" if fallos else "indeterminada" if insuficiencias else estado_apto(regla)
-    return {**({"vigilancia_observacional": observaciones, "continuidad_fisica_garantizada": False} if regla == MODO else {}),
-            "regla": MODO if regla == MODO else "temporal-prospectiva-v1", "estado": estado,
+    return {**({"vigilancia_observacional": observaciones, "continuidad_fisica_garantizada": False} if regla in (MODO, diagnostico.MODO) else {}),
+            "regla": regla if regla in (MODO, diagnostico.MODO) else "temporal-prospectiva-v1", "estado": estado,
             "fallos": sorted(set(fallos)), "insuficiencias": sorted(set(insuficiencias)),
             "tandas": resultados,
             "c10_formal": "no_evaluado_ni_modificado",
-            "atribucion_causal": "no_evaluada"}
+            "atribucion_causal": "indeterminada_sin_cotas" if regla == diagnostico.MODO else "no_evaluada"}
 
 
 if __name__ == "__main__":

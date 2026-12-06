@@ -78,7 +78,7 @@ def verificar_scripts(base, regla="historica_025"):
     propios = Path(__file__).resolve().parent
     filas = []
     for host, remoto in ((SENSOR, REMOTE_SENSOR), (DC1, REMOTE_DC1)):
-        for nombre in (("sondar_ntp_kernel.py", "vigilar_reloj_c10.py", "observacion_intervalos.py", "adquirir_reloj.py") if regla == "observacion_intervalos_v2" else ("sondar_ntp_kernel.py", "vigilar_reloj_c10.py")):
+        for nombre in ((("diagnostico_ntp.py",) if regla == "diagnostico_adquisicion_v3" else ()) + (("sondar_ntp_kernel.py", "vigilar_reloj_c10.py", "observacion_intervalos.py", "adquirir_reloj.py") if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") else ("sondar_ntp_kernel.py", "vigilar_reloj_c10.py"))):
             esperado = hashlib.sha256((propios / nombre).read_bytes()).hexdigest()
             ruta = f"{remoto}/{nombre}"
             r = subprocess.run(ssh(host, "sha256sum", ruta), stdin=subprocess.DEVNULL,
@@ -104,7 +104,7 @@ def vigilantes_sanos(procesos, base, ahora, permitir_inicio=False):
     config = json.loads(cfg.read_text()) if cfg.exists() else {}
     regla = config.get("regla")
     observaciones = {}
-    if regla == "observacion_intervalos_v2":
+    if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
         from observacion_intervalos import comprobar_archivo, ErrorObservacion
         for nombre in ("sensor", "dc1"):
             r = comprobar_archivo(base / f"vigilante-{nombre}.jsonl", ahora)
@@ -123,7 +123,7 @@ def vigilantes_sanos(procesos, base, ahora, permitir_inicio=False):
         if any(not r["ok"] for r in observaciones.values()):
             raise ErrorObservacion(observaciones)
     for nombre, proc in procesos.items():
-        if regla == "observacion_intervalos_v2" and nombre in ("sensor", "dc1"):
+        if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") and nombre in ("sensor", "dc1"):
             continue
         ruta = base / f"vigilante-{nombre}.jsonl"
         try:
@@ -170,7 +170,7 @@ def tanda(base, previsto, procesos, referencia, referencia_dc1=None,
     # al llegar a ella, sus arranques desiguales impiden formar pares de 20 ms.
     esperar(previsto - 5, procesos, base)
     # Una espera de arranque no autoriza lanzar sondas con una sola lectura.
-    if regla == "observacion_intervalos_v2":
+    if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
         vigilantes_sanos(procesos, base, time.time())
     n = int(previsto)
     salidas = {}
@@ -187,11 +187,12 @@ def tanda(base, previsto, procesos, referencia, referencia_dc1=None,
             salidas[nombre] = (f, e, out)
             procesos_sonda[nombre] = subprocess.Popen(
                 ssh(host, "python3", f"{remoto}/sondar_ntp_kernel.py", destino,
-                    "--muestras", "8", "--intervalo", "4", "--inicio-epoch", str(previsto)),
+                    "--muestras", "8", "--intervalo", "4", "--inicio-epoch", str(previsto),
+                    *(["--regla", regla] if regla == "diagnostico_adquisicion_v3" else [])),
                 stdin=subprocess.DEVNULL, stdout=f, stderr=e)
         for nombre, proc in procesos_sonda.items():
             try:
-                if regla == "observacion_intervalos_v2":
+                if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
                     limite = time.monotonic() + 40
                     while proc.poll() is None:
                         vigilantes_sanos(procesos, base, time.time())
@@ -226,10 +227,14 @@ def tanda(base, previsto, procesos, referencia, referencia_dc1=None,
         try:
             s = json.loads(salidas["sensor"][2].read_text(encoding="utf-8-sig"))
             d = json.loads(salidas["dc1"][2].read_text(encoding="utf-8-sig"))
-            resultado = auditar_ntp_kernel.auditar(
-                s, d, modo=modo, evidencia_vips=identidad)
+            if regla == "diagnostico_adquisicion_v3":
+                from diagnostico_ntp import auditar
+                resultado = auditar(s, d, identidad, modo)
+            else:
+                resultado = auditar_ntp_kernel.auditar(
+                    s, d, modo=modo, evidencia_vips=identidad)
             guardar(auditoria, resultado)
-            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
                 operativa = regla_temporal_prospectiva.evaluar_tanda(resultado, s, d, regla)
                 guardar(base / f"tanda-{n}-operativa.json", operativa)
                 estado["estado_operativo"] = operativa["estado"]
@@ -263,7 +268,7 @@ def verificar_serie(base, desde, hasta, salida, modo="misma_ip",
                        "dc1": json.loads((base / f"tanda-{t}-dc1.json").read_text())})
     def leer_vig(nombre):
         ruta = base / f"vigilante-{nombre}.jsonl"
-        if regla == "observacion_intervalos_v2" and nombre != "vips":
+        if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") and nombre != "vips":
             def filas():
                 with ruta.open(encoding="utf-8") as f:
                     for linea in f:
@@ -271,7 +276,7 @@ def verificar_serie(base, desde, hasta, salida, modo="misma_ip",
                             yield json.loads(linea)
             return filas()
         return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()]
-    if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+    if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
         tandas_prospectivas = []
         for t in tandas:
             n = int(t["previsto_epoch"])
@@ -280,7 +285,7 @@ def verificar_serie(base, desde, hasta, salida, modo="misma_ip",
         resultado = regla_temporal_prospectiva.evaluar_serie(
             tandas_prospectivas, leer_vig("sensor"), leer_vig("dc1"),
             leer_vig("vips"), eventos, desde, hasta, regla,
-            exigir_cierre=regla == "observacion_intervalos_v2" and salida == "serie-hora.json")
+            exigir_cierre=regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") and salida == "serie-hora.json")
     elif regla == "historica_025":
         resultado = auditar_serie_ntp_c10.auditar_serie(
             tandas, leer_vig("sensor"), leer_vig("dc1"), desde, hasta,
@@ -288,7 +293,7 @@ def verificar_serie(base, desde, hasta, salida, modo="misma_ip",
     else:
         raise ValueError("regla temporal desconocida")
     guardar(base / salida, resultado)
-    esperado = regla_temporal_prospectiva.estado_apto(regla) if regla in ("prospectiva_v1", "observacion_intervalos_v2") else "condicionada_no_certifica"
+    esperado = regla_temporal_prospectiva.estado_apto(regla) if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3") else "condicionada_no_certifica"
     if resultado["estado"] != esperado:
         motivos = resultado.get("problemas", []) + resultado.get("fallos", []) + resultado.get("insuficiencias", [])
         raise RuntimeError(f"serie_no_conforme:{salida}:{motivos}")
@@ -296,11 +301,11 @@ def verificar_serie(base, desde, hasta, salida, modo="misma_ip",
 
 def ejecutar(base, desde, hasta, preflight_desde, referencia,
             modo="misma_ip", regla="historica_025"):
-    if regla not in ("historica_025", "prospectiva_v1", "observacion_intervalos_v2") or (
-            regla in ("prospectiva_v1", "observacion_intervalos_v2") and (modo != "vip_mismo_reloj" or
+    if regla not in ("historica_025", "prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3") or (
+            regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3") and (modo != "vip_mismo_reloj" or
                                           referencia != "10.10.60.1")):
         raise ValueError("regla prospectiva requiere Sensor1â†’VIP60 y DC1â†’VIP10")
-    if regla == "observacion_intervalos_v2" and os.environ.get("CF_ADQUIRENTE_RELOJ") != "nativo":
+    if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") and os.environ.get("CF_ADQUIRENTE_RELOJ") != "nativo":
         raise ValueError("observacion_intervalos_v2 requiere CF_ADQUIRENTE_RELOJ=nativo")
     if base.exists():
         raise ValueError("directorio de evidencia ya existe; no se sobrescribe")
@@ -315,7 +320,7 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia,
     try:
         capturar_instantaneas(base, "inicio")
         verificar_scripts(base, regla)
-        if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+        if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
             import ejecutar_tres_tandas_ntp as tres
             tres.preflight_dos_vip(base)
             eventos_inicio = tres.capturar_marcadores(base, "inicio")
@@ -326,40 +331,40 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia,
             archivos.extend((out, err))
             procesos[nombre] = subprocess.Popen(
                 ssh(host, "python3", f"{remoto}/vigilar_reloj_c10.py", "-",
-                    "--hasta-epoch", str(hasta + (36 if regla == "observacion_intervalos_v2" else 32)), "--adquirente", os.environ.get("CF_ADQUIRENTE_RELOJ", "python"),
-                    *(["--regla", "observacion_intervalos_v2", "--desde-epoch", str(preflight_desde)] if regla == "observacion_intervalos_v2" else [])), stdin=subprocess.DEVNULL,
+                    "--hasta-epoch", str(hasta + (36 if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") else 32)), "--adquirente", os.environ.get("CF_ADQUIRENTE_RELOJ", "python"),
+                    *(["--regla", "observacion_intervalos_v2", "--desde-epoch", str(preflight_desde)] if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") else [])), stdin=subprocess.DEVNULL,
                 stdout=out, stderr=err)
-        if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+        if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
             out = (base / "vigilante-vips.jsonl").open("x", encoding="utf-8", newline="\n")
             err = (base / "vigilante-vips.stderr.txt").open("x", encoding="utf-8", newline="\n")
             archivos.extend((out, err))
             procesos["vips"] = subprocess.Popen(
                 [sys.executable, str(Path(__file__).with_name("validar_reloj_vips.py")),
-                 "--hasta-epoch", str(hasta + (36 if regla == "observacion_intervalos_v2" else 32))], stdin=subprocess.DEVNULL,
+                 "--hasta-epoch", str(hasta + (36 if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") else 32))], stdin=subprocess.DEVNULL,
                 stdout=out, stderr=err)
         guardar(base / "control.json", {"desde_epoch": desde, "hasta_epoch": hasta,
                "periodo_s": 60, "duracion_tanda_s": 32, "iniciado_epoch": time.time(),
                "preflight_desde_epoch": preflight_desde, "referencia": referencia,
-               "referencia_dc1": "10.10.10.1" if regla in ("prospectiva_v1", "observacion_intervalos_v2") else referencia,
+               "referencia_dc1": "10.10.10.1" if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3") else referencia,
                "modo": modo, "regla": regla,
                "pid_supervisor": __import__("os").getpid(),
                "pid_vigilante_sensor": procesos["sensor"].pid,
                "pid_vigilante_dc1": procesos["dc1"].pid,
-               "pid_vigilante_vips": procesos["vips"].pid if regla in ("prospectiva_v1", "observacion_intervalos_v2") else None})
+               "pid_vigilante_vips": procesos["vips"].pid if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3") else None})
         evento(base, "inicio", desde_epoch=desde, hasta_epoch=hasta)
-        if regla == "observacion_intervalos_v2":
+        if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
             inicializar_vigilantes(procesos, base)
         for t in (preflight_desde, preflight_desde + 60, preflight_desde + 120):
-            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
                 tanda(base, t, procesos, referencia, "10.10.10.1", modo, regla)
             else:
                 tanda(base, t, procesos, referencia)
             capturar_instantaneas(base, f"tanda-{int(t)}")
-            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
                 tres.fuentes_vigentes(base, f"tanda-{int(t)}")
         # La Ãºltima lectura requerida es a +32 s, no al terminar la octava consulta (+28 s).
         esperar(preflight_desde + 120 + 33, procesos, base)
-        if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+        if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
             delta = tres.leer_eventos(base, eventos_inicio, "preflight-fin")
             revision = tres.verificar_eventos(delta)
             guardar(base / "eventos-evaluados-preflight.json", revision)
@@ -376,17 +381,17 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia,
                  "ultima_epoch": preflight_desde + 120})
         evento(base, "preflight_aprobado")
         for t in range(int(desde), int(hasta) + 1, 60):
-            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
                 tanda(base, t, procesos, referencia, "10.10.10.1", modo, regla)
             else:
                 tanda(base, t, procesos, referencia)
             capturar_instantaneas(base, f"tanda-{int(t)}")
-            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
                 tres.fuentes_vigentes(base, f"tanda-{int(t)}")
         for proc in procesos.values():
             if proc.wait(timeout=12) != 0:
                 raise RuntimeError("vigilante finalizÃ³ con cÃ³digo no cero")
-        if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+        if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
             delta = tres.leer_eventos(base, eventos_hora, "hora-fin")
             revision = tres.verificar_eventos(delta)
             guardar(base / "eventos-evaluados-hora.json", revision)
@@ -434,7 +439,7 @@ if __name__ == "__main__":
     p.add_argument("--preflight-desde-epoch", type=float, required=True)
     p.add_argument("--referencia", default="10.10.10.1")
     p.add_argument("--modo", choices=("misma_ip", "vip_mismo_reloj"), default="misma_ip")
-    p.add_argument("--regla", choices=("historica_025", "prospectiva_v1", "observacion_intervalos_v2"),
+    p.add_argument("--regla", choices=("historica_025", "prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"),
                    default="historica_025")
     a = p.parse_args()
     sys.exit(ejecutar(a.directorio, a.desde_epoch, a.hasta_epoch,

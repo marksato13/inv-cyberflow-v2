@@ -40,15 +40,15 @@ def _comprobar_base(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         desde, hasta = float(cfg["desde_epoch"]), float(cfg["hasta_epoch"])
         duracion_tanda = float(cfg["duracion_tanda_s"])
         regla = cfg.get("regla", "historica_025")
-        if regla == "observacion_intervalos_v2":
+        if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
             import math
             valores = [cfg[k] for k in ("desde_epoch", "hasta_epoch", "preflight_desde_epoch", "duracion_tanda_s", "periodo_s")] + [ahora]
             if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in valores):
                 raise ValueError("configuracion temporal no finita")
         if hasta <= desde or int(cfg["periodo_s"]) != 60 or not 0 < duracion_tanda <= 60:
             raise ValueError("intervalo o periodo inválido")
-        if regla not in ("historica_025", "prospectiva_v1", "observacion_intervalos_v2") or (
-                regla in ("prospectiva_v1", "observacion_intervalos_v2") and cfg.get("modo") != "vip_mismo_reloj"):
+        if regla not in ("historica_025", "prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3") or (
+                regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3") and cfg.get("modo") != "vip_mismo_reloj"):
             raise ValueError("regla o modo temporal inválido")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return _fallo("control_ilegible", ruta, exc)
@@ -63,7 +63,7 @@ def _comprobar_base(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
     pre = base / "preflight-aprobado.json"
     try:
         p = _leer(pre)
-        if regla == "observacion_intervalos_v2" and p.get("regla") != regla:
+        if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") and p.get("regla") != regla:
             return _fallo("regla_preflight_distinta", pre)
         if p.get("estado") != "aprobado" or p.get("tandas") != 3:
             return _fallo("preflight_temporal_no_aprobado", pre)
@@ -73,7 +73,7 @@ def _comprobar_base(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         return _fallo("evidencia_ilegible", pre, exc)
     serie_pre = base / "serie-preflight.json"
     try:
-        esperado = (estado_apto(regla) if regla in ("prospectiva_v1", "observacion_intervalos_v2")
+        esperado = (estado_apto(regla) if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3")
                     else "condicionada_no_certifica")
         if _leer(serie_pre).get("estado") != esperado:
             return _fallo("preflight_temporal_no_aprobado", serie_pre)
@@ -100,9 +100,9 @@ def _comprobar_base(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
     elif ahora > fin_control:
         return _fallo("supervision_ausente", fin)
     if not fin.exists() and ahora <= hasta + duracion_tanda + 2:
-        for nombre in (("sensor", "dc1", "vips") if regla in ("prospectiva_v1", "observacion_intervalos_v2")
+        for nombre in (("sensor", "dc1", "vips") if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3")
                        else ("sensor", "dc1")):
-            if regla == "observacion_intervalos_v2" and nombre in ("sensor", "dc1"):
+            if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") and nombre in ("sensor", "dc1"):
                 continue
             path = base / f"vigilante-{nombre}.jsonl"
             try:
@@ -124,7 +124,7 @@ def _comprobar_base(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         if ahora <= hasta + duracion_tanda + 2:
             vivos += [("vigilante_sensor", cfg.get("pid_vigilante_sensor")),
                       ("vigilante_dc1", cfg.get("pid_vigilante_dc1"))]
-            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
                 vivos.append(("vigilante_vips", cfg.get("pid_vigilante_vips")))
         for nombre, pid in vivos:
             if not vivo(pid):
@@ -147,8 +147,17 @@ def _comprobar_base(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
                     _leer(evidencia)
                 except (OSError, ValueError) as exc:
                     return _fallo("evidencia_ilegible", evidencia, exc)
-            if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
+            if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
                 operativa = base / f"tanda-{n}-operativa.json"
+                if regla == "diagnostico_adquisicion_v3":
+                    from diagnostico_ntp import auditar, APTO
+                    a = _leer(base / f"tanda-{n}-auditoria.json")
+                    c = a.get("comparacion") or {}
+                    recalculado = auditar(_leer(base / f"tanda-{n}-sensor.json"),
+                                         _leer(base / f"tanda-{n}-dc1.json"),
+                                         c.get("identidad_vips"), c.get("modo"))
+                    if recalculado.get("estado") != APTO or recalculado != a:
+                        return _fallo("tanda_no_reproducible", evidencia)
                 if (_leer(operativa).get("estado") != estado_apto(regla) or
                         estado.get("estado_operativo") != estado_apto(regla)):
                     return _fallo("tanda_no_conforme", operativa)
@@ -171,7 +180,7 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
         cfg = _leer(base / "control.json")
     except (OSError, ValueError):
         return _comprobar_base(base, ahora, vivo, solo_preflight)
-    if cfg.get("regla") != "observacion_intervalos_v2":
+    if cfg.get("regla") not in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
         return _comprobar_base(base, ahora, vivo, solo_preflight)
     from observacion_intervalos import comprobar_archivo, auditar
     observaciones = {}
@@ -192,7 +201,7 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
     if fallos or insuficientes:
         resultado = {**_fallo("exceso_observado" if fallos else "observacion_insuficiente", base, json.dumps(observaciones)),
                      "control_comun": resultado}
-    return {**resultado, "observaciones": observaciones,
+    return {**resultado, **({"atribucion_causal": "indeterminada_sin_cotas", "intervalo_fisico_ns": None} if cfg.get("regla") == "diagnostico_adquisicion_v3" else {}), "observaciones": observaciones,
             "continuidad_fisica_garantizada": False,
             "conforme_observacional": resultado["ok"] and all(r.get("estado") != "pendiente" for r in observaciones.values())}
 
