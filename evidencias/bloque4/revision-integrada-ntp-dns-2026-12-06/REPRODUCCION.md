@@ -15,3 +15,5 @@ Para custodios de los originales, con rutas de entrada de solo lectura y salida 
 Rechaza salida existente, formato no soportado, cabecera/registro/trama truncada y DNS relevante ilegible; no genera un resultado conforme parcial. El extractor compara candidatos antes/después y verifica identidad de los campos conservados. Se debe revisar el extracto antes de publicar, seleccionando explícitamente sus archivos. Los originales no se suben.
 
 No ejecutar los CLI operativos contra equipos: el código integrado es candidato de revisión, no adoptado. Las pruebas no prueban capacidad, exactitud metrológica ni tiempos de parada reales.
+
+Resultado desde clon limpio: [verificacion-clon.json](verificacion-clon.json), commit e3878bb, rc=0: 140 pruebas y 22 subcasos; 2520 paquetes y todas las relaciones DNS recalculadas. El commit posterior solo incorpora este registro, documentación y hashes; no cambia el código probado.
