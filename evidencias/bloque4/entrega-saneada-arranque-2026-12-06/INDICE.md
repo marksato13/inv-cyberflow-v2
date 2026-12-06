@@ -14,3 +14,5 @@
 | Integridad de entrega | [SHA256.json](SHA256.json) | Todos los archivos, excepto el propio manifiesto |
 
 [Informe](INFORME.md). Codigo operativo 1dab27e; commit de entrega: el commit que introduce este directorio, accesible en el historial de Git. No se publica el paquete recursivo previo.
+
+[Verificacion desde clon limpio de 65c5881](verificacion-clon.json).
