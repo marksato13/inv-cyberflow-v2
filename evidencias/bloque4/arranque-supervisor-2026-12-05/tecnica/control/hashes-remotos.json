@@ -1,0 +1,60 @@
+{
+  "scripts": [
+    {
+      "host": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py",
+      "esperado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "observado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "rc": 0
+    },
+    {
+      "host": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "esperado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+      "observado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+      "rc": 0
+    },
+    {
+      "host": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/observacion_intervalos.py",
+      "esperado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+      "observado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+      "rc": 0
+    },
+    {
+      "host": "sensor1",
+      "ruta": "/home/m4rk/cyberflow-v2/codigo/operacion/adquirir_reloj.py",
+      "esperado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+      "observado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+      "rc": 0
+    },
+    {
+      "host": "dcadmin@10.10.10.20",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/sondar_ntp_kernel.py",
+      "esperado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "observado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a",
+      "rc": 0
+    },
+    {
+      "host": "dcadmin@10.10.10.20",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/vigilar_reloj_c10.py",
+      "esperado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+      "observado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+      "rc": 0
+    },
+    {
+      "host": "dcadmin@10.10.10.20",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/observacion_intervalos.py",
+      "esperado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+      "observado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+      "rc": 0
+    },
+    {
+      "host": "dcadmin@10.10.10.20",
+      "ruta": "/home/dcadmin/cyberflow-v2/codigo/operacion/adquirir_reloj.py",
+      "esperado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+      "observado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+      "rc": 0
+    }
+  ]
+}

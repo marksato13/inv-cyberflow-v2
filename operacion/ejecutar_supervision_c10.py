@@ -114,7 +114,10 @@ def vigilantes_sanos(procesos, base, ahora, permitir_inicio=False):
             path = base / f"vigilante-{nombre}.jsonl"
             if (permitir_inicio and proc is not None and proc.poll() is None
                     and 0 <= ahora-config.get("iniciado_epoch", 0) < 3
-                    and path.exists() and path.stat().st_size == 0):
+                    and not r["fallos"]
+                    and r["insuficiencias"] == ["comparaciones_ausentes"]
+                    and ((r["lecturas"] == 0 and path.exists() and path.stat().st_size == 0)
+                         or (r["lecturas"] == 1 and r["motivo"] == "vigilancia_no_conforme"))):
                 r = {**r, "ok": True, "estado": "pendiente", "permiso": "solo_observar"}
             observaciones[nombre] = r
         if any(not r["ok"] for r in observaciones.values()):
@@ -138,6 +141,22 @@ def vigilantes_sanos(procesos, base, ahora, permitir_inicio=False):
         if ahora - float(dato["wall_ns"]) / 1e9 > 3:
             raise RuntimeError(f"vigilante_{nombre}_sin_progreso")
 
+    return observaciones
+
+
+def inicializar_vigilantes(procesos, base):
+    iniciado = json.loads((base / "control.json").read_text())["iniciado_epoch"]
+    while True:
+        ahora = time.time()
+        if ahora - iniciado >= 3:
+            raise RuntimeError("plazo_inicio_vencido")
+        observaciones = vigilantes_sanos(procesos, base, ahora, permitir_inicio=True)
+        evento(base, "inicializacion", observaciones=observaciones)
+        if all(r["ok"] and r["estado"] != "pendiente" for r in observaciones.values()):
+            evento(base, "inicializacion_completa")
+            return
+        time.sleep(.2)
+
 
 def esperar(epoch, procesos, base):
     while time.time() < epoch:
@@ -150,6 +169,9 @@ def tanda(base, previsto, procesos, referencia, referencia_dc1=None,
     # El SSH de ambos hosts debe estar listo antes del ancla UTC. Si se lanza
     # al llegar a ella, sus arranques desiguales impiden formar pares de 20 ms.
     esperar(previsto - 5, procesos, base)
+    # Una espera de arranque no autoriza lanzar sondas con una sola lectura.
+    if regla == "observacion_intervalos_v2":
+        vigilantes_sanos(procesos, base, time.time())
     n = int(previsto)
     salidas = {}
     procesos_sonda = {}
@@ -325,6 +347,8 @@ def ejecutar(base, desde, hasta, preflight_desde, referencia,
                "pid_vigilante_dc1": procesos["dc1"].pid,
                "pid_vigilante_vips": procesos["vips"].pid if regla in ("prospectiva_v1", "observacion_intervalos_v2") else None})
         evento(base, "inicio", desde_epoch=desde, hasta_epoch=hasta)
+        if regla == "observacion_intervalos_v2":
+            inicializar_vigilantes(procesos, base)
         for t in (preflight_desde, preflight_desde + 60, preflight_desde + 120):
             if regla in ("prospectiva_v1", "observacion_intervalos_v2"):
                 tanda(base, t, procesos, referencia, "10.10.10.1", modo, regla)

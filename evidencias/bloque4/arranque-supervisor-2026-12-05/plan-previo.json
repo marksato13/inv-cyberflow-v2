@@ -1,0 +1,18 @@
+{
+  "duracion_tecnica_s": 10,
+  "plazo_inicio_s": 3,
+  "limites": {
+    "bracket_ns": 50000,
+    "ppm": 100,
+    "gap_s": 1.2
+  },
+  "aceptacion": [
+    "supervisor operativo desde ejecutar sin omitir inicializacion",
+    "inicializacion completa antes de 3 s con dos lecturas y comparacion conformes por equipo",
+    "supervisor vivo sin fallo durante 10 s desde inicio",
+    "cero tandas y cero generacion durante comprobacion",
+    "parada final comprobada"
+  ],
+  "reintentos_automaticos": false,
+  "horas49": false
+}

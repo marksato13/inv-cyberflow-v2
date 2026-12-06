@@ -1,0 +1,28 @@
+{
+ "codigo_salida": 1,
+ "cuentas": {
+  "passed": 554,
+  "skipped": 12,
+  "failed": 1
+ },
+ "fallidas": [
+  {
+   "id": "tests/test_control_temporal_c10.py::TestControlTemporal::test_modo_dos_vip_usa_destinos_distintos_y_exige_identidad",
+   "fase": "call"
+  }
+ ],
+ "duracion_s": 82.15,
+ "inicio_utc": "2026-12-06T03:02:29Z",
+ "argumentos": [
+  "tests",
+  "-q",
+  "-p",
+  "no:cacheprovider"
+ ],
+ "python": "3.14.3",
+ "pytest": "9.0.3",
+ "plataforma": "Windows-11-10.0.26300-SP0",
+ "cpu": 14,
+ "commit": "",
+ "arbol_con_cambios": false
+}
