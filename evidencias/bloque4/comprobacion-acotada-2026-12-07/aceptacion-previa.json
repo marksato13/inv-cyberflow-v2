@@ -1,0 +1,16 @@
+{
+  "commit": "61206da740ccd82482c173ce1c38ae5ecea266c0",
+  "registrado_epoch": 1796656187.1930428,
+  "maximo_s": 240,
+  "criterios": [
+    "todas las precondiciones verificadas",
+    "8 consultas NTP integras por equipo, origen explicito, slots absolutos",
+    "32 anclas DNS completas, sin descartes ni ambiguos",
+    "C10 original sobre captura completa, ambas medianas <=5ms y cobertura primer/ultimo cuarto",
+    "vigilantes, supervisor, controlador y vigia conformes",
+    "cierre <=210s y parada efectiva <=240s"
+  ],
+  "reintentos": 0,
+  "perfiles": false,
+  "continuar_hora": false
+}

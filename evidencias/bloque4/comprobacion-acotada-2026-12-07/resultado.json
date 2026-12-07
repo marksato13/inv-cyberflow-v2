@@ -1,0 +1,40 @@
+{
+  "aprobada": false,
+  "reintentos": 0,
+  "perfiles": false,
+  "continuar_hora": false,
+  "error": "proceso_fallido:ntp_dc1:1",
+  "parada": {
+    "ok": true,
+    "resultados": [
+      {
+        "host": "sensor1",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"auxiliar_sensor\": true, \"ok\": true, \"stderr\": \"\"}, {\"pid\": 2769258, \"ok\": true}, {\"pid\": 2769196, \"ok\": true, \"ya_finalizado\": true}, {\"pid\": 2769260, \"ok\": true, \"ya_finalizado\": true}]}\n",
+        "stderr": ""
+      },
+      {
+        "host": "dcadmin@10.10.10.20",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"pid\": 484519, \"ok\": true}, {\"pid\": 484518, \"ok\": true, \"ya_finalizado\": true}, {\"pid\": 484522, \"ok\": true}, {\"pid\": 484520, \"ok\": true}]}\n",
+        "stderr": ""
+      },
+      {
+        "host": "localhost",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"pid\": 1241040, \"ok\": true}]}\n",
+        "stderr": ""
+      },
+      {
+        "host": "clientes",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"pid\": 60228, \"ok\": true}]}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "inicio_epoch": 1796656307.0001583,
+  "fin_epoch": 1796656355.6375673,
+  "duracion_monotonic_s": 48.637411711970344,
+  "duracion_wall_s": 48.63741064071655
+}

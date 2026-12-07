@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/ROL/cyberflow-v2/revisiones/ACOTADA-ABS-20261207/operacion/trabajador_acotada.py", line 82, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/home/ROL/cyberflow-v2/revisiones/ACOTADA-ABS-20261207/operacion/trabajador_acotada.py", line 54, in main
+    r=medir(source['vip'],source['ip'],t0,base/(role+'-muestras.jsonl'),emitir=lambda x:emitir(dict(tipo='consulta',fila=x)))
+  File "/home/ROL/cyberflow-v2/revisiones/ACOTADA-ABS-20261207/operacion/sonda_absoluta.py", line 26, in medir
+    fila.update(kernel.una(s,ip,i,regla=REGLA))
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/ROL/cyberflow-v2/revisiones/ACOTADA-ABS-20261207/operacion/sondar_ntp_kernel.py", line 59, in una
+    return _una(s, ip, i, adquirir, evidencia, regla)
+  File "/home/ROL/cyberflow-v2/revisiones/ACOTADA-ABS-20261207/operacion/sondar_ntp_kernel.py", line 139, in _una
+    recoger_tx(s, bytes(p), evidencia)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ROL/cyberflow-v2/revisiones/ACOTADA-ABS-20261207/operacion/sondar_ntp_kernel.py", line 91, in recoger_tx
+    tx_kernel_ns=marca, origen=list(origen),
+                               ~~~~^^^^^^^^
+TypeError: 'NoneType' object is not iterable

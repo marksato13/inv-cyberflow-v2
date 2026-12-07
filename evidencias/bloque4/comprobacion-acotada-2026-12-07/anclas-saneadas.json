@@ -1,0 +1,35 @@
+[
+  {
+    "transaccion_id": "ACOTADA-ABS-20261207-ANCLA-000",
+    "ejecucion_id": "ACOTADA-ABS-20261207",
+    "perfil": "ANCLA_DIAGNOSTICA",
+    "accion": "dns",
+    "protocolo": "dns",
+    "clase": "ok",
+    "origen_ip": "10.10.20.20",
+    "destino_ip": "10.10.10.20",
+    "destino_puerto": 53,
+    "dns_nombre": "portal.cf-v2.lab",
+    "previsto_epoch": 1796656355,
+    "timeout": false,
+    "despacho_epoch": 1796656355.000206,
+    "inicio_utc": "2026-12-07T15:12:35.000277+00:00",
+    "origen_puerto": 56399,
+    "dns_id": 44000,
+    "bytes_enviados": 34,
+    "bytes_recibidos": 124,
+    "origen_respuesta": [
+      "10.10.10.20",
+      53
+    ],
+    "dns_id_coincide": true,
+    "dns_rcode": 0,
+    "dns_respuestas": [
+      "10.10.30.10"
+    ],
+    "dns_ttl": 900,
+    "fin_utc": "2026-12-07T15:12:35.003464+00:00",
+    "consulta_hex_sha256": "f926cf96f1c658076dbb618df9e50fe0fe7d55120d7122fd23780610a9e2b7bd",
+    "respuesta_hex_sha256": "27911d3558c1d803341b908a31ad9eaaa99e1c4958ed8b96a0d01ffe83dd6de2"
+  }
+]
