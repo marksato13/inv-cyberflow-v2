@@ -43,6 +43,12 @@ class Acotada(unittest.TestCase):
         p=plan();self.assertEqual(cal.validar(p),p)
         for k,v in [('maximo_s',241),('fin_tanda_s',169),('t0',float('nan')),('dns_s',[60]*32)]:
             with self.subTest(k=k),self.assertRaises(ValueError):cal.validar({**p,k:v})
+    def test_descartes_captura_no_aceptan_diez_como_cero(self):
+        from trabajador_acotada import captura_valida
+        self.assertTrue(captura_valida(124,'12 packets captured\n0 packets dropped by kernel\n',True))
+        for text in ('10 packets dropped by kernel','100 packets dropped by kernel','sin contador'):
+            self.assertFalse(captura_valida(124,text,True))
+        self.assertFalse(captura_valida(1,'0 packets dropped by kernel',True))
     def test_calendario_no_acumula_duracion(self):
         t=[1000.];r=cal.Reloj(lambda:t[0],lambda:t[0],lambda dt:t.__setitem__(0,t[0]+dt))
         for offset in cal.NTP:

@@ -66,6 +66,9 @@ def evaluar(base,plan):
     guardar(P/'c10.json',result)
     # El C10 completo exige ademas las comprobaciones de relojes de inicio/fin.
     # Su ausencia produce pendientes; no se reemplazan por la marca 'sincronizado'.
-    ok=result.get('ok') is True and not cob['errores'] and all(r['estado']=='comprobado' and not r['discrepancias'] for r in contraste['por_transaccion'])
+    ok=(result.get('ok') is True and not cob['errores'] and
+        contraste['ambiguos']['total']==0 and
+        contraste['sin_transaccion_clasificacion']['no_explicados']==0 and
+        all(r['estado']=='comprobado' and not r['discrepancias'] for r in contraste['por_transaccion']))
     return dict(ok=ok,c10=result,anclas=32,intervalo_captura=[ms[0]['inicio'],ms[0]['fin']],
                 intervalo_util=[tx[0]['inicio_utc'],tx[-1]['fin_utc']],errores_cobertura=cob['errores'])

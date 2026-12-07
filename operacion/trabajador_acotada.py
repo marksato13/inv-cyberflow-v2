@@ -1,10 +1,12 @@
 """Trabajador con plazo propio y parada por PID+inicio verificados."""
-import argparse,json,math,os,signal,subprocess,sys,time
+import argparse,json,math,os,re,signal,subprocess,sys,time
 from pathlib import Path
 from calendario_acotado import validar,Reloj
 
 def emitir(x):print(json.dumps(x),flush=True)
 def ticks(pid):return Path(f'/proc/{pid}/stat').read_text().split()[21]
+def captura_valida(rc,text,existe):
+    return rc in (0,124) and bool(re.search(r'^0 packets dropped by kernel\s*$',text,re.M)) and existe
 
 def detener(base):
     resultados=[]
@@ -63,7 +65,7 @@ def main():
             # sudo pertenece al usuario, su grupo no se usa para matar procesos ajenos.
             with (base/('pid-hijo-'+role+'.json')).open('x') as q:json.dump(dict(pid=proc.pid,ticks=ticks(proc.pid),root=True),q)
             rc=proc.wait(timeout=max(.01,t0+204-time.time()))
-        fin=time.time();text=log.read_text();ok=rc in (0,124) and '0 packets dropped by kernel' in text and pcap.exists()
+        fin=time.time();text=log.read_text();ok=captura_valida(rc,text,pcap.exists())
         r=dict(tipo='captura',inicio=start,fin=fin,rc=rc,ok=ok,pcap=pcap.name,log=log.name)
         with (base/(role+'-manifiesto.json')).open('x') as f:json.dump(r,f)
         emitir(r);return 0 if ok else 3
