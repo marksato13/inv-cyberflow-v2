@@ -1,0 +1,752 @@
+{
+  "comprobacion": {
+    "t0": 1796679747,
+    "invocacion_t0_menos_s": 39.999,
+    "preflight": 0,
+    "aprobada": true,
+    "mediciones_conformes": true,
+    "error": null,
+    "parada_ok": true,
+    "fin_t": 204.701,
+    "duracion_wall_s": 204.701,
+    "duracion_monotonic_s": 204.701,
+    "dentro_de_240": true,
+    "espera_identidad": [
+      {
+        "t": 164.0465,
+        "lecturas": 76,
+        "estado": "pendiente",
+        "motivo": "identidad_sin_extremo_final",
+        "coincide_registro": true,
+        "auditoria_identica": null
+      },
+      {
+        "t": 164.177662,
+        "lecturas": 77,
+        "estado": "apta",
+        "motivo": null,
+        "coincide_registro": true,
+        "auditoria_identica": true
+      }
+    ],
+    "auditoria": {
+      "estado": "integra_sin_cota_fisica",
+      "insuficiencias": [],
+      "identica_publicada": true,
+      "identidad": "valido",
+      "lecturas_usadas": 77
+    },
+    "vips": {
+      "lecturas": 94,
+      "primera_t": 0.498,
+      "ultima_t": 200.738,
+      "hueco_max_s": 2.192,
+      "lectura_76_t": 161.927,
+      "lectura_77_t": 164.073
+    },
+    "vigilantes": {
+      "sensor": {
+        "estado": "observacion_completa",
+        "lecturas": 201,
+        "identico_publicado": true,
+        "primera_t": 1.202,
+        "ultima_t": 201.202
+      },
+      "dc1": {
+        "estado": "observacion_completa",
+        "lecturas": 202,
+        "identico_publicado": true,
+        "primera_t": 0.653,
+        "ultima_t": 201.653
+      }
+    },
+    "c10": {
+      "ok": true,
+      "identico_publicado": true,
+      "falta_evidencia": [],
+      "medianas": {
+        "|desfase aparente| mediano <= 5 ms": {
+          "transacciones": 32,
+          "mediana_absoluta_s": 0.000371
+        },
+        "DC1-Sensor1: |desfase aparente| mediano <= 5 ms": {
+          "transacciones": 32,
+          "pares": 64,
+          "mediana_absoluta_s": 0.000268,
+          "mediana_firmada_s": 0.000268,
+          "primer_par_epoch": 1796679795.002015,
+          "ultimo_par_epoch": 1796679919.001043
+        }
+      }
+    },
+    "cierre_publicado": {
+      "ok": true,
+      "anclas": 32,
+      "errores_cobertura": []
+    },
+    "ntp_validas": {
+      "sensor": 8,
+      "dc1": 8
+    },
+    "pfsense_ntp": {
+      "sensor": {
+        "clientes": 8,
+        "servidor": 8,
+        "origenes": [
+          "10.10.60.46"
+        ]
+      },
+      "dc1": {
+        "clientes": 8,
+        "servidor": 8,
+        "origenes": [
+          "10.10.10.46"
+        ]
+      }
+    },
+    "capturas": {
+      "sensor": {
+        "paquetes": 128,
+        "integra": true,
+        "parcial": false,
+        "descartados": 0,
+        "capturados_log": 128,
+        "inicio_t": 8.0,
+        "fin_t": 200.158,
+        "sha256_pcap": "73dfae03b785e52e7124d03d4f51064a7c9ae3a73699d0282f861ba831f52f1f",
+        "proyeccion_coincide_sha": true,
+        "tramas_proyectadas": 128
+      },
+      "dc1": {
+        "paquetes": 64,
+        "integra": true,
+        "parcial": false,
+        "descartados": 0,
+        "capturados_log": 64,
+        "inicio_t": 8.0,
+        "fin_t": 200.074,
+        "sha256_pcap": "d0906ed6a32dc66e932786719e54343e35bf318ce9e4536c1ae86aa6e5236e24",
+        "proyeccion_coincide_sha": true,
+        "tramas_proyectadas": 64
+      }
+    },
+    "anclas": {
+      "previstas": 32,
+      "completadas": 32,
+      "errores": 0,
+      "primera_offset": 48,
+      "ultima_offset": 172,
+      "emparejadas_ambas_referencias": 32
+    }
+  },
+  "emparejamiento": [
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-000",
+      "dns_id": 44000,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-001",
+      "dns_id": 44001,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-002",
+      "dns_id": 44002,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-003",
+      "dns_id": 44003,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-004",
+      "dns_id": 44004,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-005",
+      "dns_id": 44005,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-006",
+      "dns_id": 44006,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-007",
+      "dns_id": 44007,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-008",
+      "dns_id": 44008,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-009",
+      "dns_id": 44009,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-010",
+      "dns_id": 44010,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-011",
+      "dns_id": 44011,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-012",
+      "dns_id": 44012,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-013",
+      "dns_id": 44013,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-014",
+      "dns_id": 44014,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-015",
+      "dns_id": 44015,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-016",
+      "dns_id": 44016,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-017",
+      "dns_id": 44017,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-018",
+      "dns_id": 44018,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-019",
+      "dns_id": 44019,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-020",
+      "dns_id": 44020,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-021",
+      "dns_id": 44021,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-022",
+      "dns_id": 44022,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-023",
+      "dns_id": 44023,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-024",
+      "dns_id": 44024,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-025",
+      "dns_id": 44025,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-026",
+      "dns_id": 44026,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-027",
+      "dns_id": 44027,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-028",
+      "dns_id": 44028,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-029",
+      "dns_id": 44029,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-030",
+      "dns_id": 44030,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    },
+    {
+      "transaccion_id": "ACOTADA-R3-20261207-ANCLA-031",
+      "dns_id": 44031,
+      "sensor": {
+        "consultas": 2,
+        "respuestas": 2,
+        "vlans": [
+          "10",
+          "20"
+        ]
+      },
+      "dc1": {
+        "consultas": 1,
+        "respuestas": 1,
+        "vlans": [
+          "None"
+        ]
+      }
+    }
+  ]
+}

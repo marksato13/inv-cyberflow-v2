@@ -1,0 +1,142 @@
+{
+  "tipo": "comprobacion_acotada_v1",
+  "regla": "diagnostico_adquisicion_v3",
+  "maximo_s": 240,
+  "captura_s": [
+    8,
+    200
+  ],
+  "ntp_s": [
+    48,
+    64,
+    80,
+    96,
+    112,
+    128,
+    144,
+    160
+  ],
+  "dns_s": [
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108,
+    112,
+    116,
+    120,
+    124,
+    128,
+    132,
+    136,
+    140,
+    144,
+    148,
+    152,
+    156,
+    160,
+    164,
+    168,
+    172
+  ],
+  "fin_tanda_s": 168,
+  "cierre_s": 210,
+  "tardanza_max_s": 0.05,
+  "reintentos": 0,
+  "perfiles": false,
+  "continuar_hora": false,
+  "t0": 1796679747,
+  "ejecucion": "ACOTADA-R3-20261207",
+  "fuentes": {
+    "sensor": {
+      "ip": "10.10.60.46",
+      "dev": "ens34",
+      "vip": "10.10.60.1"
+    },
+    "dc1": {
+      "ip": "10.10.10.46",
+      "dev": "ens224",
+      "vip": "10.10.10.1"
+    }
+  },
+  "interfaces_captura": {
+    "sensor": "ens37",
+    "dc1": "ens224"
+  },
+  "trabajadores": {
+    "vigilante-sensor": {
+      "host": "sensor1",
+      "script": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/operacion/trabajador_acotada.py",
+      "plan": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/plan.json"
+    },
+    "vigilante-dc1": {
+      "host": "dcadmin@10.10.10.20",
+      "script": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/operacion/trabajador_acotada.py",
+      "plan": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/plan.json"
+    },
+    "vigilante-vips": {
+      "host": "localhost",
+      "script": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/operacion/trabajador_acotada.py",
+      "plan": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/plan.json"
+    },
+    "ntp_sensor": {
+      "host": "sensor1",
+      "script": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/operacion/trabajador_acotada.py",
+      "plan": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/plan.json"
+    },
+    "ntp_dc1": {
+      "host": "dcadmin@10.10.10.20",
+      "script": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/operacion/trabajador_acotada.py",
+      "plan": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/plan.json"
+    },
+    "dns": {
+      "host": "clientes",
+      "script": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/operacion/trabajador_acotada.py",
+      "plan": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/plan.json"
+    },
+    "captura_sensor": {
+      "host": "sensor1",
+      "script": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/operacion/trabajador_acotada.py",
+      "plan": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/plan.json"
+    },
+    "captura_dc1": {
+      "host": "dcadmin@10.10.10.20",
+      "script": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/operacion/trabajador_acotada.py",
+      "plan": "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R3-20261207/plan.json"
+    }
+  },
+  "nat_revisado_sha256": "d1b867d70647dc6abac2cfbe208e1d5c5c4111ee2e943cd29e7b07bec7122efe",
+  "respaldos": {
+    "sensor": "/var/lib/cyberflow-respaldos/ACOTADA-R3-20261207-sensor",
+    "dc1": "/var/lib/cyberflow-respaldos/ACOTADA-R3-20261207-dc1"
+  },
+  "hashes": {
+    "integridad_captura.py": "4f09751f4c4851d478023b9132a73320f9c2fdc1f6c28f9a5552252fadd942c9",
+    "calendario_acotado.py": "b0c57386b955727d18aee9661a8ab3a94cd5e998e366cd59c039e3d0effe91b0",
+    "sonda_absoluta.py": "90cc3f8efe902064dae619aae495495762fb9e62910582a99bac858fe8adec0a",
+    "anclas_dns_acotada.py": "0584dff6c4e700f417882a1a7acbc05ad8a90cc3056bad3e0096866c3aba1475",
+    "trabajador_acotada.py": "53601a372a9622113752f90cfbde10b4adc786dc61c3fa57c1556a92345ca2f7",
+    "sondar_ntp_kernel.py": "44021d63df957e0c80f061960e0dcb8a05066f5f7de96793add0c87709d09e41",
+    "diagnostico_ntp.py": "584630c82ea0a119cf9ecf62a12a332ff8a9732f0f6b96623dc40e1936aa1d7d",
+    "adquirir_reloj.py": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+    "libcf_reloj.so": "c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f",
+    "vigilar_reloj_c10.py": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+    "observacion_intervalos.py": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+    "validar_reloj_vips.py": "f3e3729300eea9a81fc2e3835a5a9f7092b2ca74cddf60f52633b843226d8959"
+  },
+  "auxiliar_sensor": {
+    "ruta": "/usr/local/sbin/cf-captura-acotada-r3",
+    "sha256": "779f712a6c72d2d32a22f35d0a54e31d9de5e0e88e620df5652af40ee4737235"
+  }
+}

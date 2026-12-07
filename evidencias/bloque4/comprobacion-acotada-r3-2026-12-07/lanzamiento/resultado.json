@@ -1,0 +1,134 @@
+{
+  "aprobada": true,
+  "reintentos": 0,
+  "perfiles": false,
+  "continuar_hora": false,
+  "cierre": {
+    "ok": true,
+    "c10": {
+      "ok": true,
+      "revision": "automatica (revisar_criterios.py)",
+      "comprobaciones": [
+        {
+          "que": "NTP sincronizado al inicio en sensor1",
+          "ok": true,
+          "valor": "ok",
+          "fuente": "preflight-lab.jsonl"
+        },
+        {
+          "que": "NTP sincronizado al inicio en clientes",
+          "ok": true,
+          "valor": "ok",
+          "fuente": "preflight-lab.jsonl"
+        },
+        {
+          "que": "NTP sincronizado al inicio en srvdmz",
+          "ok": true,
+          "valor": "ok",
+          "fuente": "preflight-lab.jsonl"
+        },
+        {
+          "que": "NTP sincronizado al inicio en dc1",
+          "ok": true,
+          "valor": "ok",
+          "fuente": "preflight-lab.jsonl"
+        },
+        {
+          "que": "NTP sincronizado al final en srvdmz",
+          "ok": true,
+          "valor": true,
+          "fuente": "relojes-fin / manifiesto-fin"
+        },
+        {
+          "que": "NTP sincronizado al final en dc1",
+          "ok": true,
+          "valor": true,
+          "fuente": "relojes-fin / manifiesto-fin"
+        },
+        {
+          "que": "NTP sincronizado al final en sensor1",
+          "ok": true,
+          "valor": true,
+          "fuente": "relojes-fin / manifiesto-fin"
+        },
+        {
+          "que": "NTP sincronizado al final en clientes",
+          "ok": true,
+          "valor": true,
+          "fuente": "relojes-fin / manifiesto-fin"
+        },
+        {
+          "que": "|desfase aparente| mediano <= 5 ms",
+          "ok": true,
+          "valor": {
+            "transacciones": 32,
+            "mediana_absoluta_s": 0.000371
+          },
+          "fuente": "cobertura.json"
+        },
+        {
+          "que": "DC1-Sensor1: |desfase aparente| mediano <= 5 ms",
+          "ok": true,
+          "valor": {
+            "transacciones": 32,
+            "pares": 64,
+            "mediana_absoluta_s": 0.000268,
+            "mediana_firmada_s": 0.000268,
+            "primer_par_epoch": 1796679795.002015,
+            "ultimo_par_epoch": 1796679919.001043
+          },
+          "fuente": "calidad-contraste-dns.json / capturas/manifiesto.json"
+        }
+      ],
+      "falta_evidencia": [],
+      "requiere_duracion_prolongada": [
+        "deriva por bloque durante las 49 h (bloque 4)"
+      ],
+      "pendiente_otra_comprobacion": []
+    },
+    "anclas": 32,
+    "intervalo_captura": [
+      1796679755.0001333,
+      1796679947.158285
+    ],
+    "intervalo_util": [
+      "2026-12-07T21:43:15.000239+00:00",
+      "2026-12-07T21:45:19.001881+00:00"
+    ],
+    "errores_cobertura": []
+  },
+  "mediciones_conformes": true,
+  "parada": {
+    "ok": true,
+    "resultados": [
+      {
+        "host": "sensor1",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"rol\": \"captura_sensor\", \"ok\": true, \"manifiesto\": \"captura_sensor-manifiesto.json\", \"parcial\": false}, {\"auxiliar_sensor\": true, \"ok\": true, \"stderr\": \"\"}, {\"pid\": 2854321, \"ok\": true, \"ya_finalizado\": true}, {\"pid\": 2854320, \"ok\": true, \"ya_finalizado\": true}]}\n",
+        "stderr": ""
+      },
+      {
+        "host": "dcadmin@10.10.10.20",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"rol\": \"captura_dc1\", \"ok\": true, \"manifiesto\": \"captura_dc1-manifiesto.json\", \"parcial\": false}, {\"pid\": 494653, \"ok\": true, \"ya_finalizado\": true}, {\"pid\": 494652, \"ok\": true, \"ya_finalizado\": true}]}\n",
+        "stderr": ""
+      },
+      {
+        "host": "localhost",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"pid\": 1338972, \"ok\": true, \"ya_finalizado\": true}]}\n",
+        "stderr": ""
+      },
+      {
+        "host": "clientes",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"pid\": 64117, \"ok\": true, \"ya_finalizado\": true}]}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "inicio_epoch": 1796679747.0001976,
+  "fin_epoch": 1796679951.7010272,
+  "duracion_monotonic_s": 204.70083116693422,
+  "duracion_wall_s": 204.70083045959473
+}

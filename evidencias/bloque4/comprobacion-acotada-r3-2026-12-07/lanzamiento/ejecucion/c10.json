@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "revision": "automatica (revisar_criterios.py)",
+  "comprobaciones": [
+    {
+      "que": "NTP sincronizado al inicio en sensor1",
+      "ok": true,
+      "valor": "ok",
+      "fuente": "preflight-lab.jsonl"
+    },
+    {
+      "que": "NTP sincronizado al inicio en clientes",
+      "ok": true,
+      "valor": "ok",
+      "fuente": "preflight-lab.jsonl"
+    },
+    {
+      "que": "NTP sincronizado al inicio en srvdmz",
+      "ok": true,
+      "valor": "ok",
+      "fuente": "preflight-lab.jsonl"
+    },
+    {
+      "que": "NTP sincronizado al inicio en dc1",
+      "ok": true,
+      "valor": "ok",
+      "fuente": "preflight-lab.jsonl"
+    },
+    {
+      "que": "NTP sincronizado al final en srvdmz",
+      "ok": true,
+      "valor": true,
+      "fuente": "relojes-fin / manifiesto-fin"
+    },
+    {
+      "que": "NTP sincronizado al final en dc1",
+      "ok": true,
+      "valor": true,
+      "fuente": "relojes-fin / manifiesto-fin"
+    },
+    {
+      "que": "NTP sincronizado al final en sensor1",
+      "ok": true,
+      "valor": true,
+      "fuente": "relojes-fin / manifiesto-fin"
+    },
+    {
+      "que": "NTP sincronizado al final en clientes",
+      "ok": true,
+      "valor": true,
+      "fuente": "relojes-fin / manifiesto-fin"
+    },
+    {
+      "que": "|desfase aparente| mediano <= 5 ms",
+      "ok": true,
+      "valor": {
+        "transacciones": 32,
+        "mediana_absoluta_s": 0.000371
+      },
+      "fuente": "cobertura.json"
+    },
+    {
+      "que": "DC1-Sensor1: |desfase aparente| mediano <= 5 ms",
+      "ok": true,
+      "valor": {
+        "transacciones": 32,
+        "pares": 64,
+        "mediana_absoluta_s": 0.000268,
+        "mediana_firmada_s": 0.000268,
+        "primer_par_epoch": 1796679795.002015,
+        "ultimo_par_epoch": 1796679919.001043
+      },
+      "fuente": "calidad-contraste-dns.json / capturas/manifiesto.json"
+    }
+  ],
+  "falta_evidencia": [],
+  "requiere_duracion_prolongada": [
+    "deriva por bloque durante las 49 h (bloque 4)"
+  ],
+  "pendiente_otra_comprobacion": []
+}
