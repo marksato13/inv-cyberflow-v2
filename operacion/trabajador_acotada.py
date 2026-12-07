@@ -3,6 +3,9 @@ import argparse,json,math,os,re,signal,subprocess,sys,time
 from pathlib import Path
 from calendario_acotado import validar,Reloj
 
+# Identidad nueva (r2): el auxiliar historico y su candado consumido se conservan sin rearmar.
+AUXILIAR_SENSOR='/usr/local/sbin/cf-captura-acotada-r2'
+
 def emitir(x):print(json.dumps(x),flush=True)
 def ticks(pid):return Path(f'/proc/{pid}/stat').read_text().split()[21]
 def captura_valida(rc,text,existe):
@@ -31,7 +34,7 @@ def detener(base):
             resultados.append(dict(rol=role,ok=m['terminado'] is True,manifiesto=manifest.name,parcial=m['parcial']))
         except Exception as e:resultados.append(dict(rol=role,ok=False,error='manifiesto_incompleto:'+str(e)))
     if (base/'pid-hijo-captura_sensor.json').exists():
-        r=subprocess.run(['sudo','-n','/usr/local/sbin/cf-captura-acotada','parar'],capture_output=True,text=True,timeout=4)
+        r=subprocess.run(['sudo','-n',AUXILIAR_SENSOR,'parar'],capture_output=True,text=True,timeout=4)
         resultados.append(dict(auxiliar_sensor=True,ok=r.returncode==0,stderr=r.stderr))
     for f in base.glob('pid-*.json'):
         if f.name in ('pid-captura_sensor.json','pid-captura_dc1.json','pid-hijo-captura_sensor.json','pid-hijo-captura_dc1.json'):continue
@@ -70,7 +73,7 @@ def ejecutar_captura(base,role,iface,t0):
         cmd=['sudo','-n','timeout','--signal=INT','--kill-after=2',str(max(.01,t0+200-time.time())),
              'tcpdump','--immediate-mode','-i',iface,'-n','-s','0','-U','-w',str(pcap),
              'udp port 53 and host 10.10.20.20 and host 10.10.10.20']
-        if who=='sensor':cmd=['sudo','-n','/usr/local/sbin/cf-captura-acotada','capturar',str(min(192,max(.01,t0+200-time.time())))]
+        if who=='sensor':cmd=['sudo','-n',AUXILIAR_SENSOR,'capturar',str(min(192,max(.01,t0+200-time.time())))]
         with log.open('x') as f:
             stream=pcap.open('xb') if who=='sensor' else None
             proc=subprocess.Popen(cmd,stdout=stream if stream else f,stderr=f)
@@ -78,14 +81,14 @@ def ejecutar_captura(base,role,iface,t0):
             while proc.poll() is None and not abortado[0] and time.time()<t0+202:time.sleep(.02)
             if proc.poll() is None:
                 abortado[0]=True
-                stop=['sudo','-n','/usr/local/sbin/cf-captura-acotada','parar'] if who=='sensor' else ['sudo','-n','/bin/kill','-INT',str(proc.pid)]
+                stop=['sudo','-n',AUXILIAR_SENSOR,'parar'] if who=='sensor' else ['sudo','-n','/bin/kill','-INT',str(proc.pid)]
                 subprocess.run(stop,check=True,capture_output=True,timeout=3)
             rc=proc.wait(timeout=3);terminado=True
     except Exception as exc:
         error=type(exc).__name__+':'+str(exc)
         if proc is not None and proc.poll() is None:
             try:
-                stop=['sudo','-n','/usr/local/sbin/cf-captura-acotada','parar'] if who=='sensor' else ['sudo','-n','/bin/kill','-INT',str(proc.pid)]
+                stop=['sudo','-n',AUXILIAR_SENSOR,'parar'] if who=='sensor' else ['sudo','-n','/bin/kill','-INT',str(proc.pid)]
                 subprocess.run(stop,check=True,capture_output=True,timeout=1)
                 rc=proc.wait(timeout=1);terminado=True
             except Exception as stop_error:error+=';parada:'+str(stop_error)

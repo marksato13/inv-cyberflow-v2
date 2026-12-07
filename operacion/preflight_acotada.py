@@ -4,6 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from comprobacion_acotada import guardar,REQUISITOS
 from calendario_acotado import validar
+from trabajador_acotada import AUXILIAR_SENSOR
 
 HOSTS={'sensor':'sensor1','dc1':'dcadmin@10.10.10.20','clientes':'clientes','srvdmz':'srvdmz'}
 def ssh(host,cmd,timeout=6):
@@ -67,7 +68,11 @@ def ejecutar(base):
         q=ssh(host,shlex.join(['python3','-c',code]))
         dependencies.append(q)
         if host == 'sensor1':
-            dependencies.append(ssh(host,'sudo -n /usr/local/sbin/cf-captura-acotada comprobar'))
+            dependencies.append(ssh(host,'sudo -n '+AUXILIAR_SENSOR+' comprobar'))
+            # El binario instalado debe ser el del plan, no solo responder a 'comprobar'.
+            aux=ssh(host,'sha256sum '+shlex.quote(plan['auxiliar_sensor']['ruta']))
+            if aux['rc']==0 and (aux['stdout'].split() or [''])[0]!=plan['auxiliar_sensor']['sha256']:aux['rc']=97
+            dependencies.append(aux)
         if host == 'dcadmin@10.10.10.20':
             # Verificar privilegios de captura/parada antes del intento, sin
             # abrir captura, cambiar permisos ni enviar trafico de medicion.
