@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R2-20261207-lanzador.py", line 49, in <module>
+    try:r=ejecutar(base)
+          ~~~~~~~~^^^^^^
+  File "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R2-20261207/operacion/comprobacion_acotada.py", line 112, in ejecutar
+    preflight(plan,base,reloj.wall())
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ROL/cyberflow-v2/revisiones/ACOTADA-R2-20261207/operacion/comprobacion_acotada.py", line 32, in precondiciones
+    if not ahora+5<=plan['t0']<=ahora+60:raise ValueError('t0_sin_margen_fijado')
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: t0_sin_margen_fijado

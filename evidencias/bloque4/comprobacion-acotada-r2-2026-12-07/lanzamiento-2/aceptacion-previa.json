@@ -1,0 +1,64 @@
+{
+  "commit": "0d8649e8249e5c55b85b761b552e7f5cc377e5e3",
+  "id": "ACOTADA-R2-20261207",
+  "registrado_epoch": 1796676012.2505567,
+  "t0": 1796676132,
+  "calendario_utc": {
+    "t0": "2026-12-07T20:42:12+00:00",
+    "captura_desde": "2026-12-07T20:42:20+00:00",
+    "captura_hasta": "2026-12-07T20:45:32+00:00",
+    "ntp_1": "2026-12-07T20:43:00+00:00",
+    "ntp_8": "2026-12-07T20:44:52+00:00",
+    "dns_1": "2026-12-07T20:43:00+00:00",
+    "dns_32": "2026-12-07T20:45:04+00:00",
+    "fin_tanda": "2026-12-07T20:45:00+00:00",
+    "cierre": "2026-12-07T20:45:42+00:00",
+    "maximo": "2026-12-07T20:46:12+00:00"
+  },
+  "maximo_s": 240,
+  "plan_sha256": "00e0ab7aa33aae8383fa83ea7393a9f2a455e5dbd56de05113a21b95c0da3844",
+  "fuentes": {
+    "sensor": {
+      "ip": "10.10.60.46",
+      "dev": "ens34",
+      "vip": "10.10.60.1"
+    },
+    "dc1": {
+      "ip": "10.10.10.46",
+      "dev": "ens224",
+      "vip": "10.10.10.1"
+    }
+  },
+  "interfaces_captura": {
+    "sensor": "ens37",
+    "dc1": "ens224"
+  },
+  "filtro_captura": "udp port 53 and host 10.10.20.20 and host 10.10.10.20",
+  "auxiliar_sensor": {
+    "ruta": "/usr/local/sbin/cf-captura-acotada-r2",
+    "sha256": "de8da6b8870121cc57d952db32d843b01df198d968ab624d2f27ee93775af04e"
+  },
+  "fuentes_diagnosticas": {
+    "pfsense": "admin@10.10.10.2",
+    "pfsense_ntp_pasivo": "tcpdump -n -l -tt en pfSense A vmx3.60 (udp 123, host 10.10.60.46) y vmx3.10 (udp 123, host 10.10.10.46), de t0+20 a t0+190; solo lectura",
+    "clientes_dropin_sha256": "56536b66aa289f23fd07bd9461e36f1895eb694d087e883615e8a547e4435db5",
+    "relojes": "timedatectl/chronyc al inicio (preflight) y fin (cierre)",
+    "lanzamiento": 2,
+    "lanzador_commit": "2dc632d866dfabbeb2c489f0764a7267be4c0bb4",
+    "lanzador_sha256": "b778ab4269b6ad3baebe2c52483f6d4f49a81261e1b1008ef3f5085184f8dd7f",
+    "lanzamiento_1": "no abierto (t0_sin_margen_fijado antes de intento.lock); conservado en ACOTADA-R2-20261207/lanzamiento-1-no-abierto"
+  },
+  "invocacion_supervisor": "en T0-40 s tras revalidar precondiciones; ventana perdida = no iniciada, sin mover T0",
+  "criterios": [
+    "todas las precondiciones verificadas",
+    "8 consultas NTP integras por equipo, origen explicito, slots absolutos",
+    "32 anclas DNS completas, sin descartes ni ambiguos",
+    "C10 original sobre captura completa, ambas medianas <=5ms y cobertura primer/ultimo cuarto",
+    "vigilantes, supervisor, controlador y vigia conformes",
+    "cierre <=210s y parada efectiva <=240s",
+    "pfSense observa las consultas NTP con origen 10.10.60.46 y 10.10.10.46 (diagnostico, no criterio C10)"
+  ],
+  "reintentos": 0,
+  "perfiles": false,
+  "continuar_hora": false
+}

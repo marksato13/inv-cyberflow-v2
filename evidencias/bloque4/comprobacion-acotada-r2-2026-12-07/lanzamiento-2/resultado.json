@@ -1,0 +1,40 @@
+{
+  "aprobada": false,
+  "reintentos": 0,
+  "perfiles": false,
+  "continuar_hora": false,
+  "error": "tanda_no_conforme",
+  "parada": {
+    "ok": true,
+    "resultados": [
+      {
+        "host": "sensor1",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"rol\": \"captura_sensor\", \"ok\": true, \"manifiesto\": \"captura_sensor-manifiesto.json\", \"parcial\": true}, {\"auxiliar_sensor\": true, \"ok\": true, \"stderr\": \"\"}, {\"pid\": 2839906, \"ok\": true, \"ya_finalizado\": true}, {\"pid\": 2839917, \"ok\": true}]}\n",
+        "stderr": ""
+      },
+      {
+        "host": "dcadmin@10.10.10.20",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"rol\": \"captura_dc1\", \"ok\": true, \"manifiesto\": \"captura_dc1-manifiesto.json\", \"parcial\": true}, {\"pid\": 492686, \"ok\": true, \"ya_finalizado\": true}, {\"pid\": 492684, \"ok\": true}]}\n",
+        "stderr": ""
+      },
+      {
+        "host": "localhost",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"pid\": 1323314, \"ok\": true}]}\n",
+        "stderr": ""
+      },
+      {
+        "host": "clientes",
+        "rc": 0,
+        "stdout": "{\"tipo\": \"parada\", \"resultados\": [{\"pid\": 62936, \"ok\": true}]}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "inicio_epoch": 1796676132.000107,
+  "fin_epoch": 1796676297.4363544,
+  "duracion_monotonic_s": 165.43624800513498,
+  "duracion_wall_s": 165.43624806404114
+}

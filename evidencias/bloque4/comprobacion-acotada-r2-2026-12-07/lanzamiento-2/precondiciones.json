@@ -1,0 +1,117 @@
+{
+  "epoch": 1796676027.2965658,
+  "plan_sha256": "00e0ab7aa33aae8383fa83ea7393a9f2a455e5dbd56de05113a21b95c0da3844",
+  "comprobaciones": {
+    "ruta_sensor": {
+      "ok": true,
+      "archivo": "previa-ruta_sensor.json",
+      "sha256": "c7347f398e8d1fe7cdaaf2e5f576aa9f4b76958b09331b2d64118dbf5db6a6a1"
+    },
+    "reserva_sensor": {
+      "ok": true,
+      "archivo": "previa-reserva_sensor.json",
+      "sha256": "7ad8b975db11c726080bbf2c2590d8a5843be32c2b0aa87858f414bfb40eb006"
+    },
+    "sin_conflicto_sensor": {
+      "ok": true,
+      "archivo": "previa-sin_conflicto_sensor.json",
+      "sha256": "4120881fe85af491f5c31a31e14ec01f432eab64f947002161c540ea188784cf"
+    },
+    "origen_servidor_sensor": {
+      "ok": true,
+      "archivo": "previa-origen_servidor_sensor.json",
+      "sha256": "a92fd1d902fa28bcf5715af7f3a709b47cfcf1ed156d0dbf8e7a019d42a51fbe"
+    },
+    "ruta_dc1": {
+      "ok": true,
+      "archivo": "previa-ruta_dc1.json",
+      "sha256": "5a635ed1f075f7833bc84363d2d03612db087c67255c68413e1a11d369693ecb"
+    },
+    "reserva_dc1": {
+      "ok": true,
+      "archivo": "previa-reserva_dc1.json",
+      "sha256": "61c9fce58f03ac43193c48007333a2697e50d415f712ae3f461a5e61593606e2"
+    },
+    "sin_conflicto_dc1": {
+      "ok": true,
+      "archivo": "previa-sin_conflicto_dc1.json",
+      "sha256": "ad86987875604ee2278818c73dfe14265cfd2691b31c7f002b305690224139d6"
+    },
+    "origen_servidor_dc1": {
+      "ok": true,
+      "archivo": "previa-origen_servidor_dc1.json",
+      "sha256": "59cf60b298359862be9834f6a2fa09a771cc7aea4b543ce8e2d13a844db09539"
+    },
+    "reloj_sensor": {
+      "ok": true,
+      "archivo": "previa-reloj_sensor.json",
+      "sha256": "92d622a3b6813985325b06356dffd84df891d15c7cf9641dbaf5c4eb7a14a35f"
+    },
+    "reloj_dc1": {
+      "ok": true,
+      "archivo": "previa-reloj_dc1.json",
+      "sha256": "fe0fb10a781376346894de227f3d45b08b1e18dab34dca28c97ebf8342fc0206"
+    },
+    "reloj_clientes": {
+      "ok": true,
+      "archivo": "previa-reloj_clientes.json",
+      "sha256": "39329799dc7afe2a9160d0b012ea5daf7fa5d8633f9b299ef1f1954187cda088"
+    },
+    "protecciones_ntp": {
+      "ok": true,
+      "archivo": "previa-protecciones_ntp.json",
+      "sha256": "c2618b365221c4c1b754a9490f16e752c235573368d30fe903b15802d06aa1b3"
+    },
+    "sin_nat": {
+      "ok": true,
+      "archivo": "previa-sin_nat.json",
+      "sha256": "7495b0ec1919c5de7a7316687d108515fbb0d36827c6a3320be64fbef7e5096f"
+    },
+    "daemons_activos": {
+      "ok": true,
+      "archivo": "previa-daemons_activos.json",
+      "sha256": "1bbe9ccf7d1a6104990a8d48ea75ea7a44141354a8a34d9a701f46e311b95fdb"
+    },
+    "v2_parado": {
+      "ok": true,
+      "archivo": "previa-v2_parado.json",
+      "sha256": "0c75cbed9992130da911962dda84c50ba358784919a38b6adaa23e3a1587c7e6"
+    },
+    "dependencias": {
+      "ok": true,
+      "archivo": "previa-dependencias.json",
+      "sha256": "71c129d29c85ad49bd2a25ffbdb342141618a57e5ebcbd9edd28ab116ea5c471"
+    },
+    "hashes": {
+      "ok": true,
+      "archivo": "previa-hashes.json",
+      "sha256": "fbe3c9f6929ca6a8669145f54cf9e995fe3dd83c34accff350f532316af10c48"
+    }
+  },
+  "relojes_inicio": {
+    "sensor1": {
+      "rc": 0,
+      "stdout": "NTPSynchronized=yes\n       Server: 10.10.60.1 (10.10.60.1)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: C8A007C4\n    Precision: 1us (-23)\nRoot distance: 73.493ms (max: 5s)\n       Offset: +603us\n        Delay: 314us\n       Jitter: 734us\n Packet count: 389\n    Frequency: +13,150ppm\n",
+      "stderr": "",
+      "epoch": 1796676017.4569683
+    },
+    "dc1": {
+      "rc": 0,
+      "stdout": "NTPSynchronized=yes\nMS Name/IP address         Stratum Poll Reach LastRx Last sample               \n===============================================================================\n^* 10.10.10.1                    2   9   377   508   -126us[ -313us] +/-   68ms\n",
+      "stderr": "",
+      "epoch": 1796676017.7385678
+    },
+    "clientes": {
+      "rc": 0,
+      "stdout": "NTPSynchronized=yes\n       Server: 10.10.20.1 (10.10.20.1)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: C8A007C4\n    Precision: 1us (-23)\nRoot distance: 56.739ms (max: 5s)\n       Offset: +332us\n        Delay: 776us\n       Jitter: 3.544ms\n Packet count: 15\n    Frequency: +5,708ppm\n",
+      "stderr": "",
+      "epoch": 1796676018.1627047
+    },
+    "srvdmz": {
+      "rc": 0,
+      "stdout": "NTPSynchronized=yes\n       Server: 185.125.190.58 (ntp.ubuntu.com)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: DA45F1D0\n    Precision: 1us (-25)\nRoot distance: 1.029ms (max: 5s)\n       Offset: +470us\n        Delay: 180.022ms\n       Jitter: 1.659ms\n Packet count: 656\n    Frequency: +8,124ppm\n",
+      "stderr": "",
+      "epoch": 1796676018.5844293
+    }
+  }
+}
