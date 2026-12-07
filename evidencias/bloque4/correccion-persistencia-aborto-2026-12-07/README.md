@@ -45,3 +45,5 @@ Estado para una única futura comprobación acotada: **no listo**. Faltan instal
 `regresiones-linux.json`, `suite-completa.json`, `regresiones-finales.json`, `primera-pasada.json` documentan validación; `preparacion-no-iniciada.json` documenta el bloqueo previo. `SHA256SUMS` cubre la entrega seleccionada y `codigo-sha256.json` el candidato corregido. No se publican paquetes privados nuevos porque no se capturaron. Ninguna conclusión sobre captura efectiva en ambas referencias se declara verificada. Originales privados y dictámenes anteriores conservados.
 
 Candidato fijado: `3e13e3f6b27e0a4dc395103d108bfddd34d780e2`. La limitación de 40 s de la preparación también se evalúa en su resultado final.
+
+Reproducción de entrega desde clon limpio `8054beb`: cuatro suites rc=0, sin cambios en checkout. Resultado en `reproduccion-clon.json`. Los resúmenes pytest conservan campos commit vacío/arbol_con_cambios=false emitidos por su registrador; no acreditan por sí solos un checkout limpio. Esa verificación corresponde al clon citado.
