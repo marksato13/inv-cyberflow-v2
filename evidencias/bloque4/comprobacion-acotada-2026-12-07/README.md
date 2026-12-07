@@ -47,3 +47,9 @@ Originales privados conservados. Se seleccionaron archivos individualmente; no s
 El manifiesto `SHA256SUMS` cubre la entrega seleccionada; `procedencia.json` identifica hashes anteriores al saneamiento. La publicación reproduce el fallo de software y el dictamen, no una medición temporal o C10 inexistentes.
 
 La resta de extremos da 48.6374089717865 s; difiere 1.6689300537109375 microsegundos de duracion_wall_s porque el código lee el reloj de nuevo para ese campo. Se conservan ambos valores sin igualarlos artificialmente.
+
+## Comandos y verificación limpia
+
+La preparación creó el plan mediante `crear_plan_acotada.crear(base,t0)`, guardó la aceptación, distribuyó el mismo plan y ejecutó `python3 operacion/preflight_acotada.py BASE`. Tras rc=0 y antes de T0, invocó `comprobacion_acotada.ejecutar(base)` una vez. El supervisor usa `python3 SCRIPT --rol ROL --plan PLAN` por cada entrada de `plan.json`; los comandos exactos de captura, adquisición y parada están en `operacion/trabajador_acotada.py` del candidato. No hubo argumentos implícitos que habilitaran perfiles u otra hora.
+
+Reproducción comprobada desde checkout limpio `c2f463e` con rc=0 y `git status --porcelain` vacío; salida en `reproduccion-clon.json`. Windows necesitó constantes Linux únicamente para invocar el doble de cola, sin socket real. Las primeras verificaciones locales detectaron esa falta de constante y una comparación demasiado estricta entre dos lecturas distintas del reloj final; se corrigió solamente el script de reproducción para mostrar ambas lecturas. No son nuevos intentos del laboratorio.
