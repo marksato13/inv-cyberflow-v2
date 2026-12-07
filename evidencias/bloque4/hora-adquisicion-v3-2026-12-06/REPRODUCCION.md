@@ -25,3 +25,5 @@ La seleccion es explicita, sin envio recursivo. De TX se conservan sus ultimos 4
 | Estado vivo y respaldos | No reproducible retrospectivamente | Parada/despliegue cotejados con registros |
 
 No se publica un nuevo extracto PCAP de este intento. La reproduccion de decisiones y calculos desde entradas intermedias queda cubierta; la verificacion independiente integral desde paquetes permanece pendiente y no se declara completa. El extracto historico 420/419 enlazado en el informe corresponde a otra ejecucion. Las cotas fisicas desconocidas siguen null, sin sustituirlas por valores sinteticos.
+
+Verificacion registrada desde clon limpio del commit `377aff2`: [salidas y comandos](verificacion-clon.json). Las dos reproducciones y nueve regresiones pasaron; este registro adicional no modifica las entradas verificadas.

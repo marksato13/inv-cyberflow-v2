@@ -1,0 +1,41 @@
+{
+  "commit_verificado": "377aff2635d5e7bb8df1d59b9f74aaf104c7ecf9",
+  "clon_limpio": true,
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "resultados": [
+    {
+      "comando": [
+        "python",
+        "evidencias/bloque4/hora-adquisicion-v3-2026-12-06/reproducir.py"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"ejecucion\": \"V2-ADQV3-D60-20261207T040636Z\",\n  \"dictamen_recalculado_desde_resumenes\": \"no_aprobada\",\n  \"tandas\": 14,\n  \"consultas\": {\n    \"integra_sin_cota_fisica\": 221,\n    \"adquisiciones_inciertas\": 0,\n    \"rechazada\": 3\n  },\n  \"vigilantes_por_equipo\": 1678,\n  \"duracion_generador_s\": 629.3734121322632,\n  \"por_perfil\": {\n    \"P1\": 36,\n    \"P2\": 95,\n    \"P3\": 6,\n    \"P4\": 68,\n    \"P5\": 14,\n    \"P6\": 44\n  },\n  \"por_tramo\": {\n    \"T1\": {\n      \"P1\": 36,\n      \"P2\": 95,\n      \"P3\": 6,\n      \"P4\": 68,\n      \"P5\": 14,\n      \"P6\": 44\n    },\n    \"T2\": {\n      \"P1\": 0,\n      \"P2\": 0,\n      \"P3\": 0,\n      \"P4\": 0,\n      \"P5\": 0,\n      \"P6\": 0\n    },\n    \"T3\": {\n      \"P1\": 0,\n      \"P2\": 0,\n      \"P3\": 0,\n      \"P4\": 0,\n      \"P5\": 0,\n      \"P6\": 0\n    },\n    \"T4\": {\n      \"P1\": 0,\n      \"P2\": 0,\n      \"P3\": 0,\n      \"P4\": 0,\n      \"P5\": 0,\n      \"P6\": 0\n    },\n    \"T5\": {\n      \"P1\": 0,\n      \"P2\": 0,\n      \"P3\": 0,\n      \"P4\": 0,\n      \"P5\": 0,\n      \"P6\": 0\n    }\n  },\n  \"c10\": {\n    \"ok\": false,\n    \"cobertura_mediana_s\": 0.016794,\n    \"dns_n\": 86,\n    \"dns_mediana_descriptiva_s\": 0.000454,\n    \"dns_cobertura_inicio\": false,\n    \"primer_dns_epoch\": 1796616967.14043,\n    \"ultimo_dns_epoch\": 1796617571.817359,\n    \"inicio_captura_epoch\": 1796616458.569987,\n    \"fin_captura_epoch\": 1796617610.361785\n  },\n  \"motivos\": [\n    \"generador:incompleta\",\n    \"archivador:incompleta\",\n    \"vigia:paro\",\n    \"supervision:con_invalidaciones\",\n    \"criterio:C1\",\n    \"criterio:C8\",\n    \"criterio:C10\"\n  ],\n  \"parada_cotejada\": \"si\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "comando": [
+        "python",
+        "evidencias/bloque4/arnes-v3-r2-2026-12-06/reproducir.py"
+      ],
+      "rc": 0,
+      "stdout": "{\"tecnica\": \"aprobada\", \"wall_recalculado_s\": 182.90114092826843, \"consultas_recalculadas\": 48, \"lecturas\": {\"sensor\": 166, \"dc1\": 166}, \"inicializacion_s\": 1.4185690879821777, \"monotonic\": \"cotejado del registro\"}\n",
+      "stderr": ""
+    },
+    {
+      "comando": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "evidencias/bloque4/arnes-v3-r2-2026-12-06",
+        "-p",
+        "test_tecnica_v3_r2.py",
+        "-v"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_error_en_parada_no_se_oculta (test_tecnica_v3_r2.Arnes.test_error_en_parada_no_se_oculta) ... ok\ntest_fallo_parada_no_aprueba (test_tecnica_v3_r2.Arnes.test_fallo_parada_no_aprueba) ... ok\ntest_fallo_supervisor_para_una_vez (test_tecnica_v3_r2.Arnes.test_fallo_supervisor_para_una_vez) ... ok\ntest_fin_en_cuanto_listo_incluye_parada (test_tecnica_v3_r2.Arnes.test_fin_en_cuanto_listo_incluye_parada) ... ok\ntest_limite_inclusivo (test_tecnica_v3_r2.Arnes.test_limite_inclusivo) ... ok\ntest_parada_lenta_no_aprueba (test_tecnica_v3_r2.Arnes.test_parada_lenta_no_aprueba) ... ok\ntest_planificador_rebasa_maximo_no_aprueba (test_tecnica_v3_r2.Arnes.test_planificador_rebasa_maximo_no_aprueba) ... ok\ntest_sin_preflight_no_valida_ni_reintenta (test_tecnica_v3_r2.Arnes.test_sin_preflight_no_valida_ni_reintenta) ... ok\ntest_validacion_lenta_no_aprueba (test_tecnica_v3_r2.Arnes.test_validacion_lenta_no_aprueba) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.007s\n\nOK\n"
+    }
+  ]
+}
