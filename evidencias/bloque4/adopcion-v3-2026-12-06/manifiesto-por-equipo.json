@@ -1,0 +1,181 @@
+{
+  "commit": "7bcc77e913c5244e3234f0a1612e4ae99892dcf1",
+  "regla": "diagnostico_adquisicion_v3",
+  "equipos": [
+    {
+      "equipo": "bastion",
+      "host": null,
+      "base": "/home/gadmin/cyberflow-v2",
+      "archivos": [
+        {
+          "archivo": "sondar_ntp_kernel.py",
+          "esperado": "1b563a316d64d26a0ca8ec72a273a8bee48dca305f2c51ba6921f1e903c805b6",
+          "instalado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a"
+        },
+        {
+          "archivo": "diagnostico_ntp.py",
+          "esperado": "0fb5aaa9b82578831a93e089f21102c1108c0bfa8d5b0a0aef381cd09393a517",
+          "instalado": null
+        },
+        {
+          "archivo": "ejecutar_supervision_c10.py",
+          "esperado": "fd2244895fa03f215e3e1eb5d28012256e43d33b4b5ef79dd89dad7a351a0e58",
+          "instalado": "815b7f97df2722a3528e38e0d9ebaba7288204bd72bcaeb1dbf63b683e29b948"
+        },
+        {
+          "archivo": "control_temporal_c10.py",
+          "esperado": "e756d0b08ba6ee2738872ffecec5c094f9eb61c89f49f923a80623aa9f68fd17",
+          "instalado": "8b62ce02c14c82b450e0363fe22a0489d533dc4559fb380381328694f98c8d41"
+        },
+        {
+          "archivo": "regla_temporal_prospectiva.py",
+          "esperado": "958dc5ad787db8950cae5b308fb7326d402f1812cae0b7e25a39bf5668e9683d",
+          "instalado": "7c1b784743acc176bdb76328bdd0e55faaadf604d1fb3e147637066e57e7e980"
+        },
+        {
+          "archivo": "crear_manifiesto_anclas_c10.py",
+          "esperado": "d61799e7568dd7098e8caff32efcacbc2aa6d0680359cb756300d89dff44863b",
+          "instalado": "376257dbfd5ffaaf512bbe2697e031301e4b04342c63e93ad78326019726c5b9"
+        },
+        {
+          "archivo": "preparar_continuidad_atribucion_c10.py",
+          "esperado": "c5a578d420da74991b9846c9689069d211d45063b45d588be07d9ee26fd292bb",
+          "instalado": "efc53f86ed214fcd89e9d4dbc757c775d14dfb670569ab3e62cc19d7e0d87b8f"
+        },
+        {
+          "archivo": "auditar_ntp_kernel.py",
+          "esperado": "5c849ab1dc8b8d0fedcd82f43d9f1df70fcbd43836ccb48d62fe05c937b38432",
+          "instalado": "5c849ab1dc8b8d0fedcd82f43d9f1df70fcbd43836ccb48d62fe05c937b38432"
+        },
+        {
+          "archivo": "auditar_serie_ntp_c10.py",
+          "esperado": "ddb207b5a413ffce2a07fa3af2ec5a066f96507fdb9539dee154f053c720d512",
+          "instalado": "ddb207b5a413ffce2a07fa3af2ec5a066f96507fdb9539dee154f053c720d512"
+        },
+        {
+          "archivo": "evaluar_ntp_comun.py",
+          "esperado": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f",
+          "instalado": "5292c65a05b373b2c4e1c9703991dec4a95e795d37414b8b4ea9c4615a09b58f"
+        },
+        {
+          "archivo": "ejecutar_tres_tandas_ntp.py",
+          "esperado": "ebba55e8b7aa9f9788d678513bce782470996e093f5424d8cca94fa85be99e97",
+          "instalado": "ebba55e8b7aa9f9788d678513bce782470996e093f5424d8cca94fa85be99e97"
+        },
+        {
+          "archivo": "observacion_intervalos.py",
+          "esperado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+          "instalado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6"
+        },
+        {
+          "archivo": "adquirir_reloj.py",
+          "esperado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+          "instalado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89"
+        },
+        {
+          "archivo": "vigilar_reloj_c10.py",
+          "esperado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+          "instalado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b"
+        },
+        {
+          "archivo": "validar_reloj_vips.py",
+          "esperado": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523",
+          "instalado": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523"
+        },
+        {
+          "archivo": "vigia_v2.py",
+          "esperado": "bb6ab315f002c90eebebebd0cb2d5118f066e6f524ca9e40d99fed4507f8e5d5",
+          "instalado": "bb6ab315f002c90eebebebd0cb2d5118f066e6f524ca9e40d99fed4507f8e5d5"
+        },
+        {
+          "archivo": "suricata_stats.py",
+          "esperado": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a",
+          "instalado": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a"
+        },
+        {
+          "archivo": "lanzar_v2.sh",
+          "esperado": "91c96f6b0f532bbe75f22bf05f91fa68db27786743ae309aaa650f57ee03ecbb",
+          "instalado": "91c96f6b0f532bbe75f22bf05f91fa68db27786743ae309aaa650f57ee03ecbb"
+        },
+        {
+          "archivo": "cerrar_v2.sh",
+          "esperado": "39ce014741c06b3e92ee0e6b38027da4a1b9894481656516d33466cd3dc0b1fd",
+          "instalado": "39ce014741c06b3e92ee0e6b38027da4a1b9894481656516d33466cd3dc0b1fd"
+        },
+        {
+          "archivo": "comprobar_parado.sh",
+          "esperado": "d298f44a28e687043a537cdf1e1a5ad5dda4610a580d96884d8dd1eb18fca1cf",
+          "instalado": "d298f44a28e687043a537cdf1e1a5ad5dda4610a580d96884d8dd1eb18fca1cf"
+        }
+      ],
+      "biblioteca": null
+    },
+    {
+      "equipo": "sensor",
+      "host": "sensor1",
+      "base": "/home/m4rk/cyberflow-v2",
+      "archivos": [
+        {
+          "archivo": "sondar_ntp_kernel.py",
+          "esperado": "1b563a316d64d26a0ca8ec72a273a8bee48dca305f2c51ba6921f1e903c805b6",
+          "instalado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a"
+        },
+        {
+          "archivo": "diagnostico_ntp.py",
+          "esperado": "0fb5aaa9b82578831a93e089f21102c1108c0bfa8d5b0a0aef381cd09393a517",
+          "instalado": null
+        },
+        {
+          "archivo": "observacion_intervalos.py",
+          "esperado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+          "instalado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6"
+        },
+        {
+          "archivo": "adquirir_reloj.py",
+          "esperado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+          "instalado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89"
+        },
+        {
+          "archivo": "vigilar_reloj_c10.py",
+          "esperado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+          "instalado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b"
+        }
+      ],
+      "biblioteca": "c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f"
+    },
+    {
+      "equipo": "dc1",
+      "host": "dcadmin@10.10.10.20",
+      "base": "/home/dcadmin/cyberflow-v2",
+      "archivos": [
+        {
+          "archivo": "sondar_ntp_kernel.py",
+          "esperado": "1b563a316d64d26a0ca8ec72a273a8bee48dca305f2c51ba6921f1e903c805b6",
+          "instalado": "7c8bdb478679f9c84f6e7095779760ec7b93814bcd2503085c4c789453f3440a"
+        },
+        {
+          "archivo": "diagnostico_ntp.py",
+          "esperado": "0fb5aaa9b82578831a93e089f21102c1108c0bfa8d5b0a0aef381cd09393a517",
+          "instalado": null
+        },
+        {
+          "archivo": "observacion_intervalos.py",
+          "esperado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+          "instalado": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6"
+        },
+        {
+          "archivo": "adquirir_reloj.py",
+          "esperado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+          "instalado": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89"
+        },
+        {
+          "archivo": "vigilar_reloj_c10.py",
+          "esperado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+          "instalado": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b"
+        }
+      ],
+      "biblioteca": "c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f"
+    }
+  ],
+  "clientes": "sin cambios de codigo"
+}
