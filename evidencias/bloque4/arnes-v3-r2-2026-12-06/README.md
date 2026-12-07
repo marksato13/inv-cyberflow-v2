@@ -1,0 +1,1 @@
+Corrección autorizada del arnés. Máximo 240 s sin ampliación, incluyendo validación y parada. Termina al completar tres tandas y controles; reserva 30 s dentro del máximo para parada. Comprueba monotonic y wall antes de aprobar. Una sola comprobación nueva; no reintentos automáticos. El intento fallido anterior permanece intacto. Candidato operativo 7bcc77e sin cambios.
