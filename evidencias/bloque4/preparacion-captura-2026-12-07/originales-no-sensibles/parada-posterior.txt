@@ -1,0 +1,22 @@
+== sensor1
+2815578 bash -c pgrep -af "[c]f-preparacion|[t]imeout.*tcpdump" || echo sin_auxiliar; sudo -n /usr/local/sbin/cf-preparacion-captura comprobar; echo comprobar_rc=$?; systemctl is-active ppi-motor-capture suricata cyberflow-limpieza.timer; python3 -c "import os,time;p=\"/var/lib/ppi-motor-capture\";print(\"anillo_s\",int(time.time()-max(e.stat().st_mtime for e in os.scandir(p) if e.name.startswith(\"live-\"))))"
+Traceback (most recent call last):
+  File "/usr/local/sbin/cf-preparacion-captura", line 69, in <module>
+    if __name__=='__main__':raise SystemExit(main(sys.argv[1:]))
+                                             ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/sbin/cf-preparacion-captura", line 48, in main
+    if (STATE/'intento.json').exists():raise RuntimeError('intento_ya_consumido')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: intento_ya_consumido
+comprobar_rc=1
+active
+active
+active
+anillo_s 0
+== dc1
+489710 bash -c pgrep -af "[t]cpdump" || echo sin_tcpdump
+== clientes
+sin_procesos
+== bastion
+sin_procesos
+ls: cannot access '/home/gadmin/cyberflow-v2/CAPTURA_EN_CURSO': No such file or directory

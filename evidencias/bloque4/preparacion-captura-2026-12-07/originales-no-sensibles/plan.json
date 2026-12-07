@@ -1,0 +1,35 @@
+{
+  "tipo": "preparacion_captura_separada",
+  "t0": 1796669741,
+  "captura_s": [
+    0,
+    30
+  ],
+  "dns_s": [
+    10,
+    12,
+    14
+  ],
+  "fin_total_s": 40,
+  "dns_ids": [
+    48000,
+    48001,
+    48002
+  ],
+  "filtro": "udp port 53 and host 10.10.20.20 and host 10.10.10.20",
+  "interfaces": {
+    "sensor": "ens37",
+    "dc1": "ens224"
+  },
+  "aceptacion": [
+    "tres peticiones y respuestas identificadas en ambas referencias",
+    "PCAP estructuralmente integro y con paquetes",
+    "cero descartes y contadores concordantes",
+    "procesos terminados"
+  ],
+  "intervalo_evaluado_acotada": null,
+  "reintentos": 0,
+  "perfiles": false,
+  "ntp": false,
+  "continuacion": false
+}

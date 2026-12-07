@@ -1,8 +1,17 @@
 # Instalación del auxiliar `cf-preparacion-captura` en Sensor1 (07-dic)
 
-Estado en la última verificación (2026-12-07 18:05 UTC): **NO instalado. No se ha hecho ninguna captura.
-El intento único del auxiliar NO está consumido.** La preparación de 30 s no se ha iniciado.
+**Actualización, 18:55 UTC.** Mark ejecutó el instalador LF (paso 5) como root y terminó con
+`PREPARACION_CAPTURA_INSTALADA_VERIFICADA`. El relevo lo verificó por SSH como m4rk:
 
+- el auxiliar tiene sha `d280be99…` y es root:root 0755;
+- la regla es root:root 0440 y `sudo -n -l` muestra exactamente las tres órdenes;
+- `sudo -n … comprobar` devolvió rc 0.
+
+La salida de la instalación está en `estado/instalacion-lf-salida.txt`. La preparación única se hizo
+después: `../preparacion-captura-2026-12-07/`.
+
+Estado anterior, verificado a las 18:05 UTC: no estaba instalado, no se había hecho ninguna captura
+y el intento único del auxiliar no estaba consumido.
 ## Qué pasó, en orden (no se sustituye nada)
 
 | # | Paso | sha256 | Resultado |

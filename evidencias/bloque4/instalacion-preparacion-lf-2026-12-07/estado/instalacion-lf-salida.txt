@@ -1,0 +1,31 @@
+Salida de la terminal root de Sensor1, pegada por Mark (2026-12-07, ~18:50 UTC):
+/var/lib/cyberflow-respaldos/PREP-CAPTURA-20261207-instalacion-lf/sudoers.validar: parsed OK
+/etc/sudoers: parsed OK
+/etc/sudoers.d/90-cyberflow: parsed OK
+/etc/sudoers.d/README: parsed OK
+/etc/sudoers.d/cf-captura-acotada: parsed OK
+/etc/sudoers.d/cf-preparacion-captura: parsed OK
+/etc/sudoers.d/cyberflow-captura: parsed OK
+/etc/sudoers.d/cyberflow-operacio: parsed OK
+/etc/sudoers.d/cyberflow-operacion: parsed OK
+PREPARACION_CAPTURA_LISTA
+{
+  "ok": true,
+  "host": "cyberflow-sensor",
+  "sha256": "d280be992a7a634c5e3add91774b2914fc02c8535634abfb335e339e6139805c",
+  "propietario": "root:root",
+  "auxiliar_modo": "0755",
+  "sudoers_modo": "0440",
+  "regla": "m4rk ALL=(root) NOPASSWD: /usr/local/sbin/cf-preparacion-captura comprobar, /usr/local/sbin/cf-preparacion-captura capturar 30, /usr/local/sbin/cf-preparacion-captura parar\n",
+  "captura_iniciada": false,
+  "reversion": "/var/lib/cyberflow-respaldos/PREP-CAPTURA-20261207-instalacion-lf/revertir.py"
+}
+PREPARACION_CAPTURA_INSTALADA_VERIFICADA
+
+Verificación por SSH (m4rk, 18:55 UTC):
+d280be992a7a634c5e3add91774b2914fc02c8535634abfb335e339e6139805c  /usr/local/sbin/cf-preparacion-captura
+root:root 755 /usr/local/sbin/cf-preparacion-captura
+root:root 440 /etc/sudoers.d/cf-preparacion-captura
+    (root) NOPASSWD: /usr/local/sbin/cf-preparacion-captura comprobar, /usr/local/sbin/cf-preparacion-captura capturar 30, /usr/local/sbin/cf-preparacion-captura parar
+PREPARACION_CAPTURA_LISTA
+rc=0

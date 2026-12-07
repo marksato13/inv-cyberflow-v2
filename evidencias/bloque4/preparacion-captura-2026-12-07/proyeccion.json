@@ -1,0 +1,897 @@
+{
+  "ejecucion": "EJEC-20261207T185521Z",
+  "cliente": "10.10.20.20",
+  "servidor": "10.10.10.20",
+  "consultas": [
+    {
+      "id": 48000,
+      "previsto": 1796669751,
+      "puerto": 42300,
+      "inicio": 1796669751.0007625,
+      "fin": 1796669751.0025854,
+      "desvio_envio_ms": 0.762,
+      "rtt_cliente_ms": 1.823,
+      "sha256_consulta": "b45a938ccbd97ff694cc431f2acbabec15a8b3ed7d1a58cc52c15421879f5988",
+      "sha256_respuesta": "84df74b99f368dd962b57532a5612fab9f24b446d3febbdf9490dd86c159ce31",
+      "error": null
+    },
+    {
+      "id": 48001,
+      "previsto": 1796669753,
+      "puerto": 56734,
+      "inicio": 1796669753.0003147,
+      "fin": 1796669753.0017216,
+      "desvio_envio_ms": 0.315,
+      "rtt_cliente_ms": 1.407,
+      "sha256_consulta": "9644a6c2ed8dd4367fdf1a5206336439141011761fe6d2288ddcf1021df24030",
+      "sha256_respuesta": "d5c47baa7a615406cad8ec62c8d4859fa5b9ef6627564f82f7576ce1c8831c67",
+      "error": null
+    },
+    {
+      "id": 48002,
+      "previsto": 1796669755,
+      "puerto": 52990,
+      "inicio": 1796669755.0003278,
+      "fin": 1796669755.0018854,
+      "desvio_envio_ms": 0.328,
+      "rtt_cliente_ms": 1.558,
+      "sha256_consulta": "878842d6f0dfdccfaec45f3d6ecf5c4b9e146a6108c2d82beae33a0e217ac71e",
+      "sha256_respuesta": "7eb724c5e69018acee0a69359a0ac414a39a57d5658f6e296348888dab72c121",
+      "error": null
+    }
+  ],
+  "referencias": {
+    "sensor": {
+      "sha256_pcap": "763b8316c10551e52cd1e8054b634ae7f15722a5f23895d090854200472e5911",
+      "tramas": 12,
+      "paquetes_ip_unicos": 12,
+      "duplicados": [
+        {
+          "sha256_ip": "9df6c2f7d210986451e10274757ad951ffdabe2259c64c553557b31078084051",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "20"
+          ]
+        },
+        {
+          "sha256_ip": "8baedc610b5bf5665a917564784f422204c45d3c2fcc9bf07bc137140970c301",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "10"
+          ]
+        },
+        {
+          "sha256_ip": "3fefe66a6d2ce7bf2a6c78f1bed3b3db04ade2f8eac9b0edefa41426f5e30505",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "10"
+          ]
+        },
+        {
+          "sha256_ip": "89b2b5c5436a2fd962941a85254c01c6022069ba811c7d07747ff872278b1859",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "20"
+          ]
+        },
+        {
+          "sha256_ip": "692fd4d1f2ed811474ce09e8c9b79a1ae92b673f1b278be9466b864cd65528e1",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "20"
+          ]
+        },
+        {
+          "sha256_ip": "a8277972a2391a6803f827ff99e64b2e5cd11448b5365b739ad7db6698fb3221",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "10"
+          ]
+        },
+        {
+          "sha256_ip": "05afe81fa3a081ac47cd7ca550aa51b03453ed6a4c50324771b1037d489d4dba",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "10"
+          ]
+        },
+        {
+          "sha256_ip": "7b03e1ef254effeac4222c8f8f81293d9d3b98c7f70e1aa85e3083ccd5a7f9eb",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "20"
+          ]
+        },
+        {
+          "sha256_ip": "b2ff84ec588a25562c97c12d26024cd08c3c449e6ebb17286c2b20413ec21d1a",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "20"
+          ]
+        },
+        {
+          "sha256_ip": "e9e6837d562f82afdabd946c356793d5e8bef9bfbe067d22199bf91b1b4e20d2",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "10"
+          ]
+        },
+        {
+          "sha256_ip": "e7ede8d5c1e58da232b1fbb26672de6e92d0fe53efe922e25b85a6e129df06b2",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "10"
+          ]
+        },
+        {
+          "sha256_ip": "9e9edab70d3097fa8f1baf680c3cad33fc5143394b13cffd81bdfd9208a0cffd",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "20"
+          ]
+        }
+      ],
+      "emparejamiento": [
+        {
+          "id": 48000,
+          "puerto_cliente": 42300,
+          "consultas_vistas": 2,
+          "respuestas_vistas": 2,
+          "consultas_ip_distintas": 2,
+          "respuestas_ip_distintas": 2,
+          "rcode": [
+            0
+          ],
+          "tramos": [
+            {
+              "vlan": 20,
+              "qr": 0,
+              "ttl": 64,
+              "ts": 1796669751.001421
+            },
+            {
+              "vlan": 10,
+              "qr": 0,
+              "ttl": 63,
+              "ts": 1796669751.001781
+            },
+            {
+              "vlan": 10,
+              "qr": 1,
+              "ttl": 64,
+              "ts": 1796669751.002456
+            },
+            {
+              "vlan": 20,
+              "qr": 1,
+              "ttl": 63,
+              "ts": 1796669751.002686
+            }
+          ],
+          "primera_consulta": 1796669751.001421,
+          "primera_respuesta": 1796669751.002456,
+          "rtt_ms": 1.035
+        },
+        {
+          "id": 48001,
+          "puerto_cliente": 56734,
+          "consultas_vistas": 2,
+          "respuestas_vistas": 2,
+          "consultas_ip_distintas": 2,
+          "respuestas_ip_distintas": 2,
+          "rcode": [
+            0
+          ],
+          "tramos": [
+            {
+              "vlan": 20,
+              "qr": 0,
+              "ttl": 64,
+              "ts": 1796669753.000848
+            },
+            {
+              "vlan": 10,
+              "qr": 0,
+              "ttl": 63,
+              "ts": 1796669753.000898
+            },
+            {
+              "vlan": 10,
+              "qr": 1,
+              "ttl": 64,
+              "ts": 1796669753.001688
+            },
+            {
+              "vlan": 20,
+              "qr": 1,
+              "ttl": 63,
+              "ts": 1796669753.001745
+            }
+          ],
+          "primera_consulta": 1796669753.000848,
+          "primera_respuesta": 1796669753.001688,
+          "rtt_ms": 0.84
+        },
+        {
+          "id": 48002,
+          "puerto_cliente": 52990,
+          "consultas_vistas": 2,
+          "respuestas_vistas": 2,
+          "consultas_ip_distintas": 2,
+          "respuestas_ip_distintas": 2,
+          "rcode": [
+            0
+          ],
+          "tramos": [
+            {
+              "vlan": 20,
+              "qr": 0,
+              "ttl": 64,
+              "ts": 1796669755.000918
+            },
+            {
+              "vlan": 10,
+              "qr": 0,
+              "ttl": 63,
+              "ts": 1796669755.000942
+            },
+            {
+              "vlan": 10,
+              "qr": 1,
+              "ttl": 64,
+              "ts": 1796669755.001807
+            },
+            {
+              "vlan": 20,
+              "qr": 1,
+              "ttl": 63,
+              "ts": 1796669755.001829
+            }
+          ],
+          "primera_consulta": 1796669755.000918,
+          "primera_respuesta": 1796669755.001807,
+          "rtt_ms": 0.889
+        }
+      ],
+      "tramas_ajenas_a_los_tres_ids": 0,
+      "filas": [
+        {
+          "ts": 1796669751.001421,
+          "vlan": 20,
+          "src": "10.10.20.20",
+          "sport": 42300,
+          "dst": "10.10.10.20",
+          "dport": 53,
+          "ip_id": 26219,
+          "ttl": 64,
+          "ip_len": 62,
+          "dns_id": 48000,
+          "qr": 0,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 0,
+          "ns": 0,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "424ef3c4c2de36549eb586e595400fcb44db53c5485b569f85d9b60d06971cd7",
+          "sha256_ip": "9df6c2f7d210986451e10274757ad951ffdabe2259c64c553557b31078084051",
+          "sha256_dns": "b45a938ccbd97ff694cc431f2acbabec15a8b3ed7d1a58cc52c15421879f5988"
+        },
+        {
+          "ts": 1796669751.001781,
+          "vlan": 10,
+          "src": "10.10.20.20",
+          "sport": 42300,
+          "dst": "10.10.10.20",
+          "dport": 53,
+          "ip_id": 26219,
+          "ttl": 63,
+          "ip_len": 62,
+          "dns_id": 48000,
+          "qr": 0,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 0,
+          "ns": 0,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "145443c81eb2cdf988153687c0d504231f57918de6e780238d96d8c15c7ba1c0",
+          "sha256_ip": "8baedc610b5bf5665a917564784f422204c45d3c2fcc9bf07bc137140970c301",
+          "sha256_dns": "b45a938ccbd97ff694cc431f2acbabec15a8b3ed7d1a58cc52c15421879f5988"
+        },
+        {
+          "ts": 1796669751.002456,
+          "vlan": 10,
+          "src": "10.10.10.20",
+          "sport": 53,
+          "dst": "10.10.20.20",
+          "dport": 42300,
+          "ip_id": 30790,
+          "ttl": 64,
+          "ip_len": 152,
+          "dns_id": 48000,
+          "qr": 1,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 1,
+          "ns": 1,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "6d7073ef686a0bd4a4342f2f7919a33c8f48d1dc5987aee6640039df88510508",
+          "sha256_ip": "3fefe66a6d2ce7bf2a6c78f1bed3b3db04ade2f8eac9b0edefa41426f5e30505",
+          "sha256_dns": "84df74b99f368dd962b57532a5612fab9f24b446d3febbdf9490dd86c159ce31"
+        },
+        {
+          "ts": 1796669751.002686,
+          "vlan": 20,
+          "src": "10.10.10.20",
+          "sport": 53,
+          "dst": "10.10.20.20",
+          "dport": 42300,
+          "ip_id": 30790,
+          "ttl": 63,
+          "ip_len": 152,
+          "dns_id": 48000,
+          "qr": 1,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 1,
+          "ns": 1,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "0addc9c663978fdb2818b9e9cbf39e1550329b0622d34163c8a1dbfd4feed6f4",
+          "sha256_ip": "89b2b5c5436a2fd962941a85254c01c6022069ba811c7d07747ff872278b1859",
+          "sha256_dns": "84df74b99f368dd962b57532a5612fab9f24b446d3febbdf9490dd86c159ce31"
+        },
+        {
+          "ts": 1796669753.000848,
+          "vlan": 20,
+          "src": "10.10.20.20",
+          "sport": 56734,
+          "dst": "10.10.10.20",
+          "dport": 53,
+          "ip_id": 28069,
+          "ttl": 64,
+          "ip_len": 62,
+          "dns_id": 48001,
+          "qr": 0,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 0,
+          "ns": 0,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "2aecc858b7f1b7c3abfbb7c49ab29b94ea8b4ee2a531166421b58cff0dd1cf40",
+          "sha256_ip": "692fd4d1f2ed811474ce09e8c9b79a1ae92b673f1b278be9466b864cd65528e1",
+          "sha256_dns": "9644a6c2ed8dd4367fdf1a5206336439141011761fe6d2288ddcf1021df24030"
+        },
+        {
+          "ts": 1796669753.000898,
+          "vlan": 10,
+          "src": "10.10.20.20",
+          "sport": 56734,
+          "dst": "10.10.10.20",
+          "dport": 53,
+          "ip_id": 28069,
+          "ttl": 63,
+          "ip_len": 62,
+          "dns_id": 48001,
+          "qr": 0,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 0,
+          "ns": 0,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "802f15609f8beca1b0c41cb79167e9f1e417f2f85b61dadb217bd1edcb610470",
+          "sha256_ip": "a8277972a2391a6803f827ff99e64b2e5cd11448b5365b739ad7db6698fb3221",
+          "sha256_dns": "9644a6c2ed8dd4367fdf1a5206336439141011761fe6d2288ddcf1021df24030"
+        },
+        {
+          "ts": 1796669753.001688,
+          "vlan": 10,
+          "src": "10.10.10.20",
+          "sport": 53,
+          "dst": "10.10.20.20",
+          "dport": 56734,
+          "ip_id": 31172,
+          "ttl": 64,
+          "ip_len": 152,
+          "dns_id": 48001,
+          "qr": 1,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 1,
+          "ns": 1,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "b43c3684e90b8906bf6a7a97349228012756a2b7a907c39b8fd04f72e62c3e01",
+          "sha256_ip": "05afe81fa3a081ac47cd7ca550aa51b03453ed6a4c50324771b1037d489d4dba",
+          "sha256_dns": "d5c47baa7a615406cad8ec62c8d4859fa5b9ef6627564f82f7576ce1c8831c67"
+        },
+        {
+          "ts": 1796669753.001745,
+          "vlan": 20,
+          "src": "10.10.10.20",
+          "sport": 53,
+          "dst": "10.10.20.20",
+          "dport": 56734,
+          "ip_id": 31172,
+          "ttl": 63,
+          "ip_len": 152,
+          "dns_id": 48001,
+          "qr": 1,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 1,
+          "ns": 1,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "e038743ea06b176a089967c3a6208b2fb476f3a05dffbc4590397b4c41897b79",
+          "sha256_ip": "7b03e1ef254effeac4222c8f8f81293d9d3b98c7f70e1aa85e3083ccd5a7f9eb",
+          "sha256_dns": "d5c47baa7a615406cad8ec62c8d4859fa5b9ef6627564f82f7576ce1c8831c67"
+        },
+        {
+          "ts": 1796669755.000918,
+          "vlan": 20,
+          "src": "10.10.20.20",
+          "sport": 52990,
+          "dst": "10.10.10.20",
+          "dport": 53,
+          "ip_id": 29893,
+          "ttl": 64,
+          "ip_len": 62,
+          "dns_id": 48002,
+          "qr": 0,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 0,
+          "ns": 0,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "f7142dfda1d4c6f7ed0e88a11ea58411da852070cba57e9f4d0f10e9e637a36b",
+          "sha256_ip": "b2ff84ec588a25562c97c12d26024cd08c3c449e6ebb17286c2b20413ec21d1a",
+          "sha256_dns": "878842d6f0dfdccfaec45f3d6ecf5c4b9e146a6108c2d82beae33a0e217ac71e"
+        },
+        {
+          "ts": 1796669755.000942,
+          "vlan": 10,
+          "src": "10.10.20.20",
+          "sport": 52990,
+          "dst": "10.10.10.20",
+          "dport": 53,
+          "ip_id": 29893,
+          "ttl": 63,
+          "ip_len": 62,
+          "dns_id": 48002,
+          "qr": 0,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 0,
+          "ns": 0,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "899fb596620880b56d276b7a0b5fa84fb6dbc311f63bd0da290d44b1ca418d7d",
+          "sha256_ip": "e9e6837d562f82afdabd946c356793d5e8bef9bfbe067d22199bf91b1b4e20d2",
+          "sha256_dns": "878842d6f0dfdccfaec45f3d6ecf5c4b9e146a6108c2d82beae33a0e217ac71e"
+        },
+        {
+          "ts": 1796669755.001807,
+          "vlan": 10,
+          "src": "10.10.10.20",
+          "sport": 53,
+          "dst": "10.10.20.20",
+          "dport": 52990,
+          "ip_id": 31342,
+          "ttl": 64,
+          "ip_len": 152,
+          "dns_id": 48002,
+          "qr": 1,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 1,
+          "ns": 1,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "e5b8dbbcaf15c91436a43217fac921299b4511bb4a44170b2a2acafedea9b6a8",
+          "sha256_ip": "e7ede8d5c1e58da232b1fbb26672de6e92d0fe53efe922e25b85a6e129df06b2",
+          "sha256_dns": "7eb724c5e69018acee0a69359a0ac414a39a57d5658f6e296348888dab72c121"
+        },
+        {
+          "ts": 1796669755.001829,
+          "vlan": 20,
+          "src": "10.10.10.20",
+          "sport": 53,
+          "dst": "10.10.20.20",
+          "dport": 52990,
+          "ip_id": 31342,
+          "ttl": 63,
+          "ip_len": 152,
+          "dns_id": 48002,
+          "qr": 1,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 1,
+          "ns": 1,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "a1feec61b74ea30e669649490ac080803a7734bb1a517e193628959c1e87236d",
+          "sha256_ip": "9e9edab70d3097fa8f1baf680c3cad33fc5143394b13cffd81bdfd9208a0cffd",
+          "sha256_dns": "7eb724c5e69018acee0a69359a0ac414a39a57d5658f6e296348888dab72c121"
+        }
+      ],
+      "tramos_vlan": [
+        "10",
+        "20"
+      ],
+      "duplicados_exactos": 0,
+      "ok": true
+    },
+    "dc1": {
+      "sha256_pcap": "5bca812f6b84210e98306fab90704335b6312c97f921a8dbf125765ac156cd97",
+      "tramas": 6,
+      "paquetes_ip_unicos": 6,
+      "duplicados": [
+        {
+          "sha256_ip": "8baedc610b5bf5665a917564784f422204c45d3c2fcc9bf07bc137140970c301",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "None"
+          ]
+        },
+        {
+          "sha256_ip": "5d3b370561bc24aee47dac24dd62c458a7c9b658bdc267596f24649c4f3e4f06",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "None"
+          ]
+        },
+        {
+          "sha256_ip": "a8277972a2391a6803f827ff99e64b2e5cd11448b5365b739ad7db6698fb3221",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "None"
+          ]
+        },
+        {
+          "sha256_ip": "6d4850006d1b4e52f935ae9996e2c2825f49136896fa19d901ddee67384f6bd7",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "None"
+          ]
+        },
+        {
+          "sha256_ip": "e9e6837d562f82afdabd946c356793d5e8bef9bfbe067d22199bf91b1b4e20d2",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "None"
+          ]
+        },
+        {
+          "sha256_ip": "bbd15fd1b733590ba7c695b9bf1fb456745b77b7030a37b3d0597c2ee23e701c",
+          "copias": 1,
+          "separacion_us": 0.0,
+          "tramas_l2_distintas": 1,
+          "vlans": [
+            "None"
+          ]
+        }
+      ],
+      "emparejamiento": [
+        {
+          "id": 48000,
+          "puerto_cliente": 42300,
+          "consultas_vistas": 1,
+          "respuestas_vistas": 1,
+          "consultas_ip_distintas": 1,
+          "respuestas_ip_distintas": 1,
+          "rcode": [
+            0
+          ],
+          "tramos": [
+            {
+              "vlan": null,
+              "qr": 0,
+              "ttl": 63,
+              "ts": 1796669751.00151
+            },
+            {
+              "vlan": null,
+              "qr": 1,
+              "ttl": 64,
+              "ts": 1796669751.002105
+            }
+          ],
+          "primera_consulta": 1796669751.00151,
+          "primera_respuesta": 1796669751.002105,
+          "rtt_ms": 0.595
+        },
+        {
+          "id": 48001,
+          "puerto_cliente": 56734,
+          "consultas_vistas": 1,
+          "respuestas_vistas": 1,
+          "consultas_ip_distintas": 1,
+          "respuestas_ip_distintas": 1,
+          "rcode": [
+            0
+          ],
+          "tramos": [
+            {
+              "vlan": null,
+              "qr": 0,
+              "ttl": 63,
+              "ts": 1796669753.000704
+            },
+            {
+              "vlan": null,
+              "qr": 1,
+              "ttl": 64,
+              "ts": 1796669753.001296
+            }
+          ],
+          "primera_consulta": 1796669753.000704,
+          "primera_respuesta": 1796669753.001296,
+          "rtt_ms": 0.592
+        },
+        {
+          "id": 48002,
+          "puerto_cliente": 52990,
+          "consultas_vistas": 1,
+          "respuestas_vistas": 1,
+          "consultas_ip_distintas": 1,
+          "respuestas_ip_distintas": 1,
+          "rcode": [
+            0
+          ],
+          "tramos": [
+            {
+              "vlan": null,
+              "qr": 0,
+              "ttl": 63,
+              "ts": 1796669755.00074
+            },
+            {
+              "vlan": null,
+              "qr": 1,
+              "ttl": 64,
+              "ts": 1796669755.001438
+            }
+          ],
+          "primera_consulta": 1796669755.00074,
+          "primera_respuesta": 1796669755.001438,
+          "rtt_ms": 0.698
+        }
+      ],
+      "tramas_ajenas_a_los_tres_ids": 0,
+      "filas": [
+        {
+          "ts": 1796669751.00151,
+          "vlan": null,
+          "src": "10.10.20.20",
+          "sport": 42300,
+          "dst": "10.10.10.20",
+          "dport": 53,
+          "ip_id": 26219,
+          "ttl": 63,
+          "ip_len": 62,
+          "dns_id": 48000,
+          "qr": 0,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 0,
+          "ns": 0,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "b2b9d1613d7c7d6b1c978bafbfd308dbfda846b3d6c1304074e536cb6573a53b",
+          "sha256_ip": "8baedc610b5bf5665a917564784f422204c45d3c2fcc9bf07bc137140970c301",
+          "sha256_dns": "b45a938ccbd97ff694cc431f2acbabec15a8b3ed7d1a58cc52c15421879f5988"
+        },
+        {
+          "ts": 1796669751.002105,
+          "vlan": null,
+          "src": "10.10.10.20",
+          "sport": 53,
+          "dst": "10.10.20.20",
+          "dport": 42300,
+          "ip_id": 30790,
+          "ttl": 64,
+          "ip_len": 152,
+          "dns_id": 48000,
+          "qr": 1,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 1,
+          "ns": 1,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "917f525d658597450aa85f625bda6549350a879d5c4079913d96b155ef363072",
+          "sha256_ip": "5d3b370561bc24aee47dac24dd62c458a7c9b658bdc267596f24649c4f3e4f06",
+          "sha256_dns": "84df74b99f368dd962b57532a5612fab9f24b446d3febbdf9490dd86c159ce31"
+        },
+        {
+          "ts": 1796669753.000704,
+          "vlan": null,
+          "src": "10.10.20.20",
+          "sport": 56734,
+          "dst": "10.10.10.20",
+          "dport": 53,
+          "ip_id": 28069,
+          "ttl": 63,
+          "ip_len": 62,
+          "dns_id": 48001,
+          "qr": 0,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 0,
+          "ns": 0,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "6d4d731d36c940b336d6dc352ba59fbd836d39bd34af58ebb0cd46b36e007d7c",
+          "sha256_ip": "a8277972a2391a6803f827ff99e64b2e5cd11448b5365b739ad7db6698fb3221",
+          "sha256_dns": "9644a6c2ed8dd4367fdf1a5206336439141011761fe6d2288ddcf1021df24030"
+        },
+        {
+          "ts": 1796669753.001296,
+          "vlan": null,
+          "src": "10.10.10.20",
+          "sport": 53,
+          "dst": "10.10.20.20",
+          "dport": 56734,
+          "ip_id": 31172,
+          "ttl": 64,
+          "ip_len": 152,
+          "dns_id": 48001,
+          "qr": 1,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 1,
+          "ns": 1,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "4b4a153deea40561ff8180095dc2b8bb8d1ac94a982eb9516eadd8b777231c3b",
+          "sha256_ip": "6d4850006d1b4e52f935ae9996e2c2825f49136896fa19d901ddee67384f6bd7",
+          "sha256_dns": "d5c47baa7a615406cad8ec62c8d4859fa5b9ef6627564f82f7576ce1c8831c67"
+        },
+        {
+          "ts": 1796669755.00074,
+          "vlan": null,
+          "src": "10.10.20.20",
+          "sport": 52990,
+          "dst": "10.10.10.20",
+          "dport": 53,
+          "ip_id": 29893,
+          "ttl": 63,
+          "ip_len": 62,
+          "dns_id": 48002,
+          "qr": 0,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 0,
+          "ns": 0,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "49247f1c5ed04e6b0bdf6bf84488ab417486fd445fe111251406c71fb55361b1",
+          "sha256_ip": "e9e6837d562f82afdabd946c356793d5e8bef9bfbe067d22199bf91b1b4e20d2",
+          "sha256_dns": "878842d6f0dfdccfaec45f3d6ecf5c4b9e146a6108c2d82beae33a0e217ac71e"
+        },
+        {
+          "ts": 1796669755.001438,
+          "vlan": null,
+          "src": "10.10.10.20",
+          "sport": 53,
+          "dst": "10.10.20.20",
+          "dport": 52990,
+          "ip_id": 31342,
+          "ttl": 64,
+          "ip_len": 152,
+          "dns_id": 48002,
+          "qr": 1,
+          "opcode": 0,
+          "rcode": 0,
+          "qd": 1,
+          "an": 1,
+          "ns": 1,
+          "ar": 0,
+          "qname": "portal.cf-v2.lab",
+          "qtype": 1,
+          "qclass": 1,
+          "sha256_trama": "3f36417e43b3dbb633a77db78c9dc71185a7d8f80af1d04a8a55445b22f8c94b",
+          "sha256_ip": "bbd15fd1b733590ba7c695b9bf1fb456745b77b7030a37b3d0597c2ee23e701c",
+          "sha256_dns": "7eb724c5e69018acee0a69359a0ac414a39a57d5658f6e296348888dab72c121"
+        }
+      ],
+      "tramos_vlan": [
+        "None"
+      ],
+      "duplicados_exactos": 0,
+      "ok": true
+    }
+  },
+  "tres_intercambios_unicos_en_ambas": true
+}
