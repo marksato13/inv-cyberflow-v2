@@ -1,0 +1,136 @@
+{
+ "a": {
+  "epoch_consulta": 1796622184.0038867,
+  "rc": 0,
+  "lineas": [
+   "restrict default kod limited nomodify nopeer notrap",
+   "restrict -6 default kod limited nomodify nopeer notrap",
+   "restrict source kod limited nomodify notrap",
+   "interface listen vmx3.10",
+   "interface listen vmx3.20",
+   "interface listen vmx3.30",
+   "interface listen vmx3.40",
+   "interface listen vmx3.50",
+   "interface listen vmx3.60",
+   "interface listen vmx3.80",
+   "interface listen vmx3.85",
+   "interface listen vmx3.88",
+   "interface listen vmx3.90",
+   "interface listen vmx3.95",
+   "interface listen vmx3.99",
+   "version=\"ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)\",",
+   "mintc=3, offset=+0.389568, frequency=+16.623, sys_jitter=1.313372,",
+   "uptime:                 518277",
+   "sysstats reset:         518277",
+   "rate limited:           4",
+   "KoD responses:          2"
+  ],
+  "original_sha256": "39c87db68490d3b4d82935b9b50b6c128c1508377341982e23c7cc970151dd5c"
+ },
+ "b": {
+  "epoch_consulta": 1796622184.1776328,
+  "rc": 0,
+  "lineas": [
+   "restrict default kod limited nomodify nopeer notrap",
+   "restrict -6 default kod limited nomodify nopeer notrap",
+   "restrict source kod limited nomodify notrap",
+   "interface listen vmx3.10",
+   "interface listen vmx3.20",
+   "interface listen vmx3.30",
+   "interface listen vmx3.40",
+   "interface listen vmx3.50",
+   "interface listen vmx3.60",
+   "interface listen vmx3.80",
+   "interface listen vmx3.85",
+   "interface listen vmx3.88",
+   "interface listen vmx3.90",
+   "interface listen vmx3.95",
+   "interface listen vmx3.99",
+   "version=\"ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)\",",
+   "mintc=3, offset=+0.467227, frequency=+16.402, sys_jitter=0.169525,",
+   "uptime:                 1265380",
+   "sysstats reset:         1265380",
+   "rate limited:           1",
+   "KoD responses:          0"
+  ],
+  "original_sha256": "3372487ace02768c03f161119d9e7e03cf986fb41cd5a5e780844d3492b0bc68"
+ },
+ "dc1": {
+  "epoch_consulta": 1796622184.6267252,
+  "rc": 1,
+  "lineas": [
+   "server 10.10.10.1 iburst",
+   "^* 10.10.10.1                    2   9   377   486    -88us[ -119us] +/-   70ms",
+   "Update interval : 512.7 seconds"
+  ],
+  "original_sha256": "538aca65d0ca70e3b8d83b290a9b5da74d3456c704feb0eab640f53d943ff21e"
+ },
+ "sensor": {
+  "epoch_consulta": 1796622185.5103984,
+  "rc": 0,
+  "lineas": [
+   "NTP=10.10.60.1",
+   "       Server: 10.10.60.1 (10.10.60.1)",
+   "Poll interval: 34min 8s (min: 32s; max 34min 8s)"
+  ],
+  "original_sha256": "b71e4260141ece18eea297001a81191cb5ab21a7c7a85c47b2aeaefc61ae0184"
+ },
+ "identidad_al_cierre": {
+  "wall_ns": 1796617593143439918,
+  "equipos": {
+   "a": {
+    "boot_sec": 1796103874,
+    "pid": 79147,
+    "inicio": "Tue Dec  1 00:45:06 2026",
+    "comando": "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid",
+    "interfaces": {
+     "10": {
+      "ip": "10.10.10.1",
+      "vhid": 120,
+      "carp": "MASTER"
+     },
+     "60": {
+      "ip": "10.10.60.1",
+      "vhid": 125,
+      "carp": "MASTER"
+     }
+    },
+    "sockets": {
+     "10.10.10.1": 79147,
+     "10.10.60.1": 79147
+    }
+   },
+   "b": {
+    "boot_sec": 1795356759,
+    "pid": 69003,
+    "inicio": "Sun Nov 22 09:13:23 2026",
+    "comando": "/usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid",
+    "interfaces": {
+     "10": {
+      "ip": "10.10.10.1",
+      "vhid": 120,
+      "carp": "BACKUP"
+     },
+     "60": {
+      "ip": "10.10.60.1",
+      "vhid": 125,
+      "carp": "BACKUP"
+     }
+    },
+    "sockets": {
+     "10.10.10.1": 69003,
+     "10.10.60.1": 69003
+    }
+   }
+  },
+  "lecturas": 779
+ },
+ "mru_roles": [
+  "lstint avgint rstr r m v  count rport remote address",
+  "    74    234  310 . 3 4   2215 46846 DC1",
+  "  1677    501  310 . 3 4   1030 44067 Sensor1"
+ ],
+ "configuracion_A_sha256": "3acea79f9c278150276313a12a49211c8e22c995060db5a568bdb599b030042c",
+ "configuracion_A_mtime_epoch": 1796103906,
+ "limite_prueba": "reslist no disponible sin clave administrativa; no se obtuvo ni uso clave. Restricciones por archivo efectivo y MRU, no lectura autenticada completa."
+}

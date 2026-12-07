@@ -1,0 +1,119 @@
+{
+  "estado": "preparada_no_ejecutada",
+  "duracion_maxima_total_s": 240,
+  "reintentos": 0,
+  "hora_integrada": false,
+  "generadores_perfiles": false,
+  "modo": "diagnostico_adquisicion_v3",
+  "ntp": {
+    "consultas_por_equipo": 8,
+    "origenes": "dos direcciones diagnosticas estaticas, una por equipo, inventariadas y ligadas a la interfaz existente antes de fijar T0; distintas de la fuente del daemon; sin rotacion ni NAT que las agrupe",
+    "offsets_envio_s": [
+      48,
+      64,
+      80,
+      96,
+      112,
+      128,
+      144,
+      160
+    ],
+    "referencias": [
+      "VIP60",
+      "VIP10"
+    ],
+    "timeout_s": 0.8,
+    "restricciones": "limited/kod intactas, no excepcion sin limite",
+    "concurrencia": "daemons siguen activos con su fuente original; observacion pasiva de ambas fuentes y puertos; una sola sonda por fuente diagnostica"
+  },
+  "dns": {
+    "consultas_previstas": 32,
+    "offsets_envio_s": [
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      92,
+      96,
+      100,
+      104,
+      108,
+      112,
+      116,
+      120,
+      124,
+      128,
+      132,
+      136,
+      140,
+      144,
+      148,
+      152,
+      156,
+      160,
+      164,
+      168,
+      172
+    ],
+    "clasificacion": "trafico diagnostico identificado, fuera de cualquier hora/C10 historico; no se mezcla con los seis perfiles",
+    "referencias": "captura DC1 y Sensor1",
+    "intervalo_util_relativo_s": [
+      48,
+      176
+    ]
+  },
+  "fases": [
+    {
+      "inicio_s": 0,
+      "fin_s": 32,
+      "actividad": "verificar identidad, hashes, fuentes y restricciones; abrir capturas y watchdogs"
+    },
+    {
+      "inicio_s": 32,
+      "fin_s": 48,
+      "actividad": "registrar disponibilidad sin paquetes diagnosticos; si no lista antes de 48 abortar"
+    },
+    {
+      "inicio_s": 48,
+      "fin_s": 176,
+      "actividad": "slots NTP y DNS fijos; registrar TX/RX, errores y concurrencia"
+    },
+    {
+      "inicio_s": 176,
+      "fin_s": 210,
+      "actividad": "observar hasta 200 s, parar capturas/watchdogs y validar; reservar 210..240 para parada efectiva"
+    },
+    {
+      "inicio_s": 210,
+      "fin_s": 240,
+      "actividad": "reserva interna para comprobacion de parada y resultado"
+    }
+  ],
+  "aceptacion": [
+    "8 consultas por equipo conservadas, TX unico por peticion y RX con originate correcto",
+    "cero RATE/timeouts/ambiguedades en servicio real; ante primero se invalida, para y conserva, sin reajustar slots ni reintentar",
+    "daemon y servidor continuan sincronizados; no incremento RATE/limited atribuible a la prueba",
+    "32 intercambios DNS completos en ambas referencias y cobertura en primer/ultimo cuarto del intervalo util declarado",
+    "integridad de captura y emparejamientos revisables; C10 calculado con las dos definiciones sin reinterpretar historicos",
+    "parada efectiva y duracion total <=240 s; incumplimiento no habilita una hora",
+    "C10 formal en intervalo completo del archivador: >=30 pares DNS comprobados, cobertura primer/ultimo cuarto y ambas medianas <=5 ms; fallo no se borra con el intervalo util"
+  ],
+  "precondiciones_pendientes": [
+    "inventariar/reservar las direcciones diagnosticas concretas y verificar ruta, no NAT y origen visto por servidor",
+    "revisar y aprobar el calendario de 16 s y la separacion de fuentes, que no son parte del despliegue vigente",
+    "fijar T0 y hashes del candidato/plan antes de abrir capturas; si no hay margen abortar sin mover T0"
+  ],
+  "fallos_deliberados": "timeout, marca pendiente, RX tardio y RATE se inyectan solo en dobles offline; no provocar bloqueo del servidor de produccion",
+  "limitacion": "240 s no certifican estabilidad de una hora, compensacion de relojes ni causacion fisica. No existe autorizacion de continuacion automatica a una hora.",
+  "captura_relativa_s": [
+    8,
+    200
+  ]
+}

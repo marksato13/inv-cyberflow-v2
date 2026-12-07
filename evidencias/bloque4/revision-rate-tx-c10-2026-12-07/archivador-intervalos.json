@@ -1,0 +1,37 @@
+{
+ "eventos": [
+  {
+   "desde_epoch": 1796616428.5699706,
+   "ejecucion": "V2-ADQV3-D60-20261207T040636Z",
+   "hasta_epoch": 0.0,
+   "pid": 2627687,
+   "tipo": "inicio",
+   "utc": "2026-12-07T04:07:38.691861Z",
+   "version_script_sha256": "e0d77b43f852a4e6653fa546090114ecb9ca1de0e38e1ec7dbba9e00b0cead0e"
+  },
+  {
+   "anterior": 1796627466.0,
+   "nuevo": 1796624280.0,
+   "tipo": "tope_actualizado",
+   "utc": "2026-12-07T04:07:43.799559Z"
+  },
+  {
+   "nombre": "SIGINT",
+   "tipo": "senal",
+   "utc": "2026-12-07T04:26:36.407827Z"
+  },
+  {
+   "estado": "incompleta",
+   "motivo": "parada",
+   "tipo": "fin",
+   "utc": "2026-12-07T04:26:50.706226Z"
+  }
+ ],
+ "hasta_max_epoch": 1796624280.0,
+ "originales_sha256": {
+  "eventos.jsonl": "d9fc8e0c7aa1d9bb4441fdf984bcb69a8a40d6828fa6aa2c07f79defb1b5b8f0",
+  "HASTA_MAX_EPOCH": "c11ab97a9938bb170f911512e69f0e1bd38cfb1b86a362f8fa971f64ec786a35",
+  "relojes-inicio.json": "e26e15fe629e3cc7a0d057d1c598b870f2d12122a9822719665b952f9b8eb5ff",
+  "relojes-fin.json": "ae648117e11e6e1f1b5aca5c7f59b99b8d97716938a6da1a6499319a05dd9120"
+ }
+}
