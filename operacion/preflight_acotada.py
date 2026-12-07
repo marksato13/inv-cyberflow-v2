@@ -65,7 +65,9 @@ def ejecutar(base):
             code+=';from adquirir_reloj import cargar,leer; print(leer(cargar()[1]))'
         q=ssh(host,shlex.join(['python3','-c',code]))
         dependencies.append(q)
-        if host in ('sensor1','dcadmin@10.10.10.20'):
+        if host == 'sensor1':
+            dependencies.append(ssh(host,'sudo -n /usr/local/sbin/cf-captura-acotada comprobar'))
+        if host == 'dcadmin@10.10.10.20':
             # Verificar privilegios de captura/parada antes del intento, sin
             # abrir captura, cambiar permisos ni enviar trafico de medicion.
             dependencies.append(ssh(host,'sudo -n tcpdump -D && sudo -n timeout --version && sudo -n /bin/kill -0 $$'))

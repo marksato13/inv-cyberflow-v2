@@ -10,8 +10,12 @@ def captura_valida(rc,text,existe):
 
 def detener(base):
     resultados=[]
+    if (base/'pid-hijo-captura_sensor.json').exists():
+        r=subprocess.run(['sudo','-n','/usr/local/sbin/cf-captura-acotada','parar'],capture_output=True,text=True,timeout=4)
+        resultados.append(dict(auxiliar_sensor=True,ok=r.returncode==0,stderr=r.stderr))
     for f in base.glob('pid-*.json'):
         r=json.loads(f.read_text());pid=r['pid']
+        if r.get('auxiliar_sensor'):continue
         try:
             if ticks(pid)!=r['ticks']:raise RuntimeError('pid_reutilizado')
             if pid==os.getpid():continue
@@ -60,11 +64,16 @@ def main():
         cmd=['sudo','-n','timeout','--signal=INT','--kill-after=2',str(max(.01,t0+200-time.time())),
              'tcpdump','-i',iface,'-n','-s','0','-U','-w',str(pcap),
              'udp port 53 and host 10.10.20.20 and host 10.10.10.20']
+        if who=='sensor':
+            cmd=['sudo','-n','/usr/local/sbin/cf-captura-acotada','capturar',str(min(192,max(.01,t0+200-time.time())))]
         with log.open('x') as f:
-            proc=subprocess.Popen(cmd,stdout=f,stderr=f)
+            stream=pcap.open('xb') if who=='sensor' else None
+            proc=subprocess.Popen(cmd,stdout=stream if stream else f,stderr=f)
             # sudo pertenece al usuario, su grupo no se usa para matar procesos ajenos.
-            with (base/('pid-hijo-'+role+'.json')).open('x') as q:json.dump(dict(pid=proc.pid,ticks=ticks(proc.pid),root=True),q)
-            rc=proc.wait(timeout=max(.01,t0+204-time.time()))
+            with (base/('pid-hijo-'+role+'.json')).open('x') as q:json.dump(dict(pid=proc.pid,ticks=ticks(proc.pid),root=True,auxiliar_sensor=who=='sensor'),q)
+            try:rc=proc.wait(timeout=max(.01,t0+204-time.time()))
+            finally:
+                if stream:stream.close()
         fin=time.time();text=log.read_text();ok=captura_valida(rc,text,pcap.exists())
         r=dict(tipo='captura',inicio=start,fin=fin,rc=rc,ok=ok,pcap=pcap.name,log=log.name)
         with (base/(role+'-manifiesto.json')).open('x') as f:json.dump(r,f)
