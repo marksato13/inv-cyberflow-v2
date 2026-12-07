@@ -1,0 +1,2017 @@
+{
+  "plan.json": {
+    "candidato_operativo": "7bcc77e913c5244e3234f0a1612e4ae99892dcf1",
+    "regla": "diagnostico_adquisicion_v3",
+    "arnes_sha256": "ea4ab5331b05f4222733a6f4bc96c8f6a5e26e177534f77b2bf3417a8edb8e8c",
+    "registrado_epoch": 1796615398.1013215,
+    "duracion_maxima_s": 240.0,
+    "incluye": "arranque, adquisicion, validacion y parada; reloj monotonic y wall",
+    "reserva_parada_s": 30.0,
+    "alineacion": "inicio 20s antes del minuto de primera tanda",
+    "cierre": "al completar tres tandas y validaciones, sin esperar al maximo",
+    "aceptacion": [
+      "3 tandas de 8 consultas por equipo",
+      "TX/RX y protocolo validos",
+      "controlador y vigia conformes",
+      "parada verificada",
+      "duracion total <=240s en ambos relojes"
+    ],
+    "generacion": false,
+    "reintentos": 0,
+    "fallo": "detener; no continuar a hora"
+  },
+  "inicio.json": {
+    "inicio_epoch": 1796615500.0001643,
+    "fin_limite_epoch": 1796615740.0001643,
+    "preflight_desde": 1796615520,
+    "desde_plan_no_ejecutado": 1796616120,
+    "hasta_plan_no_ejecutado": 1796619720,
+    "plan_sha256": "41bc796269285158645f851d8633c113252a291433654439cc44918f92009ef3"
+  },
+  "resultado.json": {
+    "aprobada": true,
+    "generacion": false,
+    "reintentos": 0,
+    "validacion": {
+      "tandas": [
+        {
+          "tanda": 1796615520,
+          "equipo": "sensor",
+          "consultas": 8,
+          "inciertas": 0
+        },
+        {
+          "tanda": 1796615520,
+          "equipo": "dc1",
+          "consultas": 8,
+          "inciertas": 0
+        },
+        {
+          "tanda": 1796615580,
+          "equipo": "sensor",
+          "consultas": 8,
+          "inciertas": 0
+        },
+        {
+          "tanda": 1796615580,
+          "equipo": "dc1",
+          "consultas": 8,
+          "inciertas": 0
+        },
+        {
+          "tanda": 1796615640,
+          "equipo": "sensor",
+          "consultas": 8,
+          "inciertas": 0
+        },
+        {
+          "tanda": 1796615640,
+          "equipo": "dc1",
+          "consultas": 8,
+          "inciertas": 0
+        }
+      ],
+      "controlador": true,
+      "vigia": true
+    },
+    "funcional_conforme": true,
+    "parada": {
+      "ok": true,
+      "rcs": [
+        0,
+        0,
+        0
+      ]
+    },
+    "duracion_total_monotonic_s": 182.9002783719916,
+    "inicio_epoch": 1796615500.0001643,
+    "fin_epoch": 1796615682.9013052,
+    "duracion_total_wall_s": 182.90114092826843
+  },
+  "controlador.json": {
+    "ok": true,
+    "estado": "preflight_aprobado",
+    "desde_epoch": 1796616120.0,
+    "hasta_epoch": 1796619720.0,
+    "atribucion_causal": "indeterminada_sin_cotas",
+    "intervalo_fisico_ns": null,
+    "observaciones": {
+      "sensor": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "cyberflow-sensor",
+        "lecturas": 166,
+        "lecturas_lentas": 0,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada",
+        "motivo": "observacion"
+      },
+      "dc1": {
+        "protocolo": "observacion_intervalos_v2",
+        "estado": "observacion_completa",
+        "ok": true,
+        "fallos": [],
+        "insuficiencias": [],
+        "pendiente": null,
+        "equipo": "VM-AD-DC",
+        "lecturas": 166,
+        "lecturas_lentas": 0,
+        "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+        "continuidad_fisica_garantizada": false,
+        "atribucion_causal": "no_evaluada",
+        "motivo": "observacion"
+      }
+    },
+    "continuidad_fisica_garantizada": false,
+    "conforme_observacional": true
+  },
+  "vigia-resultado.json": {
+    "ok": true,
+    "detenido": false
+  },
+  "parada-final.json": {
+    "rc": 0,
+    "stdout": "{\"comprobacion\":\"bastion_candado\",\"resultado\":\"ok\",\"detalle\":\"sin candado\"}\n{\"comprobacion\":\"bastion_procesos\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"sensor1_procesos_v2\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"sensor1_v1_servicios\",\"resultado\":\"ok\",\"detalle\":\"ppi-motor-capture, suricata, limpieza activos\"}\n{\"comprobacion\":\"sensor1_anillo\",\"resultado\":\"ok\",\"detalle\":\"ultimo PCAP hace 0 s\"}\n{\"comprobacion\":\"sensor1_unidad_tcpdump_ring\",\"resultado\":\"ok\",\"detalle\":\"LoadState not-found (no es el anillo; solo informativo)\"}\n{\"comprobacion\":\"sensor1_codigo\",\"resultado\":\"ok\",\"detalle\":\"078d3bf\"}\n{\"comprobacion\":\"clientes_esxi\",\"resultado\":\"ok\",\"detalle\":\"LAB-CLIENTES VMID=6 VMX=LAB-CLIENTES/LAB-CLIENTES.vmx; Powered on\"}\n{\"comprobacion\":\"clientes_procesos\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"srvdmz_tcpdump_v2\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"dc1_registro_dns\",\"resultado\":\"ok\",\"detalle\":\"ninguna unidad cf-v2-dns-* activa\"}\n{\"parado\":\"si\",\"fallos\":0,\"no_verificados\":0}\n",
+    "stderr": ""
+  },
+  "parada-sensor.json": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "parada-dc1.json": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "comando.json": {
+    "cmd": [
+      "python3",
+      "/home/gadmin/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py",
+      "/home/gadmin/cyberflow-v2/revisiones/ADOPCION-V3-R2-20261207/tecnica/control",
+      "--desde-epoch",
+      "1796616120",
+      "--hasta-epoch",
+      "1796619720",
+      "--preflight-desde-epoch",
+      "1796615520",
+      "--referencia",
+      "10.10.60.1",
+      "--modo",
+      "vip_mismo_reloj",
+      "--regla",
+      "diagnostico_adquisicion_v3"
+    ],
+    "env": {
+      "CF_ADQUIRENTE_RELOJ": "nativo"
+    }
+  },
+  "control": {
+    "desde_epoch": 1796616120.0,
+    "hasta_epoch": 1796619720.0,
+    "periodo_s": 60,
+    "duracion_tanda_s": 32,
+    "iniciado_epoch": 1796615510.1589344,
+    "preflight_desde_epoch": 1796615520.0,
+    "referencia": "10.10.60.1",
+    "referencia_dc1": "10.10.10.1",
+    "modo": "vip_mismo_reloj",
+    "regla": "diagnostico_adquisicion_v3",
+    "pid_supervisor": 1066701,
+    "pid_vigilante_sensor": 1066799,
+    "pid_vigilante_dc1": 1066800,
+    "pid_vigilante_vips": 1066801
+  },
+  "preflight": {
+    "estado": "aprobado",
+    "tandas": 3,
+    "regla": "diagnostico_adquisicion_v3",
+    "ultima_epoch": 1796615640.0
+  },
+  "eventos": [
+    {
+      "epoch": 1796615510.1592586,
+      "tipo": "inicio",
+      "desde_epoch": 1796616120.0,
+      "hasta_epoch": 1796619720.0
+    },
+    {
+      "epoch": 1796615510.1640327,
+      "tipo": "inicializacion",
+      "observaciones": {
+        "sensor": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": null,
+          "lecturas": 0,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_ausente",
+          "permiso": "solo_observar"
+        },
+        "dc1": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": null,
+          "lecturas": 0,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_ausente",
+          "permiso": "solo_observar"
+        }
+      }
+    },
+    {
+      "epoch": 1796615510.3649883,
+      "tipo": "inicializacion",
+      "observaciones": {
+        "sensor": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": null,
+          "lecturas": 0,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_ausente",
+          "permiso": "solo_observar"
+        },
+        "dc1": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": null,
+          "lecturas": 0,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_ausente",
+          "permiso": "solo_observar"
+        }
+      }
+    },
+    {
+      "epoch": 1796615510.5676603,
+      "tipo": "inicializacion",
+      "observaciones": {
+        "sensor": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "cyberflow-sensor",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        },
+        "dc1": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "VM-AD-DC",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        }
+      }
+    },
+    {
+      "epoch": 1796615510.7698104,
+      "tipo": "inicializacion",
+      "observaciones": {
+        "sensor": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "cyberflow-sensor",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        },
+        "dc1": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "VM-AD-DC",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        }
+      }
+    },
+    {
+      "epoch": 1796615510.9718301,
+      "tipo": "inicializacion",
+      "observaciones": {
+        "sensor": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "cyberflow-sensor",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        },
+        "dc1": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "VM-AD-DC",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        }
+      }
+    },
+    {
+      "epoch": 1796615511.173826,
+      "tipo": "inicializacion",
+      "observaciones": {
+        "sensor": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "cyberflow-sensor",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        },
+        "dc1": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "VM-AD-DC",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        }
+      }
+    },
+    {
+      "epoch": 1796615511.3759644,
+      "tipo": "inicializacion",
+      "observaciones": {
+        "sensor": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "cyberflow-sensor",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        },
+        "dc1": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "pendiente",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [
+            "comparaciones_ausentes"
+          ],
+          "pendiente": null,
+          "equipo": "VM-AD-DC",
+          "lecturas": 1,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "vigilancia_no_conforme",
+          "permiso": "solo_observar"
+        }
+      }
+    },
+    {
+      "epoch": 1796615511.5774012,
+      "tipo": "inicializacion",
+      "observaciones": {
+        "sensor": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "observacion_completa",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [],
+          "pendiente": null,
+          "equipo": "cyberflow-sensor",
+          "lecturas": 2,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "observacion"
+        },
+        "dc1": {
+          "protocolo": "observacion_intervalos_v2",
+          "estado": "observacion_completa",
+          "ok": true,
+          "fallos": [],
+          "insuficiencias": [],
+          "pendiente": null,
+          "equipo": "VM-AD-DC",
+          "lecturas": 2,
+          "lecturas_lentas": 0,
+          "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+          "continuidad_fisica_garantizada": false,
+          "atribucion_causal": "no_evaluada",
+          "motivo": "observacion"
+        }
+      }
+    },
+    {
+      "epoch": 1796615511.5775034,
+      "tipo": "inicializacion_completa"
+    },
+    {
+      "epoch": 1796615554.015784,
+      "tipo": "tanda",
+      "previsto_epoch": 1796615520.0,
+      "rc_sensor": 0,
+      "rc_dc1": 0,
+      "rc_auditoria": 0,
+      "estado_operativo": "integra_sin_cota_fisica"
+    },
+    {
+      "epoch": 1796615614.0147653,
+      "tipo": "tanda",
+      "previsto_epoch": 1796615580.0,
+      "rc_sensor": 0,
+      "rc_dc1": 0,
+      "rc_auditoria": 0,
+      "estado_operativo": "integra_sin_cota_fisica"
+    },
+    {
+      "epoch": 1796615674.0214846,
+      "tipo": "tanda",
+      "previsto_epoch": 1796615640.0,
+      "rc_sensor": 0,
+      "rc_dc1": 0,
+      "rc_auditoria": 0,
+      "estado_operativo": "integra_sin_cota_fisica"
+    },
+    {
+      "epoch": 1796615675.8349218,
+      "tipo": "preflight_aprobado"
+    }
+  ],
+  "tandas": [
+    {
+      "previsto_epoch": 1796615520,
+      "sensor": {
+        "referencia": "10.10.60.1",
+        "muestras": [
+          {
+            "i": 0,
+            "adquisicion_inicio_ns": [
+              724048606736997,
+              1796615520010474333,
+              724048606737169
+            ],
+            "adquisicion_fin_ns": [
+              724048607156700,
+              1796615520010894047,
+              724048607156864
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe002ae7225",
+            "respuesta_hex": "240203e9000014390000050700000001eec0aa3cb8add3d5eec0abe002ae7225eec0abe002aca2c7eec0abe002afef3e",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615520010530486,
+            "rx_kernel_ns": 1796615520010846909,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe002ae7225"
+          },
+          {
+            "i": 1,
+            "adquisicion_inicio_ns": [
+              724052609767333,
+              1796615524013554679,
+              724052609767579
+            ],
+            "adquisicion_fin_ns": [
+              724052610175178,
+              1796615524013962450,
+              724052610175295
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe4037851c7",
+            "respuesta_hex": "240203e9000014390000050b00000001eec0aa3cb8add3d5eec0abe4037851c7eec0abe40374b42feec0abe4037a054a",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615524013611410,
+            "rx_kernel_ns": 1796615524013920560,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe4037851c7"
+          },
+          {
+            "i": 2,
+            "adquisicion_inicio_ns": [
+              724056610856259,
+              1796615528014693739,
+              724056610856816
+            ],
+            "adquisicion_fin_ns": [
+              724056611347040,
+              1796615528015184359,
+              724056611347337
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe803c2f808",
+            "respuesta_hex": "240203e9000014390000050f00000001eec0aa3cb8add3d5eec0abe803c2f808eec0abe803c3356feec0abe803c8f664",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615528014783605,
+            "rx_kernel_ns": 1796615528015090955,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe803c2f808"
+          },
+          {
+            "i": 3,
+            "adquisicion_inicio_ns": [
+              724060612344395,
+              1796615532016231718,
+              724060612344851
+            ],
+            "adquisicion_fin_ns": [
+              724060612907858,
+              1796615532016794998,
+              724060612907973
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abec0427c309",
+            "respuesta_hex": "240203e9000014390000051300000001eec0aa3cb8add3d5eec0abec0427c309eec0abec042da4b3eec0abec0431902f",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615532016319750,
+            "rx_kernel_ns": 1796615532016708782,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abec0427c309"
+          },
+          {
+            "i": 4,
+            "adquisicion_inicio_ns": [
+              724064613392379,
+              1796615536017329539,
+              724064613392608
+            ],
+            "adquisicion_fin_ns": [
+              724064613941644,
+              1796615536017878728,
+              724064613941752
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf0046fb56b",
+            "respuesta_hex": "240203e9000014390000051700000001eec0aa3cb8add3d5eec0abf0046fb56beec0abf0047072abeec0abf004741aa5",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615536017383570,
+            "rx_kernel_ns": 1796615536017837420,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf0046fb56b"
+          },
+          {
+            "i": 5,
+            "adquisicion_inicio_ns": [
+              724068614601168,
+              1796615540018588264,
+              724068614601408
+            ],
+            "adquisicion_fin_ns": [
+              724068615215996,
+              1796615540019203046,
+              724068615216125
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf404c23351",
+            "respuesta_hex": "240203e9000014390000051b00000001eec0aa3cb8add3d5eec0abf404c23351eec0abf404c3c3bfeec0abf404c82698",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615540018708998,
+            "rx_kernel_ns": 1796615540019159739,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf404c23351"
+          },
+          {
+            "i": 6,
+            "adquisicion_inicio_ns": [
+              724072615684070,
+              1796615544019721119,
+              724072615684300
+            ],
+            "adquisicion_fin_ns": [
+              724072616012706,
+              1796615544020049701,
+              724072616012863
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf8050c7179",
+            "respuesta_hex": "240203e9000014390000051f00000001eec0aa3cb8add3d5eec0abf8050c7179eec0abf80509e4f2eec0abf8050be249",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615544019778395,
+            "rx_kernel_ns": 1796615544020010066,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf8050c7179"
+          },
+          {
+            "i": 7,
+            "adquisicion_inicio_ns": [
+              724076616494623,
+              1796615548020581616,
+              724076616494856
+            ],
+            "adquisicion_fin_ns": [
+              724076617122404,
+              1796615548021209345,
+              724076617122562
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abfc0544d637",
+            "respuesta_hex": "240203e9000014390000052200000001eec0aa3cb8add3d5eec0abfc0544d637eec0abfc0544b4dfeec0abfc054dc10f",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615548020640059,
+            "rx_kernel_ns": 1796615548021061879,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abfc0544d637"
+          }
+        ],
+        "original_sha256": "e8ff226eb3ce1184eb56326616e8e3139061ed6bbe0bd536497f63b20509799d"
+      },
+      "dc1": {
+        "referencia": "10.10.10.1",
+        "muestras": [
+          {
+            "i": 0,
+            "adquisicion_inicio_ns": [
+              1258595370084039,
+              1796615520009252471,
+              1258595370084142
+            ],
+            "adquisicion_fin_ns": [
+              1258595370516132,
+              1796615520009684576,
+              1258595370516256
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe0025e5eb4",
+            "respuesta_hex": "240203e9000014390000050700000001eec0aa3cb8add3d5eec0abe0025e5eb4eec0abe002668d37eec0abe0026a3b34",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615520009346092,
+            "rx_kernel_ns": 1796615520009641872,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe0025e5eb4"
+          },
+          {
+            "i": 1,
+            "adquisicion_inicio_ns": [
+              1258599373252997,
+              1796615524012448710,
+              1258599373253160
+            ],
+            "adquisicion_fin_ns": [
+              1258599373871565,
+              1796615524013067233,
+              1258599373871679
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe4032fd6b2",
+            "respuesta_hex": "240203e9000014390000050b00000001eec0aa3cb8add3d5eec0abe4032fd6b2eec0abe403401dcfeec0abe4034512af",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615524012513874,
+            "rx_kernel_ns": 1796615524012997192,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe4032fd6b2"
+          },
+          {
+            "i": 2,
+            "adquisicion_inicio_ns": [
+              1258603374508528,
+              1796615528013731429,
+              1258603374508656
+            ],
+            "adquisicion_fin_ns": [
+              1258603375058000,
+              1796615528014280889,
+              1258603375058112
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe80383e726",
+            "respuesta_hex": "240203e9000014390000050f00000001eec0aa3cb8add3d5eec0abe80383e726eec0abe803911793eec0abe803979a57",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615528013793161,
+            "rx_kernel_ns": 1796615528014243944,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abe80383e726"
+          },
+          {
+            "i": 3,
+            "adquisicion_inicio_ns": [
+              1258607375735912,
+              1796615532014986231,
+              1258607375736358
+            ],
+            "adquisicion_fin_ns": [
+              1258607376442026,
+              1796615532015692241,
+              1258607376442302
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abec03d6233c",
+            "respuesta_hex": "240203e9000014390000051300000001eec0aa3cb8add3d5eec0abec03d6233ceec0abec03e6c61ceec0abec03eeebb0",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615532015086336,
+            "rx_kernel_ns": 1796615532015619931,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abec03d6233c"
+          },
+          {
+            "i": 4,
+            "adquisicion_inicio_ns": [
+              1258611377183650,
+              1796615536016461045,
+              1258611377183859
+            ],
+            "adquisicion_fin_ns": [
+              1258611377541359,
+              1796615536016818675,
+              1258611377541461
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf00436ca81",
+            "respuesta_hex": "240203e9000014390000051700000001eec0aa3cb8add3d5eec0abf00436ca81eec0abf0043950f8eec0abf0043e2840",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615536016522826,
+            "rx_kernel_ns": 1796615536016778049,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf00436ca81"
+          },
+          {
+            "i": 5,
+            "adquisicion_inicio_ns": [
+              1258615378268892,
+              1796615540017573606,
+              1258615378269324
+            ],
+            "adquisicion_fin_ns": [
+              1258615378844041,
+              1796615540018148673,
+              1258615378844281
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf4047fb42f",
+            "respuesta_hex": "240203e9000014390000051b00000001eec0aa3cb8add3d5eec0abf4047fb42feec0abf4048d3d90eec0abf4049191cb",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615540017676718,
+            "rx_kernel_ns": 1796615540018073952,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf4047fb42f"
+          },
+          {
+            "i": 6,
+            "adquisicion_inicio_ns": [
+              1258619379644863,
+              1796615544018976645,
+              1258619379645023
+            ],
+            "adquisicion_fin_ns": [
+              1258619380338852,
+              1796615544019670618,
+              1258619380338956
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf804dba745",
+            "respuesta_hex": "240203e9000014390000051f00000001eec0aa3cb8add3d5eec0abf804dba745eec0abf804ec1f24eec0abf804f687a4",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615544019039050,
+            "rx_kernel_ns": 1796615544019632030,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abf804dba745"
+          },
+          {
+            "i": 7,
+            "adquisicion_inicio_ns": [
+              1258623381033511,
+              1796615548020392682,
+              1258623381033932
+            ],
+            "adquisicion_fin_ns": [
+              1258623381624943,
+              1796615548020984027,
+              1258623381625218
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abfc0538746e",
+            "respuesta_hex": "240203e9000014390000052200000001eec0aa3cb8add3d5eec0abfc0538746eeec0abfc05468b8beec0abfc054b3ea9",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615548020494611,
+            "rx_kernel_ns": 1796615548020905132,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0abfc0538746e"
+          }
+        ],
+        "original_sha256": "548e091b058343af1b53db64c758e6c8fc406d9d89c94a28cbcb753afcbfbf74"
+      }
+    },
+    {
+      "previsto_epoch": 1796615580,
+      "sensor": {
+        "referencia": "10.10.60.1",
+        "muestras": [
+          {
+            "i": 0,
+            "adquisicion_inicio_ns": [
+              724108606049808,
+              1796615580010536080,
+              724108606049940
+            ],
+            "adquisicion_fin_ns": [
+              724108606414150,
+              1796615580010900427,
+              724108606414283
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac1c02b27e17",
+            "respuesta_hex": "240203e9000014390000054200000001eec0aa3cb8add3d5eec0ac1c02b27e17eec0ac1c02b01c77eec0ac1c02b3106b",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615580010589536,
+            "rx_kernel_ns": 1796615580010857311,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac1c02b27e17"
+          },
+          {
+            "i": 1,
+            "adquisicion_inicio_ns": [
+              724112609191831,
+              1796615584013728165,
+              724112609192059
+            ],
+            "adquisicion_fin_ns": [
+              724112609705670,
+              1796615584014241923,
+              724112609705774
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac200383b063",
+            "respuesta_hex": "240203e9000014390000054600000001eec0aa3cb8add3d5eec0ac200383b063eec0ac200388845eeec0ac20038c1b99",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615584013784474,
+            "rx_kernel_ns": 1796615584014204742,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac200383b063"
+          },
+          {
+            "i": 2,
+            "adquisicion_inicio_ns": [
+              724116610315731,
+              1796615588014902176,
+              724116610316227
+            ],
+            "adquisicion_fin_ns": [
+              724116610802351,
+              1796615588015388657,
+              724116610802623
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2403d0a106",
+            "respuesta_hex": "240203e9000014390000054a00000001eec0aa3cb8add3d5eec0ac2403d0a106eec0ac2403d44703eec0ac2403d75d60",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615588014985612,
+            "rx_kernel_ns": 1796615588015328574,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2403d0a106"
+          },
+          {
+            "i": 3,
+            "adquisicion_inicio_ns": [
+              724120611739337,
+              1796615592016375613,
+              724120611739573
+            ],
+            "adquisicion_fin_ns": [
+              724120612279487,
+              1796615592016915666,
+              724120612279598
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2804313132",
+            "respuesta_hex": "240203e9000014390000054e00000001eec0aa3cb8add3d5eec0ac2804313132eec0ac2804339126eec0ac2804374d5f",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615592016426929,
+            "rx_kernel_ns": 1796615592016883644,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2804313132"
+          },
+          {
+            "i": 4,
+            "adquisicion_inicio_ns": [
+              724124612949226,
+              1796615596017635401,
+              724124612949392
+            ],
+            "adquisicion_fin_ns": [
+              724124613370884,
+              1796615596018057043,
+              724124613371028
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2c0483c0ee",
+            "respuesta_hex": "240203e9000014390000055200000001eec0aa3cb8add3d5eec0ac2c0483c0eeeec0ac2c0480ec60eec0ac2c048694d6",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615596017688366,
+            "rx_kernel_ns": 1796615596018014330,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2c0483c0ee"
+          },
+          {
+            "i": 5,
+            "adquisicion_inicio_ns": [
+              724128614035450,
+              1796615600018771592,
+              724128614035636
+            ],
+            "adquisicion_fin_ns": [
+              724128614450210,
+              1796615600019186313,
+              724128614450324
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac3004ce370d",
+            "respuesta_hex": "240203e9000014390000055600000001eec0aa3cb8add3d5eec0ac3004ce370deec0ac3004ce0758eec0ac3004d0bf4d",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615600018821638,
+            "rx_kernel_ns": 1796615600019133315,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac3004ce370d"
+          },
+          {
+            "i": 6,
+            "adquisicion_inicio_ns": [
+              724132614900306,
+              1796615604019686458,
+              724132614900528
+            ],
+            "adquisicion_fin_ns": [
+              724132615286181,
+              1796615604020072294,
+              724132615286358
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac34050a2bf5",
+            "respuesta_hex": "240203e9000014390000055a00000001eec0aa3cb8add3d5eec0ac34050a2bf5eec0ac3405086ef9eec0ac34050aabd6",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615604019739936,
+            "rx_kernel_ns": 1796615604020032026,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac34050a2bf5"
+          },
+          {
+            "i": 7,
+            "adquisicion_inicio_ns": [
+              724136615821656,
+              1796615608020657766,
+              724136615821892
+            ],
+            "adquisicion_fin_ns": [
+              724136616274605,
+              1796615608021110657,
+              724136616274745
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac380549d3cd",
+            "respuesta_hex": "240203e9000014390000055d00000001eec0aa3cb8add3d5eec0ac380549d3cdeec0ac380548c5f1eec0ac38054d6580",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615608020717312,
+            "rx_kernel_ns": 1796615608021070761,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac380549d3cd"
+          }
+        ],
+        "original_sha256": "f81227bdc5e2953274a632132de3edbf2e72830ed547d58feba5e8ff84a765cb"
+      },
+      "dc1": {
+        "referencia": "10.10.10.1",
+        "muestras": [
+          {
+            "i": 0,
+            "adquisicion_inicio_ns": [
+              1258655369768048,
+              1796615580009344618,
+              1258655369768163
+            ],
+            "adquisicion_fin_ns": [
+              1258655370270129,
+              1796615580009846713,
+              1258655370270245
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac1c026468ac",
+            "respuesta_hex": "240203e9000014390000054200000001eec0aa3cb8add3d5eec0ac1c026468aceec0ac1c026d9039eec0ac1c02721bff",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615580009452854,
+            "rx_kernel_ns": 1796615580009798407,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac1c026468ac"
+          },
+          {
+            "i": 1,
+            "adquisicion_inicio_ns": [
+              1258659372973959,
+              1796615584012577797,
+              1258659372974111
+            ],
+            "adquisicion_fin_ns": [
+              1258659373752487,
+              1796615584013356304,
+              1258659373752602
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2003384c6a",
+            "respuesta_hex": "240203e9000014390000054600000001eec0aa3cb8add3d5eec0ac2003384c6aeec0ac20034cce1deec0ac200356782e",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615584012664366,
+            "rx_kernel_ns": 1796615584013310942,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2003384c6a"
+          },
+          {
+            "i": 2,
+            "adquisicion_inicio_ns": [
+              1258663374309773,
+              1796615588013940872,
+              1258663374309958
+            ],
+            "adquisicion_fin_ns": [
+              1258663374716139,
+              1796615588014347161,
+              1258663374716235
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac240391a105",
+            "respuesta_hex": "240203e9000014390000054a00000001eec0aa3cb8add3d5eec0ac240391a105eec0ac2403992124eec0ac24039cb6cb",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615588014006390,
+            "rx_kernel_ns": 1796615588014307005,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac240391a105"
+          },
+          {
+            "i": 3,
+            "adquisicion_inicio_ns": [
+              1258667375199382,
+              1796615592014857704,
+              1258667375199580
+            ],
+            "adquisicion_fin_ns": [
+              1258667375615042,
+              1796615592015273287,
+              1258667375615142
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2803cdb6e8",
+            "respuesta_hex": "240203e9000014390000054e00000001eec0aa3cb8add3d5eec0ac2803cdb6e8eec0ac2803d22341eec0ac2803d701e1",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615592014921809,
+            "rx_kernel_ns": 1796615592015233374,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2803cdb6e8"
+          },
+          {
+            "i": 4,
+            "adquisicion_inicio_ns": [
+              1258671376120639,
+              1796615596015806186,
+              1258671376120848
+            ],
+            "adquisicion_fin_ns": [
+              1258671376845345,
+              1796615596016530808,
+              1258671376845447
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2c040bdfcb",
+            "respuesta_hex": "240203e9000014390000055200000001eec0aa3cb8add3d5eec0ac2c040bdfcbeec0ac2c041911abeec0ac2c0427f990",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615596015864199,
+            "rx_kernel_ns": 1796615596016495481,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac2c040bdfcb"
+          },
+          {
+            "i": 5,
+            "adquisicion_inicio_ns": [
+              1258675377408238,
+              1796615600017120960,
+              1258675377408421
+            ],
+            "adquisicion_fin_ns": [
+              1258675377772379,
+              1796615600017485056,
+              1258675377772490
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac3004620a0b",
+            "respuesta_hex": "240203e9000014390000055600000001eec0aa3cb8add3d5eec0ac3004620a0beec0ac300465e002eec0ac3004698960",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615600017182607,
+            "rx_kernel_ns": 1796615600017438145,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac3004620a0b"
+          },
+          {
+            "i": 6,
+            "adquisicion_inicio_ns": [
+              1258679378260460,
+              1796615604018000420,
+              1258679378260653
+            ],
+            "adquisicion_fin_ns": [
+              1258679378750098,
+              1796615604018489988,
+              1258679378750208
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac34049bacef",
+            "respuesta_hex": "240203e9000014390000055a00000001eec0aa3cb8add3d5eec0ac34049bacefeec0ac3404a394d2eec0ac3404a91e0e",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615604018063987,
+            "rx_kernel_ns": 1796615604018454639,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac34049bacef"
+          },
+          {
+            "i": 7,
+            "adquisicion_inicio_ns": [
+              1258683379471148,
+              1796615608019238282,
+              1258683379471316
+            ],
+            "adquisicion_fin_ns": [
+              1258683379983764,
+              1796615608019750871,
+              1258683379983869
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac3804ecccd0",
+            "respuesta_hex": "240203e9000014390000055d00000001eec0aa3cb8add3d5eec0ac3804ecccd0eec0ac3804f4d5b7eec0ac3804fc65d4",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615608019301344,
+            "rx_kernel_ns": 1796615608019714123,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac3804ecccd0"
+          }
+        ],
+        "original_sha256": "b638fcb19ee058495b36b319bfdd7bb94c2eeef7d0119da63f683388f2fdd1e7"
+      }
+    },
+    {
+      "previsto_epoch": 1796615640,
+      "sensor": {
+        "referencia": "10.10.60.1",
+        "muestras": [
+          {
+            "i": 0,
+            "adquisicion_inicio_ns": [
+              724168605437951,
+              1796615640010673534,
+              724168605438125
+            ],
+            "adquisicion_fin_ns": [
+              724168605814751,
+              1796615640011050307,
+              724168605814855
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac5802bb802f",
+            "respuesta_hex": "240203e9000014390000057d00000001eec0aa3cb8add3d5eec0ac5802bb802feec0ac5802b8de3deec0ac5802bbc568",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615640010726345,
+            "rx_kernel_ns": 1796615640011009873,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac5802bb802f"
+          },
+          {
+            "i": 1,
+            "adquisicion_inicio_ns": [
+              724172609215931,
+              1796615644014501507,
+              724172609216063
+            ],
+            "adquisicion_fin_ns": [
+              724172609654032,
+              1796615644014939601,
+              724172609654151
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac5c03b65eea",
+            "respuesta_hex": "240203e9000014390000058100000001eec0aa3cb8add3d5eec0ac5c03b65eeaeec0ac5c03b39842eec0ac5c03b9ef05",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615644014552588,
+            "rx_kernel_ns": 1796615644014885312,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac5c03b65eea"
+          },
+          {
+            "i": 2,
+            "adquisicion_inicio_ns": [
+              724176610136393,
+              1796615648015472017,
+              724176610136625
+            ],
+            "adquisicion_fin_ns": [
+              724176610781244,
+              1796615648016116804,
+              724176610781376
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6003f5f95f",
+            "respuesta_hex": "240203e9000014390000058500000001eec0aa3cb8add3d5eec0ac6003f5f95feec0ac6003f88b0aeec0ac600403a63e",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615648015523917,
+            "rx_kernel_ns": 1796615648016073119,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6003f5f95f"
+          },
+          {
+            "i": 3,
+            "adquisicion_inicio_ns": [
+              724180611446576,
+              1796615652016832329,
+              724180611447007
+            ],
+            "adquisicion_fin_ns": [
+              724180612127231,
+              1796615652017512869,
+              724180612127498
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac64044f1f9e",
+            "respuesta_hex": "240203e9000014390000058900000001eec0aa3cb8add3d5eec0ac64044f1f9eeec0ac6404593bf2eec0ac64045e5207",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615652016920226,
+            "rx_kernel_ns": 1796615652017450909,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac64044f1f9e"
+          },
+          {
+            "i": 4,
+            "adquisicion_inicio_ns": [
+              724184612979684,
+              1796615656018415254,
+              724184612979890
+            ],
+            "adquisicion_fin_ns": [
+              724184613565923,
+              1796615656019001419,
+              724184613566017
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6804b6dcb1",
+            "respuesta_hex": "240203e9000014390000058d00000001eec0aa3cb8add3d5eec0ac6804b6dcb1eec0ac6804b6b679eec0ac6804c593b2",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615656018469607,
+            "rx_kernel_ns": 1796615656018966523,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6804b6dcb1"
+          },
+          {
+            "i": 5,
+            "adquisicion_inicio_ns": [
+              724188614226245,
+              1796615660019711934,
+              724188614226702
+            ],
+            "adquisicion_fin_ns": [
+              724188614714309,
+              1796615660020199848,
+              724188614714540
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6c050bd75f",
+            "respuesta_hex": "240203e9000014390000059100000001eec0aa3cb8add3d5eec0ac6c050bd75feec0ac6c050a3fedeec0ac6c050d3470",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615660019794208,
+            "rx_kernel_ns": 1796615660020091464,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6c050bd75f"
+          },
+          {
+            "i": 6,
+            "adquisicion_inicio_ns": [
+              724192615321961,
+              1796615664020857511,
+              724192615322192
+            ],
+            "adquisicion_fin_ns": [
+              724192615850893,
+              1796615664021386377,
+              724192615851014
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac700556eaf7",
+            "respuesta_hex": "240203e9000014390000059500000001eec0aa3cb8add3d5eec0ac700556eaf7eec0ac70055d8986eec0ac7005614eaa",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615664020906239,
+            "rx_kernel_ns": 1796615664021351324,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac700556eaf7"
+          },
+          {
+            "i": 7,
+            "adquisicion_inicio_ns": [
+              724196616523273,
+              1796615668022108973,
+              724196616523724
+            ],
+            "adquisicion_fin_ns": [
+              724196617181632,
+              1796615668022767215,
+              724196617181968
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac7405a8ef03",
+            "respuesta_hex": "240203e9000014390000059800000001eec0aa3cb8add3d5eec0ac7405a8ef03eec0ac7405b15267eec0ac7405b86646",
+            "destino": [
+              "10.10.60.1",
+              123
+            ],
+            "origen": [
+              "10.10.60.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615668022261493,
+            "rx_kernel_ns": 1796615668022706917,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac7405a8ef03"
+          }
+        ],
+        "original_sha256": "9a5f10e1dec4dcb0830f633340c814bb9d531cac2838b2ff8a01c7f180dd396c"
+      },
+      "dc1": {
+        "referencia": "10.10.10.1",
+        "muestras": [
+          {
+            "i": 0,
+            "adquisicion_inicio_ns": [
+              1258715369458774,
+              1796615640009443478,
+              1258715369458881
+            ],
+            "adquisicion_fin_ns": [
+              1258715369893846,
+              1796615640009878567,
+              1258715369893960
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac58026ae345",
+            "respuesta_hex": "240203e9000014390000057d00000001eec0aa3cb8add3d5eec0ac58026ae345eec0ac580270d1f0eec0ac580274be9f",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615640009525059,
+            "rx_kernel_ns": 1796615640009836056,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac58026ae345"
+          },
+          {
+            "i": 1,
+            "adquisicion_inicio_ns": [
+              1258719372583898,
+              1796615644012595890,
+              1258719372584083
+            ],
+            "adquisicion_fin_ns": [
+              1258719373085795,
+              1796615644013097751,
+              1258719373085907
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac5c03397bf7",
+            "respuesta_hex": "240203e9000014390000058100000001eec0aa3cb8add3d5eec0ac5c03397bf7eec0ac5c03401c03eec0ac5c03475868",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615644012695830,
+            "rx_kernel_ns": 1796615644013059654,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac5c03397bf7"
+          },
+          {
+            "i": 2,
+            "adquisicion_inicio_ns": [
+              1258723373761090,
+              1796615648013800277,
+              1258723373761268
+            ],
+            "adquisicion_fin_ns": [
+              1258723374371200,
+              1796615648014410365,
+              1258723374371307
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6003886a3a",
+            "respuesta_hex": "240203e9000014390000058500000001eec0aa3cb8add3d5eec0ac6003886a3aeec0ac600396e80deec0ac60039df445",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615648013861537,
+            "rx_kernel_ns": 1796615648014372815,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6003886a3a"
+          },
+          {
+            "i": 3,
+            "adquisicion_inicio_ns": [
+              1258727374938584,
+              1796615652015005005,
+              1258727374938745
+            ],
+            "adquisicion_fin_ns": [
+              1258727375426306,
+              1796615652015492693,
+              1258727375426423
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6403d75e35",
+            "respuesta_hex": "240203e9000014390000058900000001eec0aa3cb8add3d5eec0ac6403d75e35eec0ac6403e07ca7eec0ac6403e617fe",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615652015067981,
+            "rx_kernel_ns": 1796615652015453500,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6403d75e35"
+          },
+          {
+            "i": 4,
+            "adquisicion_inicio_ns": [
+              1258731375972519,
+              1796615656016066190,
+              1258731375972701
+            ],
+            "adquisicion_fin_ns": [
+              1258731376667601,
+              1796615656016761209,
+              1258731376667706
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac68041ce9f0",
+            "respuesta_hex": "240203e9000014390000058d00000001eec0aa3cb8add3d5eec0ac68041ce9f0eec0ac68042c3f62eec0ac68043600bc",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615656016130115,
+            "rx_kernel_ns": 1796615656016715888,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac68041ce9f0"
+          },
+          {
+            "i": 5,
+            "adquisicion_inicio_ns": [
+              1258735377241633,
+              1796615660017362473,
+              1258735377241811
+            ],
+            "adquisicion_fin_ns": [
+              1258735377747488,
+              1796615660017868306,
+              1258735377747605
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6c0471ddf5",
+            "respuesta_hex": "240203e9000014390000059100000001eec0aa3cb8add3d5eec0ac6c0471ddf5eec0ac6c0475b66aeec0ac6c0481a646",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615660017423438,
+            "rx_kernel_ns": 1796615660017832982,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac6c0471ddf5"
+          },
+          {
+            "i": 6,
+            "adquisicion_inicio_ns": [
+              1258739378396331,
+              1796615664018544401,
+              1258739378396487
+            ],
+            "adquisicion_fin_ns": [
+              1258739378934786,
+              1796615664019082827,
+              1258739378934897
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac7004bf536b",
+            "respuesta_hex": "240203e9000014390000059500000001eec0aa3cb8add3d5eec0ac7004bf536beec0ac7004c622a4eec0ac7004d046a8",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615664018599614,
+            "rx_kernel_ns": 1796615664019049165,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac7004bf536b"
+          },
+          {
+            "i": 7,
+            "adquisicion_inicio_ns": [
+              1258743379723513,
+              1796615668019898805,
+              1258743379723665
+            ],
+            "adquisicion_fin_ns": [
+              1258743380313691,
+              1796615668020488945,
+              1258743380313792
+            ],
+            "consulta_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac740518168c",
+            "respuesta_hex": "240203e9000014390000059800000001eec0aa3cb8add3d5eec0ac740518168ceec0ac7405260e27eec0ac74052d1553",
+            "destino": [
+              "10.10.10.1",
+              123
+            ],
+            "origen": [
+              "10.10.10.1",
+              123
+            ],
+            "envio_bytes": 48,
+            "tx_kernel_ns": 1796615668019961575,
+            "rx_kernel_ns": 1796615668020446115,
+            "flags_rx": 0,
+            "flags_tx": 8192,
+            "paquete_tx_hex": "23000000000000000000000000000000000000000000000000000000000000000000000000000000eec0ac740518168c"
+          }
+        ],
+        "original_sha256": "336e760d32ae45c1a0cc5ea95e594b202f3351a979033c67f6d129e0e91e13ac"
+      }
+    }
+  ],
+  "reproduccion_privada": {
+    "asociaciones_tx_originales_comprobadas": true,
+    "refids_distintos": 1,
+    "transformaciones": [
+      "TX solo peticion asociada, cabeceras omitidas",
+      "refid bijectivo de cuatro bytes",
+      "seleccion explicita de campos; sin nombres de host en muestras"
+    ]
+  }
+}

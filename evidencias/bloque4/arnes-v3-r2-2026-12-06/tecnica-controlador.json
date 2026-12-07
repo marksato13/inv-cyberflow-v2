@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "estado": "preflight_aprobado",
+  "desde_epoch": 1796616120.0,
+  "hasta_epoch": 1796619720.0,
+  "atribucion_causal": "indeterminada_sin_cotas",
+  "intervalo_fisico_ns": null,
+  "observaciones": {
+    "sensor": {
+      "protocolo": "observacion_intervalos_v2",
+      "estado": "observacion_completa",
+      "ok": true,
+      "fallos": [],
+      "insuficiencias": [],
+      "pendiente": null,
+      "equipo": "cyberflow-sensor",
+      "lecturas": 166,
+      "lecturas_lentas": 0,
+      "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+      "continuidad_fisica_garantizada": false,
+      "atribucion_causal": "no_evaluada",
+      "motivo": "observacion"
+    },
+    "dc1": {
+      "protocolo": "observacion_intervalos_v2",
+      "estado": "observacion_completa",
+      "ok": true,
+      "fallos": [],
+      "insuficiencias": [],
+      "pendiente": null,
+      "equipo": "VM-AD-DC",
+      "lecturas": 166,
+      "lecturas_lentas": 0,
+      "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+      "continuidad_fisica_garantizada": false,
+      "atribucion_causal": "no_evaluada",
+      "motivo": "observacion"
+    }
+  },
+  "continuidad_fisica_garantizada": false,
+  "conforme_observacional": true
+}

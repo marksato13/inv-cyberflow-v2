@@ -1,0 +1,21 @@
+{
+  "candidato_operativo": "7bcc77e913c5244e3234f0a1612e4ae99892dcf1",
+  "regla": "diagnostico_adquisicion_v3",
+  "arnes_sha256": "ea4ab5331b05f4222733a6f4bc96c8f6a5e26e177534f77b2bf3417a8edb8e8c",
+  "registrado_epoch": 1796615398.1013215,
+  "duracion_maxima_s": 240.0,
+  "incluye": "arranque, adquisicion, validacion y parada; reloj monotonic y wall",
+  "reserva_parada_s": 30.0,
+  "alineacion": "inicio 20s antes del minuto de primera tanda",
+  "cierre": "al completar tres tandas y validaciones, sin esperar al maximo",
+  "aceptacion": [
+    "3 tandas de 8 consultas por equipo",
+    "TX/RX y protocolo validos",
+    "controlador y vigia conformes",
+    "parada verificada",
+    "duracion total <=240s en ambos relojes"
+  ],
+  "generacion": false,
+  "reintentos": 0,
+  "fallo": "detener; no continuar a hora"
+}
