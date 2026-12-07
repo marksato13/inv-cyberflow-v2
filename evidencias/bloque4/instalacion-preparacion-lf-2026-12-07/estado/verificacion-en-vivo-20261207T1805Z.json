@@ -1,0 +1,33 @@
+{
+  "fecha_utc": "2026-12-07T18:05Z",
+  "verificado_por": "relevo Claude Code, solo lectura salvo la actualizacion del arnes en el bastion",
+  "sensor1": {
+    "usuario": "m4rk (grupos sudo, adm)",
+    "sudo_n_true": "sudo: a password is required (rc 1)",
+    "reglas_nopasswd_existentes": ["systemctl is-active/is-enabled/show/...", "/usr/local/sbin/cf-captura-acotada", "/usr/local/sbin/cf-capturar", "systemctl daemon-reload/enable/disable de unidades V1"],
+    "regla_para_instalar_o_ejecutar_cf_preparacion_captura": "ninguna",
+    "/usr/local/sbin/cf-preparacion-captura": "ausente",
+    "/etc/sudoers.d/cf-preparacion-captura": "ausente",
+    "/etc/sudoers.d": "90-cyberflow, cf-captura-acotada, cyberflow-captura, cyberflow-operacio, cyberflow-operacion, README; todos root:root 0440 (los dos cyberflow-operacio* corregidos 0640->0440 por la recuperacion anterior)",
+    "respaldos": "/var/lib/cyberflow-respaldos/PREP-CAPTURA-20261207-instalacion (existe); ...-instalacion-lf (NO existe: el instalador LF no se ha ejecutado)",
+    "/var/lib/cyberflow-preparacion-captura-20261207": "ausente: intento NO consumido",
+    "staging": {
+      "cf_preparacion_captura_lf.py": "d280be992a7a634c5e3add91774b2914fc02c8535634abfb335e339e6139805c",
+      "instalar_preparacion_sensor_lf.py": "78c6ae2a803f5a8ff68ebce40a42f9488dff4b753ce68b6cc4005e2fdd457abb",
+      "cf_preparacion_captura.py (CRLF, retirado)": "97d2702d0d28296cf0227f6938dc52c376297e0a582af69cfa08181567200d71",
+      "instalar_preparacion_sensor.py (fallido)": "b9b2e774846fa9d1f4a4e69011b6c0d942c4f103876a1c055e24ad052372f652",
+      "reanudar_instalacion_preparacion.py (fallido)": "2ae68d4096280fa5d5b80dd81093b26e007fcf3564eee6952933d82076f472cb"
+    },
+    "procesos_v2_o_captura": "ninguno",
+    "ppi-motor-capture, suricata": "active, active"
+  },
+  "dc1": {"hostname": "VM-AD-DC", "sudo_n": "ok", "ens224": "UP LOWER_UP", "filtro_compila": "ok", "tcpdump_en_marcha": "ninguno"},
+  "clientes": {"10.10.20.20_en_ens34": "si", "python": "3.12.3", "generadores": "ninguno"},
+  "bastion": {
+    "candado_CAPTURA_EN_CURSO": "ausente",
+    "arnes_preparado": "operacion/preparacion_captura_real.py era c3d33e39... (version anterior a 3e13e3f, sin la comprobacion fuera_plazo >40 s); respaldado en respaldo-20261207T180700Z/ y sustituido por el blob de HEAD beeffa96...",
+    "integridad_captura.py": "4f09751f... = HEAD",
+    "contraste_dns.py": "91b3d26d... = HEAD",
+    "CR_en_modulos": 0
+  }
+}
