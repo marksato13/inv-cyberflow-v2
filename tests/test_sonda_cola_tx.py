@@ -8,6 +8,9 @@ import diagnostico_ntp as d
 IP='10.10.10.1';NS=1796617560000000000
 class Socket:
  def __init__(self):self.tx=[];self.sent=[];self.timeout=.8;self.rx_mode='normal';self.old=None
+ def __enter__(self):return self
+ def __exit__(self,*a):pass
+ def setsockopt(self,*a):pass
  def gettimeout(self):return self.timeout
  def settimeout(self,t):self.timeout=t
  def setblocking(self,b):pass
@@ -71,4 +74,17 @@ class ColaTX(unittest.TestCase):
   r=self.consulta(so,0);self.assertEqual(r['asociacion_tx'],'ausente');self.assertIsNone(r['tx_kernel_ns'])
  def test_restaurar_timeout_configurado(self):
   so=Socket();so.timeout=.125;self.consulta(so,0);self.assertEqual(so.timeout,.125)
+ def test_RATE_detiene_envios_y_conserva_denominador(self):
+  so=Socket();so.rx_mode='rate';original=s.una
+  def adquirir(so,ip,i,regla):
+   so.ns=NS+i*4000000000
+   vals=iter([[so.ns,so.ns,so.ns+100],[so.ns+400000,so.ns+400000,so.ns+400100]])
+   return original(so,ip,i,lambda:next(vals),regla)
+  with patch.object(s.socket,'gethostbyname',return_value=IP),patch.object(s.socket,'socket',return_value=so),patch.object(s,'una',side_effect=adquirir):
+   r=s.medir(IP,8,4,.8,regla=d.MODO)
+  self.assertEqual(len(so.sent),1);self.assertEqual(len(r['muestras']),8);self.assertEqual(r['validas'],0)
+  self.assertEqual([m['i'] for m in r['muestras']],list(range(8)))
+  self.assertTrue(all(m['error']=='no_adquirida_tras_RATE' and m['adquirida'] is False for m in r['muestras'][1:]))
+  self.assertTrue(all('tx_kernel_ns' not in m and 'respuesta_hex' not in m for m in r['muestras'][1:]))
+  self.assertEqual(d.auditar(r,r,{'estado':'valido'},'vip_mismo_reloj')['estado'],'indeterminado')
 if __name__=='__main__':unittest.main()

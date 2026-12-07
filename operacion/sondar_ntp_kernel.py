@@ -233,7 +233,17 @@ def medir(host, n, intervalo, espera, inicio_epoch=None, regla="historica"):
             try:
                 muestras.append(una(s, ip, i, regla=regla))
             except (OSError, ValueError) as exc:
-                muestras.append({**getattr(exc, "evidencia", {}), "i": i, "error": str(exc)})
+                fila = {**getattr(exc, "evidencia", {}), "i": i, "error": str(exc)}
+                muestras.append(fila)
+                q = bytes.fromhex(fila.get("respuesta_hex", ""))
+                if (regla == "diagnostico_adquisicion_v3" and len(q) >= 16
+                        and q[1] == 0 and q[12:16] == b"RATE"):
+                    # No seguir a la misma tasa tras KoD. El plan no se reduce:
+                    # los slots restantes quedan explicitamente sin adquirir.
+                    muestras.extend({"i": j, "error": "no_adquirida_tras_RATE",
+                                     "regla": regla, "adquirida": False}
+                                    for j in range(i+1, n))
+                    break
             if i+1 < n:
                 time.sleep(intervalo)
     validas = [x for x in muestras if "error" not in x]
