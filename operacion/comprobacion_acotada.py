@@ -65,6 +65,7 @@ class Procesos:
         # Lista estructurada; los valores no pasan por interpolacion de shell.
         command=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=3',spec['host'],
                  shlex.join(['python3',spec['script'],'--rol',role,'--plan',spec['plan']])]
+        if spec['host']=='localhost':command=['python3',spec['script'],'--rol',role,'--plan',spec['plan']]
         out=(self.base/(role+'.jsonl')).open('x');err=(self.base/(role+'.stderr')).open('x')
         self.files.extend([out,err]);self.ps[role]=subprocess.Popen(command,stdout=out,stderr=err,stdin=subprocess.DEVNULL)
     def comprobar(self,transcurrido):
@@ -88,6 +89,7 @@ class Procesos:
             try:
                 cmd=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=2',spec['host'],
                      shlex.join(['python3',spec['script'],'--rol','parar','--plan',spec['plan']])]
+                if spec['host']=='localhost':cmd=['python3',spec['script'],'--rol','parar','--plan',spec['plan']]
                 r=subprocess.run(cmd,capture_output=True,text=True,timeout=max(.01,min(4,limite-time.monotonic())))
                 return dict(host=spec['host'],rc=r.returncode,stdout=r.stdout,stderr=r.stderr)
             except Exception as e:return dict(host=spec['host'],rc=124,error=str(e))

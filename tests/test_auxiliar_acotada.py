@@ -1,11 +1,23 @@
 """Pruebas del auxiliar privilegiado sin captura, root ni red."""
 import sys,unittest,tempfile,json
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import patch,Mock
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'operacion'))
 import cf_captura_acotada as h
 
 class Auxiliar(unittest.TestCase):
+    def test_vigilante_local_arranca_y_para_sin_ssh(self):
+        import comprobacion_acotada as a
+        import preflight_acotada as pf
+        import time
+        with tempfile.TemporaryDirectory() as td:
+            plan={'trabajadores':{'vigilante-vips':dict(host='localhost',script='/candidato/trabajador.py',plan='/candidato/plan.json')}}
+            ps=a.Procesos(Path(td),plan);p=Mock();p.poll.return_value=0
+            with patch.object(a.subprocess,'Popen',return_value=p) as pop:
+                ps.iniciar('vigilante-vips');self.assertEqual(pop.call_args.args[0][0],'python3')
+            with patch.object(a.subprocess,'run',return_value=Mock(returncode=0,stdout='',stderr='')) as run:
+                self.assertTrue(ps.parar(time.monotonic()+5)['ok']);self.assertEqual(run.call_args.args[0][0],'python3')
+                pf.ssh('localhost','true');self.assertEqual(run.call_args.args[0],['sh','-c','true'])
     def test_filtro_interfaz_salida_y_limite_fijos(self):
         c=h.comando(192)
         self.assertEqual(c[-1],h.FILTER)

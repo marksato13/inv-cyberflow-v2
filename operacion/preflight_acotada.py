@@ -7,7 +7,8 @@ from calendario_acotado import validar
 
 HOSTS={'sensor':'sensor1','dc1':'dcadmin@10.10.10.20','clientes':'clientes','srvdmz':'srvdmz'}
 def ssh(host,cmd,timeout=6):
-    r=subprocess.run(['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=2',host,cmd],capture_output=True,text=True,timeout=timeout)
+    argv=['sh','-c',cmd] if host=='localhost' else ['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=2',host,cmd]
+    r=subprocess.run(argv,capture_output=True,text=True,timeout=timeout)
     return dict(rc=r.returncode,stdout=r.stdout,stderr=r.stderr,epoch=time.time())
 
 def ejecutar(base):
