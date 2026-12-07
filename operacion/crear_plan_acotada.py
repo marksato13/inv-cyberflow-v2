@@ -3,7 +3,7 @@ import argparse,hashlib,json,re
 from pathlib import Path
 from calendario_acotado import TIPO,REGLA,NTP,DNS,validar
 from preparar_fuentes_acotada import FUENTES
-from trabajador_acotada import AUXILIAR_SENSOR
+from trabajador_acotada import AUXILIAR_SENSOR,AUXILIAR_FUENTE
 
 def crear(base,t0):
     if not re.fullmatch(r'[A-Za-z0-9_-]+',base.name):raise ValueError('id_invalido')
@@ -24,7 +24,7 @@ def crear(base,t0):
               trabajadores=workers,nat_revisado_sha256='d1b867d70647dc6abac2cfbe208e1d5c5c4111ee2e943cd29e7b07bec7122efe',
               respaldos={r:'/var/lib/cyberflow-respaldos/'+base.name+'-'+r for r in FUENTES},
               hashes={n:hashlib.sha256((op/n).read_bytes()).hexdigest() for n in names},
-              auxiliar_sensor=dict(ruta=AUXILIAR_SENSOR,sha256=hashlib.sha256((op/'cf_captura_acotada_r2.py').read_bytes()).hexdigest()))
+              auxiliar_sensor=dict(ruta=AUXILIAR_SENSOR,sha256=hashlib.sha256((op/AUXILIAR_FUENTE).read_bytes()).hexdigest()))
     validar(plan)
     with (base/'plan.json').open('x') as f:json.dump(plan,f,indent=2)
     return plan

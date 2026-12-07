@@ -145,7 +145,9 @@ def vigilar(hasta, periodo=2):
         print(json.dumps(x, ensure_ascii=False), flush=True)
         if x.get("alerta"):
             return 3
-        time.sleep(max(0, periodo - (time.time() - x["wall_ns"] / 1e9)))
+        # Nunca dormir mas alla del plazo: la salida queda en hasta + una consulta.
+        time.sleep(max(0, min(periodo - (time.time() - x["wall_ns"] / 1e9),
+                              hasta - time.time())))
     return 0
 
 

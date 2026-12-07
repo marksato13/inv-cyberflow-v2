@@ -92,7 +92,10 @@ def verificar_scripts(base, regla="historica_025"):
 
 
 def ultima_linea(ruta):
-    lineas = ruta.read_text(encoding="utf-8-sig").splitlines()
+    texto = ruta.read_text(encoding="utf-8-sig")
+    # Un fragmento sin salto final es una escritura en curso: se usa la ultima
+    # fila completa. Sin ninguna fila completa sigue siendo ilegible.
+    lineas = texto.split("\n")[:-1] if "\n" in texto else texto.splitlines()
     dato = json.loads(lineas[-1])
     if not isinstance(dato, dict):
         raise ValueError("objeto JSON requerido")

@@ -3,8 +3,9 @@ import argparse,json,math,os,re,signal,subprocess,sys,time
 from pathlib import Path
 from calendario_acotado import validar,Reloj
 
-# Identidad nueva (r2): el auxiliar historico y su candado consumido se conservan sin rearmar.
-AUXILIAR_SENSOR='/usr/local/sbin/cf-captura-acotada-r2'
+# Identidad nueva (r3): los auxiliares historico y r2 y sus candados consumidos se conservan sin rearmar.
+AUXILIAR_SENSOR='/usr/local/sbin/cf-captura-acotada-r3'
+AUXILIAR_FUENTE='cf_captura_acotada_r3.py'
 
 def emitir(x):print(json.dumps(x),flush=True)
 def ticks(pid):return Path(f'/proc/{pid}/stat').read_text().split()[21]
@@ -58,6 +59,10 @@ def detener(base):
     emitir(dict(tipo='parada',resultados=resultados))
     return 0 if resultados and all(x['ok'] for x in resultados) else 3
 
+# Fin de los vigilantes: cubren +200 (CAPTURA) y terminan antes de que el supervisor
+# deje de esperarlos (+204). Antes era +203 y podian salir hasta ~+205.
+VIGILANCIA_HASTA=201
+
 def ejecutar_captura(base,role,iface,t0):
     from integridad_captura import cerrar_manifiesto
     who=role[8:];abortado=[False];proc=None;stream=None;rc=None;error=None;terminado=False
@@ -109,9 +114,9 @@ def main():
     signal.alarm(max(1,math.ceil(t0+205-time.time())))
     if role.startswith('vigilante-'):
         if role=='vigilante-vips':
-            cmd=[sys.executable,str(op/'validar_reloj_vips.py'),'--hasta-epoch',str(t0+203)]
+            cmd=[sys.executable,str(op/'validar_reloj_vips.py'),'--hasta-epoch',str(t0+VIGILANCIA_HASTA)]
         else:
-            cmd=[sys.executable,str(op/'vigilar_reloj_c10.py'),'-','--hasta-epoch',str(t0+203),'--desde-epoch',str(t0+8),'--adquirente','nativo','--regla','observacion_intervalos_v2']
+            cmd=[sys.executable,str(op/'vigilar_reloj_c10.py'),'-','--hasta-epoch',str(t0+VIGILANCIA_HASTA),'--desde-epoch',str(t0+8),'--adquirente','nativo','--regla','observacion_intervalos_v2']
         os.execv(sys.executable,cmd)
     if role.startswith('ntp_'):
         from sonda_absoluta import medir

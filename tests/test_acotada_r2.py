@@ -40,8 +40,9 @@ class R2(unittest.TestCase):
         self.assertTrue(raw.startswith(b'#!/usr/bin/python3 -I\n'))
         self.assertNotIn(b'\r', raw)
 
-    def test_trabajador_y_preflight_usan_r2(self):
-        self.assertEqual(trabajador.AUXILIAR_SENSOR, '/usr/local/sbin/cf-captura-acotada-r2')
+    def test_trabajador_y_preflight_no_usan_el_historico(self):
+        # Desde R3 el auxiliar activo es r3 (ver test_acotada_r3); r2 queda como historico.
+        self.assertNotEqual(trabajador.AUXILIAR_SENSOR, '/usr/local/sbin/cf-captura-acotada-r2')
         for f in ('trabajador_acotada.py', 'preflight_acotada.py'):
             self.assertNotIn("'/usr/local/sbin/cf-captura-acotada'", (OP / f).read_text(encoding='utf-8'))
 
@@ -54,18 +55,6 @@ class R2(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     r2.main(['comprobar'])
                 run.assert_not_called()
-
-    def test_plan_fija_sha_del_auxiliar(self):
-        import crear_plan_acotada as cp
-        real = Path.read_bytes
-
-        def leer(self):  # libcf_reloj.so se compila en Linux; no esta en el repositorio
-            return b'' if self.name == 'libcf_reloj.so' else real(self)
-        with tempfile.TemporaryDirectory() as td, patch.object(Path, 'read_bytes', leer):
-            plan = cp.crear(Path(td) / 'ACOTADA-R2-PRUEBA', 2000000000)
-        self.assertEqual(plan['auxiliar_sensor'], dict(
-            ruta='/usr/local/sbin/cf-captura-acotada-r2',
-            sha256=hashlib.sha256((OP / 'cf_captura_acotada_r2.py').read_bytes()).hexdigest()))
 
     def test_instalador_espera_los_hashes_publicados(self):
         self.assertEqual(constante('instalar_acotada_r2_sensor.py', 'AUX_SHA'),
