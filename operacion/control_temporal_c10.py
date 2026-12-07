@@ -183,6 +183,9 @@ def comprobar(base: Path, ahora=None, vivo=_vivo, solo_preflight=False):
     if cfg.get("tipo") == "comprobacion_acotada_v1":
         from comprobacion_acotada import comprobar as comprobar_acotada
         return comprobar_acotada(base, ahora, vivo)
+    if cfg.get("tipo") == "hora_integrada_v1":
+        from hora_integrada import comprobar as comprobar_hora
+        return comprobar_hora(base, ahora, vivo, solo_preflight)
     if cfg.get("regla") not in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
         return _comprobar_base(base, ahora, vivo, solo_preflight)
     from observacion_intervalos import comprobar_archivo, auditar
