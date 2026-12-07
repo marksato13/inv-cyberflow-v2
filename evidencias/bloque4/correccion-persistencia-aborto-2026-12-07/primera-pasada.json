@@ -1,0 +1,36 @@
+{
+ "codigo_salida": 1,
+ "cuentas": {
+  "passed": 75,
+  "failed": 3
+ },
+ "fallidas": [
+  {
+   "id": "TESIS/CYBERFLOW/cyberflow-v2/tests/test_acotada_absoluta.py::Acotada::test_c10_no_resta_offset_ni_cambia_ventana",
+   "fase": "call"
+  },
+  {
+   "id": "TESIS/CYBERFLOW/cyberflow-v2/tests/test_acotada_absoluta.py::Acotada::test_c10_real_aprobado_diferencias_y_captura_completa",
+   "fase": "call"
+  },
+  {
+   "id": "TESIS/CYBERFLOW/cyberflow-v2/tests/test_acotada_absoluta.py::Acotada::test_cadena_desde_vacio_hasta_c10_y_cierre",
+   "fase": "call"
+  }
+ ],
+ "duracion_s": 16.77,
+ "inicio_utc": "2026-12-07T15:55:49Z",
+ "argumentos": [
+  "..\\TESIS\\CYBERFLOW\\cyberflow-v2\\tests\\test_persistencia_aborto.py",
+  "..\\TESIS\\CYBERFLOW\\cyberflow-v2\\tests\\test_sonda_cola_tx.py",
+  "..\\TESIS\\CYBERFLOW\\cyberflow-v2\\tests\\test_acotada_absoluta.py",
+  "..\\TESIS\\CYBERFLOW\\cyberflow-v2\\tests\\test_auxiliar_acotada.py",
+  "-q"
+ ],
+ "python": "3.14.3",
+ "pytest": "9.0.3",
+ "plataforma": "Windows-11-10.0.26300-SP0",
+ "cpu": 14,
+ "commit": "1788ffab5fb23b9b144292d6b7f20dcda0f9675e",
+ "arbol_con_cambios": true
+}

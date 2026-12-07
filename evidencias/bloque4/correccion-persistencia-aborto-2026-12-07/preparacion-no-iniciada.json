@@ -1,0 +1,5 @@
+{
+  "rc": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nAssertionError: CompletedProcess(args=['ssh', '-n', 'sensor1', 'sha256sum /usr/local/sbin/cf-preparacion-captura'], returncode=1, stdout='', stderr='sha256sum: /usr/local/sbin/cf-preparacion-captura: No such file or directory\\n')\n"
+}
