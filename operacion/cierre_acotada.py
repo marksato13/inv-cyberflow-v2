@@ -34,7 +34,8 @@ def evaluar(base,plan):
     import revisar_criterios as criterios
     from anclas_dns_acotada import utc
     ms=[leer(base/('captura_'+x+'-manifiesto.json')) for x in ('sensor','dc1')]
-    if any(m['ok'] is not True for m in ms):raise ValueError('captura_no_integra')
+    from integridad_captura import manifiesto_valido
+    if any(not manifiesto_valido(m,base/('captura_'+role+'.pcap')) for role,m in zip(('sensor','dc1'),ms)):raise ValueError('captura_no_integra')
     tx=[json.loads(l) for l in (base/'anclas.jsonl').read_text().splitlines()]
     if len(tx)!=32 or any(t.get('error') for t in tx):raise ValueError('anclas_incompletas')
     if len({t['transaccion_id'] for t in tx})!=32:raise ValueError('anclas_duplicadas')

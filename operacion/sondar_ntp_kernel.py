@@ -57,7 +57,8 @@ def una(s, ip, i, adquirir=None, regla="historica"):
     evidencia = {"i": i}
     try:
         return _una(s, ip, i, adquirir, evidencia, regla)
-    except (OSError, ValueError) as exc:
+    except Exception as exc:
+        evidencia['error_tipo'] = type(exc).__name__
         raise Rechazo(str(exc), evidencia) from exc
 
 
@@ -85,12 +86,13 @@ def recoger_tx(s, peticion, evidencia):
                 time.sleep(.001)
                 continue
             vacia = False
-            marca = kernel_sello(anc)
             coincide = len(paquete) >= len(peticion) and paquete.endswith(peticion)
             fila = dict(paquete_tx_hex=paquete.hex(), flags_tx=flags,
-                        tx_kernel_ns=marca, origen=list(origen),
+                        tx_kernel_ns=None, origen=None if origen is None else list(origen),
+                        ancilares=[dict(nivel=a,tipo=b,datos_hex=c.hex()) for a,b,c in anc] if isinstance(anc,list) else anc,
                         consulta_actual=coincide)
             filas.append(fila)
+            fila['tx_kernel_ns'] = kernel_sello(anc)
             if coincide:
                 candidatos.append(fila)
         if not vacia:
@@ -128,15 +130,24 @@ def _una(s, ip, i, adquirir, evidencia, regla):
     evidencia.update(consulta_hex=bytes(p).hex(), destino=[ip,123], adquirente="nativo")
     evidencia["envio_bytes"] = s.sendto(p, (ip, 123))
     if regla == "diagnostico_adquisicion_v3":
+        error_rx = None
         try:
             respuesta, anc_rx, flags_rx, origen = s.recvmsg(512, 512)
-            evidencia.update(flags_rx=flags_rx, rx_kernel_ns=kernel_sello(anc_rx),
-                             respuesta_hex=respuesta.hex(), origen=list(origen))
+            evidencia.update(flags_rx=flags_rx, respuesta_hex=respuesta.hex(),
+                             origen=None if origen is None else list(origen),
+                             ancilares_rx=[dict(nivel=a,tipo=b,datos_hex=c.hex()) for a,b,c in anc_rx] if isinstance(anc_rx,list) else anc_rx)
+            evidencia['rx_kernel_ns'] = kernel_sello(anc_rx)
             despues = adquirir()
             evidencia["adquisicion_fin_ns"] = list(despues)
-        finally:
-            # Tambien tras timeout: conserva TX aunque no exista RX/bracket final.
+        except Exception as exc:
+            error_rx = exc
+            evidencia['error_adquisicion'] = dict(tipo=type(exc).__name__,mensaje=str(exc))
+        try:
             recoger_tx(s, bytes(p), evidencia)
+        except Exception as exc:
+            evidencia['error_recogida_tx'] = dict(tipo=type(exc).__name__,mensaje=str(exc))
+            if error_rx is None:raise
+        if error_rx is not None:raise error_rx
         despues_ns, despues_mono = despues[1], (despues[0]+despues[2])//2
     else:
         respuesta, anc_rx, flags_rx, origen = s.recvmsg(512, 512)

@@ -82,15 +82,15 @@ class Procesos:
         # SIGTERM al SSH no demuestra parada remota. Cada trabajador tiene
         # plazo local; ademas se ejecuta parada por PID registrado en su carpeta.
         resultados=[]
-        for proc in self.ps.values():
-            if proc.poll() is None:proc.terminate()
+        # Mantener SSH y stdout abiertos hasta que los trabajadores cierren
+        # capturas y manifiestos. Cortar antes el canal pierde evidencia.
         from concurrent.futures import ThreadPoolExecutor
         def stop(spec):
             try:
                 cmd=['ssh','-n','-o','BatchMode=yes','-o','ConnectTimeout=2',spec['host'],
                      shlex.join(['python3',spec['script'],'--rol','parar','--plan',spec['plan']])]
                 if spec['host']=='localhost':cmd=['python3',spec['script'],'--rol','parar','--plan',spec['plan']]
-                r=subprocess.run(cmd,capture_output=True,text=True,timeout=max(.01,min(4,limite-time.monotonic())))
+                r=subprocess.run(cmd,capture_output=True,text=True,timeout=max(.01,min(8,limite-time.monotonic())))
                 return dict(host=spec['host'],rc=r.returncode,stdout=r.stdout,stderr=r.stderr)
             except Exception as e:return dict(host=spec['host'],rc=124,error=str(e))
         unique={s['host']:s for s in self.plan['trabajadores'].values()}

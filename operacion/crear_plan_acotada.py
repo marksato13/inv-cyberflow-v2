@@ -15,7 +15,7 @@ def crear(base,t0):
     for role,host in roles.items():
         remote=Path(homes[host])/'cyberflow-v2/revisiones'/base.name
         workers[role]=dict(host=host,script=str(remote/'operacion/trabajador_acotada.py'),plan=str(remote/'plan.json'))
-    names=['calendario_acotado.py','sonda_absoluta.py','anclas_dns_acotada.py','trabajador_acotada.py',
+    names=['integridad_captura.py','calendario_acotado.py','sonda_absoluta.py','anclas_dns_acotada.py','trabajador_acotada.py',
            'sondar_ntp_kernel.py','diagnostico_ntp.py','adquirir_reloj.py','libcf_reloj.so','vigilar_reloj_c10.py','observacion_intervalos.py','validar_reloj_vips.py']
     plan=dict(tipo=TIPO,regla=REGLA,maximo_s=240,captura_s=[8,200],ntp_s=list(NTP),dns_s=list(DNS),
               fin_tanda_s=168,cierre_s=210,tardanza_max_s=.05,reintentos=0,perfiles=False,continuar_hora=False,

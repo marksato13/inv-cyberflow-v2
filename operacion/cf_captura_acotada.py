@@ -18,7 +18,7 @@ def duracion(valor):
 
 def comando(n):
     return ['/usr/bin/timeout','--signal=INT','--kill-after=2',str(duracion(n)),
-            '/usr/bin/tcpdump','-i','ens37','-n','-s','0','-U','-w','-',FILTER]
+            '/usr/bin/tcpdump','--immediate-mode','-i','ens37','-n','-s','0','-U','-w','-',FILTER]
 
 def ticks(pid):return Path('/proc/%d/stat'%pid).read_text().split()[21]
 

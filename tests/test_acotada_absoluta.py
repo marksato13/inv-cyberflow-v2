@@ -31,7 +31,9 @@ def fixture_cierre(base,p,desfase=.001,primera=48):
                 sensor.append((t+dt,paquete.trama(response,vlan=10 if response else 20,ident=44000+i)))
                 sensor.append((t+dt+.0001,paquete.trama(response,vlan=20 if response else 10,ttl=63,ident=44000+i)))
     paquete.pcap(base/'captura_sensor.pcap',sensor);paquete.pcap(base/'captura_dc1.pcap',dc)
-    for role in ('sensor','dc1'):ar.guardar(base/(f'captura_{role}-manifiesto.json'),dict(ok=True,inicio=1008,fin=1200))
+    from integridad_captura import inspeccionar
+    for role in ('sensor','dc1'):
+        ar.guardar(base/(f'captura_{role}-manifiesto.json'),dict(ok=True,inicio=1008,fin=1200,parcial=False,terminado=True,descartados_kernel=0,pcap_inspeccion=inspeccionar(base/('captura_'+role+'.pcap'))))
     (base/'anclas.jsonl').write_text(''.join(json.dumps(t)+'\n' for t in txs))
     clocks={r:dict(rc=0,stdout='NTPSynchronized=yes\n') for r in ('sensor1','dc1','clientes','srvdmz')}
     ar.guardar(base/'precondiciones.json',dict(relojes_inicio=clocks));ar.guardar(base/'relojes-fin.json',clocks)
