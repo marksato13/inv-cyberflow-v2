@@ -1,6 +1,6 @@
 # Revision RATE, TX, C10 e intervalos
 
-Se conserva **V2-ADQV3-D60-20261207T040636Z = no_aprobada** y su [entrega](../hora-adquisicion-v3-2026-12-06/INFORME.md). Candidato corregido: `e7686d014c13f41fdc7c118b4abfd727f2470835`. **Sin despliegue, sin nueva captura real, sin otra hora ni 49 h.** Las consultas de esta revision fueron de lectura de configuracion/logs y analisis de originales, no sondas NTP de carga.
+Se conserva **V2-ADQV3-D60-20261207T040636Z = no_aprobada** y su [entrega](../hora-adquisicion-v3-2026-12-06/INFORME.md). Candidato corregido: `7abe6c9691c05d2d94f76ae2e2704d1cb963e504`. **Sin despliegue, sin nueva captura real, sin otra hora ni 49 h.** Las consultas de esta revision fueron de lectura de configuracion/logs y analisis de originales, no sondas NTP de carga.
 
 ## 1. Emisor RATE y concurrencia
 
@@ -32,11 +32,11 @@ Antes de una ejecucion deben inventariarse las direcciones concretas, fijarse T0
 
 ## 2. Correccion de asociacion TX
 
-El modo diagnostico ahora examina la peticion completa en cada mensaje de MSG_ERRQUEUE, en vez de aceptar la primera marca disponible. Conserva todos los mensajes leidos, incluidas marcas antiguas/no asociadas, y drena tambien tras timeout sin fabricar RX/bracket final. Acepta una sola coincidencia con marca integra; mas de una coincidencia, truncamiento, ausencia, error o cola no agotada en el limite de 50 lecturas rechazan. Las filas no consumidas por alcanzar ese limite no se presentan como observadas. Se restaura el timeout original del socket. RX tardio con originate distinto y RATE siguen rechazados; no se toma una respuesta posterior para ocultar el error. Se conservan los modos historicos y archivos antiguos.
+El modo diagnostico ahora examina la peticion completa en cada mensaje de MSG_ERRQUEUE, en vez de aceptar la primera marca disponible. Conserva todos los mensajes leidos, incluidas marcas antiguas/no asociadas, y drena tambien tras timeout sin fabricar RX/bracket final. Acepta una sola coincidencia con marca integra; mas de una coincidencia, truncamiento, ausencia, error o cola no agotada en el limite de 50 lecturas rechazan. Las filas no consumidas por alcanzar ese limite no se presentan como observadas. Se restaura el timeout original del socket. RX tardio con originate distinto y RATE siguen rechazados; no se toma una respuesta posterior para ocultar el error. En V3, recibir RATE corta los envios restantes de la tanda; los slots pendientes quedan como no_adquirida_tras_RATE, sin marcas inventadas y sin reducir el denominador de ocho. Una regresion ejecuta medir y verifica un solo envio y ocho registros. Se conservan los modos historicos y archivos antiguos.
 
 La unicidad se refiere a los mensajes observados durante esta adquisicion acotada; no se declara que el kernel no pueda entregar otros eventos posteriormente. Estos se conservaran como no asociados a la siguiente consulta. TX_SCHED marca antes del planificador, RX_SOFTWARE en recepcion software; no equivalen a salida/entrada fisica del cable. [Documentacion del kernel](https://www.kernel.org/doc/html/latest/networking/timestamping.html) explica la entrega en cola y multiples marcas en capas virtuales. No se cambia a OPT_ID ni se exige una ABI nueva en esta correccion: la peticion completa y orden temporal validado proporcionan la asociacion conservadora usada aqui.
 
-Diez regresiones nuevas incluyen timeout con marca pendiente y siguiente consulta, timeout con TX ya disponible, respuesta tardia, RATE con TX correcto, marca antigua, duplicacion ambigua, truncamiento, cola no agotada, ausencia y restauracion de timeout. La prueba de cadena operativa real (con dobles de IO/procesos) se amplio con timeout/RATE/TX no asociado, verificando supervisor, controlador, vigia y no aprobacion global.
+Once regresiones nuevas incluyen timeout con marca pendiente y siguiente consulta, timeout con TX ya disponible, respuesta tardia, RATE con TX correcto, marca antigua, duplicacion ambigua, truncamiento, cola no agotada, ausencia y restauracion de timeout. La prueba de cadena operativa real (con dobles de IO/procesos) se amplio con timeout/RATE/TX no asociado, verificando supervisor, controlador, vigia y no aprobacion global.
 
 ## 3. C10 y marcas
 
@@ -48,8 +48,10 @@ Diez regresiones nuevas incluyen timeout con marca pendiente y siguiente consult
 
 ## 5. Validacion y comprobacion preparada
 
-Windows: **505 passed, 75 subtests passed, 12 skipped** (omisiones de plataforma). Python 3.12.3/Sensor1 y 3.13.5/bastion: diez pruebas nuevas de cola, ocho de adquisicion y cuatro de cadena, todas aprobadas con dobles, sin instalacion. [Regresiones Windows](regresiones-windows.json) y [Linux](regresiones-linux.json). Los errores de consulta administrativa de esta revision se documentan como limites, no se confunden con fallos de la ejecucion conservada.
+Windows: **506 passed, 75 subtests passed, 12 skipped** (omisiones de plataforma). Python 3.12.3/Sensor1 y 3.13.5/bastion: once pruebas nuevas de cola, ocho de adquisicion y cuatro de cadena, todas aprobadas con dobles, sin instalacion. [Regresiones Windows](regresiones-windows.json) y [Linux](regresiones-linux.json). Los errores de consulta administrativa de esta revision se documentan como limites, no se confunden con fallos de la ejecucion conservada.
 
 [Plan real acotado](comprobacion-acotada.json): maximo 240 s incluidos cierre y parada, una tanda NTP por equipo, 32 DNS identificados, capturas de ambas referencias, calendario fijo, sin generadores de perfiles, sin repeticion ni continuacion automatica. Preparado para revision, **no ejecutado**. Faltan asignacion verificada de fuentes y T0 antes de poder instanciarlo; no se simulan esos datos como si fueran reales. Los fallos deliberados se verifican con dobles, no provocando RATE en el servicio de produccion.
 
 [Indice](INDICE.md), [reproduccion](REPRODUCCION.md) y [SHA-256](SHA256.json). Los originales siguen privados; la proyeccion DNS permite revisar claves/tiempos/multiplicidad, no contenido HTTP, autenticidad fisica de timestamps ni payload DNS completo. Ninguna prueba offline acredita estabilidad durante una hora.
+
+Estado final cotejado por lectura: V2 detenido, V1 activo, Clientes encendida sin generadores; sin despliegue. [Comprobacion saneada](estado-final.json).

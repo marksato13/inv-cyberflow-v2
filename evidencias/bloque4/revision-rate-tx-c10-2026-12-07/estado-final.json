@@ -1,0 +1,61 @@
+{
+  "epoch_verificacion": 1796623657.9404073,
+  "sin_despliegue": true,
+  "hashes_bastion": {
+    "sondar_ntp_kernel.py": "1b563a316d64d26a0ca8ec72a273a8bee48dca305f2c51ba6921f1e903c805b6",
+    "diagnostico_ntp.py": "0fb5aaa9b82578831a93e089f21102c1108c0bfa8d5b0a0aef381cd09393a517"
+  },
+  "parada_rc": 0,
+  "comprobaciones": [
+    {
+      "comprobacion": "bastion_candado",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "bastion_procesos",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_procesos_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_v1_servicios",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_anillo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_unidad_tcpdump_ring",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_codigo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_esxi",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_procesos",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "srvdmz_tcpdump_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "dc1_registro_dns",
+      "resultado": "ok"
+    }
+  ],
+  "resumen": {
+    "parado": "si",
+    "fallos": 0,
+    "no_verificados": 0
+  },
+  "estado": "V2 detenido; V1 activo; Clientes encendida sin generadores"
+}

@@ -8,6 +8,7 @@
 | Mediana de 16.794 ms y emparejamiento/unidades | [C10.md](C10.md), [263 filas con marcas](c10-marcas-reconstruidas.json) |
 | DNS entre ambas referencias | [522 filas](dns-paquetes.json), [relaciones](dns-relaciones.json), [86 enlaces C10](dns-enlaces-c10.json), [saneamiento antes/despues](dns-verificacion.json) |
 | Cero inicial y fin dinamico archivador | [Intervalos](INTERVALOS.md), [eventos y tope](archivador-intervalos.json) |
+| Estado final sin despliegue | [Comprobaciones](estado-final.json) |
 | Preparacion real acotada no ejecutada | [Plan de 240 s](comprobacion-acotada.json) |
 | Reproduccion y limites | [REPRODUCCION.md](REPRODUCCION.md), [script](reproducir.py), SHA256.json |
 
