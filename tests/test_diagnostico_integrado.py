@@ -26,11 +26,16 @@ def consulta(t, i, ip, defecto=None, regla=d.MODO):
         def settimeout(self,*a):pass
         def setblocking(self,*a):pass
         def recvmsg(self,*args):
-            if len(args)>2:return bytes(self.p),ns+110000,0,(ip,123)
+            if len(args)>2:
+                if getattr(self,'tx_leido',False):raise BlockingIOError()
+                self.tx_leido=True
+                return (b'x'*48 if defecto=='tx_no_asociado' else bytes(self.p)),ns+110000,0,(ip,123)
+            if defecto=='timeout':raise TimeoutError('timed out')
             q=bytearray(48);q[0]=0x24;q[1]=2;q[12:16]=b'\1\2\3\4'
             q[24:32]=self.p[40:48]
             q[32:40]=s.ntp_sello(ns+210000);q[40:48]=s.ntp_sello(ns+220000)
             if defecto=='protocolo':q[24:32]=bytes(8)
+            if defecto=='rate':q[0]=0xe4;q[1]=0;q[12:16]=b'RATE'
             return bytes(q),None if defecto=='marca' else ns+320000,0,(ip,123)
     a=[ns,ns,ns+102315];b=[ns+500000,ns+500000,ns+500143]
     if defecto=='exceso':b[1]+=200000
@@ -105,7 +110,7 @@ class Integracion(unittest.TestCase):
         self.assertFalse(ct.comprobar(b,now,lambda p:True)['ok'])
 
     def test_invalidos_detienen_supervisor_control_y_vigia(self):
-        for defecto in ('protocolo','marca','exceso','perdida'):
+        for defecto in ('protocolo','marca','exceso','perdida','timeout','rate','tx_no_asociado'):
             with self.subTest(defecto=defecto):
                 b,rc,now,ps=self.ejecutar(defecto);self.assertEqual(rc,3)
                 self.assertFalse((b/'fin.json').exists());self.assertEqual(len(json.loads((b/'tanda-1800-sensor.json').read_text())['muestras']),8)

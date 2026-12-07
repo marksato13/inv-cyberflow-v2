@@ -61,6 +61,59 @@ def una(s, ip, i, adquirir=None, regla="historica"):
         raise Rechazo(str(exc), evidencia) from exc
 
 
+def recoger_tx(s, peticion, evidencia):
+    """V3: drena una cola acotada; nunca atribuye por orden de llegada.
+
+    Se conserva cada mensaje, incluido el de consultas anteriores. Mas de una
+    marca para la misma peticion es ambigua (TX_SCHED puede marcar varias capas).
+    No se vacia ni descarta la cola antes del envio. No modifica modos historicos.
+    """
+    filas = evidencia.setdefault("cola_tx", [])
+    candidatos = []
+    espera = s.gettimeout() if hasattr(s, "gettimeout") else .8
+    vacia = False
+    try:
+        s.setblocking(False)
+        for _ in range(50):
+            try:
+                paquete, anc, flags, origen = s.recvmsg(
+                    512, 512, socket.MSG_ERRQUEUE | socket.MSG_DONTWAIT)
+            except BlockingIOError:
+                vacia = True
+                if candidatos:
+                    break
+                time.sleep(.001)
+                continue
+            vacia = False
+            marca = kernel_sello(anc)
+            coincide = len(paquete) >= len(peticion) and paquete.endswith(peticion)
+            fila = dict(paquete_tx_hex=paquete.hex(), flags_tx=flags,
+                        tx_kernel_ns=marca, origen=list(origen),
+                        consulta_actual=coincide)
+            filas.append(fila)
+            if coincide:
+                candidatos.append(fila)
+        if not vacia:
+            evidencia["asociacion_tx"] = "cola_no_agotada"
+        elif len(candidatos) != 1:
+            evidencia["asociacion_tx"] = "ambigua" if candidatos else "ausente"
+        elif candidatos[0]["flags_tx"] & (socket.MSG_TRUNC | socket.MSG_CTRUNC):
+            evidencia["asociacion_tx"] = "truncada"
+        elif candidatos[0]["tx_kernel_ns"] is None:
+            evidencia["asociacion_tx"] = "sin_marca"
+        else:
+            evidencia["asociacion_tx"] = "unica_por_peticion"
+            evidencia.update({k: candidatos[0][k] for k in
+                              ("paquete_tx_hex", "flags_tx", "tx_kernel_ns")})
+    except OSError as exc:
+        evidencia["asociacion_tx"] = "error_cola"
+        evidencia["error_cola_tx"] = str(exc)
+    finally:
+        s.settimeout(espera)
+    if evidencia.get("asociacion_tx") != "unica_por_peticion":
+        evidencia["tx_kernel_ns"] = None
+
+
 def _una(s, ip, i, adquirir, evidencia, regla):
     p = bytearray(48)
     p[0] = 0x23
@@ -74,29 +127,44 @@ def _una(s, ip, i, adquirir, evidencia, regla):
     p[40:48] = ntp_sello(antes_ns)
     evidencia.update(consulta_hex=bytes(p).hex(), destino=[ip,123], adquirente="nativo")
     evidencia["envio_bytes"] = s.sendto(p, (ip, 123))
-    respuesta, anc_rx, flags_rx, origen = s.recvmsg(512, 512)
-    evidencia["flags_rx"] = flags_rx
-    evidencia["rx_kernel_ns"] = kernel_sello(anc_rx)
-    evidencia.update(respuesta_hex=respuesta.hex(), origen=list(origen))
-    despues = adquirir()
-    despues_ns, despues_mono = despues[1], (despues[0]+despues[2])//2
-    evidencia.update(adquisicion_fin_ns=list(despues),respuesta_hex=respuesta.hex(),
-                     origen=list(origen),consulta_hex=bytes(p).hex())
-    tx = None
-    s.setblocking(False)
-    try:
-        for _ in range(50):
-            try:
-                paquete_tx, anc_tx, flags_tx, _ = s.recvmsg(512, 512, socket.MSG_ERRQUEUE | socket.MSG_DONTWAIT)
-                evidencia.update(paquete_tx_hex=paquete_tx.hex(), flags_tx=flags_tx)
-                tx = kernel_sello(anc_tx)
-                evidencia["tx_kernel_ns"] = tx
-                if tx is not None:
-                    break
-            except BlockingIOError:
-                time.sleep(0.001)
-    finally:
-        s.settimeout(.8)
+    if regla == "diagnostico_adquisicion_v3":
+        try:
+            respuesta, anc_rx, flags_rx, origen = s.recvmsg(512, 512)
+            evidencia.update(flags_rx=flags_rx, rx_kernel_ns=kernel_sello(anc_rx),
+                             respuesta_hex=respuesta.hex(), origen=list(origen))
+            despues = adquirir()
+            evidencia["adquisicion_fin_ns"] = list(despues)
+        finally:
+            # Tambien tras timeout: conserva TX aunque no exista RX/bracket final.
+            recoger_tx(s, bytes(p), evidencia)
+        despues_ns, despues_mono = despues[1], (despues[0]+despues[2])//2
+    else:
+        respuesta, anc_rx, flags_rx, origen = s.recvmsg(512, 512)
+        evidencia["flags_rx"] = flags_rx
+        evidencia["rx_kernel_ns"] = kernel_sello(anc_rx)
+        evidencia.update(respuesta_hex=respuesta.hex(), origen=list(origen))
+        despues = adquirir()
+        despues_ns, despues_mono = despues[1], (despues[0]+despues[2])//2
+        evidencia.update(adquisicion_fin_ns=list(despues),respuesta_hex=respuesta.hex(),
+                         origen=list(origen),consulta_hex=bytes(p).hex())
+    if regla == "diagnostico_adquisicion_v3":
+        tx = evidencia.get("tx_kernel_ns")
+    else:
+        tx = None
+        s.setblocking(False)
+        try:
+            for _ in range(50):
+                try:
+                    paquete_tx, anc_tx, flags_tx, _ = s.recvmsg(512, 512, socket.MSG_ERRQUEUE | socket.MSG_DONTWAIT)
+                    evidencia.update(paquete_tx_hex=paquete_tx.hex(), flags_tx=flags_tx)
+                    tx = kernel_sello(anc_tx)
+                    evidencia["tx_kernel_ns"] = tx
+                    if tx is not None:
+                        break
+                except BlockingIOError:
+                    time.sleep(0.001)
+        finally:
+            s.settimeout(.8)
     rx = evidencia["rx_kernel_ns"]
     evidencia.update(t1_usuario_ns=antes_ns,t4_usuario_ns=despues_ns,
                      t1_raw_ns=antes_mono,t4_raw_ns=despues_mono,

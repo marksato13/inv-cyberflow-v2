@@ -10,6 +10,8 @@ def validar(m, ip):
     from sondar_ntp_kernel import comparar_adquisiciones, ntp_sello
     r = copy.deepcopy(m)
     motivos = []
+    if 'asociacion_tx' in m and m['asociacion_tx'] != 'unica_por_peticion':
+        motivos.append('asociacion_tx:'+str(m['asociacion_tx']))
     try:
         a, b = m['adquisicion_inicio_ns'], m['adquisicion_fin_ns']
         if any(not isinstance(x, list) or len(x) != 3 or
