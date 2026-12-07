@@ -13,3 +13,5 @@ Para repetir únicamente las regresiones offline:
 Prueba registrada en Windows: 495 passed, 12 skipped, 72 subtests passed. Los 12 omitidos son tests de comprobar_parado, aprobados con unittest Linux en los tres equipos. Los logs de compatibilidad incluyen nombres de tests, Python y retorno. No son cotas físicas ni mediciones de rendimiento del laboratorio.
 
 Los scripts de despliegue y ejecutor técnico se publican como evidencia de lo ejecutado, **no deben ejecutarse para reproducir esta entrega**. El ejecutor original contiene el defecto documentado de no aplicar su máximo temporal al resultado final.
+
+Verificado desde clon limpio del commit 27776d8: rc=0 y dictamen reproducido no_aprobado. [Registro](verificacion-clon.json). El commit posterior solo añade este registro y su referencia/hash.
