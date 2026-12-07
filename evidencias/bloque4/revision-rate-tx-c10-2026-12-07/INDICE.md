@@ -10,6 +10,7 @@
 | Cero inicial y fin dinamico archivador | [Intervalos](INTERVALOS.md), [eventos y tope](archivador-intervalos.json) |
 | Estado final sin despliegue | [Comprobaciones](estado-final.json) |
 | Preparacion real acotada no ejecutada | [Plan de 240 s](comprobacion-acotada.json) |
+| Clon limpio | [Resultado y commit comprobado](verificacion-clon.json) |
 | Reproduccion y limites | [REPRODUCCION.md](REPRODUCCION.md), [script](reproducir.py), SHA256.json |
 
 No se publican mapas inversos, PCAP/EVE originales, payloads, credenciales ni configuracion completa ajena a NTP. La proyeccion permite revisar relaciones y marcas; autenticidad fisica de los relojes, datagrama-a-PID historico y contenido completo siguen dependiendo de originales/instrumentacion no disponible. Los archivos originales no se reconstruyen artificialmente.

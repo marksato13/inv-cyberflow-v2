@@ -20,3 +20,5 @@ No se recalculan publicamente todos los payloads, TTL/respuestas DNS ni la integ
 El plan real de 240 s no se ejecuto. Sus casos de fallos deliberados se validaron offline; no se indujo RATE en produccion. Las fuentes diagnosticas concretas, T0 y aprobacion de la nueva cadencia siguen pendientes. No hay despliegue del candidato ni permiso implicito para otra hora.
 
 El candidato incluye corte inmediato de RATE. Los registros de regresion identifican el commit comprobado. El plan acotado es una especificacion para revision, no un arnes ejecutable: ligar fuentes y ejecutar slots absolutos exige implementacion y verificacion previas; el bucle vigente duerme despues de cada consulta y no garantiza esos slots. No se ha cambiado ese calendario operativo.
+
+Clon limpio comprobado: `f24d0e1e35beb664fc25665c8474ce2e72efc0eb`; [registro de reproduccion y once pruebas TX](verificacion-clon.json). La suite completa uso pytest 9.0.3 y Python 3.14.3; las pruebas Linux usan unittest de Python 3.12.3/3.13.5. El commit posterior solo incorpora este registro y sus enlaces/hashes.
