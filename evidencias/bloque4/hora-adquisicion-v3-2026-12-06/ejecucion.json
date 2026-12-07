@@ -1,0 +1,4399 @@
+{
+ "hora": {
+  "plan.json": {
+   "commit": "7bcc77e913c5244e3234f0a1612e4ae99892dcf1",
+   "regla": "diagnostico_adquisicion_v3",
+   "registrado_epoch": 1796615898.009919,
+   "preflight_desde_epoch": 1796616240,
+   "desde_epoch": 1796616960,
+   "hasta_epoch": 1796620560,
+   "duracion_generacion_s": 3600,
+   "tandas_preflight": 3,
+   "consultas_por_equipo": 8,
+   "periodo_s": 60,
+   "intervalo_consultas_s": 4,
+   "reintentos": 0,
+   "atribucion_sin_cotas": "indeterminada",
+   "criterios": "C10 formal y captura vigentes; sin puerta 0.25ms; integridad diagnostico_adquisicion_v3",
+   "fin_captura_margen_s": 120
+  },
+  "resultado-integrado.json": {
+   "generacion_iniciada": true,
+   "reintentos": 0,
+   "ejecucion": "V2-ADQV3-D60-20261207T040636Z",
+   "estado": "detenida",
+   "error": "supervisor fallo durante hora",
+   "cierre_rc": 1,
+   "parada_rc": 0
+  },
+  "parada-final-integrada.json": {
+   "cmd": [
+    "bash",
+    "/home/gadmin/cyberflow-v2/codigo/operacion/comprobar_parado.sh"
+   ],
+   "rc": 0,
+   "stdout": "{\"comprobacion\":\"bastion_candado\",\"resultado\":\"ok\",\"detalle\":\"sin candado\"}\n{\"comprobacion\":\"bastion_procesos\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"sensor1_procesos_v2\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"sensor1_v1_servicios\",\"resultado\":\"ok\",\"detalle\":\"ppi-motor-capture, suricata, limpieza activos\"}\n{\"comprobacion\":\"sensor1_anillo\",\"resultado\":\"ok\",\"detalle\":\"ultimo PCAP hace 0 s\"}\n{\"comprobacion\":\"sensor1_unidad_tcpdump_ring\",\"resultado\":\"ok\",\"detalle\":\"LoadState not-found (no es el anillo; solo informativo)\"}\n{\"comprobacion\":\"sensor1_codigo\",\"resultado\":\"ok\",\"detalle\":\"078d3bf\"}\n{\"comprobacion\":\"clientes_esxi\",\"resultado\":\"ok\",\"detalle\":\"LAB-CLIENTES VMID=6 VMX=LAB-CLIENTES/LAB-CLIENTES.vmx; Powered on\"}\n{\"comprobacion\":\"clientes_procesos\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"srvdmz_tcpdump_v2\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"dc1_registro_dns\",\"resultado\":\"ok\",\"detalle\":\"ninguna unidad cf-v2-dns-* activa\"}\n{\"parado\":\"si\",\"fallos\":0,\"no_verificados\":0}\n",
+   "stderr": "",
+   "epoch": 1796618089.0981922
+  },
+  "comando-supervisor.json": {
+   "cmd": [
+    "python3",
+    "/home/gadmin/cyberflow-v2/codigo/operacion/ejecutar_supervision_c10.py",
+    "/home/gadmin/cyberflow-v2/revisiones/ADOPCION-V3-R2-20261207/hora/control",
+    "--desde-epoch",
+    "1796616960",
+    "--hasta-epoch",
+    "1796620560",
+    "--preflight-desde-epoch",
+    "1796616240",
+    "--referencia",
+    "10.10.60.1",
+    "--modo",
+    "vip_mismo_reloj",
+    "--regla",
+    "diagnostico_adquisicion_v3"
+   ],
+   "env": {
+    "CF_ADQUIRENTE_RELOJ": "nativo"
+   }
+  },
+  "lanzador-resultado.json": {
+   "rc": 0,
+   "ejecucion": "/home/gadmin/cyberflow-v2/ejecuciones/V2-ADQV3-D60-20261207T040636Z"
+  },
+  "cancelacion-final.json": {
+   "cmd": [
+    "python3",
+    "/home/gadmin/cyberflow-v2/codigo/operacion/control_temporal_c10.py",
+    "cancelar",
+    "/home/gadmin/cyberflow-v2/revisiones/ADOPCION-V3-R2-20261207/hora/control",
+    "--motivo",
+    "secuencia_detenida_sin_reintento"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "epoch": 1796617594.6281853
+  },
+  "generador-parada.json": {
+   "cmd": [
+    "ssh",
+    "-n",
+    "clientes",
+    "python3 /home/adminclientes/cyberflow-v2/codigo/operacion/v2ctl.py parar --ejecucion V2-ADQV3-D60-20261207T040636Z --motivo secuencia_detenida"
+   ],
+   "rc": 0,
+   "stdout": "supervisor terminado\n",
+   "stderr": "",
+   "epoch": 1796617596.0663579
+  },
+  "archivador-parada.json": {
+   "cmd": [
+    "ssh",
+    "-n",
+    "sensor1",
+    "pkill -INT -f '[a]rchivar_v2.py --ejecucion V2-ADQV3-D60-20261207T040636Z'; rc=$?; test $rc -eq 0 -o $rc -eq 1"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "epoch": 1796617596.402554
+  },
+  "temporal-parada-sensor.json": {
+   "cmd": [
+    "ssh",
+    "-n",
+    "sensor1",
+    "pkill -TERM -f '[v]igilar_reloj_c10.py.*--hasta-epoch 1796620596'; rc=$?; test $rc -eq 0 -o $rc -eq 1"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "epoch": 1796617596.7536492
+  },
+  "temporal-parada-dc1.json": {
+   "cmd": [
+    "ssh",
+    "-n",
+    "dcadmin@10.10.10.20",
+    "pkill -TERM -f '[v]igilar_reloj_c10.py.*--hasta-epoch 1796620596'; rc=$?; test $rc -eq 0 -o $rc -eq 1"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "epoch": 1796617596.9595177
+  },
+  "controlador.log": "TRES TANDAS APROBADAS; LANZADOR UNICO\nGENERACION INICIADA V2-ADQV3-D60-20261207T040636Z\nsupervisor fallo durante hora\nCIERRE UNICO V2-ADQV3-D60-20261207T040636Z\n{\"generacion_iniciada\": true, \"reintentos\": 0, \"ejecucion\": \"V2-ADQV3-D60-20261207T040636Z\", \"estado\": \"detenida\", \"error\": \"supervisor fallo durante hora\", \"cierre_rc\": 1, \"parada_rc\": 0}\n",
+  "cierre.log": "{\"utc\":\"2026-12-07T04:26:59.878Z\",\"paso\":\"manifiestos\",\"detalle\":\"ok \"}\n{\"utc\":\"2026-12-07T04:27:04.003Z\",\"paso\":\"referencias\",\"detalle\":\"completo [] \"}\n{\"utc\":\"2026-12-07T04:27:05.182Z\",\"paso\":\"sondeo_span\",\"detalle\":\"analizar_sondeo rc=0 (0 sin descartes, 1 con descartes, 2 indeterminado, 3 sin registro) \"}\n{\"utc\":\"2026-12-07T04:27:05.641Z\",\"paso\":\"exclusion_v1\",\"detalle\":\"{  cubierto: true,  regla: *@2026-12-07T03:48:18+00:00/2026-12-07T05:31:00+00:00,  cambio: false,  cubria_antes: true } \"}\n{\"utc\":\"2026-12-07T04:27:11.152Z\",\"paso\":\"contadores_fin\",\"detalle\":\"antes de las copias del cierre \"}\n{\"utc\":\"2026-12-07T04:27:11.460Z\",\"paso\":\"registro_dns\",\"detalle\":\"196 lineas \"}\n{\"utc\":\"2026-12-07T04:27:11.674Z\",\"paso\":\"registro_dns_pcap\",\"detalle\":\"23816 bytes \"}\n{\"utc\":\"2026-12-07T04:27:15.157Z\",\"paso\":\"extremo\",\"detalle\":\"{fichero_origen:/home/adminsrvdmz/cyberflow-v2/extremo/V2-ADQV3-D60-20261207T040636Z.pcap,capturados:4638,recibidos_por_filtro:4638,descartados_nucleo:0,sha256_origen:9221f9eaf816ef46ebffeab10365dc270050e55e3b5e7b777d02c30d3dfe2210,bytes:9394390,sigue_vivo:false,estado:ok} \"}\n{\"utc\":\"2026-12-07T04:27:16.596Z\",\"paso\":\"extremo_copia\",\"detalle\":\"sha256 coincide 9221f9eaf816ef46ebffeab10365dc270050e55e3b5e7b777d02c30d3dfe2210 \"}\n{\"utc\":\"2026-12-07T04:27:16.776Z\",\"paso\":\"transferencias\",\"detalle\":\"sin_copias 0 rechazadas 0 \"}\n{\"utc\":\"2026-12-07T04:27:16.847Z\",\"paso\":\"candado\",\"detalle\":\"quitado \"}\n{\"utc\":\"2026-12-07T04:27:20.616Z\",\"paso\":\"servidor\",\"detalle\":\"181 lineas en ventana \"}\n{\"utc\":\"2026-12-07T04:27:21.951Z\",\"paso\":\"reunido\",\"detalle\":\"/home/m4rk/cyberflow-v2/pruebas/V2-ADQV3-D60-20261207T040636Z \"}\n{\"utc\":\"2026-12-07T04:34:04.332Z\",\"paso\":\"analisis\",\"detalle\":\"conciliar rc=0 cobertura rc=0 fronteras rc=0 extraer rc=0 verificar rc=0 metadatos rc=0  \"}\n{\"utc\":\"2026-12-07T04:34:40.437Z\",\"paso\":\"suricata_stats_ventana\",\"detalle\":\"rc=0 {salida: suricata-stats-ventana-V2-ADQV3-D60-20261207T040636Z.jsonl, eventos: 152, desde: 1796616458.569987, hasta: 1796617610.361785, margen_s: 30.0, sha256: ec43a0123e0baf0dcee7c62a70def792eed05e59062ef34925de5114576fecff, evaluacion: {eventos: 152, intervalo_stats_s: 8, hueco_maximo_admitido_s: 16, periodo: [1796616458.569987, 1796617610.361785], muestra_antes_s: 3.7 \"}\n{\"utc\":\"2026-12-07T04:34:41.434Z\",\"paso\":\"estado_global\",\"detalle\":\"{ejecucion: V2-ADQV3-D60-20261207T040636Z, generador: incompleta, archivador: incompleta, vigia: paro, supervision: con_invalidaciones, espejo: sin_descartes, calidad_copias: completo, calidad_dns: completo, calidad_extremo: completo, calidad_sonda: completo, referencias: completo, transferencias: sin_copias, analisis: completo, exclusion_v1: cubre, global: no_aprobada, dictamen: fallido, codigo_s\"}\n478\n52M\tcapturas/V2-ADQV3-D60-20261207T040636Z\n26M\tpruebas/V2-ADQV3-D60-20261207T040636Z\n{\"utc\":\"2026-12-07T04:34:42.203Z\",\"paso\":\"hashes\",\"detalle\":\"pruebas/V2-ADQV3-D60-20261207T040636Z/SHA256SUMS \"}\n{\"utc\":\"2026-12-07T04:34:42.210Z\",\"paso\":\"fin\",\"detalle\":\"codigo_salida=1 \"}\n",
+  "preflight-efectivo-previo.json": {
+   "cmd": [
+    "bash",
+    "/home/gadmin/cyberflow-v2/codigo/operacion/preflight_lab.sh",
+    "1796615898",
+    "1796620710",
+    "10"
+   ],
+   "rc": 0,
+   "stdout": "{\"comprobacion\":\"span_sesion\",\"resultado\":\"ok\",\"detalle\":\"Gi1/0/23,Gi2/0/23 both -> Gi2/0/19 \"}\n{\"comprobacion\":\"span_destino_velocidad\",\"resultado\":\"ok\",\"detalle\":\"Gi2/0/19     SPAN:SONDA-SPAN:NI monitoring   999        a-full a-1000 10/100/1000BaseTX \"}\n{\"comprobacion\":\"span_destino_mtu\",\"resultado\":\"ok\",\"detalle\":\"MTU 9198 \"}\n{\"comprobacion\":\"vmnic2_velocidad\",\"resultado\":\"ok\",\"detalle\":\"1000 \"}\n{\"comprobacion\":\"ens37\",\"resultado\":\"ok\",\"detalle\":\"UP PROMISC \"}\n{\"comprobacion\":\"sensor1_servicios\",\"resultado\":\"ok\",\"detalle\":\"captura, suricata, limpieza \"}\n{\"comprobacion\":\"sensor1_espacio\",\"resultado\":\"ok\",\"detalle\":\"libre 111 GB >= necesario 10 + 4 GB \"}\n{\"comprobacion\":\"ntp_sensor1\",\"resultado\":\"ok\",\"detalle\":\"yes \"}\n{\"comprobacion\":\"sensor1_anillo\",\"resultado\":\"ok\",\"detalle\":\"ultimo PCAP hace 0 s \"}\n{\"comprobacion\":\"exclusion_v1\",\"resultado\":\"ok\",\"detalle\":\"*@2026-12-07T03:48:18+00:00/2026-12-07T05:31:00+00:00 \"}\n{\"comprobacion\":\"servidor_v2\",\"resultado\":\"ok\",\"detalle\":\"http y https con registro y limite 5 MB/s \"}\n{\"comprobacion\":\"srvdmz_sets_vacios\",\"resultado\":\"ok\",\"detalle\":\"limitados y bloqueados vacios \"}\n{\"comprobacion\":\"agente_v1_sombra\",\"resultado\":\"ok\",\"detalle\":\"sin --aplicar \"}\n{\"comprobacion\":\"ntp_srvdmz\",\"resultado\":\"ok\",\"detalle\":\"yes \"}\n{\"comprobacion\":\"dc1_sin_restricciones\",\"resultado\":\"ok\",\"detalle\":\"nft vacio \"}\n{\"comprobacion\":\"ntp_dc1\",\"resultado\":\"ok\",\"detalle\":\"yes \"}\n{\"comprobacion\":\"ntp_clientes\",\"resultado\":\"ok\",\"detalle\":\"yes \"}\n{\"comprobacion\":\"clientes_libre\",\"resultado\":\"ok\",\"detalle\":\"sin generadores vivos \"}\n{\"preflight\":\"ok\",\"fallos\":0}\n",
+   "stderr": "",
+   "epoch": 1796615908.3490627
+  }
+ },
+ "ejecucion": {
+  "lanzamiento.json": {
+   "ejecucion": "V2-ADQV3-D60-20261207T040636Z",
+   "tipo_ejecucion": "verificacion_dirigida",
+   "programa": "diagnostico-c10-60m.json",
+   "programa_sha256": "3b33964d2e9b5541a79a3e8ca30387bcbebf52a16fc229f53c94b3c77eaccfc7",
+   "codigo_version": "078d3bf",
+   "control_temporal_c10": "/home/gadmin/cyberflow-v2/revisiones/ADOPCION-V3-R2-20261207/hora/control",
+   "planificado": {
+    "archivador_desde_epoch": 1796616396,
+    "generador_inicio_epoch": 1796616960,
+    "generador_fin_epoch": 1796620560,
+    "captura_hasta_epoch": 1796620680,
+    "tope_epoch": 1796624280
+   },
+   "real": {
+    "archivador_confirmado_epoch": 1796616458,
+    "primer_paquete_epoch": 1796616426.987178,
+    "ultimo_paquete_epoch": 1796617602.952238,
+    "generador_inicio_epoch": 1796616966.412896,
+    "generador_fin_epoch": 1796617595.786308
+   },
+   "guardas_planificadas": {
+    "margen_sonda_s": 240,
+    "generador_no_antes_de_epoch": 1796616700,
+    "captura_previa_s": 150,
+    "margen_fin_s": 120
+   },
+   "referencias": {
+    "extremo_srvdmz_pcap": "/home/adminsrvdmz/cyberflow-v2/extremo/V2-ADQV3-D60-20261207T040636Z.pcap",
+    "dns_dc1": "cf-v2-dns-v2-adqv3-d60-20261207t040636z"
+   },
+   "vigilancia_referencias": {
+    "registro": "referencias.jsonl",
+    "cada_s": 20,
+    "minimo_gb": 1.0,
+    "sin_progreso_s": 180,
+    "sin_lectura_s": 90
+   },
+   "coordinacion_transferencias": {
+    "candado": "~/cyberflow-v2/CAPTURA_EN_CURSO",
+    "registro": "~/cyberflow-v2/transferencias.jsonl",
+    "holgura_s": 60,
+    "margen_anillo_s": 40
+   },
+   "duracion_s": 3600,
+   "retraso_prueba_s": 0,
+   "dns_unidad": "cf-v2-dns-v2-adqv3-d60-20261207t040636z"
+  },
+  "manifiesto-generador.json": {
+   "codigos": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3
+   },
+   "ejecucion": "V2-ADQV3-D60-20261207T040636Z",
+   "entorno_fin": {
+    "codigo": {
+     "clientes_lab_v2.py": "4e54513d195f4289854b2d2cdba591a9db6a1ae596d2d7f8e31154638ae4448d",
+     "distribuciones.py": "3e8429a5b68f5b8cdd7c18834b07d689808cdfe3807f1f9fe3dd079665196649",
+     "programa.py": "4c86bdda6203d181d83b052a755f37b781e14ac7ffdb53b98e84b65cea013b2e",
+     "transacciones.py": "7eef88868e5e407bd1e65e4ceba319324253888eeb90013edae90708ba8e36a1",
+     "v2ctl.py": "5394d6d0df87c1fe12aa1430db524e605faa337c44faa08322d398f1d44f45d7"
+    },
+    "host": "clientes",
+    "monotonic": 352764.143286031,
+    "ntp_sincronizado": "yes",
+    "python": "3.12.3",
+    "utc": "2026-12-07T04:26:35.786308Z"
+   },
+   "estado": "incompleta",
+   "ficheros": {
+    "eventos-P1.jsonl": "f2a68801e1186751b2483e3c8a6604f1852f9a550044a05b0bdd477fca239922",
+    "eventos-P2.jsonl": "6f12f905149ba6399a5fb95ba4d3f6cfcb9f227a1fa5fe5c3966b8571cadf29b",
+    "eventos-P3.jsonl": "c82454fe6e57480b7b872108970b2eb370f9f22ecf81bab5bcb919c936e94ec1",
+    "eventos-P4.jsonl": "c15677f7063c7d162ae5317ead1a107488cb62391ec4fd19f1005660af02e350",
+    "eventos-P5.jsonl": "d4b0cc3cba369a1e4e273638a5e563ed55ec50c2767f21883e19518793f88716",
+    "eventos-P6.jsonl": "b9102c190bac9a4d1b161673fcaf5ce3af24d97e64dbfd29ab89a8e5b3d65aa5",
+    "preflight.jsonl": "ba2ebddfb41af1d545e4f714395eb92095a7c433172645db34a7a2aa8e87d821",
+    "transacciones-P1.jsonl": "23a21dfe79d95c42240427caeb65ad6e8e81389b22a37380d061d2cf75241691",
+    "transacciones-P2.jsonl": "815f96baf91acb6ffb295000e9ac52711ae01b5dce5ea07fbff20ddb2e532a0a",
+    "transacciones-P3.jsonl": "523c9e4733b2ca9efa81bb00bd40ae613f6b4ea12a6fdaa7031f919b70e1c96d",
+    "transacciones-P4.jsonl": "125e738e426dec6f40505183cb538304c4de30701ee5583beefcbcec41849372",
+    "transacciones-P5.jsonl": "98d01988dc7191c4b8a584dc1b77b3a49d0ff29c3ab8e37862b1af397158bd9a",
+    "transacciones-P6.jsonl": "8f86c348a95f65309d02f2dd737558110bdc195db21c679127bf103eb15a81f0"
+   },
+   "motivo": "secuencia_detenida"
+  },
+  "manifiesto-archivador.json": {
+   "delta_nic_rx_dropped": 16172,
+   "delta_nic_rx_packets": 625812,
+   "ejecucion": "V2-ADQV3-D60-20261207T040636Z",
+   "estado": "incompleta",
+   "eve_bytes": 4193496,
+   "eve_completo": true,
+   "eve_corruptas": 0,
+   "eve_huecos": 0,
+   "eve_sha256": "83a188b7ed60841f05280b757624445b60bbd012279812a66249370caec0eadc",
+   "fin": "2026-12-07T04:26:50.361785Z",
+   "hasta_efectivo_epoch": 1796617600.3139346,
+   "hasta_planificado_epoch": 0.0,
+   "inicio": "2026-12-07T04:07:38.569987Z",
+   "inventario_sha256": "f7d9a219e9664951d7fe2c76e52d8d002c3282f39d18c443b09824bbde64a41d",
+   "motivo": "parada",
+   "pcap_bytes": 117759265,
+   "pcap_completo": true,
+   "pcap_ficheros": 234,
+   "pcap_huecos": 0,
+   "primer_paquete_epoch": 1796616426.987178,
+   "ubicacion": "/home/m4rk/cyberflow-v2/capturas/V2-ADQV3-D60-20261207T040636Z",
+   "ultimo_paquete_epoch": 1796617602.952238
+  },
+  "resultado-global.json": {
+   "ejecucion": "V2-ADQV3-D60-20261207T040636Z",
+   "generador": "incompleta",
+   "archivador": "incompleta",
+   "vigia": "paro",
+   "supervision": "con_invalidaciones",
+   "espejo": "sin_descartes",
+   "calidad_copias": "completo",
+   "calidad_dns": "completo",
+   "calidad_extremo": "completo",
+   "calidad_sonda": "completo",
+   "referencias": "completo",
+   "transferencias": "sin_copias",
+   "analisis": "completo",
+   "exclusion_v1": "cubre",
+   "global": "no_aprobada",
+   "dictamen": "fallido",
+   "codigo_salida": 1,
+   "alcance": "verificacion_corta: aprobada se refiere SOLO a los requisitos aplicables; las comprobaciones de duración prolongada siguen pendientes aparte",
+   "tipo_ejecucion": "verificacion_dirigida",
+   "tipo_inferido_por_duracion": false,
+   "requisitos": {
+    "prolongadas": false,
+    "otra_comprobacion": false
+   },
+   "motivos": [
+    "generador:incompleta",
+    "archivador:incompleta",
+    "vigia:paro",
+    "supervision:con_invalidaciones",
+    "criterio:C1",
+    "criterio:C8",
+    "criterio:C10"
+   ],
+   "pasos": {
+    "conciliar": "0",
+    "cobertura": "0",
+    "fronteras": "0",
+    "extraer": "0",
+    "verificar": "0",
+    "calidad_copias": "0",
+    "calidad_dns": "0",
+    "calidad_extremo": "0",
+    "metadatos": "0",
+    "calidad_sonda": "0"
+   },
+   "fuente_pasos": "pasos-analisis.jsonl",
+   "criterios_revisados": true,
+   "pendientes_duracion_prolongada": {
+    "C7": [
+     "cobertura de los 14 bloques y continuidad de la EVE dedicada durante 49 h"
+    ],
+    "C9": [
+     "contadores y uptime con supervisión continua durante 49 h"
+    ],
+    "C10": [
+     "deriva por bloque durante las 49 h (bloque 4)"
+    ],
+    "C11": [
+     "integridad y orden del EVE dedicado durante 49 h, incluidos truncados inesperados"
+    ],
+    "C12": [
+     "volumen y espacio medidos durante los 2940 minutos de 49 h"
+    ],
+    "C13": [
+     "aislamiento muestreado y regla V1 vigente durante 49 h"
+    ]
+   },
+   "pendientes_otra_comprobacion": {},
+   "exclusiones": {
+    "ventanas": 360,
+    "excluidas": 54,
+    "guardas_planificadas": {
+     "E1": 20,
+     "E5": 54
+    },
+    "por_incidente": {},
+    "otras_reglas": {},
+    "invalidaciones_supervision": 1
+   }
+  },
+  "pasos-analisis.jsonl": [
+   {
+    "paso": "conciliar",
+    "rc": 0,
+    "inicio_epoch": 1796617642.3078852,
+    "fin_epoch": 1796617642.4038043,
+    "obligatorio": true,
+    "fallo_deliberado": false
+   },
+   {
+    "paso": "cobertura",
+    "rc": 0,
+    "inicio_epoch": 1796617642.4073443,
+    "fin_epoch": 1796617649.7251105,
+    "obligatorio": true,
+    "fallo_deliberado": false
+   },
+   {
+    "paso": "fronteras",
+    "rc": 0,
+    "inicio_epoch": 1796617649.7284372,
+    "fin_epoch": 1796617649.8686635,
+    "obligatorio": true,
+    "fallo_deliberado": false
+   },
+   {
+    "paso": "extraer",
+    "rc": 0,
+    "inicio_epoch": 1796617649.8730671,
+    "fin_epoch": 1796617735.9687023,
+    "obligatorio": true,
+    "fallo_deliberado": false
+   },
+   {
+    "paso": "verificar",
+    "rc": 0,
+    "inicio_epoch": 1796617735.972007,
+    "fin_epoch": 1796618012.1700945,
+    "obligatorio": true,
+    "fallo_deliberado": false
+   },
+   {
+    "paso": "calidad_copias",
+    "rc": 0,
+    "inicio_epoch": 1796618012.1735795,
+    "fin_epoch": 1796618030.510891,
+    "obligatorio": false,
+    "fallo_deliberado": false
+   },
+   {
+    "paso": "calidad_dns",
+    "rc": 0,
+    "inicio_epoch": 1796618030.5150633,
+    "fin_epoch": 1796618034.0362017,
+    "obligatorio": false,
+    "fallo_deliberado": false
+   },
+   {
+    "paso": "calidad_extremo",
+    "rc": 0,
+    "inicio_epoch": 1796618034.0397878,
+    "fin_epoch": 1796618044.0461888,
+    "obligatorio": false,
+    "fallo_deliberado": false
+   },
+   {
+    "paso": "metadatos",
+    "rc": 0,
+    "inicio_epoch": 1796618044.0495405,
+    "fin_epoch": 1796618044.247644,
+    "obligatorio": true,
+    "fallo_deliberado": false
+   },
+   {
+    "paso": "calidad_sonda",
+    "rc": 0,
+    "inicio_epoch": 1796618044.2513142,
+    "fin_epoch": 1796618044.330417,
+    "obligatorio": false,
+    "fallo_deliberado": false
+   }
+  ],
+  "cierre.jsonl": [
+   {
+    "utc": "2026-12-07T04:26:59.878Z",
+    "paso": "manifiestos",
+    "detalle": "ok "
+   },
+   {
+    "utc": "2026-12-07T04:27:04.003Z",
+    "paso": "referencias",
+    "detalle": "completo [] "
+   },
+   {
+    "utc": "2026-12-07T04:27:05.182Z",
+    "paso": "sondeo_span",
+    "detalle": "analizar_sondeo rc=0 (0 sin descartes, 1 con descartes, 2 indeterminado, 3 sin registro) "
+   },
+   {
+    "utc": "2026-12-07T04:27:05.641Z",
+    "paso": "exclusion_v1",
+    "detalle": "{  cubierto: true,  regla: *@2026-12-07T03:48:18+00:00/2026-12-07T05:31:00+00:00,  cambio: false,  cubria_antes: true } "
+   },
+   {
+    "utc": "2026-12-07T04:27:11.152Z",
+    "paso": "contadores_fin",
+    "detalle": "antes de las copias del cierre "
+   },
+   {
+    "utc": "2026-12-07T04:27:11.460Z",
+    "paso": "registro_dns",
+    "detalle": "196 lineas "
+   },
+   {
+    "utc": "2026-12-07T04:27:11.674Z",
+    "paso": "registro_dns_pcap",
+    "detalle": "23816 bytes "
+   },
+   {
+    "utc": "2026-12-07T04:27:15.157Z",
+    "paso": "extremo",
+    "detalle": "{fichero_origen:/home/adminsrvdmz/cyberflow-v2/extremo/V2-ADQV3-D60-20261207T040636Z.pcap,capturados:4638,recibidos_por_filtro:4638,descartados_nucleo:0,sha256_origen:9221f9eaf816ef46ebffeab10365dc270050e55e3b5e7b777d02c30d3dfe2210,bytes:9394390,sigue_vivo:false,estado:ok} "
+   },
+   {
+    "utc": "2026-12-07T04:27:16.596Z",
+    "paso": "extremo_copia",
+    "detalle": "sha256 coincide 9221f9eaf816ef46ebffeab10365dc270050e55e3b5e7b777d02c30d3dfe2210 "
+   },
+   {
+    "utc": "2026-12-07T04:27:16.776Z",
+    "paso": "transferencias",
+    "detalle": "sin_copias 0 rechazadas 0 "
+   },
+   {
+    "utc": "2026-12-07T04:27:16.847Z",
+    "paso": "candado",
+    "detalle": "quitado "
+   },
+   {
+    "utc": "2026-12-07T04:27:20.616Z",
+    "paso": "servidor",
+    "detalle": "181 lineas en ventana "
+   },
+   {
+    "utc": "2026-12-07T04:27:21.951Z",
+    "paso": "reunido",
+    "detalle": "/home/m4rk/cyberflow-v2/pruebas/V2-ADQV3-D60-20261207T040636Z "
+   },
+   {
+    "utc": "2026-12-07T04:34:04.332Z",
+    "paso": "analisis",
+    "detalle": "conciliar rc=0 cobertura rc=0 fronteras rc=0 extraer rc=0 verificar rc=0 metadatos rc=0  "
+   },
+   {
+    "utc": "2026-12-07T04:34:40.437Z",
+    "paso": "suricata_stats_ventana",
+    "detalle": "rc=0 {salida: suricata-stats-ventana-V2-ADQV3-D60-20261207T040636Z.jsonl, eventos: 152, desde: 1796616458.569987, hasta: 1796617610.361785, margen_s: 30.0, sha256: ec43a0123e0baf0dcee7c62a70def792eed05e59062ef34925de5114576fecff, evaluacion: {eventos: 152, intervalo_stats_s: 8, hueco_maximo_admitido_s: 16, periodo: [1796616458.569987, 1796617610.361785], muestra_antes_s: 3.7 "
+   },
+   {
+    "utc": "2026-12-07T04:34:41.434Z",
+    "paso": "estado_global",
+    "detalle": "{ejecucion: V2-ADQV3-D60-20261207T040636Z, generador: incompleta, archivador: incompleta, vigia: paro, supervision: con_invalidaciones, espejo: sin_descartes, calidad_copias: completo, calidad_dns: completo, calidad_extremo: completo, calidad_sonda: completo, referencias: completo, transferencias: sin_copias, analisis: completo, exclusion_v1: cubre, global: no_aprobada, dictamen: fallido, codigo_s"
+   },
+   {
+    "utc": "2026-12-07T04:34:42.203Z",
+    "paso": "hashes",
+    "detalle": "pruebas/V2-ADQV3-D60-20261207T040636Z/SHA256SUMS "
+   },
+   {
+    "utc": "2026-12-07T04:34:42.210Z",
+    "paso": "fin",
+    "detalle": "codigo_salida=1 "
+   }
+  ],
+  "vigia.jsonl": [
+   {
+    "libre_gb": 111.3239552,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:16:10.698740+00:00"
+   },
+   {
+    "libre_gb": 111.32207104,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:16:21.824903+00:00"
+   },
+   {
+    "libre_gb": 111.319707648,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:16:32.977975+00:00"
+   },
+   {
+    "libre_gb": 111.318315008,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:16:44.159351+00:00"
+   },
+   {
+    "libre_gb": 111.317016576,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:16:55.342623+00:00"
+   },
+   {
+    "libre_gb": 111.315554304,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:17:07.482160+00:00"
+   },
+   {
+    "libre_gb": 111.313403904,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:17:18.647481+00:00"
+   },
+   {
+    "libre_gb": 111.312019456,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:17:29.816439+00:00"
+   },
+   {
+    "libre_gb": 111.310409728,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:17:40.970228+00:00"
+   },
+   {
+    "libre_gb": 111.308812288,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:17:52.137678+00:00"
+   },
+   {
+    "libre_gb": 111.307001856,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:18:03.301748+00:00"
+   },
+   {
+    "libre_gb": 111.304740864,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:18:15.440868+00:00"
+   },
+   {
+    "libre_gb": 111.303356416,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:18:26.613812+00:00"
+   },
+   {
+    "libre_gb": 111.302017024,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:18:37.792551+00:00"
+   },
+   {
+    "libre_gb": 111.299796992,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:18:48.930742+00:00"
+   },
+   {
+    "libre_gb": 111.298347008,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:19:00.069685+00:00"
+   },
+   {
+    "libre_gb": 111.29700352,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:19:11.252840+00:00"
+   },
+   {
+    "libre_gb": 111.295340544,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:19:23.409909+00:00"
+   },
+   {
+    "libre_gb": 111.283367936,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:19:34.561450+00:00"
+   },
+   {
+    "libre_gb": 111.281860608,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:19:45.698833+00:00"
+   },
+   {
+    "libre_gb": 111.28037376,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:19:56.884466+00:00"
+   },
+   {
+    "libre_gb": 111.293108224,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:20:08.107046+00:00"
+   },
+   {
+    "libre_gb": 111.289176064,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:20:19.301041+00:00"
+   },
+   {
+    "libre_gb": 111.284621312,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:20:31.486048+00:00"
+   },
+   {
+    "libre_gb": 111.283253248,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:20:42.688498+00:00"
+   },
+   {
+    "libre_gb": 111.28180736,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:20:53.840940+00:00"
+   },
+   {
+    "libre_gb": 111.279824896,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:21:05.025794+00:00"
+   },
+   {
+    "libre_gb": 111.278456832,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:21:19.677184+00:00"
+   },
+   {
+    "libre_gb": 111.27642112,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:21:30.858695+00:00"
+   },
+   {
+    "libre_gb": 111.274913792,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:21:42.520251+00:00"
+   },
+   {
+    "libre_gb": 111.276552192,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:21:53.684752+00:00"
+   },
+   {
+    "libre_gb": 111.274344448,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:22:04.896985+00:00"
+   },
+   {
+    "libre_gb": 111.272779776,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:22:16.091050+00:00"
+   },
+   {
+    "libre_gb": 111.271145472,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:22:27.258012+00:00"
+   },
+   {
+    "libre_gb": 111.262560256,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:22:38.917036+00:00"
+   },
+   {
+    "libre_gb": 111.260381184,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:22:50.605411+00:00"
+   },
+   {
+    "libre_gb": 111.259082752,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:23:01.799510+00:00"
+   },
+   {
+    "libre_gb": 111.257788416,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:23:13.035154+00:00"
+   },
+   {
+    "libre_gb": 111.256322048,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:23:24.262111+00:00"
+   },
+   {
+    "libre_gb": 111.254257664,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:23:35.486786+00:00"
+   },
+   {
+    "libre_gb": 111.252590592,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:23:47.188524+00:00"
+   },
+   {
+    "libre_gb": 111.25118976,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:23:58.865007+00:00"
+   },
+   {
+    "libre_gb": 111.249211392,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:24:10.053923+00:00"
+   },
+   {
+    "libre_gb": 111.246860288,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:24:21.273749+00:00"
+   },
+   {
+    "libre_gb": 111.24103168,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:24:32.429346+00:00"
+   },
+   {
+    "libre_gb": 111.239626752,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:24:43.627451+00:00"
+   },
+   {
+    "libre_gb": 111.232036864,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:24:55.318812+00:00"
+   },
+   {
+    "libre_gb": 111.250825216,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:25:07.007516+00:00"
+   },
+   {
+    "libre_gb": 111.249498112,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:25:18.197474+00:00"
+   },
+   {
+    "libre_gb": 111.248105472,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:25:29.379081+00:00"
+   },
+   {
+    "libre_gb": 111.246626816,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:25:40.585032+00:00"
+   },
+   {
+    "libre_gb": 111.24359168,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:25:51.784696+00:00"
+   },
+   {
+    "libre_gb": 111.242166272,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:26:03.028883+00:00"
+   },
+   {
+    "libre_gb": 111.240974336,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:26:14.735833+00:00"
+   },
+   {
+    "libre_gb": 111.23955712,
+    "tipo": "permiso_renovado",
+    "utc": "2026-12-07T04:26:28.921190+00:00"
+   },
+   {
+    "atribucion_causal": "indeterminada_sin_cotas",
+    "conforme_observacional": false,
+    "continuidad_fisica_garantizada": false,
+    "control_comun": {
+     "detalle": "tanda_no_conforme:1796617560",
+     "evidencia": "/home/gadmin/cyberflow-v2/revisiones/ADOPCION-V3-R2-20261207/hora/control/fallo.json",
+     "motivo": "tanda_no_conforme",
+     "ok": false
+    },
+    "detalle": "{\"sensor\": {\"protocolo\": \"observacion_intervalos_v2\", \"estado\": \"observacion_completa\", \"ok\": false, \"fallos\": [], \"insuficiencias\": [], \"pendiente\": null, \"equipo\": \"sensor\", \"lecturas\": 1678, \"lecturas_lentas\": 0, \"alcance\": \"compatibilidad observacional; no continuidad fisica garantizad",
+    "evidencia": "/home/gadmin/cyberflow-v2/revisiones/ADOPCION-V3-R2-20261207/hora/control",
+    "intervalo_fisico_ns": null,
+    "motivo": "observacion_insuficiente",
+    "observaciones": {
+     "dc1": {
+      "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+      "atribucion_causal": "no_evaluada",
+      "continuidad_fisica_garantizada": false,
+      "equipo": "dc1",
+      "estado": "observacion_completa",
+      "fallos": [],
+      "insuficiencias": [],
+      "lecturas": 1678,
+      "lecturas_lentas": 0,
+      "motivo": "vigilante_sin_progreso",
+      "ok": false,
+      "pendiente": null,
+      "protocolo": "observacion_intervalos_v2"
+     },
+     "sensor": {
+      "alcance": "compatibilidad observacional; no continuidad fisica garantizada ni atribucion causal",
+      "atribucion_causal": "no_evaluada",
+      "continuidad_fisica_garantizada": false,
+      "equipo": "sensor",
+      "estado": "observacion_completa",
+      "fallos": [],
+      "insuficiencias": [],
+      "lecturas": 1678,
+      "lecturas_lentas": 0,
+      "motivo": "vigilante_sin_progreso",
+      "ok": false,
+      "pendiente": null,
+      "protocolo": "observacion_intervalos_v2"
+     }
+    },
+    "ok": false,
+    "tipo": "control_temporal_fallido",
+    "utc": "2026-12-07T04:26:39.243037+00:00"
+   },
+   {
+    "motivo": "tiempo_c10_observacion_insuficiente",
+    "tipo": "parada",
+    "utc": "2026-12-07T04:26:39.671597+00:00"
+   }
+  ],
+  "supervisor-generador.jsonl": [
+   {
+    "monotonic": 352134.76987405,
+    "perfil": "P1",
+    "pid": 51012,
+    "tipo": "perfil_lanzado",
+    "utc": "2026-12-07T04:16:06.412896Z"
+   },
+   {
+    "monotonic": 352134.773101791,
+    "perfil": "P2",
+    "pid": 51013,
+    "tipo": "perfil_lanzado",
+    "utc": "2026-12-07T04:16:06.416127Z"
+   },
+   {
+    "monotonic": 352134.775414522,
+    "perfil": "P3",
+    "pid": 51014,
+    "tipo": "perfil_lanzado",
+    "utc": "2026-12-07T04:16:06.418442Z"
+   },
+   {
+    "monotonic": 352134.779095899,
+    "perfil": "P4",
+    "pid": 51015,
+    "tipo": "perfil_lanzado",
+    "utc": "2026-12-07T04:16:06.422124Z"
+   },
+   {
+    "monotonic": 352134.781296605,
+    "perfil": "P5",
+    "pid": 51016,
+    "tipo": "perfil_lanzado",
+    "utc": "2026-12-07T04:16:06.424324Z"
+   },
+   {
+    "monotonic": 352134.786091575,
+    "perfil": "P6",
+    "pid": 51017,
+    "tipo": "perfil_lanzado",
+    "utc": "2026-12-07T04:16:06.429119Z"
+   },
+   {
+    "monotonic": 352763.438168452,
+    "nombre": "SIGTERM",
+    "tipo": "senal_recibida",
+    "utc": "2026-12-07T04:26:35.081187Z"
+   },
+   {
+    "monotonic": 352763.43828381,
+    "motivo": "secuencia_detenida",
+    "tipo": "interrupcion",
+    "utc": "2026-12-07T04:26:35.081319Z"
+   },
+   {
+    "clasificacion": "parado",
+    "codigo": 3,
+    "monotonic": 352764.058982136,
+    "perfil": "P1",
+    "tipo": "perfil_terminado",
+    "utc": "2026-12-07T04:26:35.701992Z"
+   },
+   {
+    "clasificacion": "parado",
+    "codigo": 3,
+    "monotonic": 352764.059142701,
+    "perfil": "P2",
+    "tipo": "perfil_terminado",
+    "utc": "2026-12-07T04:26:35.702175Z"
+   },
+   {
+    "clasificacion": "parado",
+    "codigo": 3,
+    "monotonic": 352764.059190236,
+    "perfil": "P3",
+    "tipo": "perfil_terminado",
+    "utc": "2026-12-07T04:26:35.702227Z"
+   },
+   {
+    "clasificacion": "parado",
+    "codigo": 3,
+    "monotonic": 352764.059229675,
+    "perfil": "P4",
+    "tipo": "perfil_terminado",
+    "utc": "2026-12-07T04:26:35.702267Z"
+   },
+   {
+    "clasificacion": "parado",
+    "codigo": 3,
+    "monotonic": 352764.059263752,
+    "perfil": "P5",
+    "tipo": "perfil_terminado",
+    "utc": "2026-12-07T04:26:35.702302Z"
+   },
+   {
+    "clasificacion": "parado",
+    "codigo": 3,
+    "monotonic": 352764.059304264,
+    "perfil": "P6",
+    "tipo": "perfil_terminado",
+    "utc": "2026-12-07T04:26:35.702342Z"
+   },
+   {
+    "codigos": {
+     "P1": 3,
+     "P2": 3,
+     "P3": 3,
+     "P4": 3,
+     "P5": 3,
+     "P6": 3
+    },
+    "monotonic": 352764.161307844,
+    "tipo": "fin",
+    "utc": "2026-12-07T04:26:35.804332Z"
+   }
+  ],
+  "calidad-referencias.json": {
+   "version": 1,
+   "estado": "completo",
+   "motivos": [],
+   "por_equipo": {
+    "srvdmz": {
+     "muestras": 56,
+     "en_generacion": 32,
+     "libre_min_gb": 26.237,
+     "bytes_fin": 9394390,
+     "proceso_vivo_en_todas": true
+    },
+    "dc1": {
+     "muestras": 56,
+     "en_generacion": 32,
+     "libre_min_gb": 34.691,
+     "bytes_fin": 93614,
+     "proceso_vivo_en_todas": true
+    }
+   },
+   "incidentes": [],
+   "fin": "parado_por_cierre",
+   "parada_cierre_epoch": 1796617623.0
+  },
+  "calidad-espejo-sondeo.json": {
+   "desde": 1796616426.987178,
+   "hasta": 1796617602.952238,
+   "intervalos": [
+    {
+     "desde": 1796616426.987178,
+     "hasta": 1796616427.597684,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616427.4343965,
+     "hasta": 1796616429.765234,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616429.5984676,
+     "hasta": 1796616431.9457016,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616431.7663414,
+     "hasta": 1796616434.1212032,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616433.946515,
+     "hasta": 1796616436.281387,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616436.122738,
+     "hasta": 1796616438.44121,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616438.2821965,
+     "hasta": 1796616440.621268,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616440.4420202,
+     "hasta": 1796616442.767144,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616442.6221945,
+     "hasta": 1796616444.9309943,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616444.7682204,
+     "hasta": 1796616447.0738266,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616446.932285,
+     "hasta": 1796616449.2397046,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616449.074655,
+     "hasta": 1796616451.393729,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616451.240628,
+     "hasta": 1796616453.5298812,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616453.3947759,
+     "hasta": 1796616455.6823437,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616455.530766,
+     "hasta": 1796616457.8446255,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616457.6831434,
+     "hasta": 1796616460.0062072,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616459.845572,
+     "hasta": 1796616462.1624668,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616462.0072958,
+     "hasta": 1796616464.3387427,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616464.1633146,
+     "hasta": 1796616466.4888065,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616466.3395581,
+     "hasta": 1796616468.6479135,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616468.490142,
+     "hasta": 1796616470.7803185,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616470.6487355,
+     "hasta": 1796616472.9468079,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616472.7817347,
+     "hasta": 1796616475.1322389,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616474.9478407,
+     "hasta": 1796616477.267106,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616477.133087,
+     "hasta": 1796616479.440299,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616479.2683182,
+     "hasta": 1796616481.5847666,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616481.4411685,
+     "hasta": 1796616483.7207375,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616483.585722,
+     "hasta": 1796616485.8909879,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616485.7217767,
+     "hasta": 1796616488.032695,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616487.8925378,
+     "hasta": 1796616490.2011256,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616490.0339377,
+     "hasta": 1796616492.3663857,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616492.2055523,
+     "hasta": 1796616494.5067213,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616494.3672087,
+     "hasta": 1796616496.6852736,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616496.5075345,
+     "hasta": 1796616498.8238235,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616498.686117,
+     "hasta": 1796616500.9660373,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616500.8249226,
+     "hasta": 1796616503.1577718,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616502.9670439,
+     "hasta": 1796616505.316582,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616505.158601,
+     "hasta": 1796616507.4678788,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616507.317582,
+     "hasta": 1796616509.63806,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616509.4686596,
+     "hasta": 1796616511.7862973,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616511.6391795,
+     "hasta": 1796616513.9503317,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616513.7870893,
+     "hasta": 1796616516.0881977,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616515.9514077,
+     "hasta": 1796616518.2720208,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616518.089043,
+     "hasta": 1796616520.4351218,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616520.272832,
+     "hasta": 1796616522.611515,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616522.4361467,
+     "hasta": 1796616524.76321,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616524.6122186,
+     "hasta": 1796616526.9282773,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616526.7641287,
+     "hasta": 1796616529.061561,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616528.9290278,
+     "hasta": 1796616531.2073786,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616531.0624213,
+     "hasta": 1796616533.3606567,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616533.2081022,
+     "hasta": 1796616535.5387046,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616535.3618703,
+     "hasta": 1796616537.6980534,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616537.5396326,
+     "hasta": 1796616539.8561993,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616539.6989312,
+     "hasta": 1796616542.0145018,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616541.8568919,
+     "hasta": 1796616544.1737738,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616544.0153563,
+     "hasta": 1796616546.3113997,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616546.1746666,
+     "hasta": 1796616548.4541004,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616548.3126829,
+     "hasta": 1796616550.6171427,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616550.4548302,
+     "hasta": 1796616552.786147,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616552.6180418,
+     "hasta": 1796616554.9499881,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616554.787046,
+     "hasta": 1796616557.0862215,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616556.9509635,
+     "hasta": 1796616559.2407393,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616559.0870874,
+     "hasta": 1796616561.416703,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616561.2418864,
+     "hasta": 1796616563.575013,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616563.4174757,
+     "hasta": 1796616565.736304,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616565.575937,
+     "hasta": 1796616567.9006546,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616567.7372856,
+     "hasta": 1796616570.0407057,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616569.9015799,
+     "hasta": 1796616572.2326052,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616572.0416374,
+     "hasta": 1796616574.3733003,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616574.2333443,
+     "hasta": 1796616576.5618663,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616576.3740468,
+     "hasta": 1796616578.7367082,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616578.5626695,
+     "hasta": 1796616580.9085593,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616580.7374835,
+     "hasta": 1796616583.0925033,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616582.9093475,
+     "hasta": 1796616585.2370446,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616585.0932438,
+     "hasta": 1796616587.372782,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616587.2379167,
+     "hasta": 1796616589.513772,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616589.3737035,
+     "hasta": 1796616591.669941,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616591.5148766,
+     "hasta": 1796616593.8265464,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616593.6706603,
+     "hasta": 1796616596.002626,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616595.8274097,
+     "hasta": 1796616598.1683621,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616598.0033784,
+     "hasta": 1796616600.3369572,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616600.169479,
+     "hasta": 1796616602.505298,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616602.337897,
+     "hasta": 1796616604.6403575,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616604.5062845,
+     "hasta": 1796616606.7893462,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616606.6412733,
+     "hasta": 1796616608.9560452,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616608.790072,
+     "hasta": 1796616611.125592,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616610.9568357,
+     "hasta": 1796616613.2760885,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616613.1300006,
+     "hasta": 1796616615.482438,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616615.2772496,
+     "hasta": 1796616617.6620967,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616617.4832816,
+     "hasta": 1796616619.8240793,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616619.662897,
+     "hasta": 1796616621.9855394,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616621.8248112,
+     "hasta": 1796616624.1459486,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616623.9869435,
+     "hasta": 1796616626.3122542,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616626.1471274,
+     "hasta": 1796616628.4751298,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616628.3129458,
+     "hasta": 1796616630.6511335,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616630.476239,
+     "hasta": 1796616632.7748091,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616632.651906,
+     "hasta": 1796616634.9453292,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616634.7756114,
+     "hasta": 1796616637.1120038,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616636.9495518,
+     "hasta": 1796616639.2721434,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616639.11273,
+     "hasta": 1796616641.4392016,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616641.273121,
+     "hasta": 1796616643.6114464,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616643.4402912,
+     "hasta": 1796616645.7808802,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616645.6125338,
+     "hasta": 1796616647.9373424,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616647.781846,
+     "hasta": 1796616650.1104293,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616649.9384632,
+     "hasta": 1796616652.266721,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616652.1115115,
+     "hasta": 1796616654.4195075,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616654.2674751,
+     "hasta": 1796616656.5608985,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616656.4207308,
+     "hasta": 1796616658.7216396,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616658.5615911,
+     "hasta": 1796616660.8603837,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616660.7222853,
+     "hasta": 1796616663.0393043,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616662.861169,
+     "hasta": 1796616665.1998003,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616665.0402436,
+     "hasta": 1796616667.357049,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616667.2008595,
+     "hasta": 1796616669.5283356,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616669.3581011,
+     "hasta": 1796616671.7030451,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616671.5296028,
+     "hasta": 1796616673.854807,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616673.7039576,
+     "hasta": 1796616676.0142584,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616675.8559155,
+     "hasta": 1796616678.1521728,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616678.0150976,
+     "hasta": 1796616680.3053474,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616680.1531913,
+     "hasta": 1796616682.4918551,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616682.3065877,
+     "hasta": 1796616684.6572366,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616684.4926548,
+     "hasta": 1796616686.787556,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616686.6581197,
+     "hasta": 1796616688.9634724,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616688.7882128,
+     "hasta": 1796616691.1278512,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616690.9646385,
+     "hasta": 1796616693.2963989,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616693.1288717,
+     "hasta": 1796616695.4713893,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616695.2974348,
+     "hasta": 1796616697.6443107,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616697.472146,
+     "hasta": 1796616699.8041544,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616699.6453369,
+     "hasta": 1796616701.945808,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616701.8052256,
+     "hasta": 1796616704.137286,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616703.9469132,
+     "hasta": 1796616706.2887506,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616706.1381218,
+     "hasta": 1796616708.4644618,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616708.289841,
+     "hasta": 1796616710.6193178,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616710.4651954,
+     "hasta": 1796616712.7844799,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616712.620238,
+     "hasta": 1796616714.9498744,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616714.7850754,
+     "hasta": 1796616717.0902562,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616716.9510186,
+     "hasta": 1796616719.242648,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616719.0911376,
+     "hasta": 1796616721.3947082,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616721.2436025,
+     "hasta": 1796616723.5550683,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616723.3957024,
+     "hasta": 1796616725.7432365,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616725.5559561,
+     "hasta": 1796616727.8926675,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616727.744461,
+     "hasta": 1796616730.036159,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616729.8938015,
+     "hasta": 1796616732.2316499,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616732.0372431,
+     "hasta": 1796616734.382155,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616734.2327087,
+     "hasta": 1796616736.520489,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616736.3833609,
+     "hasta": 1796616738.71053,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616738.5213227,
+     "hasta": 1796616740.8712776,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616740.711214,
+     "hasta": 1796616743.0336192,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616742.8722742,
+     "hasta": 1796616745.1972191,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616745.0346014,
+     "hasta": 1796616747.3554175,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616747.1989746,
+     "hasta": 1796616749.5225513,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616749.3562715,
+     "hasta": 1796616751.6699598,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616751.5237868,
+     "hasta": 1796616753.8265903,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616753.6708233,
+     "hasta": 1796616755.9932404,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616755.8274386,
+     "hasta": 1796616758.150636,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616757.9940352,
+     "hasta": 1796616760.307714,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616760.1515038,
+     "hasta": 1796616762.447419,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616762.3085976,
+     "hasta": 1796616764.59297,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616764.4483006,
+     "hasta": 1796616766.7457952,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616766.5975575,
+     "hasta": 1796616768.8861794,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616768.7478917,
+     "hasta": 1796616771.0306742,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616770.887069,
+     "hasta": 1796616773.204836,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616773.0318856,
+     "hasta": 1796616775.3660283,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616775.2067766,
+     "hasta": 1796616777.5271492,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616777.3667805,
+     "hasta": 1796616779.7096095,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616779.5282285,
+     "hasta": 1796616781.896894,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616781.7103584,
+     "hasta": 1796616784.0598752,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616783.8982277,
+     "hasta": 1796616786.212111,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616786.0607147,
+     "hasta": 1796616788.3746223,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616788.2129154,
+     "hasta": 1796616790.5393941,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616790.3754022,
+     "hasta": 1796616792.7182467,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616792.5402868,
+     "hasta": 1796616794.8909967,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616794.718953,
+     "hasta": 1796616797.0779085,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616796.8922122,
+     "hasta": 1796616799.2560291,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616799.0787282,
+     "hasta": 1796616801.4204004,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616801.2569282,
+     "hasta": 1796616803.554476,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616803.4212186,
+     "hasta": 1796616805.7472715,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616805.5553622,
+     "hasta": 1796616807.9078124,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616807.7481468,
+     "hasta": 1796616810.0615706,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616809.9086993,
+     "hasta": 1796616812.2068856,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616812.062586,
+     "hasta": 1796616814.3618562,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616814.2076557,
+     "hasta": 1796616816.5068483,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616816.3630514,
+     "hasta": 1796616818.665792,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616818.5077808,
+     "hasta": 1796616820.801319,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616820.6666305,
+     "hasta": 1796616822.9771872,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616822.8020263,
+     "hasta": 1796616825.1399424,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616824.977965,
+     "hasta": 1796616827.3166008,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616827.1410973,
+     "hasta": 1796616829.4994795,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616829.3177469,
+     "hasta": 1796616831.657293,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616831.5004528,
+     "hasta": 1796616833.820898,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616833.6581287,
+     "hasta": 1796616835.9878232,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616835.8215919,
+     "hasta": 1796616838.1241999,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616837.98884,
+     "hasta": 1796616840.293403,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616840.1255672,
+     "hasta": 1796616842.4568563,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616842.2975829,
+     "hasta": 1796616844.6166933,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616844.4576986,
+     "hasta": 1796616846.775635,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616846.6177993,
+     "hasta": 1796616848.938328,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616848.7764077,
+     "hasta": 1796616851.0883336,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616850.939189,
+     "hasta": 1796616853.2438848,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616853.089599,
+     "hasta": 1796616855.4032898,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616855.2448444,
+     "hasta": 1796616857.564492,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616857.4041054,
+     "hasta": 1796616859.7294626,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616859.5652647,
+     "hasta": 1796616861.9148207,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616861.7305117,
+     "hasta": 1796616864.0692756,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616863.9156826,
+     "hasta": 1796616866.208989,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616866.0724645,
+     "hasta": 1796616868.3824363,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616868.2099016,
+     "hasta": 1796616870.568658,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616870.3833423,
+     "hasta": 1796616872.730085,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616872.5693684,
+     "hasta": 1796616874.8827534,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616874.7309718,
+     "hasta": 1796616877.0595415,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616876.8835602,
+     "hasta": 1796616879.2408557,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616879.060383,
+     "hasta": 1796616881.435999,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616881.2455533,
+     "hasta": 1796616883.5979369,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616883.4372163,
+     "hasta": 1796616885.7417161,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616885.5988066,
+     "hasta": 1796616887.9058073,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616887.7425857,
+     "hasta": 1796616890.07546,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616889.906638,
+     "hasta": 1796616892.2172828,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616892.076206,
+     "hasta": 1796616894.3773587,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616894.2181802,
+     "hasta": 1796616896.513917,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616896.378574,
+     "hasta": 1796616898.6897006,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616898.5155292,
+     "hasta": 1796616900.8586667,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616900.6904888,
+     "hasta": 1796616903.0221262,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616902.8594632,
+     "hasta": 1796616905.1878462,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616905.0228817,
+     "hasta": 1796616907.354452,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616907.1894743,
+     "hasta": 1796616909.5126228,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616909.3553174,
+     "hasta": 1796616911.6728299,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616911.5139036,
+     "hasta": 1796616913.8518217,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616913.6740296,
+     "hasta": 1796616915.9935749,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616915.8526642,
+     "hasta": 1796616918.1392012,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616917.9943662,
+     "hasta": 1796616920.299986,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616920.1399503,
+     "hasta": 1796616922.4796917,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616922.3011377,
+     "hasta": 1796616924.6437323,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616924.4804966,
+     "hasta": 1796616926.7734022,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616926.6445582,
+     "hasta": 1796616928.9282947,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616928.7742567,
+     "hasta": 1796616931.1029136,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616930.9294157,
+     "hasta": 1796616933.2670362,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616933.1039748,
+     "hasta": 1796616935.4407125,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616935.2685697,
+     "hasta": 1796616937.597377,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616937.4416509,
+     "hasta": 1796616939.7806027,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616939.5981946,
+     "hasta": 1796616941.95342,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616941.781459,
+     "hasta": 1796616944.1118894,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616943.9543133,
+     "hasta": 1796616946.2453375,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616946.1132083,
+     "hasta": 1796616948.407711,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616948.246351,
+     "hasta": 1796616950.5423837,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616950.4085662,
+     "hasta": 1796616952.6800003,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616952.5436,
+     "hasta": 1796616954.8389704,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616954.6810591,
+     "hasta": 1796616957.0021927,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616956.840061,
+     "hasta": 1796616959.16743,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616959.0030477,
+     "hasta": 1796616961.2998068,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616961.1684034,
+     "hasta": 1796616963.4926033,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616963.30062,
+     "hasta": 1796616965.6426172,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616965.4933922,
+     "hasta": 1796616967.7828977,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616967.6433337,
+     "hasta": 1796616969.9443064,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616969.783956,
+     "hasta": 1796616972.1100247,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616971.9454114,
+     "hasta": 1796616974.2840462,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616974.111125,
+     "hasta": 1796616976.4245942,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616976.2853887,
+     "hasta": 1796616978.5581698,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616978.4255931,
+     "hasta": 1796616980.69865,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616980.5588286,
+     "hasta": 1796616982.8781958,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616982.699609,
+     "hasta": 1796616985.0195682,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616984.8790174,
+     "hasta": 1796616987.1661694,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616987.0204341,
+     "hasta": 1796616989.326554,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616989.1670861,
+     "hasta": 1796616991.5062103,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616991.3274114,
+     "hasta": 1796616993.6853063,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616993.5070183,
+     "hasta": 1796616995.8428679,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616995.6861494,
+     "hasta": 1796616997.9925392,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616997.8438618,
+     "hasta": 1796617000.1589832,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796616999.9938314,
+     "hasta": 1796617002.3159823,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617002.159808,
+     "hasta": 1796617004.4870818,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617004.3168898,
+     "hasta": 1796617006.6277893,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617006.4881852,
+     "hasta": 1796617008.7595153,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617008.628622,
+     "hasta": 1796617010.9004483,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617010.7603447,
+     "hasta": 1796617013.0491421,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617012.9014747,
+     "hasta": 1796617015.209576,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617015.053554,
+     "hasta": 1796617017.3674333,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617017.2135737,
+     "hasta": 1796617019.507538,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617019.3681693,
+     "hasta": 1796617021.6846447,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617021.5096822,
+     "hasta": 1796617023.8428771,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617023.685582,
+     "hasta": 1796617025.9775434,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617025.8436766,
+     "hasta": 1796617028.1359806,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617027.9783611,
+     "hasta": 1796617030.2661383,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617030.136942,
+     "hasta": 1796617032.449188,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617032.2673502,
+     "hasta": 1796617034.6443684,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617034.4499636,
+     "hasta": 1796617036.8172119,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617036.646937,
+     "hasta": 1796617038.96689,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617038.821581,
+     "hasta": 1796617041.1200879,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617040.967849,
+     "hasta": 1796617043.2856936,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617043.1207995,
+     "hasta": 1796617045.4424613,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617045.2870944,
+     "hasta": 1796617047.6013827,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617047.4433503,
+     "hasta": 1796617049.749654,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617049.6022334,
+     "hasta": 1796617051.9345405,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617051.7505121,
+     "hasta": 1796617054.1137202,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617053.935334,
+     "hasta": 1796617056.268578,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617056.1225867,
+     "hasta": 1796617058.4297001,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617058.2698457,
+     "hasta": 1796617060.5856807,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617060.4305272,
+     "hasta": 1796617062.7399225,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617062.5869143,
+     "hasta": 1796617064.8740003,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617064.7407072,
+     "hasta": 1796617067.0449705,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617066.8750918,
+     "hasta": 1796617069.183708,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617069.0458512,
+     "hasta": 1796617071.325626,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617071.1845407,
+     "hasta": 1796617073.4928417,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617073.3265715,
+     "hasta": 1796617075.654608,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617075.4936116,
+     "hasta": 1796617077.8200462,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617077.6557684,
+     "hasta": 1796617079.9908075,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617079.8207073,
+     "hasta": 1796617082.149756,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617081.9918587,
+     "hasta": 1796617084.323761,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617084.1505077,
+     "hasta": 1796617086.4933286,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617086.3248518,
+     "hasta": 1796617088.6595714,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617088.4975636,
+     "hasta": 1796617090.821842,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617090.6602304,
+     "hasta": 1796617092.970604,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617092.823033,
+     "hasta": 1796617095.142274,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617094.9713018,
+     "hasta": 1796617097.3074622,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617097.143227,
+     "hasta": 1796617099.4439867,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617099.3088233,
+     "hasta": 1796617101.6451418,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617101.4448025,
+     "hasta": 1796617103.8005211,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617103.6461172,
+     "hasta": 1796617105.9642918,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617105.8015883,
+     "hasta": 1796617108.1344197,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617107.9656284,
+     "hasta": 1796617110.3194737,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617110.13519,
+     "hasta": 1796617112.4760065,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617112.320308,
+     "hasta": 1796617114.6458976,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617114.4767299,
+     "hasta": 1796617116.8306983,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617116.6476321,
+     "hasta": 1796617118.9921331,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617118.8313293,
+     "hasta": 1796617121.1441956,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617120.993047,
+     "hasta": 1796617123.30798,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617123.14493,
+     "hasta": 1796617125.471978,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617125.3088548,
+     "hasta": 1796617127.6577077,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617127.4736323,
+     "hasta": 1796617129.82251,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617129.6617732,
+     "hasta": 1796617131.9831457,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617131.8233306,
+     "hasta": 1796617134.1475244,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617133.9840748,
+     "hasta": 1796617136.3028502,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617136.1484919,
+     "hasta": 1796617138.4494205,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617138.304003,
+     "hasta": 1796617140.6036432,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617140.450949,
+     "hasta": 1796617142.7464783,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617142.6043715,
+     "hasta": 1796617144.8969352,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617144.7476044,
+     "hasta": 1796617147.0872185,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617146.8981383,
+     "hasta": 1796617149.2590945,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617149.087882,
+     "hasta": 1796617151.4180062,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617151.2601247,
+     "hasta": 1796617153.5772667,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617153.4191012,
+     "hasta": 1796617155.7497184,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617155.5791147,
+     "hasta": 1796617157.9029307,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617157.7506847,
+     "hasta": 1796617160.0766196,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617159.9038548,
+     "hasta": 1796617162.2354925,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617162.0774944,
+     "hasta": 1796617164.4108932,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617164.2362983,
+     "hasta": 1796617166.5706162,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617166.4136105,
+     "hasta": 1796617168.7070527,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617168.5732558,
+     "hasta": 1796617170.8735678,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617170.7118227,
+     "hasta": 1796617173.0422828,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617172.8772779,
+     "hasta": 1796617175.2253306,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617175.043782,
+     "hasta": 1796617177.3710365,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617177.226338,
+     "hasta": 1796617179.5310977,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617179.37178,
+     "hasta": 1796617181.7017734,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617181.533564,
+     "hasta": 1796617183.8749597,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617183.7029321,
+     "hasta": 1796617186.0233233,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617185.875654,
+     "hasta": 1796617188.196342,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617188.024119,
+     "hasta": 1796617190.3517835,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617190.1972115,
+     "hasta": 1796617192.4865081,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617192.3526187,
+     "hasta": 1796617194.6509488,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617194.487149,
+     "hasta": 1796617196.796341,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617196.6520712,
+     "hasta": 1796617198.95948,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617198.7973874,
+     "hasta": 1796617201.1349084,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617200.961564,
+     "hasta": 1796617203.3102388,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617203.1359837,
+     "hasta": 1796617205.4950578,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617205.3113403,
+     "hasta": 1796617207.6576462,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617207.4962063,
+     "hasta": 1796617209.8383613,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617209.6585433,
+     "hasta": 1796617212.0397568,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617211.8394666,
+     "hasta": 1796617214.2170813,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617214.0416784,
+     "hasta": 1796617216.352032,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617216.2179804,
+     "hasta": 1796617218.5218253,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617218.3527367,
+     "hasta": 1796617220.6837547,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617220.5225852,
+     "hasta": 1796617222.837865,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617222.6845968,
+     "hasta": 1796617225.0034893,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617224.838683,
+     "hasta": 1796617227.1696334,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617227.0043826,
+     "hasta": 1796617229.3697183,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617229.1737669,
+     "hasta": 1796617231.5309374,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617231.375013,
+     "hasta": 1796617233.6849053,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617233.5317497,
+     "hasta": 1796617235.8283439,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617235.685777,
+     "hasta": 1796617238.0043364,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617237.8296366,
+     "hasta": 1796617240.1736174,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617240.0055668,
+     "hasta": 1796617242.33121,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617242.1745014,
+     "hasta": 1796617244.4884481,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617244.3322783,
+     "hasta": 1796617246.6506164,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617246.4894598,
+     "hasta": 1796617248.7933326,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617248.6518834,
+     "hasta": 1796617250.9571044,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617250.7941303,
+     "hasta": 1796617253.1243458,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617252.963522,
+     "hasta": 1796617255.2772293,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617255.1250975,
+     "hasta": 1796617257.4184182,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617257.2783039,
+     "hasta": 1796617259.5884874,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617259.4193373,
+     "hasta": 1796617261.744493,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617261.5897932,
+     "hasta": 1796617263.8873866,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617263.7452874,
+     "hasta": 1796617266.0268927,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617265.8881857,
+     "hasta": 1796617268.1616857,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617268.027754,
+     "hasta": 1796617270.2835455,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617270.1625144,
+     "hasta": 1796617272.4460304,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617272.2843833,
+     "hasta": 1796617274.60477,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617274.4468305,
+     "hasta": 1796617276.7507796,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617276.6056192,
+     "hasta": 1796617278.9089394,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617278.7519186,
+     "hasta": 1796617281.065444,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617280.910214,
+     "hasta": 1796617283.2212574,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617283.0672512,
+     "hasta": 1796617285.3631377,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617285.2221189,
+     "hasta": 1796617287.5049398,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617287.3644586,
+     "hasta": 1796617289.665857,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617289.5058281,
+     "hasta": 1796617291.8190951,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617291.6666977,
+     "hasta": 1796617293.9702985,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617293.8198864,
+     "hasta": 1796617296.1130383,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617295.9708853,
+     "hasta": 1796617298.2676315,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617298.1139054,
+     "hasta": 1796617300.4249978,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617300.2684555,
+     "hasta": 1796617302.5791092,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617302.4261377,
+     "hasta": 1796617304.7237623,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617304.5800083,
+     "hasta": 1796617306.8912475,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617306.7244706,
+     "hasta": 1796617309.0191984,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617308.8922346,
+     "hasta": 1796617311.1872218,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617311.0199983,
+     "hasta": 1796617313.3396115,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617313.187999,
+     "hasta": 1796617315.4768677,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617315.3404834,
+     "hasta": 1796617317.612738,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617317.4777179,
+     "hasta": 1796617319.7529175,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617319.6136496,
+     "hasta": 1796617321.9371939,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617321.7537754,
+     "hasta": 1796617324.1097522,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617323.9379766,
+     "hasta": 1796617326.267018,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617326.1106467,
+     "hasta": 1796617328.4282103,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617328.2683694,
+     "hasta": 1796617330.5613365,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617330.4293501,
+     "hasta": 1796617332.7229257,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617332.5625582,
+     "hasta": 1796617334.888285,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617334.7245016,
+     "hasta": 1796617337.0511577,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617336.8891551,
+     "hasta": 1796617339.1907306,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617339.0519695,
+     "hasta": 1796617341.3551433,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617341.19198,
+     "hasta": 1796617343.537606,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617343.356371,
+     "hasta": 1796617345.6835399,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617345.5386882,
+     "hasta": 1796617347.8243618,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617347.6847537,
+     "hasta": 1796617349.9860387,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617349.825069,
+     "hasta": 1796617352.1272092,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617351.9874282,
+     "hasta": 1796617354.2807653,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617354.1303368,
+     "hasta": 1796617356.4500103,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617356.2818315,
+     "hasta": 1796617358.6176496,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617358.4507926,
+     "hasta": 1796617360.7517993,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617360.6185367,
+     "hasta": 1796617362.9380903,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617362.7525318,
+     "hasta": 1796617365.1033437,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617364.9393485,
+     "hasta": 1796617367.2504556,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617367.1042848,
+     "hasta": 1796617369.3894444,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617369.2514133,
+     "hasta": 1796617371.529957,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617371.390273,
+     "hasta": 1796617373.7054698,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617373.5338783,
+     "hasta": 1796617375.8783767,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617375.7063117,
+     "hasta": 1796617378.0334556,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617377.8793652,
+     "hasta": 1796617380.1804082,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617380.034506,
+     "hasta": 1796617382.3178372,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617382.1812918,
+     "hasta": 1796617384.478073,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617384.3186448,
+     "hasta": 1796617386.6379797,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617386.479419,
+     "hasta": 1796617388.8184204,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617388.6415663,
+     "hasta": 1796617390.9635792,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617390.8195298,
+     "hasta": 1796617393.118787,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617392.964434,
+     "hasta": 1796617395.2793694,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617395.1196377,
+     "hasta": 1796617397.4445481,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617397.2806168,
+     "hasta": 1796617399.6102216,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617399.4455945,
+     "hasta": 1796617401.7499204,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617401.6115835,
+     "hasta": 1796617403.9111602,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617403.7509146,
+     "hasta": 1796617406.0473566,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617405.9120057,
+     "hasta": 1796617408.200111,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617408.0481615,
+     "hasta": 1796617410.339338,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617410.200996,
+     "hasta": 1796617412.5014331,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617412.3422148,
+     "hasta": 1796617414.66949,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617414.5022306,
+     "hasta": 1796617416.8272874,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617416.67075,
+     "hasta": 1796617418.990121,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617418.8284307,
+     "hasta": 1796617421.1716628,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617420.9912565,
+     "hasta": 1796617423.340559,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617423.1724405,
+     "hasta": 1796617425.509598,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617425.3417413,
+     "hasta": 1796617427.6887255,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617427.510454,
+     "hasta": 1796617429.8429413,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617429.6894279,
+     "hasta": 1796617431.995092,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617431.8438115,
+     "hasta": 1796617434.1616662,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617433.9958203,
+     "hasta": 1796617436.345513,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617436.1658425,
+     "hasta": 1796617438.517506,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617438.3462853,
+     "hasta": 1796617440.7002048,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617440.518273,
+     "hasta": 1796617442.8647907,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617442.7012215,
+     "hasta": 1796617445.0255985,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617444.8658004,
+     "hasta": 1796617447.1801047,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617447.026765,
+     "hasta": 1796617449.3315842,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617449.1809137,
+     "hasta": 1796617451.4788938,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617451.3340757,
+     "hasta": 1796617453.6202285,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617453.4827256,
+     "hasta": 1796617455.77298,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617455.621367,
+     "hasta": 1796617457.9385786,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617457.773701,
+     "hasta": 1796617460.115247,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617459.9397256,
+     "hasta": 1796617462.26914,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617462.1160707,
+     "hasta": 1796617464.4376159,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617464.2738903,
+     "hasta": 1796617466.6176987,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617466.4385595,
+     "hasta": 1796617468.7536366,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617468.6185358,
+     "hasta": 1796617470.9237542,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617470.7549214,
+     "hasta": 1796617473.065328,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617472.9252396,
+     "hasta": 1796617475.212294,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617475.0662956,
+     "hasta": 1796617477.3554587,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617477.2134032,
+     "hasta": 1796617479.5318277,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617479.3562906,
+     "hasta": 1796617481.6917486,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617481.5330973,
+     "hasta": 1796617483.8542707,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617483.692676,
+     "hasta": 1796617486.0220826,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617485.855194,
+     "hasta": 1796617488.198129,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617488.0242348,
+     "hasta": 1796617490.3697755,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617490.1990135,
+     "hasta": 1796617492.532722,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617492.3707182,
+     "hasta": 1796617494.6722422,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617494.5334933,
+     "hasta": 1796617496.8317096,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617496.6731365,
+     "hasta": 1796617498.993294,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617498.8324616,
+     "hasta": 1796617501.1538274,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617500.9940882,
+     "hasta": 1796617503.298958,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617503.1544788,
+     "hasta": 1796617505.4662707,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617505.299783,
+     "hasta": 1796617507.6297963,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617507.466922,
+     "hasta": 1796617509.7656093,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617509.6306427,
+     "hasta": 1796617511.9238315,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617511.7664807,
+     "hasta": 1796617514.111758,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617513.9246035,
+     "hasta": 1796617516.2481782,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617516.1126828,
+     "hasta": 1796617518.3909855,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617518.2493503,
+     "hasta": 1796617520.5517912,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617520.3918447,
+     "hasta": 1796617522.6892786,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617522.5526757,
+     "hasta": 1796617524.8477159,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617524.6904097,
+     "hasta": 1796617527.0070808,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617526.8488998,
+     "hasta": 1796617529.1830964,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617529.0082674,
+     "hasta": 1796617531.335096,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617531.1843088,
+     "hasta": 1796617533.4953158,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617533.3362956,
+     "hasta": 1796617535.6798835,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617535.4965317,
+     "hasta": 1796617537.8373978,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617537.6809866,
+     "hasta": 1796617540.0217445,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617539.8415508,
+     "hasta": 1796617542.1818898,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617542.022748,
+     "hasta": 1796617544.3196013,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617544.1829822,
+     "hasta": 1796617546.4796512,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617546.320694,
+     "hasta": 1796617548.6290371,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617548.48047,
+     "hasta": 1796617550.796025,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617550.6298163,
+     "hasta": 1796617552.9800618,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617552.797569,
+     "hasta": 1796617555.1468263,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617554.9807956,
+     "hasta": 1796617557.309715,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617557.1491885,
+     "hasta": 1796617559.4814281,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617559.310505,
+     "hasta": 1796617561.642072,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617561.4825535,
+     "hasta": 1796617563.7905705,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617563.6434503,
+     "hasta": 1796617565.9430673,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617565.791521,
+     "hasta": 1796617568.094669,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617567.9440694,
+     "hasta": 1796617570.2752776,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617570.0954306,
+     "hasta": 1796617572.4093845,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617572.2761233,
+     "hasta": 1796617574.5473058,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617574.4103858,
+     "hasta": 1796617576.7071683,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617576.5481627,
+     "hasta": 1796617578.8866818,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617578.7079713,
+     "hasta": 1796617581.0552778,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617580.887425,
+     "hasta": 1796617583.226211,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617583.0561326,
+     "hasta": 1796617585.3634188,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617585.2270176,
+     "hasta": 1796617587.533136,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617587.364717,
+     "hasta": 1796617589.6940954,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617589.5342374,
+     "hasta": 1796617591.8276236,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617591.6954494,
+     "hasta": 1796617593.996689,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617593.8283796,
+     "hasta": 1796617596.1459572,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617595.997584,
+     "hasta": 1796617598.3140697,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617598.1467469,
+     "hasta": 1796617600.4935887,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617600.3153005,
+     "hasta": 1796617602.6472628,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    },
+    {
+     "desde": 1796617602.4944808,
+     "hasta": 1796617602.952238,
+     "delta_drops": 0,
+     "clase": "sin_descartes"
+    }
+   ],
+   "segundos_por_clase": {
+    "sin_descartes": 1175.9650599956512,
+    "con_descartes": 0.0,
+    "indeterminado": 0.0
+   },
+   "numero_muestras": 545,
+   "latencias_s": {
+    "p50": 0.15951848030090332,
+    "p95": 0.18365769386291503,
+    "max": 0.20518851280212402
+   },
+   "intervalos_reales_s": {
+    "p50": 2.1606814861297607,
+    "p95": 2.185067558288574,
+    "max": 2.2060320377349854
+   }
+  },
+  "transferencias.json": {
+   "version": 1,
+   "desde_epoch": 1796616356.0,
+   "hasta_epoch": 1796617636.0,
+   "registro": "/home/gadmin/cyberflow-v2/transferencias.jsonl",
+   "registro_existe": true,
+   "copias_en_captura": [],
+   "rechazadas_en_captura": 0,
+   "estado": "sin_copias"
+  },
+  "exclusion-v1.json": {
+   "cubierto": true,
+   "regla": "*@2026-12-07T03:48:18+00:00/2026-12-07T05:31:00+00:00",
+   "cambio": false,
+   "cubria_antes": true
+  },
+  "extremo-captura.json": {
+   "fichero_origen": "/home/adminsrvdmz/cyberflow-v2/extremo/V2-ADQV3-D60-20261207T040636Z.pcap",
+   "capturados": 4638,
+   "recibidos_por_filtro": 4638,
+   "descartados_nucleo": 0,
+   "sha256_origen": "9221f9eaf816ef46ebffeab10365dc270050e55e3b5e7b777d02c30d3dfe2210",
+   "bytes": 9394390,
+   "sigue_vivo": false,
+   "estado": "ok"
+  }
+ },
+ "supervision": {
+  "invalidaciones.jsonl": [
+   {
+    "categoria": "diagnostico_temporal_invalido",
+    "condicion": "tiempo_c10",
+    "desde_epoch": 1796617585.0659,
+    "detalle": "{\"sensor\": {\"protocolo\": \"observacion_intervalos_v2\", \"estado\": \"observacion_completa\", \"ok\": false, \"fallos\": [], \"insuficiencias\": [], \"pendiente\": null, \"equipo\": \"sensor\", \"lecturas\": 1678, \"lecturas_lentas\": 0, \"alcance\": \"compatibilidad observacional; no continuidad fisica garantizad",
+    "evidencia": "/home/gadmin/cyberflow-v2/revisiones/ADOPCION-V3-R2-20261207/hora/control",
+    "hasta_epoch": 1796617599.2408116,
+    "motivo": "observacion_insuficiente",
+    "utc": "2026-12-07T04:26:39.243222+00:00"
+   }
+  ],
+  "supervision.jsonl": [
+   {
+    "aislamiento_v1": {
+     "agente_aplicar": 0,
+     "dc1_nft_lineas": 0,
+     "srvdmz_bloqueados": 0,
+     "srvdmz_limitados": 0
+    },
+    "desde_epoch": 1796616967.3584146,
+    "desfase_clientes_s": 0.19009709358215332,
+    "desfase_sensor1_s": 0.17000651359558105,
+    "enlace_valido": true,
+    "eve_huecos": 0,
+    "hasta_epoch": 1796616967.3584146,
+    "kernel_drops": 0,
+    "kernel_drops_estado": "presente",
+    "kernel_packets": 122112065,
+    "libre_gb": 111.3239552,
+    "output_drops": 311091,
+    "pcap_huecos": 0,
+    "stats_antiguedad_s": 0.414,
+    "stats_timestamp": "2026-12-07T04:16:06.943916+0000",
+    "suricata_uptime_s": 725380,
+    "utc": "2026-12-07T04:16:10.331448+00:00"
+   },
+   {
+    "aislamiento_v1": {
+     "agente_aplicar": 0,
+     "dc1_nft_lineas": 0,
+     "srvdmz_bloqueados": 0,
+     "srvdmz_limitados": 0
+    },
+    "desde_epoch": 1796616967.3584146,
+    "desfase_clientes_s": 0.19204235076904297,
+    "desfase_sensor1_s": 0.16553902626037598,
+    "enlace_valido": true,
+    "eve_huecos": 0,
+    "hasta_epoch": 1796617275.8545904,
+    "kernel_drops": 0,
+    "kernel_drops_estado": "presente",
+    "kernel_packets": 122285324,
+    "libre_gb": 111.278456832,
+    "output_drops": 311091,
+    "pcap_huecos": 0,
+    "stats_antiguedad_s": 4.86,
+    "stats_timestamp": "2026-12-07T04:21:10.994557+0000",
+    "suricata_uptime_s": 725684,
+    "utc": "2026-12-07T04:21:19.346426+00:00"
+   },
+   {
+    "aislamiento_v1": {
+     "agente_aplicar": 0,
+     "dc1_nft_lineas": 0,
+     "srvdmz_bloqueados": 0,
+     "srvdmz_limitados": 0
+    },
+    "desde_epoch": 1796617275.8545904,
+    "desfase_clientes_s": 0.20178794860839844,
+    "desfase_sensor1_s": 0.16527771949768066,
+    "enlace_valido": true,
+    "eve_huecos": 0,
+    "hasta_epoch": 1796617585.60323,
+    "kernel_drops": 0,
+    "kernel_drops_estado": "presente",
+    "kernel_packets": 122465574,
+    "libre_gb": 111.23955712,
+    "output_drops": 311091,
+    "pcap_huecos": 0,
+    "stats_antiguedad_s": 2.561,
+    "stats_timestamp": "2026-12-07T04:26:23.042320+0000",
+    "suricata_uptime_s": 725997,
+    "utc": "2026-12-07T04:26:28.591224+00:00"
+   }
+  ]
+ }
+}

@@ -1,0 +1,819 @@
+{
+ "originales": {
+  "C1": {
+   "ok": false,
+   "perfiles_terminados": 6,
+   "codigos": {
+    "P1": 3,
+    "P2": 3,
+    "P3": 3,
+    "P4": 3,
+    "P5": 3,
+    "P6": 3
+   },
+   "manifiesto": "incompleta"
+  },
+  "C2": {
+   "ok": true,
+   "nivel_distinto": 0,
+   "p6_en_off": 0,
+   "ejemplos": []
+  },
+  "C3": {
+   "ok": true,
+   "tramos_vacios": []
+  },
+  "C4": {
+   "ok": true,
+   "bloques": {
+    "P1": [
+     "D-B1"
+    ],
+    "P2": [
+     "D-B1"
+    ],
+    "P3": [
+     "D-B1"
+    ],
+    "P4": [
+     "D-B1"
+    ],
+    "P5": [
+     "D-B1"
+    ],
+    "P6": [
+     "D-B1"
+    ]
+   },
+   "semillas_coinciden": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true
+   }
+  },
+  "C5": {
+   "ok": true,
+   "transacciones": 263,
+   "clases": {
+    "ok": 263
+   }
+  },
+  "C6": {
+   "ok": true
+  },
+  "C7": {
+   "ok": null,
+   "revisar": true
+  },
+  "C8": {
+   "ok": false,
+   "estado": "incompleta",
+   "motivo": "parada",
+   "pcap_huecos": 0,
+   "eve_huecos": 0,
+   "eve_corruptas": 0,
+   "pcap_ficheros": 234,
+   "eve_lineas": null
+  },
+  "C9": {
+   "ok": null,
+   "revisar": true,
+   "fuente": [
+    "registros/contadores-lab-inicio.txt",
+    "registros/contadores-lab-fin.txt"
+   ]
+  },
+  "C10": {
+   "ok": null,
+   "revisar": true,
+   "ntp_clientes_fin": "yes"
+  },
+  "C11": {
+   "ok": null,
+   "revisar": true,
+   "rc": {
+    "conciliar": "0",
+    "cobertura": "0",
+    "fronteras": "0",
+    "extraer": "0",
+    "verificar": "0",
+    "copias": "0",
+    "dns": "0",
+    "extremo": "0",
+    "metadatos": "0",
+    "sonda": "0"
+   },
+   "verificacion": {
+    "esquema_ok": true,
+    "sin_futuro_ok": true,
+    "paridad_motor_ok": true,
+    "camino_motor_mismas_funciones": true,
+    "deduplicacion": {
+     "extractor": "deduplicar_v2.deduplicar_espejo_v2",
+     "sha256_extractor": "6ec71ab60e8604605436d5ea73ffcd0e41f1246dcd93b4adf72f523168d04b2d",
+     "motor_referencia": "deduplicar_v2.deduplicar_espejo_v2",
+     "sha256_motor": "6ec71ab60e8604605436d5ea73ffcd0e41f1246dcd93b4adf72f523168d04b2d",
+     "motor_misma_funcion": true,
+     "motor_opcion": "--deduplicacion v2"
+    },
+    "referencia": "solo [t_fin - 230 s, t_fin], como el motor en operación",
+    "filas_muestreadas": "repartidas a lo largo de la ejecución",
+    "filas_verificadas": 40,
+    "filas_totales": 360,
+    "copias_espejo_quitadas": 261805,
+    "paquetes_descartados_poblacion": 338573
+   },
+   "resumen_extraccion": {
+    "filas": 360,
+    "orden_eve": {
+     "reordenados": 2,
+     "tardios_descartados": 0,
+     "desorden_max_s": 0.00015091896057128906,
+     "ventana_s": 60.0
+    },
+    "orden_pcap": {
+     "reordenadas": 8044,
+     "tardias_descartadas": 0,
+     "desorden_max_s": 0.003551006317138672,
+     "ventana_s": 1.0
+    }
+   }
+  },
+  "C11b": {
+   "ok": true,
+   "ejecucion": "V2-ADQV3-D60-20261207T040636Z",
+   "ventanas": 360,
+   "ids_unicos": true,
+   "uno_a_uno": true,
+   "entradas_columnas_ok": true,
+   "n_entradas": 28,
+   "metadatos_fuera_de_las_28": true,
+   "solape": [],
+   "obligatorios_vacios": {
+    "ventana_id": 0,
+    "ejecucion": 0,
+    "entidad_ip": 0,
+    "perfil": 0,
+    "ventana_cierre_utc": 0,
+    "bloque_id": 0,
+    "particion": 0,
+    "nivel": 0,
+    "eve_fichero": 0,
+    "cobertura_estado": 0,
+    "conciliacion_estado": 0,
+    "excluir_entrenamiento": 0
+   },
+   "obligatorios_ok": true,
+   "por_particion": {
+    "fuera": 54,
+    "prueba": 306
+   },
+   "por_bloque": {
+    "D-B1": 306,
+    "fuera": 54
+   },
+   "por_perfil": {
+    "P1": 113,
+    "P2": 57,
+    "P3": 33,
+    "P4": 60,
+    "P5": 36,
+    "P6": 61
+   },
+   "por_cobertura": {
+    "ok": 89,
+    "sin_transacciones": 271
+   },
+   "por_conciliacion": {
+    "ok": 89,
+    "sin_transacciones": 271
+   },
+   "excluidas": 54,
+   "exclusion_por_regla": {
+    "E1": 20,
+    "E5": 54
+   },
+   "dispersion_t0_s": 0.034,
+   "trazabilidad_ok": true
+  },
+  "C12": {
+   "ok": null,
+   "revisar": true,
+   "volumen_minutos": 20
+  },
+  "C13": {
+   "ok": null,
+   "revisar": true
+  }
+ },
+ "revisados": {
+  "version": 1,
+  "ejecucion": "V2-ADQV3-D60-20261207T040636Z",
+  "generado_utc": "2026-12-07T04:34:40.990076+00:00",
+  "nota": "evaluar_piloto.py deja estos criterios en revisión manual (ok None); aquí se revisan con evidencia. «requiere_duracion_prolongada» no cuenta en una verificación corta y se conserva aparte; «falta_evidencia» deja ok = None.",
+  "criterios": {
+   "C7": {
+    "ok": true,
+    "revision": "automatica (revisar_criterios.py)",
+    "comprobaciones": [
+     {
+      "que": "transacciones del generador presentes en la cobertura",
+      "ok": true,
+      "valor": [
+       263,
+       263
+      ],
+      "fuente": null
+     },
+     {
+      "que": "conexión vista (TCP con clase ok)",
+      "ok": true,
+      "valor": {
+       "aplica": 177,
+       "sin": []
+      },
+      "fuente": null
+     },
+     {
+      "que": "petición vista (clase ok)",
+      "ok": true,
+      "valor": {
+       "aplica": 263,
+       "sin": []
+      },
+      "fuente": null
+     },
+     {
+      "que": "respuesta vista (clase ok)",
+      "ok": true,
+      "valor": {
+       "aplica": 263,
+       "sin": []
+      },
+      "fuente": null
+     },
+     {
+      "que": "0 no verificables",
+      "ok": true,
+      "valor": 0,
+      "fuente": null
+     },
+     {
+      "que": "cobertura versión 2 (reparto por conexión persistente)",
+      "ok": true,
+      "valor": 2,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en total total",
+      "ok": true,
+      "valor": 1.000024,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en acción consulta",
+      "ok": true,
+      "valor": 1.0,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en acción envio",
+      "ok": true,
+      "valor": 1.0,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en acción obtener",
+      "ok": true,
+      "valor": 1.000024,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en perfil P1",
+      "ok": true,
+      "valor": 1.0,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en perfil P2",
+      "ok": true,
+      "valor": 1.000193,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en perfil P3",
+      "ok": true,
+      "valor": 1.0,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en perfil P4",
+      "ok": true,
+      "valor": 1.0,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en perfil P5",
+      "ok": true,
+      "valor": 1.0,
+      "fuente": null
+     },
+     {
+      "que": "bytes vistos / esperados >= 0.95 en perfil P6",
+      "ok": true,
+      "valor": 1.0,
+      "fuente": null
+     }
+    ],
+    "falta_evidencia": [],
+    "requiere_duracion_prolongada": [
+     "cobertura de los 14 bloques y continuidad de la EVE dedicada durante 49 h"
+    ],
+    "pendiente_otra_comprobacion": [],
+    "informativo": {
+     "transferencias_incompletas": 0,
+     "ejemplos": []
+    }
+   },
+   "C9": {
+    "ok": true,
+    "revision": "automatica (revisar_criterios.py)",
+    "comprobaciones": [
+     {
+      "que": "Δ output drops GigabitEthernet2/0/19",
+      "ok": true,
+      "valor": [
+       311091,
+       311091,
+       0
+      ],
+      "fuente": "contadores-lab-*"
+     },
+     {
+      "que": "Δ output drops GigabitEthernet1/0/23",
+      "ok": true,
+      "valor": [
+       0,
+       0,
+       0
+      ],
+      "fuente": "contadores-lab-*"
+     },
+     {
+      "que": "Δ output drops GigabitEthernet2/0/23",
+      "ok": true,
+      "valor": [
+       87,
+       87,
+       0
+      ],
+      "fuente": "contadores-lab-*"
+     },
+     {
+      "que": "Δ ens37_rx_missed_errors",
+      "ok": true,
+      "valor": [
+       0,
+       0,
+       0
+      ],
+      "fuente": "contadores-lab-*"
+     },
+     {
+      "que": "Δ ens37_rx_errors",
+      "ok": true,
+      "valor": [
+       0,
+       0,
+       0
+      ],
+      "fuente": "contadores-lab-*"
+     },
+     {
+      "que": "Δ softnet_dropped",
+      "ok": true,
+      "valor": [
+       0,
+       0,
+       0
+      ],
+      "fuente": "contadores-lab-*"
+     },
+     {
+      "que": "tcpdump del anillo: descartados por el núcleo",
+      "ok": true,
+      "valor": [
+       0,
+       0,
+       0
+      ],
+      "fuente": "journal de tcpdump en contadores-lab-*"
+     },
+     {
+      "que": "sondeo del destino del SPAN durante toda la captura",
+      "ok": true,
+      "valor": {
+       "sin_descartes": 1175.9650599956512,
+       "con_descartes": 0.0,
+       "indeterminado": 0.0
+      },
+      "fuente": "calidad-espejo-sondeo.json"
+     },
+     {
+      "que": "tcpdump de srv-dmz: descartados por el núcleo",
+      "ok": true,
+      "valor": [
+       0,
+       0,
+       0
+      ],
+      "fuente": "extremo-captura.json"
+     },
+     {
+      "que": "Suricata capture.kernel_drops (eventos stats de la EVE dedicada)",
+      "ok": true,
+      "valor": {
+       "eventos": 152,
+       "intervalo_stats_s": 8,
+       "hueco_maximo_admitido_s": 16,
+       "periodo": [
+        1796616458.569987,
+        1796617610.361785
+       ],
+       "muestra_antes_s": 3.714,
+       "muestra_despues_s": 4.685,
+       "eventos_usados": 146,
+       "primero": "2026-12-07T04:07:34.855629+0000",
+       "ultimo": "2026-12-07T04:26:55.047181+0000",
+       "hueco_maximo_s": 8.003,
+       "delta_kernel_drops_atribuible": 0,
+       "delta_kernel_drops_ampliado": 0,
+       "intervalos_con_perdida": [],
+       "kernel_drops": [
+        0,
+        0
+       ],
+       "kernel_packets": [
+        121852203,
+        122482628
+       ],
+       "uptime": [
+        724868,
+        726029
+       ],
+       "errors": [
+        0,
+        0
+       ],
+       "delta_kernel_packets": 630425,
+       "falta_evidencia": [],
+       "estado": "presente",
+       "delta_kernel_drops": 0
+      },
+      "fuente": "capturas/<ID>/eve (stats), registros/suricata-stats-ventana, manifiesto.json"
+     }
+    ],
+    "falta_evidencia": [],
+    "requiere_duracion_prolongada": [
+     "contadores y uptime con supervisión continua durante 49 h"
+    ],
+    "pendiente_otra_comprobacion": []
+   },
+   "C10": {
+    "ok": false,
+    "revision": "automatica (revisar_criterios.py)",
+    "comprobaciones": [
+     {
+      "que": "NTP sincronizado al inicio en sensor1",
+      "ok": true,
+      "valor": "ok",
+      "fuente": "preflight-lab.jsonl"
+     },
+     {
+      "que": "NTP sincronizado al inicio en clientes",
+      "ok": true,
+      "valor": "ok",
+      "fuente": "preflight-lab.jsonl"
+     },
+     {
+      "que": "NTP sincronizado al inicio en srvdmz",
+      "ok": true,
+      "valor": "ok",
+      "fuente": "preflight-lab.jsonl"
+     },
+     {
+      "que": "NTP sincronizado al inicio en dc1",
+      "ok": true,
+      "valor": "ok",
+      "fuente": "preflight-lab.jsonl"
+     },
+     {
+      "que": "NTP sincronizado al final en srvdmz",
+      "ok": true,
+      "valor": true,
+      "fuente": "relojes-fin / manifiesto-fin"
+     },
+     {
+      "que": "NTP sincronizado al final en dc1",
+      "ok": true,
+      "valor": true,
+      "fuente": "relojes-fin / manifiesto-fin"
+     },
+     {
+      "que": "NTP sincronizado al final en sensor1",
+      "ok": true,
+      "valor": true,
+      "fuente": "relojes-fin / manifiesto-fin"
+     },
+     {
+      "que": "NTP sincronizado al final en clientes",
+      "ok": true,
+      "valor": true,
+      "fuente": "relojes-fin / manifiesto-fin"
+     },
+     {
+      "que": "|desfase aparente| mediano <= 5 ms",
+      "ok": false,
+      "valor": {
+       "transacciones": 263,
+       "mediana_absoluta_s": 0.016794
+      },
+      "fuente": "cobertura.json"
+     }
+    ],
+    "falta_evidencia": [
+     "DC1-Sensor1: pares DNS sin cobertura del inicio y fin de la captura"
+    ],
+    "requiere_duracion_prolongada": [
+     "deriva por bloque durante las 49 h (bloque 4)"
+    ],
+    "pendiente_otra_comprobacion": []
+   },
+   "C11": {
+    "ok": true,
+    "revision": "automatica (revisar_criterios.py)",
+    "comprobaciones": [
+     {
+      "que": "extraer rc 0",
+      "ok": true,
+      "valor": 0,
+      "fuente": "pasos-analisis.jsonl"
+     },
+     {
+      "que": "verificar rc 0",
+      "ok": true,
+      "valor": 0,
+      "fuente": "pasos-analisis.jsonl"
+     },
+     {
+      "que": "verificación 40/40 filas",
+      "ok": true,
+      "valor": 40,
+      "fuente": null
+     },
+     {
+      "que": "verificación sin diferencias",
+      "ok": true,
+      "valor": 0,
+      "fuente": null
+     },
+     {
+      "que": "historia del motor 230 s, sin futuro",
+      "ok": true,
+      "valor": "solo [t_fin - 230 s, t_fin], como el motor en operación",
+      "fuente": null
+     },
+     {
+      "que": "paridad con el motor",
+      "ok": true,
+      "valor": true,
+      "fuente": null
+     },
+     {
+      "que": "constantes justificadas",
+      "ok": true,
+      "valor": [
+       "icmp_ratio_10s",
+       "http_error_ratio_60s",
+       "dns_nxdomain_ratio_60s",
+       "fragment_ratio_10s",
+       "tcp_retransmission_ratio_10s",
+       "http_auth_failure_ratio_60s",
+       "tls_handshake_failure_ratio_60s",
+       "http_status_5xx_ratio_60s"
+      ],
+      "fuente": null
+     },
+     {
+      "que": "tardías EVE descartadas = 0",
+      "ok": true,
+      "valor": 0,
+      "fuente": null
+     },
+     {
+      "que": "tardías PCAP descartadas = 0",
+      "ok": true,
+      "valor": 0,
+      "fuente": null
+     },
+     {
+      "que": "inventario: todas las IP con regla",
+      "ok": true,
+      "valor": {
+       "ip": 141,
+       "sin_regla": 0
+      },
+      "fuente": null
+     }
+    ],
+    "falta_evidencia": [],
+    "requiere_duracion_prolongada": [
+     "integridad y orden del EVE dedicado durante 49 h, incluidos truncados inesperados"
+    ],
+    "pendiente_otra_comprobacion": []
+   },
+   "C12": {
+    "ok": true,
+    "revision": "automatica (revisar_criterios.py)",
+    "comprobaciones": [
+     {
+      "que": "volumen por minuto durante toda la captura",
+      "ok": true,
+      "valor": {
+       "minutos": 20,
+       "captura_s": 1176.0
+      },
+      "fuente": "volumen.jsonl"
+     },
+     {
+      "que": "volumen medido por fase",
+      "ok": true,
+      "valor": {
+       "previa": {
+        "minutos": 10,
+        "pcap_mb": 45.846,
+        "eve_mb": 1.647
+       },
+       "generacion": {
+        "minutos": 11,
+        "pcap_mb": 77.426,
+        "eve_mb": 2.796
+       },
+       "margen_final": {
+        "minutos": 1,
+        "pcap_mb": 3.89,
+        "eve_mb": 0.181
+       }
+      },
+      "fuente": null
+     },
+     {
+      "que": "GB/h de PCAP comprimido + EVE de esta ejecución",
+      "ok": true,
+      "valor": 0.3733,
+      "fuente": "manifiesto.json"
+     }
+    ],
+    "falta_evidencia": [],
+    "requiere_duracion_prolongada": [
+     "volumen y espacio medidos durante los 2940 minutos de 49 h"
+    ],
+    "pendiente_otra_comprobacion": []
+   },
+   "C13": {
+    "ok": true,
+    "revision": "automatica (revisar_criterios.py)",
+    "comprobaciones": [
+     {
+      "que": "al inicio: exclusion_v1",
+      "ok": true,
+      "valor": "*@2026-12-07T03:56:36+00:00/2026-12-07T07:21:06+00:00 ",
+      "fuente": "preflight-lab.jsonl"
+     },
+     {
+      "que": "al inicio: srvdmz_sets_vacios",
+      "ok": true,
+      "valor": "limitados y bloqueados vacios ",
+      "fuente": "preflight-lab.jsonl"
+     },
+     {
+      "que": "al inicio: agente_v1_sombra",
+      "ok": true,
+      "valor": "sin --aplicar ",
+      "fuente": "preflight-lab.jsonl"
+     },
+     {
+      "que": "al inicio: dc1_sin_restricciones",
+      "ok": true,
+      "valor": "nft vacio ",
+      "fuente": "preflight-lab.jsonl"
+     },
+     {
+      "que": "al final: srvdmz_limitados = 0",
+      "ok": true,
+      "valor": 0,
+      "fuente": null
+     },
+     {
+      "que": "al final: srvdmz_bloqueados = 0",
+      "ok": true,
+      "valor": 0,
+      "fuente": null
+     },
+     {
+      "que": "al final: agente_aplicar = 0",
+      "ok": true,
+      "valor": 0,
+      "fuente": null
+     },
+     {
+      "que": "al final: dc1_nft_lineas = 0",
+      "ok": true,
+      "valor": 0,
+      "fuente": null
+     },
+     {
+      "que": "la regla *@ cubre la ejecución real",
+      "ok": true,
+      "valor": "*@2026-12-07T03:48:18+00:00/2026-12-07T05:31:00+00:00",
+      "fuente": "exclusion-v1.json"
+     }
+    ],
+    "falta_evidencia": [],
+    "requiere_duracion_prolongada": [
+     "aislamiento muestreado y regla V1 vigente durante 49 h"
+    ],
+    "pendiente_otra_comprobacion": []
+   }
+  }
+ },
+ "conciliacion": {
+  "acciones": [
+   "consulta",
+   "dns",
+   "envio",
+   "obtener"
+  ],
+  "clases": {
+   "correcto": 263
+  },
+  "errores_lectura": [],
+  "motivos_no_ok": {},
+  "por_accion": {
+   "consulta": {
+    "correcto": 34
+   },
+   "dns": {
+    "correcto": 86
+   },
+   "envio": {
+    "correcto": 17
+   },
+   "obtener": {
+    "correcto": 126
+   }
+  },
+  "por_perfil": {
+   "P1": {
+    "correcto": 36
+   },
+   "P2": {
+    "correcto": 95
+   },
+   "P3": {
+    "correcto": 6
+   },
+   "P4": {
+    "correcto": 68
+   },
+   "P5": {
+    "correcto": 14
+   },
+   "P6": {
+    "correcto": 44
+   }
+  },
+  "registro_dns_eventos": 196,
+  "registro_http_eventos": 181,
+  "total": 263
+ },
+ "fronteras": {
+  "fronteras": [],
+  "fronteras_utc": [],
+  "t0_por_perfil": {
+   "P1": "2026-12-07T04:16:06.684692+00:00",
+   "P2": "2026-12-07T04:16:06.653583+00:00",
+   "P3": "2026-12-07T04:16:06.685928+00:00",
+   "P4": "2026-12-07T04:16:06.661724+00:00",
+   "P5": "2026-12-07T04:16:06.687161+00:00",
+   "P6": "2026-12-07T04:16:06.674990+00:00"
+  },
+  "dispersion_t0_s": 0.033577919006347656,
+  "bloques": [
+   "D-B1"
+  ]
+ }
+}
