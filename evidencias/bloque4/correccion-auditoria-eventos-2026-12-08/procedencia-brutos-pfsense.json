@@ -1,0 +1,115 @@
+{
+ "nota": "Copia de solo lectura de /var/log/system.log* y ntpd.log* de pfSense A y B el 2026-12-08 ~01:54Z (tar entre dos listados con inodes identicos). Los brutos NO se publican (contienen registros del sistema); solo sus SHA-256. Se conservan privados en el portatil del autor.",
+ "sha256": {
+  "a": {
+   "listado-antes.txt": "8145bed718c0c638db4ce582c0e3346ed9677d69c862920a200d8a7ae6ae7d4d",
+   "listado-despues.txt": "e7f8833cf68ae016a661ac60a7a30138c9c1773695877710419bb1f95f78e0c2",
+   "logs.tar": "a209030d9a07d62e02594a2346c1e0ab570feb0aceae9701780e7bf7b3d4d4d3",
+   "ficheros_extraidos": {
+    "ntpd.log": {
+     "bytes": 89388,
+     "sha256": "0c31e0e81885bedd428993c1ab52713cff5581ab9c20fd2d54f10bef07c3bebb"
+    },
+    "system.log": {
+     "bytes": 463791,
+     "sha256": "7e0fe4219a8be28157bc85ebd34dbfa015fee371a303b6047c86ac6334198324"
+    },
+    "system.log.0": {
+     "bytes": 523626,
+     "sha256": "769f220334f11f8b06e76d7d28f3fb83fd234e51ea881526fb4d35876d584eec"
+    },
+    "system.log.1": {
+     "bytes": 520606,
+     "sha256": "73d34d2692d57dde79c621626774e4ea93aa9b60b794da371e82381941443b54"
+    },
+    "system.log.2": {
+     "bytes": 520306,
+     "sha256": "9aa85c98ef170e12df4e4d45640f072e9fcc31e8abb9244dd9468c46116a25e0"
+    },
+    "system.log.3": {
+     "bytes": 513688,
+     "sha256": "13b4eccb97c37040e0807f899799d6f9d50362c07fb81101d5ba5e92e7e0fd10"
+    },
+    "system.log.4": {
+     "bytes": 526533,
+     "sha256": "48a692d2bec22c251bfdd0b1f0796bc818627486ed1cb91c23167e6123edb119"
+    },
+    "system.log.5": {
+     "bytes": 515216,
+     "sha256": "d62f3657c2db1ff41241f8197dcd584f6651c09b4be13b785021097f60779f41"
+    },
+    "system.log.6": {
+     "bytes": 514769,
+     "sha256": "dde7d11429aa5d919f19275fb16382eead9d4d4ba03ac8796a6ba36f1d407aee"
+    }
+   }
+  },
+  "b": {
+   "listado-antes.txt": "47496526941bebd291586fe4d2acec582b03d8c1a913a2e33920a18cb1a2ca6f",
+   "listado-despues.txt": "dc4fccc7ecb025fe3db09f5a4aff0d3537f382a58335c118bba933d996878c83",
+   "logs.tar": "e863ff0c457e91b5bd49772c3c74dd24e89959a76550968e17d55ec7bf49432e",
+   "ficheros_extraidos": {
+    "ntpd.log": {
+     "bytes": 102889,
+     "sha256": "a608c3f421b9a5847242eeec2d2a47eddd65fddfdb12fadd2837aae05a36cc8c"
+    },
+    "ntpd.log.0": {
+     "bytes": 511083,
+     "sha256": "3960872fce80db7bbed865955a51d86aca964dfdbbc02f5a15098ae1e506730d"
+    },
+    "ntpd.log.1": {
+     "bytes": 511068,
+     "sha256": "fac32bbd03fb41e604d87b2dd587a4d1821dd409cd6bfa05e16e1da577f9e496"
+    },
+    "ntpd.log.2": {
+     "bytes": 511200,
+     "sha256": "d6c327bae93eb9b7abec8e6048e45579d43061706e63921d4830cd9c0f1f69f6"
+    },
+    "ntpd.log.3": {
+     "bytes": 511149,
+     "sha256": "3f24ec7bb30a866b889a4527729b1b92821fdf296d6aedc8947a10b80fb8a97f"
+    },
+    "ntpd.log.4": {
+     "bytes": 511145,
+     "sha256": "2b88a5b6380e2727a2c7868516e97f730408488472330de4ad6a494f8b424197"
+    },
+    "ntpd.log.5": {
+     "bytes": 511099,
+     "sha256": "cb6099f94b0a981237bc9eddf3eeefe21eb6fdd692d305af9f9da37517c551bd"
+    },
+    "system.log": {
+     "bytes": 69286,
+     "sha256": "ce5f2bec68a4ba1c893c21e9b69bbc445050dd0a3fbe81b0a8d31ad79128a54d"
+    },
+    "system.log.0": {
+     "bytes": 512669,
+     "sha256": "e60c916333b40482fc3261e0dc9e3d1d0d6f7b72be36659d88934d6f9c55579b"
+    },
+    "system.log.1": {
+     "bytes": 515984,
+     "sha256": "818c12691c356cb886721f57c41f1c9d05bb18c7455b1ac25cf7cfbeb8756680"
+    },
+    "system.log.2": {
+     "bytes": 517240,
+     "sha256": "43dcfcb844574b75eefebdfd72ea8b884ad25fb1a15cb61284f4bcf4a6a4aa5f"
+    },
+    "system.log.3": {
+     "bytes": 522559,
+     "sha256": "9c6b39de7ba680272ece5a9c2f84f5af1e8365fbf8ebc32a53ec4496d9aac835"
+    },
+    "system.log.4": {
+     "bytes": 520928,
+     "sha256": "a1dc7c84e6928857f371ecb4bd4f72aece2d68bc84fa6b6d38210c802b4dd7bd"
+    },
+    "system.log.5": {
+     "bytes": 531865,
+     "sha256": "90c7539b35ec3026ca698913d2945666e28e62932f7217747dfcd6ab50d52154"
+    },
+    "system.log.6": {
+     "bytes": 519305,
+     "sha256": "256057d3ad5a7fa4e07604fc1bb01991626ec489a650cfd7fe433acdedcea06c"
+    }
+   }
+  }
+ }
+}

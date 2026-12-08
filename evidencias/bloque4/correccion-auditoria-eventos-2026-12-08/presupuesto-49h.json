@@ -1,0 +1,256 @@
+{
+ "horas": 49,
+ "reserva_final": 0.2,
+ "ratio_gz_pcap": 0.4072,
+ "escenarios_bruto_gb_h": {
+  "media_hora": 0.417,
+  "p95_sostenido": 0.746,
+  "pico_sostenido": 1.145
+ },
+ "equipos": {
+  "sensor1": {
+   "media_hora": {
+    "partes_gb": {
+     "capturas_pcap_gz": 8.31,
+     "eve_v2_crecimiento": 0.799,
+     "eve_copia_en_capturas": 0.899,
+     "pruebas_registros": 4.583,
+     "pruebas_resto": 0.809,
+     "temporales_cierre_cota": 20.409
+    },
+    "total_gb": 35.809,
+    "libre_gb": 110.707,
+    "queda_gb": 74.898,
+    "cabe_con_reserva": true
+   },
+   "p95_sostenido": {
+    "partes_gb": {
+     "capturas_pcap_gz": 14.878,
+     "eve_v2_crecimiento": 1.431,
+     "eve_copia_en_capturas": 1.609,
+     "pruebas_registros": 6.653,
+     "pruebas_resto": 1.448,
+     "temporales_cierre_cota": 36.539
+    },
+    "total_gb": 62.559,
+    "libre_gb": 110.707,
+    "queda_gb": 48.148,
+    "cabe_con_reserva": true
+   },
+   "pico_sostenido": {
+    "partes_gb": {
+     "capturas_pcap_gz": 22.837,
+     "eve_v2_crecimiento": 2.197,
+     "eve_copia_en_capturas": 2.469,
+     "pruebas_registros": 9.162,
+     "pruebas_resto": 2.223,
+     "temporales_cierre_cota": 56.087
+    },
+    "total_gb": 94.976,
+    "libre_gb": 110.707,
+    "queda_gb": 15.731,
+    "cabe_con_reserva": false
+   }
+  },
+  "bastion_tal_cual": {
+   "media_hora": {
+    "partes_gb": {
+     "vigilantes_sin_comprimir": 3.068,
+     "otros": 0.067,
+     "auditor_eventos": 0.011
+    },
+    "total_gb": 3.147,
+    "libre_gb": 0.952,
+    "queda_gb": -2.194,
+    "cabe_con_reserva": false
+   },
+   "p95_sostenido": {
+    "partes_gb": {
+     "vigilantes_sin_comprimir": 3.068,
+     "otros": 0.121,
+     "auditor_eventos": 0.011
+    },
+    "total_gb": 3.2,
+    "libre_gb": 0.952,
+    "queda_gb": -2.248,
+    "cabe_con_reserva": false
+   },
+   "pico_sostenido": {
+    "partes_gb": {
+     "vigilantes_sin_comprimir": 3.068,
+     "otros": 0.185,
+     "auditor_eventos": 0.011
+    },
+    "total_gb": 3.265,
+    "libre_gb": 0.952,
+    "queda_gb": -2.312,
+    "cabe_con_reserva": false
+   }
+  },
+  "bastion_con_segmentos_gz": {
+   "media_hora": {
+    "partes_gb": {
+     "vigilantes_sin_comprimir": 0.0,
+     "otros": 0.067,
+     "auditor_eventos": 0.011,
+     "vigilantes_gz_por_hora": 0.185
+    },
+    "total_gb": 0.264,
+    "libre_gb": 0.952,
+    "queda_gb": 0.688,
+    "cabe_con_reserva": true
+   },
+   "p95_sostenido": {
+    "partes_gb": {
+     "vigilantes_sin_comprimir": 0.0,
+     "otros": 0.121,
+     "auditor_eventos": 0.011,
+     "vigilantes_gz_por_hora": 0.185
+    },
+    "total_gb": 0.317,
+    "libre_gb": 0.952,
+    "queda_gb": 0.635,
+    "cabe_con_reserva": true
+   },
+   "pico_sostenido": {
+    "partes_gb": {
+     "vigilantes_sin_comprimir": 0.0,
+     "otros": 0.185,
+     "auditor_eventos": 0.011,
+     "vigilantes_gz_por_hora": 0.185
+    },
+    "total_gb": 0.382,
+    "libre_gb": 0.952,
+    "queda_gb": 0.571,
+    "cabe_con_reserva": true
+   }
+  },
+  "dc1": {
+   "media_hora": {
+    "partes_gb": {
+     "anclas": 0.336
+    },
+    "total_gb": 0.336,
+    "libre_gb": 34.628,
+    "queda_gb": 34.292,
+    "cabe_con_reserva": true
+   },
+   "p95_sostenido": {
+    "partes_gb": {
+     "anclas": 0.601
+    },
+    "total_gb": 0.601,
+    "libre_gb": 34.628,
+    "queda_gb": 34.027,
+    "cabe_con_reserva": true
+   },
+   "pico_sostenido": {
+    "partes_gb": {
+     "anclas": 0.923
+    },
+    "total_gb": 0.923,
+    "libre_gb": 34.628,
+    "queda_gb": 33.705,
+    "cabe_con_reserva": true
+   }
+  },
+  "clientes": {
+   "media_hora": {
+    "partes_gb": {
+     "generador": 0.113
+    },
+    "total_gb": 0.113,
+    "libre_gb": 4.589,
+    "queda_gb": 4.476,
+    "cabe_con_reserva": true
+   },
+   "p95_sostenido": {
+    "partes_gb": {
+     "generador": 0.203
+    },
+    "total_gb": 0.203,
+    "libre_gb": 4.589,
+    "queda_gb": 4.386,
+    "cabe_con_reserva": true
+   },
+   "pico_sostenido": {
+    "partes_gb": {
+     "generador": 0.312
+    },
+    "total_gb": 0.312,
+    "libre_gb": 4.589,
+    "queda_gb": 4.277,
+    "cabe_con_reserva": true
+   }
+  },
+  "srvdmz": {
+   "media_hora": {
+    "partes_gb": {
+     "extremo": 2.619
+    },
+    "total_gb": 2.619,
+    "libre_gb": 26.171,
+    "queda_gb": 23.551,
+    "cabe_con_reserva": true
+   },
+   "p95_sostenido": {
+    "partes_gb": {
+     "extremo": 4.69
+    },
+    "total_gb": 4.69,
+    "libre_gb": 26.171,
+    "queda_gb": 21.481,
+    "cabe_con_reserva": true
+   },
+   "pico_sostenido": {
+    "partes_gb": {
+     "extremo": 7.198
+    },
+    "total_gb": 7.198,
+    "libre_gb": 26.171,
+    "queda_gb": 18.972,
+    "cabe_con_reserva": true
+   }
+  }
+ },
+ "memoria": {
+  "bastion": {
+   "ram_total_gb": 2.07,
+   "ram_disponible_gb": 1.37,
+   "swap_usado_gb": 0.51,
+   "vcpu": 2,
+   "lectura_integra_vigilante_vips_49h_gb": 1.052,
+   "auditor_eventos_pico_por_consulta_mb": 1.03
+  },
+  "sensor1": {
+   "ram_total_gb": 8.33,
+   "ram_disponible_gb": 6.64,
+   "swap_usado_gb": 0.47,
+   "vcpu": 4,
+   "cierre_rss_1h_gb": 0.201
+  },
+  "dc1": {
+   "ram_total_gb": 4.11,
+   "ram_disponible_gb": 1.5,
+   "swap_usado_gb": 0.0,
+   "vcpu": 2
+  },
+  "clientes": {
+   "ram_total_gb": 2.06,
+   "ram_disponible_gb": 1.64,
+   "swap_usado_gb": 0.0,
+   "vcpu": 2
+  },
+  "srvdmz": {
+   "ram_total_gb": 2.06,
+   "ram_disponible_gb": 1.59,
+   "swap_usado_gb": 0.0,
+   "vcpu": 1
+  }
+ },
+ "notas": [
+  "EVE v2 de Sensor1 ya ocupa 1.97 GB y crece 5.5 MB/h en reposo sin rotacion automatica.",
+  "temporales_cierre_cota no esta medido: el cierre de la hora no registro el pico de disco; es la cota si descomprimiera todo.",
+  "El bastion no cabe tal cual: los vigilantes escriben 31.3 MB/h sin comprimir y hay dos copias; hora_integrada lee vigilante-vips.jsonl entero en cada comprobacion (1.05 GB a las 49 h)."
+ ]
+}

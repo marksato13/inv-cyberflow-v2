@@ -1,0 +1,41 @@
+{
+ "prueba_49h_windows": {
+  "horas": 49,
+  "rotaciones": 175,
+  "lineas": 1313397,
+  "bytes_leidos": 92953976,
+  "almacen_bytes": 4414401,
+  "indice_bytes": 1047506,
+  "estado_bytes": 11188,
+  "memoria_pico_consulta_bytes": 1034463,
+  "consultas": 2943,
+  "eventos_inyectados": 60,
+  "eventos_detectados": 60
+ },
+ "plataformas": {
+  "windows_python3.13_portatil": {
+   "suites": [
+    "test_auditoria_eventos_pf",
+    "test_vinculo_temporal",
+    "test_hora_integrada"
+   ],
+   "resultado": "20 + 4 + 27 pasadas (49 h incluida, 192 s)"
+  },
+  "bastion_VM-GESTION_python3.13.5": {
+   "suites": [
+    "test_auditoria_eventos_pf",
+    "test_vinculo_temporal"
+   ],
+   "resultado": "Ran 24 tests in 124.344s OK",
+   "dir": "~/pruebas-aep-20261208 (temporal)"
+  },
+  "sensor1_python3.12.3": {
+   "suites": [
+    "test_auditoria_eventos_pf",
+    "test_vinculo_temporal"
+   ],
+   "resultado": "Ran 24 tests in 143.600s OK, RSS maximo 50 088 kB",
+   "dir": "~/pruebas-aep-20261208 (temporal)"
+  }
+ }
+}

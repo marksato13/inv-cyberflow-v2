@@ -332,5 +332,49 @@ class TandaSupervisor(unittest.TestCase):
         self.assertTrue(error.startswith('tanda_fuera_de_plazo'), error)
 
 
+class EventosPf(unittest.TestCase):
+    """auditoria_eventos_v2 en el supervisor: solo 'sin_eventos' con cobertura deja seguir."""
+
+    def sup(self):
+        b = tmp(self)
+        (b / hi.EVENTOS_DIR).mkdir()
+        plan = dict(cal.plan_base(P), remoto={r: dict(dir='/x', registros='/y') for r in ('sensor', 'dc1')})
+        return b, hi.Supervisor(b, plan, reloj=lambda: P, dormir=lambda d: None)
+
+    def caso(self, estado, consulta=True):
+        import auditoria_eventos_pf as aep
+        b, s = self.sup()
+        with patch.object(aep, 'esperar_consulta', return_value=consulta), \
+                patch.object(aep, 'dictamen_dir', return_value=dict(estado=estado, registros={})):
+            try:
+                s.eventos_pf(P, P + 600, 'preflight'); return b, None
+            except RuntimeError as e:
+                return b, str(e)
+
+    def test_sin_eventos_sigue(self):
+        b, err = self.caso('sin_eventos')
+        self.assertIsNone(err)
+        self.assertTrue((b / 'eventos-evaluados-preflight.json').exists())
+
+    def test_indeterminado_detiene(self):
+        self.assertEqual(self.caso('indeterminado')[1], 'auditoria_eventos_indeterminada_preflight')
+
+    def test_con_eventos_detiene(self):
+        self.assertEqual(self.caso('con_eventos')[1], 'evento_carp_ntpd_preflight')
+
+    def test_sin_consulta_posterior_detiene(self):
+        self.assertTrue(self.caso('sin_eventos', consulta=False)[1].startswith('auditoria_eventos_sin_consulta_posterior'))
+
+    def test_vigilante_muerto_detiene(self):
+        b, s = self.sup()
+
+        class Muerto:
+            def poll(self): return 1
+        s.eventos = Muerto()
+        with self.assertRaises(RuntimeError) as c:
+            s.sanos()
+        self.assertTrue(str(c.exception).startswith('auditoria_eventos_detenida'))
+
+
 if __name__ == '__main__':
     unittest.main()

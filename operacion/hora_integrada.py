@@ -28,6 +28,9 @@ HOSTS = {'sensor': 'sensor1', 'dc1': 'dcadmin@10.10.10.20'}
 REQUISITOS = ('hashes', 'fuentes', 'rutas', 'origen_servidor', 'relojes', 'daemons', 'protecciones_ntp',
               'v2_parado', 'span', 'almacenamiento', 'aislamiento_v1', 'referencias', 'permisos')
 PRECONDICIONES_MAX_S = 300
+EVENTOS_DIR = 'auditoria-eventos'   # auditoria_eventos_v2 (operacion/auditoria_eventos_pf.py)
+EVENTOS_PERIODO_S = 60              # newsyslog conserva 7 ficheros: 60 s deja margen a >= 6 rotaciones por consulta
+EVENTOS_ESPERA_S = 90               # plazo de la consulta posterior a cada ventana
 
 
 def guardar(path, dato):
@@ -196,7 +199,7 @@ class Supervisor:
     def __init__(self, base, plan, popen=subprocess.Popen, run=subprocess.run, reloj=time.time, dormir=time.sleep):
         self.base, self.plan = Path(base), plan
         self.popen, self.run, self.reloj, self.dormir = popen, run, reloj, dormir
-        self.x = cal.derivados(plan['p']); self.procesos = {}; self.archivos = []
+        self.x = cal.derivados(plan['p']); self.procesos = {}; self.archivos = []; self.eventos = None
 
     def ssh(self, host, *args):
         return ['ssh', '-n', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', host, shlex.join(args)]
@@ -221,10 +224,43 @@ class Supervisor:
         self.archivos += [out, err]
         self.procesos['vips'] = self.popen([sys.executable, str(Path(__file__).with_name('validar_reloj_vips.py')),
                                             '--hasta-epoch', h], stdin=subprocess.DEVNULL, stdout=out, stderr=err)
+        # auditoria_eventos_v2: sigue la cadena completa de newsyslog de A y B (CARP/ntpd) durante toda la
+        # ejecucion y conserva cada tramo leido; sustituye a los marcadores de una sola rotacion.
+        (self.base / EVENTOS_DIR).mkdir()
+        out = (self.base / 'auditoria-eventos.jsonl').open('x', encoding='utf-8', newline='\n')
+        err = (self.base / 'auditoria-eventos.stderr.txt').open('x', encoding='utf-8', newline='\n')
+        self.archivos += [out, err]
+        self.eventos = self.popen([sys.executable, str(Path(__file__).with_name('auditoria_eventos_pf.py')),
+                                   '--dir', str(self.base / EVENTOS_DIR), '--hasta-epoch', h,
+                                   '--periodo', str(EVENTOS_PERIODO_S)],
+                                  stdin=subprocess.DEVNULL, stdout=out, stderr=err)
 
     def sanos(self, permitir_inicio=False):
         import ejecutar_supervision_c10 as sup
+        if self.eventos is not None and self.eventos.poll() is not None:
+            raise RuntimeError('auditoria_eventos_detenida:' + str(self.eventos.poll()))
         return sup.vigilantes_sanos(self.procesos, self.base, self.reloj(), permitir_inicio=permitir_inicio)
+
+    def eventos_pf(self, desde, hasta, etiqueta, final=False):
+        """Dictamen auditoria_eventos_v2 de [desde, hasta]; ausencia de cobertura = indeterminado = fallo."""
+        import auditoria_eventos_pf as aep
+        d = self.base / EVENTOS_DIR
+        if final:
+            try:
+                rc = self.eventos.wait(timeout=max(.01, self.x['espera_vigilantes_hasta'] + EVENTOS_ESPERA_S - self.reloj()))
+            except subprocess.TimeoutExpired:
+                rc = None
+            if rc != 0:
+                raise RuntimeError(f'auditoria_eventos_no_cero:{rc}')
+        elif not aep.esperar_consulta(d, hasta, plazo_s=EVENTOS_ESPERA_S, reloj=self.reloj, dormir=self.dormir):
+            raise RuntimeError('auditoria_eventos_sin_consulta_posterior:' + etiqueta)
+        r = aep.dictamen_dir(d, desde, hasta)
+        guardar(self.base / f'eventos-evaluados-{etiqueta}.json', r)
+        if r['estado'] == 'con_eventos':
+            raise RuntimeError('evento_carp_ntpd_' + etiqueta)
+        if r['estado'] != 'sin_eventos':
+            raise RuntimeError('auditoria_eventos_indeterminada_' + etiqueta)
+        return r
 
     def esperar(self, epoch):
         while self.reloj() < epoch:
@@ -298,9 +334,14 @@ class Supervisor:
         tres.fuentes_vigentes(self.base, etiqueta)
 
     def parar_vigilantes(self):
-        for p in self.procesos.values():
+        for p in list(self.procesos.values()) + ([self.eventos] if self.eventos is not None else []):
             if p.poll() is None:
                 p.terminate()
+        if self.eventos is not None:
+            try:
+                self.eventos.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.eventos.kill()
         h = str(self.x['vigilancia_hasta'])
         for rol in ('sensor', 'dc1'):
             try:
@@ -346,18 +387,20 @@ def ejecutar(base, supervisor_factory=Supervisor, preflight=precondiciones, relo
             if reloj() - leer(base / 'control.json')['iniciado_epoch'] >= 3:
                 raise RuntimeError('plazo_inicio_vencido')
             s.dormir(.2)
-        eventos_inicio = tres.capturar_marcadores(base, 'inicio')
+        import auditoria_eventos_pf as aep
+        while not aep.preparado(base / EVENTOS_DIR):   # limite inicial de las 4 cadenas fijado
+            s.sanos()
+            if reloj() - leer(base / 'control.json')['iniciado_epoch'] >= EVENTOS_ESPERA_S:
+                raise RuntimeError('auditoria_eventos_sin_inicio')
+            s.dormir(.5)
+        eventos_desde = reloj()
         for t in x['previas']:
             s.tanda(t); s.instantaneas(f'tanda-{t}')
-        delta = tres.leer_eventos(base, eventos_inicio, 'preflight-fin')
-        revision = tres.verificar_eventos(delta)
-        guardar(base / 'eventos-evaluados-preflight.json', revision)
-        if any(v['eventos'] for v in revision.values()):
-            raise RuntimeError('evento_carp_ntpd_preflight')
+        hora_desde = reloj()
+        s.eventos_pf(eventos_desde, hora_desde, 'preflight')
         guardar(base / 'preflight-aprobado.json', dict(estado='aprobado', tandas=cal.PREVIAS, regla=REGLA,
                                                        ultima_epoch=x['previas'][-1], epoch=reloj()))
         evento(base, 'preflight_aprobado')
-        eventos_hora = tres.capturar_marcadores(base, 'hora-inicio')
         for t in x['hora']:
             s.tanda(t); s.instantaneas(f'tanda-{t}')
         limite = x['espera_vigilantes_hasta']
@@ -376,10 +419,8 @@ def ejecutar(base, supervisor_factory=Supervisor, preflight=precondiciones, relo
         guardar(base / 'serie-identidad.json', ident)
         if ident['estado'] != 'valido':
             raise RuntimeError('identidad_serie_no_valida')
-        revision = tres.verificar_eventos(tres.leer_eventos(base, eventos_hora, 'hora-fin'))
-        guardar(base / 'eventos-evaluados-hora.json', revision)
-        if any(v['eventos'] for v in revision.values()):
-            raise RuntimeError('evento_carp_ntpd_hora')
+        # Ventana de la hora: desde el fin del preflight (incluido, solapado) hasta el fin de vigilancia.
+        s.eventos_pf(hora_desde, x['vigilancia_hasta'], 'hora', final=True)
         guardar(base / 'fin.json', dict(estado='completo', epoch=reloj()))
         evento(base, 'fin', estado='completo')
         resultado['estado'] = 'completo'

@@ -1,0 +1,753 @@
+{
+ "regla": "auditoria_eventos_v2",
+ "dictaminal": false,
+ "nota": "Estado inicial = marcadores historicos del supervisor (inode y tamano; la auditoria historica no guardaba hash de cola ni de cabeza). Por eso la identidad del fichero inicial se demuestra por inode, tamano >= marcador y fin de linea exacto en el desplazamiento, no por contenido. Desde ahi el auditor sigue la cadena completa (todas las rotaciones) hasta la copia, conserva cada tramo con su SHA-256 y dictamina las ventanas [P, H+156] y [D, H+156]. El dictamen historico (no_aprobada) no cambia.",
+ "ventana_guardada": {
+  "a": {
+   "sha256_recalculada": "09f5bda0221bac0dc2619fd920aefd695c850aadb2b04c823dd0f89ba441a914",
+   "sha256_guardada_20h14": "09f5bda0221bac0dc2619fd920aefd695c850aadb2b04c823dd0f89ba441a914",
+   "coincide": true,
+   "lineas": 28470
+  },
+  "b": {
+   "sha256_recalculada": "8b22a9b82a5a054069cf68e9a36bb74c50a16041ed3f0a6140f6cfa142b86bab",
+   "sha256_guardada_20h14": "8b22a9b82a5a054069cf68e9a36bb74c50a16041ed3f0a6140f6cfa142b86bab",
+   "coincide": true,
+   "lineas": 26789
+  }
+ },
+ "desde_marcador": {
+  "inicio": {
+   "a:system": {
+    "comprobaciones": {
+     "inode_inicial_en_cadena": "/var/log/system.log.4",
+     "tam_actual": 526533,
+     "tam_marcador": 36518,
+     "tam_suficiente": true,
+     "fin_de_linea_en_desplazamiento": true,
+     "ultima_linea_previa_ts": 1796685187.0,
+     "primera_linea_posterior_ts": 1796685187.0
+    },
+    "rotaciones_seguidas": 5,
+    "tramos": 6,
+    "bytes_leidos": 3032032,
+    "incidencias": [],
+    "marcador_final_coherente": true,
+    "ventanas": {
+     "P_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 5,
+      "lineas": 44429,
+      "ilegibles": 0
+     },
+     "D_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 5,
+      "lineas": 44429,
+      "ilegibles": 0
+     }
+    },
+    "almacen": {
+     "tramos": 6,
+     "problemas": [],
+     "lineas": 44429,
+     "eventos_en_tramos": 0,
+     "bytes_almacen": 104722
+    },
+    "copia_epoch": 1796694851,
+    "tramos_indice": [
+     {
+      "desde": 36518,
+      "fichero": "/var/log/system.log.4",
+      "fin_fichero": true,
+      "gz_bytes": 19874,
+      "gz_desde": 0,
+      "hasta": 526533,
+      "inode": 2337,
+      "lineas": 6651,
+      "n": 1,
+      "origen": "seguido",
+      "poll": 1,
+      "primera_ts": 1796685187.0,
+      "sha256": "4194ae85719df14484c86c8e2420c4f1e00102e606b97c25051002218c022537",
+      "ultima_ts": 1796686320.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.3",
+      "fin_fichero": true,
+      "gz_bytes": 20884,
+      "gz_desde": 19874,
+      "hasta": 513688,
+      "inode": 2093,
+      "lineas": 6969,
+      "n": 2,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796686320.0,
+      "sha256": "13b4eccb97c37040e0807f899799d6f9d50362c07fb81101d5ba5e92e7e0fd10",
+      "ultima_ts": 1796687520.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.2",
+      "fin_fichero": true,
+      "gz_bytes": 21154,
+      "gz_desde": 40758,
+      "hasta": 520306,
+      "inode": 2094,
+      "lineas": 7085,
+      "n": 3,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796687520.0,
+      "sha256": "9aa85c98ef170e12df4e4d45640f072e9fcc31e8abb9244dd9468c46116a25e0",
+      "ultima_ts": 1796688720.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.1",
+      "fin_fichero": true,
+      "gz_bytes": 21030,
+      "gz_desde": 61912,
+      "hasta": 520606,
+      "inode": 2339,
+      "lineas": 7085,
+      "n": 4,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796688720.0,
+      "sha256": "73d34d2692d57dde79c621626774e4ea93aa9b60b794da371e82381941443b54",
+      "ultima_ts": 1796689920.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.0",
+      "fin_fichero": true,
+      "gz_bytes": 14316,
+      "gz_desde": 82942,
+      "hasta": 523626,
+      "inode": 2045,
+      "lineas": 8380,
+      "n": 5,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796689920.0,
+      "sha256": "769f220334f11f8b06e76d7d28f3fb83fd234e51ea881526fb4d35876d584eec",
+      "ultima_ts": 1796692140.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log",
+      "fin_fichero": false,
+      "gz_bytes": 7464,
+      "gz_desde": 97258,
+      "hasta": 463791,
+      "inode": 2047,
+      "lineas": 8259,
+      "n": 6,
+      "origen": "vivo_desde_0",
+      "poll": 1,
+      "primera_ts": 1796692140.0,
+      "sha256": "7e0fe4219a8be28157bc85ebd34dbfa015fee371a303b6047c86ac6334198324",
+      "ultima_ts": 1796694846.0
+     }
+    ]
+   },
+   "a:ntpd": {
+    "comprobaciones": {
+     "inode_inicial_en_cadena": "/var/log/ntpd.log",
+     "tam_actual": 89388,
+     "tam_marcador": 89388,
+     "tam_suficiente": true,
+     "fin_de_linea_en_desplazamiento": true,
+     "ultima_linea_previa_ts": 1796104041.0,
+     "primera_linea_posterior_ts": null
+    },
+    "rotaciones_seguidas": 0,
+    "tramos": 0,
+    "bytes_leidos": 0,
+    "incidencias": [],
+    "marcador_final_coherente": true,
+    "ventanas": {
+     "P_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 0,
+      "lineas": 0,
+      "ilegibles": 0
+     },
+     "D_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 0,
+      "lineas": 0,
+      "ilegibles": 0
+     }
+    },
+    "almacen": {
+     "tramos": 0,
+     "problemas": [],
+     "lineas": 0,
+     "eventos_en_tramos": 0,
+     "bytes_almacen": 0
+    },
+    "copia_epoch": 1796694851,
+    "tramos_indice": []
+   },
+   "b:system": {
+    "comprobaciones": {
+     "inode_inicial_en_cadena": "/var/log/system.log.5",
+     "tam_actual": 531865,
+     "tam_marcador": 336608,
+     "tam_suficiente": true,
+     "fin_de_linea_en_desplazamiento": true,
+     "ultima_linea_previa_ts": 1796685187.0,
+     "primera_linea_posterior_ts": 1796685187.0
+    },
+    "rotaciones_seguidas": 6,
+    "tramos": 7,
+    "bytes_leidos": 2853923,
+    "incidencias": [],
+    "marcador_final_coherente": true,
+    "ventanas": {
+     "P_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 6,
+      "lineas": 41345,
+      "ilegibles": 0
+     },
+     "D_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 6,
+      "lineas": 41345,
+      "ilegibles": 0
+     }
+    },
+    "almacen": {
+     "tramos": 7,
+     "problemas": [],
+     "lineas": 41345,
+     "eventos_en_tramos": 0,
+     "bytes_almacen": 102890
+    },
+    "copia_epoch": 1796694862,
+    "tramos_indice": [
+     {
+      "desde": 336608,
+      "fichero": "/var/log/system.log.5",
+      "fin_fichero": true,
+      "gz_bytes": 8413,
+      "gz_desde": 0,
+      "hasta": 531865,
+      "inode": 4435,
+      "lineas": 2618,
+      "n": 1,
+      "origen": "seguido",
+      "poll": 1,
+      "primera_ts": 1796685187.0,
+      "sha256": "479b3b0fd059e0e4f1e35b9cdd8ba854f5c8023730da03f3133179fd18ebd538",
+      "ultima_ts": 1796685660.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.4",
+      "fin_fichero": true,
+      "gz_bytes": 21721,
+      "gz_desde": 8413,
+      "hasta": 520928,
+      "inode": 4439,
+      "lineas": 6987,
+      "n": 2,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796685660.0,
+      "sha256": "a1dc7c84e6928857f371ecb4bd4f72aece2d68bc84fa6b6d38210c802b4dd7bd",
+      "ultima_ts": 1796686920.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.3",
+      "fin_fichero": true,
+      "gz_bytes": 21919,
+      "gz_desde": 30134,
+      "hasta": 522559,
+      "inode": 4441,
+      "lineas": 7034,
+      "n": 3,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796686920.0,
+      "sha256": "9c6b39de7ba680272ece5a9c2f84f5af1e8365fbf8ebc32a53ec4496d9aac835",
+      "ultima_ts": 1796688180.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.2",
+      "fin_fichero": true,
+      "gz_bytes": 21726,
+      "gz_desde": 52053,
+      "hasta": 517240,
+      "inode": 4540,
+      "lineas": 6947,
+      "n": 4,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796688180.0,
+      "sha256": "43dcfcb844574b75eefebdfd72ea8b884ad25fb1a15cb61284f4bcf4a6a4aa5f",
+      "ultima_ts": 1796689440.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.1",
+      "fin_fichero": true,
+      "gz_bytes": 19034,
+      "gz_desde": 73779,
+      "hasta": 515984,
+      "inode": 4445,
+      "lineas": 7394,
+      "n": 5,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796689440.0,
+      "sha256": "818c12691c356cb886721f57c41f1c9d05bb18c7455b1ac25cf7cfbeb8756680",
+      "ultima_ts": 1796691120.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.0",
+      "fin_fichero": true,
+      "gz_bytes": 8624,
+      "gz_desde": 92813,
+      "hasta": 512669,
+      "inode": 4447,
+      "lineas": 9138,
+      "n": 6,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796691120.0,
+      "sha256": "e60c916333b40482fc3261e0dc9e3d1d0d6f7b72be36659d88934d6f9c55579b",
+      "ultima_ts": 1796694420.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log",
+      "fin_fichero": false,
+      "gz_bytes": 1453,
+      "gz_desde": 101437,
+      "hasta": 69286,
+      "inode": 4641,
+      "lineas": 1227,
+      "n": 7,
+      "origen": "vivo_desde_0",
+      "poll": 1,
+      "primera_ts": 1796694420.0,
+      "sha256": "ce5f2bec68a4ba1c893c21e9b69bbc445050dd0a3fbe81b0a8d31ad79128a54d",
+      "ultima_ts": 1796694856.0
+     }
+    ]
+   },
+   "b:ntpd": {
+    "comprobaciones": {
+     "inode_inicial_en_cadena": "/var/log/ntpd.log",
+     "tam_actual": 102889,
+     "tam_marcador": 102889,
+     "tam_suficiente": true,
+     "fin_de_linea_en_desplazamiento": true,
+     "ultima_linea_previa_ts": 1796147996.0,
+     "primera_linea_posterior_ts": null
+    },
+    "rotaciones_seguidas": 0,
+    "tramos": 0,
+    "bytes_leidos": 0,
+    "incidencias": [],
+    "marcador_final_coherente": true,
+    "ventanas": {
+     "P_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 0,
+      "lineas": 0,
+      "ilegibles": 0
+     },
+     "D_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 0,
+      "lineas": 0,
+      "ilegibles": 0
+     }
+    },
+    "almacen": {
+     "tramos": 0,
+     "problemas": [],
+     "lineas": 0,
+     "eventos_en_tramos": 0,
+     "bytes_almacen": 0
+    },
+    "copia_epoch": 1796694862,
+    "tramos_indice": []
+   }
+  },
+  "hora-inicio": {
+   "a:system": {
+    "comprobaciones": {
+     "inode_inicial_en_cadena": "/var/log/system.log.4",
+     "tam_actual": 526533,
+     "tam_marcador": 422734,
+     "tam_suficiente": true,
+     "fin_de_linea_en_desplazamiento": true,
+     "ultima_linea_previa_ts": 1796686080.0,
+     "primera_linea_posterior_ts": 1796686080.0
+    },
+    "rotaciones_seguidas": 5,
+    "tramos": 6,
+    "bytes_leidos": 2645816,
+    "incidencias": [],
+    "marcador_final_coherente": true,
+    "ventanas": {
+     "D_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 5,
+      "lineas": 39190,
+      "ilegibles": 0
+     }
+    },
+    "almacen": {
+     "tramos": 6,
+     "problemas": [],
+     "lineas": 39190,
+     "eventos_en_tramos": 0,
+     "bytes_almacen": 89286
+    },
+    "copia_epoch": 1796694851,
+    "tramos_indice": [
+     {
+      "desde": 422734,
+      "fichero": "/var/log/system.log.4",
+      "fin_fichero": true,
+      "gz_bytes": 4438,
+      "gz_desde": 0,
+      "hasta": 526533,
+      "inode": 2337,
+      "lineas": 1412,
+      "n": 1,
+      "origen": "seguido",
+      "poll": 1,
+      "primera_ts": 1796686080.0,
+      "sha256": "30f8399e271066ab7f219e7a574bfe14fb8da4d5042f272b5b03d9f8a96cfd49",
+      "ultima_ts": 1796686320.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.3",
+      "fin_fichero": true,
+      "gz_bytes": 20884,
+      "gz_desde": 4438,
+      "hasta": 513688,
+      "inode": 2093,
+      "lineas": 6969,
+      "n": 2,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796686320.0,
+      "sha256": "13b4eccb97c37040e0807f899799d6f9d50362c07fb81101d5ba5e92e7e0fd10",
+      "ultima_ts": 1796687520.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.2",
+      "fin_fichero": true,
+      "gz_bytes": 21154,
+      "gz_desde": 25322,
+      "hasta": 520306,
+      "inode": 2094,
+      "lineas": 7085,
+      "n": 3,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796687520.0,
+      "sha256": "9aa85c98ef170e12df4e4d45640f072e9fcc31e8abb9244dd9468c46116a25e0",
+      "ultima_ts": 1796688720.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.1",
+      "fin_fichero": true,
+      "gz_bytes": 21030,
+      "gz_desde": 46476,
+      "hasta": 520606,
+      "inode": 2339,
+      "lineas": 7085,
+      "n": 4,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796688720.0,
+      "sha256": "73d34d2692d57dde79c621626774e4ea93aa9b60b794da371e82381941443b54",
+      "ultima_ts": 1796689920.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.0",
+      "fin_fichero": true,
+      "gz_bytes": 14316,
+      "gz_desde": 67506,
+      "hasta": 523626,
+      "inode": 2045,
+      "lineas": 8380,
+      "n": 5,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796689920.0,
+      "sha256": "769f220334f11f8b06e76d7d28f3fb83fd234e51ea881526fb4d35876d584eec",
+      "ultima_ts": 1796692140.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log",
+      "fin_fichero": false,
+      "gz_bytes": 7464,
+      "gz_desde": 81822,
+      "hasta": 463791,
+      "inode": 2047,
+      "lineas": 8259,
+      "n": 6,
+      "origen": "vivo_desde_0",
+      "poll": 1,
+      "primera_ts": 1796692140.0,
+      "sha256": "7e0fe4219a8be28157bc85ebd34dbfa015fee371a303b6047c86ac6334198324",
+      "ultima_ts": 1796694846.0
+     }
+    ]
+   },
+   "a:ntpd": {
+    "comprobaciones": {
+     "inode_inicial_en_cadena": "/var/log/ntpd.log",
+     "tam_actual": 89388,
+     "tam_marcador": 89388,
+     "tam_suficiente": true,
+     "fin_de_linea_en_desplazamiento": true,
+     "ultima_linea_previa_ts": 1796104041.0,
+     "primera_linea_posterior_ts": null
+    },
+    "rotaciones_seguidas": 0,
+    "tramos": 0,
+    "bytes_leidos": 0,
+    "incidencias": [],
+    "marcador_final_coherente": true,
+    "ventanas": {
+     "D_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 0,
+      "lineas": 0,
+      "ilegibles": 0
+     }
+    },
+    "almacen": {
+     "tramos": 0,
+     "problemas": [],
+     "lineas": 0,
+     "eventos_en_tramos": 0,
+     "bytes_almacen": 0
+    },
+    "copia_epoch": 1796694851,
+    "tramos_indice": []
+   },
+   "b:system": {
+    "comprobaciones": {
+     "inode_inicial_en_cadena": "/var/log/system.log.4",
+     "tam_actual": 520928,
+     "tam_marcador": 175567,
+     "tam_suficiente": true,
+     "fin_de_linea_en_desplazamiento": true,
+     "ultima_linea_previa_ts": 1796686080.0,
+     "primera_linea_posterior_ts": 1796686080.0
+    },
+    "rotaciones_seguidas": 5,
+    "tramos": 6,
+    "bytes_leidos": 2483099,
+    "incidencias": [],
+    "marcador_final_coherente": true,
+    "ventanas": {
+     "D_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 5,
+      "lineas": 36377,
+      "ilegibles": 0
+     }
+    },
+    "almacen": {
+     "tramos": 6,
+     "problemas": [],
+     "lineas": 36377,
+     "eventos_en_tramos": 0,
+     "bytes_almacen": 87269
+    },
+    "copia_epoch": 1796694862,
+    "tramos_indice": [
+     {
+      "desde": 175567,
+      "fichero": "/var/log/system.log.4",
+      "fin_fichero": true,
+      "gz_bytes": 14513,
+      "gz_desde": 0,
+      "hasta": 520928,
+      "inode": 4439,
+      "lineas": 4637,
+      "n": 1,
+      "origen": "seguido",
+      "poll": 1,
+      "primera_ts": 1796686080.0,
+      "sha256": "595cf1e40c00b657e03981bbf65370e0951b4df24a08a536001f24ad8ddb2e89",
+      "ultima_ts": 1796686920.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.3",
+      "fin_fichero": true,
+      "gz_bytes": 21919,
+      "gz_desde": 14513,
+      "hasta": 522559,
+      "inode": 4441,
+      "lineas": 7034,
+      "n": 2,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796686920.0,
+      "sha256": "9c6b39de7ba680272ece5a9c2f84f5af1e8365fbf8ebc32a53ec4496d9aac835",
+      "ultima_ts": 1796688180.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.2",
+      "fin_fichero": true,
+      "gz_bytes": 21726,
+      "gz_desde": 36432,
+      "hasta": 517240,
+      "inode": 4540,
+      "lineas": 6947,
+      "n": 3,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796688180.0,
+      "sha256": "43dcfcb844574b75eefebdfd72ea8b884ad25fb1a15cb61284f4bcf4a6a4aa5f",
+      "ultima_ts": 1796689440.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.1",
+      "fin_fichero": true,
+      "gz_bytes": 19034,
+      "gz_desde": 58158,
+      "hasta": 515984,
+      "inode": 4445,
+      "lineas": 7394,
+      "n": 4,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796689440.0,
+      "sha256": "818c12691c356cb886721f57c41f1c9d05bb18c7455b1ac25cf7cfbeb8756680",
+      "ultima_ts": 1796691120.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log.0",
+      "fin_fichero": true,
+      "gz_bytes": 8624,
+      "gz_desde": 77192,
+      "hasta": 512669,
+      "inode": 4447,
+      "lineas": 9138,
+      "n": 5,
+      "origen": "intermedio",
+      "poll": 1,
+      "primera_ts": 1796691120.0,
+      "sha256": "e60c916333b40482fc3261e0dc9e3d1d0d6f7b72be36659d88934d6f9c55579b",
+      "ultima_ts": 1796694420.0
+     },
+     {
+      "desde": 0,
+      "fichero": "/var/log/system.log",
+      "fin_fichero": false,
+      "gz_bytes": 1453,
+      "gz_desde": 85816,
+      "hasta": 69286,
+      "inode": 4641,
+      "lineas": 1227,
+      "n": 6,
+      "origen": "vivo_desde_0",
+      "poll": 1,
+      "primera_ts": 1796694420.0,
+      "sha256": "ce5f2bec68a4ba1c893c21e9b69bbc445050dd0a3fbe81b0a8d31ad79128a54d",
+      "ultima_ts": 1796694856.0
+     }
+    ]
+   },
+   "b:ntpd": {
+    "comprobaciones": {
+     "inode_inicial_en_cadena": "/var/log/ntpd.log",
+     "tam_actual": 102889,
+     "tam_marcador": 102889,
+     "tam_suficiente": true,
+     "fin_de_linea_en_desplazamiento": true,
+     "ultima_linea_previa_ts": 1796147996.0,
+     "primera_linea_posterior_ts": null
+    },
+    "rotaciones_seguidas": 0,
+    "tramos": 0,
+    "bytes_leidos": 0,
+    "incidencias": [],
+    "marcador_final_coherente": true,
+    "ventanas": {
+     "D_a_H+156": {
+      "estado": "sin_eventos",
+      "motivos": [],
+      "eventos": [],
+      "eventos_observados": [],
+      "rotaciones": 0,
+      "lineas": 0,
+      "ilegibles": 0
+     }
+    },
+    "almacen": {
+     "tramos": 0,
+     "problemas": [],
+     "lineas": 0,
+     "eventos_en_tramos": 0,
+     "bytes_almacen": 0
+    },
+    "copia_epoch": 1796694862,
+    "tramos_indice": []
+   }
+  }
+ }
+}
