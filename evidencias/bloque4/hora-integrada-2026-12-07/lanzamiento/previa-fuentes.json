@@ -1,0 +1,16 @@
+{
+  "sensor": {
+    "rc": 0,
+    "stdout": "[{\"ifindex\":2,\"ifname\":\"ens34\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:3d:f9:44\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp2s2\"],\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.10.60.11\",\"prefixlen\":24,\"broadcast\":\"10.10.60.255\",\"scope\":\"global\",\"label\":\"ens34\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet\",\"local\":\"10.10.60.46\",\"prefixlen\":32,\"scope\":\"global\",\"label\":\"ens34\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::20c:29ff:fe3d:f944\",\"prefixlen\":64,\"scope\":\"link\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n{\"rol\": \"sensor\", \"ip\": \"10.10.60.46\", \"fuera_pool_dhcp\": true, \"uso\": \"comprobacion_acotada\"}",
+    "stderr": "",
+    "epoch": 1796685164.1694613,
+    "ok": true
+  },
+  "dc1": {
+    "rc": 0,
+    "stdout": "[{\"ifindex\":3,\"ifname\":\"ens224\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"mq\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"00:0c:29:fd:bd:f4\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"altnames\":[\"enp19s0\",\"enx000c29fdbdf4\"],\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.10.10.20\",\"prefixlen\":24,\"broadcast\":\"10.10.10.255\",\"scope\":\"global\",\"label\":\"ens224\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet\",\"local\":\"10.10.10.46\",\"prefixlen\":32,\"scope\":\"global\",\"label\":\"ens224\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::20c:29ff:fefd:bdf4\",\"prefixlen\":64,\"scope\":\"link\",\"protocol\":\"kernel_ll\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n{\"rol\": \"dc1\", \"ip\": \"10.10.10.46\", \"fuera_pool_dhcp\": true, \"uso\": \"comprobacion_acotada\"}",
+    "stderr": "",
+    "epoch": 1796685166.057338,
+    "ok": true
+  }
+}

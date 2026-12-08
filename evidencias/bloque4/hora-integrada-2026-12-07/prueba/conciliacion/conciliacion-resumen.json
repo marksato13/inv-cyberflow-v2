@@ -1,0 +1,50 @@
+{
+ "acciones": [
+  "consulta",
+  "dns",
+  "envio",
+  "obtener"
+ ],
+ "clases": {
+  "correcto": 1632
+ },
+ "errores_lectura": [],
+ "motivos_no_ok": {},
+ "por_accion": {
+  "consulta": {
+   "correcto": 243
+  },
+  "dns": {
+   "correcto": 510
+  },
+  "envio": {
+   "correcto": 122
+  },
+  "obtener": {
+   "correcto": 757
+  }
+ },
+ "por_perfil": {
+  "P1": {
+   "correcto": 216
+  },
+  "P2": {
+   "correcto": 589
+  },
+  "P3": {
+   "correcto": 38
+  },
+  "P4": {
+   "correcto": 487
+  },
+  "P5": {
+   "correcto": 62
+  },
+  "P6": {
+   "correcto": 240
+  }
+ },
+ "registro_dns_eventos": 1096,
+ "registro_http_eventos": 1126,
+ "total": 1632
+}

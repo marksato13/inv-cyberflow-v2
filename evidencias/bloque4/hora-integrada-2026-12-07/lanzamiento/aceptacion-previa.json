@@ -1,0 +1,36 @@
+{
+  "commit": "1ed312a",
+  "id": "HORA-INT-1796685600",
+  "registrado_epoch": 1796685163.2368245,
+  "plan_sha256": "6c163cb23960ff1f9f482ed3f35dcb95ef3d0b35c7f1e94a68512f7aeab43a16",
+  "calendario_utc": {
+    "p": "2026-12-07T23:20:00Z",
+    "previas": [
+      "2026-12-07T23:20:00Z",
+      "2026-12-07T23:23:00Z",
+      "2026-12-07T23:26:00Z"
+    ],
+    "desde": "2026-12-07T23:38:00Z",
+    "hasta": "2026-12-08T00:38:00Z",
+    "primera_tanda_hora": "2026-12-07T23:38:00Z",
+    "ultima_tanda_hora": "2026-12-08T00:38:00Z",
+    "anclas": [
+      "2026-12-07T23:38:30Z",
+      "2026-12-08T00:37:30Z"
+    ],
+    "captura_hasta_prevista": "2026-12-08T00:40:00Z",
+    "vigilancia_hasta": "2026-12-08T00:40:37Z"
+  },
+  "criterios": [
+    "preflight efectivo completo (13 condiciones) o no se genera trafico",
+    "3 tandas previas APTO, 8 consultas por equipo con origen diagnostico, decision <= +124 s",
+    "21 tandas de la hora APTO; RATE, timeout o identidad cambiada = fallo y parada",
+    "vigilantes con observacion completa [P, H+156] e identidad valida en toda la serie",
+    "generacion 3600 s completa, captura completa, cierre unico (C1-C13 vigentes, sin cambiar criterios)",
+    "C10 formal de la ejecucion; C10 de las 60 anclas como medida auxiliar preregistrada",
+    "extraccion 28 caracteristicas y paridad con el motor segun cerrar_v2.sh",
+    "atribucion fisica indeterminada sin cotas; sin repeticion; sin 49 h"
+  ],
+  "reintentos": 0,
+  "continuar_49h": false
+}

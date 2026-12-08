@@ -1,0 +1,21 @@
+Parada final de HORA-INT-20261207 (V2-HORA-INT-20261207T232800Z)
+
+Controlador: estado "detenida", error "supervisor_no_completo", reintentos 0, continuar_49h false.
+cerrar_v2.sh ejecutado una sola vez (rc 0); cierre de anclas rc 0; comprobar_parado.sh rc 0:
+
+  bastion_candado        ok  sin candado
+  bastion_procesos       ok  ninguno
+  sensor1_procesos_v2    ok  ninguno
+  sensor1_v1_servicios   ok  ppi-motor-capture, suricata, limpieza activos (V1 intacta)
+  sensor1_anillo         ok  ultimo PCAP hace 0 s
+  clientes_procesos      ok  ninguno
+  srvdmz_tcpdump_v2      ok  ninguno
+  dc1_registro_dns       ok  ninguna unidad cf-v2-dns-* activa
+  => parado: si, fallos 0, no verificados 0
+
+Sin trafico V2 posterior. No se repite la hora. No se inician las 49 h.
+Siguen presentes, como estaban antes de la hora: 10.10.60.46/32 en Sensor1 ens34 y 10.10.10.46/32 en
+DC1 ens224 (origenes diagnosticos con su reserva), los alias .21-.26 de Clientes y su drop-in de
+timesyncd a 10.10.20.1. No se tocaron daemons ni protecciones NTP.
+Copias de codigo: respaldo del codigo/operacion del bastion en
+~/cyberflow-v2/revisiones/HORA-INT-20261207-respaldo-codigo-operacion.tar (sha256 2bf58317...).

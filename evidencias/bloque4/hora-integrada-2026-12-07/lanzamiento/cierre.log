@@ -1,0 +1,21 @@
+{"utc":"2026-12-08T00:40:42.655Z","paso":"manifiestos","detalle":"ok "}
+{"utc":"2026-12-08T00:40:46.787Z","paso":"referencias","detalle":"completo [] "}
+{"utc":"2026-12-08T00:40:47.928Z","paso":"sondeo_span","detalle":"analizar_sondeo rc=0 (0 sin descartes, 1 con descartes, 2 indeterminado, 3 sin registro) "}
+{"utc":"2026-12-08T00:40:48.381Z","paso":"exclusion_v1","detalle":"{  cubierto: true,  regla: *@2026-12-07T23:10:00+00:00/2026-12-08T01:50:00+00:00,  cambio: false,  cubria_antes: true } "}
+{"utc":"2026-12-08T00:40:54.360Z","paso":"contadores_fin","detalle":"antes de las copias del cierre "}
+{"utc":"2026-12-08T00:40:54.663Z","paso":"registro_dns","detalle":"1096 lineas "}
+{"utc":"2026-12-08T00:40:54.851Z","paso":"registro_dns_pcap","detalle":"139908 bytes "}
+{"utc":"2026-12-08T00:40:58.513Z","paso":"extremo","detalle":"{fichero_origen:/home/adminsrvdmz/cyberflow-v2/extremo/V2-HORA-INT-20261207T232800Z.pcap,capturados:28193,recibidos_por_filtro:28193,descartados_nucleo:0,sha256_origen:d6dafa778f2d9d4f13ed4a819cbaf1b17cbc362691d5ca053e008f2aa924eca2,bytes:53455933,sigue_vivo:false,estado:ok} "}
+{"utc":"2026-12-08T00:41:00.996Z","paso":"extremo_copia","detalle":"sha256 coincide d6dafa778f2d9d4f13ed4a819cbaf1b17cbc362691d5ca053e008f2aa924eca2 "}
+{"utc":"2026-12-08T00:41:01.175Z","paso":"transferencias","detalle":"sin_copias 0 rechazadas 0 "}
+{"utc":"2026-12-08T00:41:01.249Z","paso":"candado","detalle":"quitado "}
+{"utc":"2026-12-08T00:41:04.730Z","paso":"servidor","detalle":"1126 lineas en ventana "}
+{"utc":"2026-12-08T00:41:06.376Z","paso":"reunido","detalle":"/home/m4rk/cyberflow-v2/pruebas/V2-HORA-INT-20261207T232800Z "}
+{"utc":"2026-12-08T00:54:26.500Z","paso":"analisis","detalle":"conciliar rc=0 cobertura rc=0 fronteras rc=0 extraer rc=0 verificar rc=0 metadatos rc=0  "}
+{"utc":"2026-12-08T00:55:05.127Z","paso":"suricata_stats_ventana","detalle":"rc=0 {salida: suricata-stats-ventana-V2-HORA-INT-20261207T232800Z.jsonl, eventos: 542, desde: 1796686139.940319, hasta: 1796690420.466458, margen_s: 30.0, sha256: 1cc86cd4d9212f3eb4197cef7bcb5a708f6ff6a33bca44afd99858fd1400af66, evaluacion: {eventos: 542, intervalo_stats_s: 8, hueco_maximo_admitido_s: 16, periodo: [1796686139.940319, 1796690420.466458], muestra_antes_s: 1.06 "}
+{"utc":"2026-12-08T00:55:06.639Z","paso":"estado_global","detalle":"{ejecucion: V2-HORA-INT-20261207T232800Z, generador: completa, archivador: completa, vigia: sin_paradas, supervision: sin_invalidaciones, espejo: sin_descartes, calidad_copias: completo, calidad_dns: completo, calidad_extremo: completo, calidad_sonda: completo, referencias: completo, transferencias: sin_copias, analisis: completo, exclusion_v1: cubre, global: aprobada, dictamen: aprobado, codigo_s"}
+1215
+204M	capturas/V2-HORA-INT-20261207T232800Z
+106M	pruebas/V2-HORA-INT-20261207T232800Z
+{"utc":"2026-12-08T00:55:08.482Z","paso":"hashes","detalle":"pruebas/V2-HORA-INT-20261207T232800Z/SHA256SUMS "}
+{"utc":"2026-12-08T00:55:08.489Z","paso":"fin","detalle":"codigo_salida=0 "}

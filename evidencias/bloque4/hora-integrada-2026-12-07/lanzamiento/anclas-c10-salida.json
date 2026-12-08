@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "ssh",
+    "-n",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "sensor1",
+    "python3 /home/m4rk/cyberflow-v2/revisiones/HORA-INT-20261207/operacion/cierre_anclas_hora.py --ejecucion V2-HORA-INT-20261207T232800Z --anclas /home/m4rk/cyberflow-v2/pruebas/V2-HORA-INT-20261207T232800Z/anclas-entrada/anclas.jsonl --dc1-pcap /home/m4rk/cyberflow-v2/pruebas/V2-HORA-INT-20261207T232800Z/anclas-entrada/anclas-dc1.pcap --dc1-manifiesto /home/m4rk/cyberflow-v2/pruebas/V2-HORA-INT-20261207T232800Z/anclas-entrada/anclas-dc1-manifiesto.json"
+  ],
+  "rc": 0,
+  "stdout": "{\"ok\": true, \"previstas\": 60, \"filas\": 60, \"errores\": [], \"dc1_pcap_integro\": true, \"errores_cobertura\": [], \"ambiguos\": 0, \"comprobadas\": 60, \"pcap_sensor_ficheros\": 858, \"regla\": \"anclas_identificadas_fuera_de_poblacion\", \"nota\": \"medida auxiliar preregistrada; no sustituye ni modifica C10 de la ejecucion\", \"c10_ok\": true}\n",
+  "stderr": "",
+  "inicio_epoch": 1796691310.595873,
+  "fin_epoch": 1796691350.1731658
+}

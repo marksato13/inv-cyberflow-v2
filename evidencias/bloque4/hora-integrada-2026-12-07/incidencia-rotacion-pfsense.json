@@ -1,0 +1,110 @@
+{
+ "observado_utc": "2026-12-08T01:14Z",
+ "solo_lectura": true,
+ "dictaminal": false,
+ "ventana_local": "Dec 7 18:20:00..19:40:36 (UTC-5) = [P, H+156]",
+ "regex": "carp|ntpd|clock.*step (la de ejecutar_tres_tandas_ntp.verificar_eventos)",
+ "otras_lineas": [
+  "pfBlockerNG 19:00:00 Starting cron process.",
+  "pfBlockerNG 19:00:1x No changes to Firewall rules, skipping Filter Reload"
+ ],
+ "nota": "Los ficheros se renumeran en cada rotacion: esta tabla es de las 20:14 locales. La ventana privada (system-{a,b}-ventana.log) conserva las lineas; su SHA-256 es sha256_ventana.",
+ "equipos": [
+  {
+   "host": "pfsense-a.ninjasec.lab",
+   "ficheros": [
+    {
+     "f": "/var/log/system.log.4",
+     "inode": 2337,
+     "primera": "Dec  7 18:10:00",
+     "ultima": "Dec  7 18:32:00"
+    },
+    {
+     "f": "/var/log/system.log.3",
+     "inode": 2093,
+     "primera": "Dec  7 18:32:00",
+     "ultima": "Dec  7 18:52:00"
+    },
+    {
+     "f": "/var/log/system.log.2",
+     "inode": 2094,
+     "primera": "Dec  7 18:52:00",
+     "ultima": "Dec  7 19:12:00"
+    },
+    {
+     "f": "/var/log/system.log.1",
+     "inode": 2339,
+     "primera": "Dec  7 19:12:00",
+     "ultima": "Dec  7 19:32:00"
+    },
+    {
+     "f": "/var/log/system.log.0",
+     "inode": 2045,
+     "primera": "Dec  7 19:32:00",
+     "ultima": "Dec  7 20:09:00"
+    },
+    {
+     "f": "/var/log/system.log",
+     "inode": 2047,
+     "primera": "Dec  7 20:09:00",
+     "ultima": "Dec  7 20:14:20"
+    }
+   ],
+   "lineas_ventana": 28470,
+   "sendto_host_down": 21650,
+   "newsyslog_rotaciones": 8,
+   "sshd": 6810,
+   "otras": 2,
+   "coincidencias_carp_ntpd_clock_step": 0,
+   "sha256_ventana": "09f5bda0221bac0dc2619fd920aefd695c850aadb2b04c823dd0f89ba441a914"
+  },
+  {
+   "host": "pfsense-b.ninjasec.lab",
+   "ficheros": [
+    {
+     "f": "/var/log/system.log.4",
+     "inode": 4435,
+     "primera": "Dec  7 17:37:00",
+     "ultima": "Dec  7 18:21:00"
+    },
+    {
+     "f": "/var/log/system.log.3",
+     "inode": 4439,
+     "primera": "Dec  7 18:21:00",
+     "ultima": "Dec  7 18:42:00"
+    },
+    {
+     "f": "/var/log/system.log.2",
+     "inode": 4441,
+     "primera": "Dec  7 18:42:00",
+     "ultima": "Dec  7 19:03:00"
+    },
+    {
+     "f": "/var/log/system.log.1",
+     "inode": 4540,
+     "primera": "Dec  7 19:03:00",
+     "ultima": "Dec  7 19:24:00"
+    },
+    {
+     "f": "/var/log/system.log.0",
+     "inode": 4445,
+     "primera": "Dec  7 19:24:00",
+     "ultima": "Dec  7 19:52:00"
+    },
+    {
+     "f": "/var/log/system.log",
+     "inode": 4447,
+     "primera": "Dec  7 19:52:00",
+     "ultima": "Dec  7 20:14:23"
+    }
+   ],
+   "lineas_ventana": 26789,
+   "sendto_host_down": 20036,
+   "newsyslog_rotaciones": 8,
+   "sshd": 6743,
+   "otras": 2,
+   "coincidencias_carp_ntpd_clock_step": 0,
+   "sha256_ventana": "8b22a9b82a5a054069cf68e9a36bb74c50a16041ed3f0a6140f6cfa142b86bab"
+  }
+ ]
+}

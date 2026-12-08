@@ -1,0 +1,44 @@
+=== utc 2026-12-07T23:28:11.349643454Z
+=== switch GigabitEthernet2/0/19
+GigabitEthernet2/0/19 is up, line protocol is down (monitoring)
+  MTU 9198 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Input queue: 0/2000/0/0 (size/max/drops/flushes); Total output drops: 311256
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 373000 bits/sec, 236 packets/sec
+     48 packets input, 3324 bytes, 0 no buffer
+     232302822 packets output, 40414022794 bytes, 0 underruns
+     0 output errors, 0 collisions, 5 interface resets
+=== switch GigabitEthernet1/0/23
+GigabitEthernet1/0/23 is up, line protocol is up (connected) 
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Input queue: 0/2000/0/0 (size/max/drops/flushes); Total output drops: 0
+  5 minute input rate 66000 bits/sec, 30 packets/sec
+  5 minute output rate 62000 bits/sec, 45 packets/sec
+     15436080 packets input, 2690749050 bytes, 0 no buffer
+     47044969 packets output, 6578045928 bytes, 0 underruns
+     0 output errors, 0 collisions, 2 interface resets
+=== switch GigabitEthernet2/0/23
+GigabitEthernet2/0/23 is up, line protocol is up (connected) 
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+  Input queue: 0/2000/0/0 (size/max/drops/flushes); Total output drops: 87
+  5 minute input rate 141000 bits/sec, 80 packets/sec
+  5 minute output rate 96000 bits/sec, 74 packets/sec
+     87971673 packets input, 17990843991 bytes, 0 no buffer
+     84695506 packets output, 16646465180 bytes, 0 underruns
+     0 output errors, 0 collisions, 2 interface resets
+=== sensor1
+ens37_rx_packets 133674486
+ens37_rx_bytes 20057578923
+ens37_rx_dropped 11147815
+ens37_rx_missed_errors 0
+ens37_rx_errors 0
+softnet_dropped 0
+dic 07 23:27:00 cyberflow-sensor tcpdump[1438]: tcpdump: 133653201 packets captured, 133653269 packets received by filter, 0 packets dropped by kernel
+dic 07 23:27:30 cyberflow-sensor tcpdump[1438]: tcpdump: 133660003 packets captured, 133660310 packets received by filter, 0 packets dropped by kernel
+dic 07 23:28:00 cyberflow-sensor tcpdump[1438]: tcpdump: 133668626 packets captured, 133668798 packets received by filter, 0 packets dropped by kernel
+suricata_stats "uptime":794504 "kernel_packets":133671427 "kernel_drops":0 
+=== aislamiento_v1
+srvdmz_limitados 0
+srvdmz_bloqueados 0
+agente_aplicar 0
+dc1_nft_lineas 0

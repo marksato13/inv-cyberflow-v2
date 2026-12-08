@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "ssh",
+    "-n",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "clientes",
+    "pkill -TERM -f '[a]nclas_dns_hora.py'; rc=$?; test $rc -eq 0 -o $rc -eq 1"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": "",
+  "inicio_epoch": 1796690441.3276215,
+  "fin_epoch": 1796690441.696698
+}

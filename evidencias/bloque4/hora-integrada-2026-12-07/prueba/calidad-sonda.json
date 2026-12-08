@@ -1,0 +1,79 @@
+{
+ "version": 3,
+ "estado": "sin_contaminacion",
+ "recuento": "ventanas distintas (version 2 sumaba por sonda)",
+ "fuentes_registro": [
+  "v2ctl"
+ ],
+ "historia_s": 230,
+ "cola_s": 1.0,
+ "guardas_planificadas": [
+  "E1:",
+  "E5:"
+ ],
+ "ventanas_poblacion": 2142,
+ "tocadas_utiles": 0,
+ "tocadas_en_guarda_planificada": 23,
+ "sondas": [
+  {
+   "origen_ip": "10.10.20.21",
+   "sonda": "sondear/dns",
+   "desde_epoch": 1796686140.736867,
+   "hasta_epoch": 1796686141.73967,
+   "t0_perfil_epoch": 1796686683.771,
+   "margen_hasta_t0_s": 542.031329870224,
+   "ventanas_entidad": 414,
+   "tocadas_en_guarda_planificada": 23,
+   "tocadas_utiles": 0,
+   "ids_utiles": []
+  },
+  {
+   "origen_ip": "10.10.20.21",
+   "sonda": "sondear/obtener HTTP",
+   "desde_epoch": 1796686140.7372043,
+   "hasta_epoch": 1796686141.742957,
+   "t0_perfil_epoch": 1796686683.771,
+   "margen_hasta_t0_s": 542.0280427932739,
+   "ventanas_entidad": 414,
+   "tocadas_en_guarda_planificada": 23,
+   "tocadas_utiles": 0,
+   "ids_utiles": []
+  },
+  {
+   "origen_ip": "10.10.20.21",
+   "sonda": "sondear/obtener HTTPS",
+   "desde_epoch": 1796686140.7372043,
+   "hasta_epoch": 1796686141.755294,
+   "t0_perfil_epoch": 1796686683.771,
+   "margen_hasta_t0_s": 542.0157058238983,
+   "ventanas_entidad": 414,
+   "tocadas_en_guarda_planificada": 23,
+   "tocadas_utiles": 0,
+   "ids_utiles": []
+  },
+  {
+   "origen_ip": "10.10.20.21",
+   "sonda": "sondear/consulta",
+   "desde_epoch": 1796686140.7372043,
+   "hasta_epoch": 1796686141.756991,
+   "t0_perfil_epoch": 1796686683.771,
+   "margen_hasta_t0_s": 542.0140089988708,
+   "ventanas_entidad": 414,
+   "tocadas_en_guarda_planificada": 23,
+   "tocadas_utiles": 0,
+   "ids_utiles": []
+  },
+  {
+   "origen_ip": "10.10.20.21",
+   "sonda": "sondear/envio",
+   "desde_epoch": 1796686140.7372043,
+   "hasta_epoch": 1796686141.758485,
+   "t0_perfil_epoch": 1796686683.771,
+   "margen_hasta_t0_s": 542.0125148296356,
+   "ventanas_entidad": 414,
+   "tocadas_en_guarda_planificada": 23,
+   "tocadas_utiles": 0,
+   "ids_utiles": []
+  }
+ ]
+}

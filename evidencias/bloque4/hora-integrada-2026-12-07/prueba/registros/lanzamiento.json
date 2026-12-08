@@ -1,0 +1,48 @@
+{
+ "ejecucion": "V2-HORA-INT-20261207T232800Z",
+ "tipo_ejecucion": "verificacion_dirigida",
+ "programa": "diagnostico-c10-60m.json",
+ "programa_sha256": "3b33964d2e9b5541a79a3e8ca30387bcbebf52a16fc229f53c94b3c77eaccfc7",
+ "codigo_version": "078d3bf",
+ "control_temporal_c10": "/home/gadmin/cyberflow-v2/revisiones/HORA-INT-20261207-ejecucion",
+ "planificado": {
+  "archivador_desde_epoch": 1796686080,
+  "generador_inicio_epoch": 1796686680,
+  "generador_fin_epoch": 1796690280,
+  "captura_hasta_epoch": 1796690400,
+  "tope_epoch": 1796694000
+ },
+ "real": {
+  "archivador_confirmado_epoch": 1796686140,
+  "primer_paquete_epoch": 1796686107.580858,
+  "ultimo_paquete_epoch": 1796690414.629179,
+  "generador_inicio_epoch": 1796686683.561303,
+  "generador_fin_epoch": 1796690284.140957
+ },
+ "guardas_planificadas": {
+  "margen_sonda_s": 240,
+  "generador_no_antes_de_epoch": 1796686381,
+  "captura_previa_s": 150,
+  "margen_fin_s": 120
+ },
+ "referencias": {
+  "extremo_srvdmz_pcap": "/home/adminsrvdmz/cyberflow-v2/extremo/V2-HORA-INT-20261207T232800Z.pcap",
+  "dns_dc1": "cf-v2-dns-v2-hora-int-20261207t232800z"
+ },
+ "vigilancia_referencias": {
+  "registro": "referencias.jsonl",
+  "cada_s": 20,
+  "minimo_gb": 1.0,
+  "sin_progreso_s": 180,
+  "sin_lectura_s": 90
+ },
+ "coordinacion_transferencias": {
+  "candado": "~/cyberflow-v2/CAPTURA_EN_CURSO",
+  "registro": "~/cyberflow-v2/transferencias.jsonl",
+  "holgura_s": 60,
+  "margen_anillo_s": 40
+ },
+ "duracion_s": 3600,
+ "retraso_prueba_s": 0,
+ "dns_unidad": "cf-v2-dns-v2-hora-int-20261207t232800z"
+}

@@ -1,0 +1,348 @@
+{
+ "commit_codigo": "1ed312a",
+ "rama": "codex/revision-ntp-dns-20261206",
+ "manifiesto_hashes": {
+  "commit": "1ed312a",
+  "remotos": {
+   "sonda_hora.py": "989751faf9c11213e829a253aab0d3733406de80f0c4310b1f8504ba291a0d3c",
+   "calendario_hora.py": "61c4a1a80196e03e25748c5d3731e92765bcc8a561787a66643760da9f4ec36f",
+   "calendario_acotado.py": "b0c57386b955727d18aee9661a8ab3a94cd5e998e366cd59c039e3d0effe91b0",
+   "sondar_ntp_kernel.py": "44021d63df957e0c80f061960e0dcb8a05066f5f7de96793add0c87709d09e41",
+   "vigilar_reloj_c10.py": "28700696501d39d6437ebbe89ddfd73da2518a480145734a8ea2db5a1b07902b",
+   "observacion_intervalos.py": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+   "adquirir_reloj.py": "e6afa2493618c284244342b8c4acb0c57d14863acd65d26f8b2a463da92b4a89",
+   "diagnostico_ntp.py": "584630c82ea0a119cf9ecf62a12a332ff8a9732f0f6b96623dc40e1936aa1d7d"
+  },
+  "bastion": {
+   "hora_integrada.py": "1b5f31e12c419bbdb19dc558808e136e3f4127fe48f238b8432df0f3fa676dde",
+   "calendario_hora.py": "61c4a1a80196e03e25748c5d3731e92765bcc8a561787a66643760da9f4ec36f",
+   "calendario_acotado.py": "b0c57386b955727d18aee9661a8ab3a94cd5e998e366cd59c039e3d0effe91b0",
+   "hora_controlador.py": "532e758677130d5f6413977558736ea1a972aae1d342733d8811cd04de2c35c1",
+   "preflight_hora.py": "3b73a07e96edfe8d31040a914e801919801d5ede7121f826e4a156cec5ea2e1f",
+   "control_temporal_c10.py": "a438b4198a8873babe0d8aff528ce6c880f687950c98e69658afb3a3186aefdc",
+   "diagnostico_ntp.py": "584630c82ea0a119cf9ecf62a12a332ff8a9732f0f6b96623dc40e1936aa1d7d",
+   "sondar_ntp_kernel.py": "44021d63df957e0c80f061960e0dcb8a05066f5f7de96793add0c87709d09e41",
+   "validar_reloj_vips.py": "f3e3729300eea9a81fc2e3835a5a9f7092b2ca74cddf60f52633b843226d8959",
+   "ejecutar_supervision_c10.py": "eb2ceb202dbeb6c2a7f4cb1dbe21aad0777bc114ce56961730b55bfd9c9764ba",
+   "ejecutar_tres_tandas_ntp.py": "ebba55e8b7aa9f9788d678513bce782470996e093f5424d8cca94fa85be99e97",
+   "observacion_intervalos.py": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+   "vigia_v2.py": "bb6ab315f002c90eebebebd0cb2d5118f066e6f524ca9e40d99fed4507f8e5d5",
+   "lanzar_v2.sh": "91c96f6b0f532bbe75f22bf05f91fa68db27786743ae309aaa650f57ee03ecbb",
+   "cerrar_v2.sh": "39ce014741c06b3e92ee0e6b38027da4a1b9894481656516d33466cd3dc0b1fd",
+   "preflight_lab.sh": "05752f7d300b1bbbf5e15f86164e6727c253a83998f0fb4853cf540b54517fc5",
+   "comprobar_parado.sh": "d298f44a28e687043a537cdf1e1a5ad5dda4610a580d96884d8dd1eb18fca1cf",
+   "revisar_criterios.py": "f7caf1d899f0e2cb727fe03137492b940bdc21193b0732ddd70f9a9e39ebeb70"
+  },
+  "clientes": {
+   "anclas_dns_hora.py": "2c1d24d224b9b4ee224d60459ecdd19d3ddfe1ec4841bb7697991dd7d99cc6e5",
+   "calendario_hora.py": "61c4a1a80196e03e25748c5d3731e92765bcc8a561787a66643760da9f4ec36f"
+  },
+  "dc1_anclas": {
+   "captura_anclas_dc1.py": "5e6c4f71bc680ea9c77f57a3c788ddcfa0f5bfbd0254b2967c89d3ae415336ed",
+   "integridad_captura.py": "4f09751f4c4851d478023b9132a73320f9c2fdc1f6c28f9a5552252fadd942c9"
+  },
+  "sensor_cierre": {
+   "cierre_anclas_hora.py": "e7a8d4e23fbdda2b93d0048a3fc5f0019399fcf35671731cbf258796bdc7693d",
+   "revisar_criterios.py": "f7caf1d899f0e2cb727fe03137492b940bdc21193b0732ddd70f9a9e39ebeb70"
+  },
+  "programa": "3b33964d2e9b5541a79a3e8ca30387bcbebf52a16fc229f53c94b3c77eaccfc7"
+ },
+ "despliegue_por_equipo": [
+  {
+   "host": "bastion",
+   "rc": 0,
+   "resultado": {
+    "host": "VM-GESTION",
+    "stage": "/home/gadmin/cyberflow-v2/revisiones/HORA-INT-20261207",
+    "python": "3.13.5",
+    "maquina": "x86_64",
+    "so": true,
+    "codigo_difiere": [],
+    "codigo_ausente": [
+     "captura/extraer_dns_revision.py"
+    ],
+    "bastion": true,
+    "respaldo": "/home/gadmin/cyberflow-v2/revisiones/HORA-INT-20261207-respaldo-codigo-operacion.tar",
+    "respaldo_sha256": "2bf5831730e169433f899a5a642b0560f0ce4fd58467ee3d7731c35b2406b73d",
+    "codigo_operacion_cambiados": [
+     {
+      "fichero": "ampliar_srvdmz_36g.sh",
+      "antes": null,
+      "despues": "71f78aeb6bf0d24acd401262b8a9fbdec143a1735eb6ec969d26e03c9bda1d76"
+     },
+     {
+      "fichero": "anclas_dns_acotada.py",
+      "antes": null,
+      "despues": "0584dff6c4e700f417882a1a7acbc05ad8a90cc3056bad3e0096866c3aba1475"
+     },
+     {
+      "fichero": "anclas_dns_hora.py",
+      "antes": null,
+      "despues": "2c1d24d224b9b4ee224d60459ecdd19d3ddfe1ec4841bb7697991dd7d99cc6e5"
+     },
+     {
+      "fichero": "calendario_acotado.py",
+      "antes": null,
+      "despues": "b0c57386b955727d18aee9661a8ab3a94cd5e998e366cd59c039e3d0effe91b0"
+     },
+     {
+      "fichero": "calendario_hora.py",
+      "antes": null,
+      "despues": "61c4a1a80196e03e25748c5d3731e92765bcc8a561787a66643760da9f4ec36f"
+     },
+     {
+      "fichero": "captura_anclas_dc1.py",
+      "antes": null,
+      "despues": "5e6c4f71bc680ea9c77f57a3c788ddcfa0f5bfbd0254b2967c89d3ae415336ed"
+     },
+     {
+      "fichero": "cf_captura_acotada.py",
+      "antes": null,
+      "despues": "e0c62fb7dad9485cff782677e514e69b9f056b27148d1ebf393edc297184729b"
+     },
+     {
+      "fichero": "cf_captura_acotada_r2.py",
+      "antes": null,
+      "despues": "de8da6b8870121cc57d952db32d843b01df198d968ab624d2f27ee93775af04e"
+     },
+     {
+      "fichero": "cf_captura_acotada_r3.py",
+      "antes": null,
+      "despues": "779f712a6c72d2d32a22f35d0a54e31d9de5e0e88e620df5652af40ee4737235"
+     },
+     {
+      "fichero": "cf_preparacion_captura.py",
+      "antes": null,
+      "despues": "d280be992a7a634c5e3add91774b2914fc02c8535634abfb335e339e6139805c"
+     },
+     {
+      "fichero": "cierre_acotada.py",
+      "antes": null,
+      "despues": "7040c4f6a6224607caf9931e4b02476a1e151e89be263d5b4a3a739651a01acc"
+     },
+     {
+      "fichero": "cierre_anclas_hora.py",
+      "antes": null,
+      "despues": "e7a8d4e23fbdda2b93d0048a3fc5f0019399fcf35671731cbf258796bdc7693d"
+     },
+     {
+      "fichero": "comprobacion_acotada.py",
+      "antes": null,
+      "despues": "253f2f51cf9d7e5009f57b71d05f1e7745d7e6c1bb9e0511cccd1f05ff09c872"
+     },
+     {
+      "fichero": "control_temporal_c10.py",
+      "antes": "e756d0b08ba6ee2738872ffecec5c094f9eb61c89f49f923a80623aa9f68fd17",
+      "despues": "a438b4198a8873babe0d8aff528ce6c880f687950c98e69658afb3a3186aefdc"
+     },
+     {
+      "fichero": "crear_plan_acotada.py",
+      "antes": null,
+      "despues": "628cf77ad908201deb8243388223e5d5836c6e31c9213d9227fe69398af8c9c3"
+     },
+     {
+      "fichero": "diagnosticar_c10_componentes.py",
+      "antes": null,
+      "despues": "76c8e8247d3e4ff2b25384937e44967b46e740190dd81f9d51aa01893b67db33"
+     },
+     {
+      "fichero": "diagnostico_ntp.py",
+      "antes": "0fb5aaa9b82578831a93e089f21102c1108c0bfa8d5b0a0aef381cd09393a517",
+      "despues": "584630c82ea0a119cf9ecf62a12a332ff8a9732f0f6b96623dc40e1936aa1d7d"
+     },
+     {
+      "fichero": "ejecutar_supervision_c10.py",
+      "antes": "fd2244895fa03f215e3e1eb5d28012256e43d33b4b5ef79dd89dad7a351a0e58",
+      "despues": "eb2ceb202dbeb6c2a7f4cb1dbe21aad0777bc114ce56961730b55bfd9c9764ba"
+     },
+     {
+      "fichero": "empaquetar_desde_commit.py",
+      "antes": null,
+      "despues": "25caa3f8c25667beac2d0b3b44afd330a6aa8abd9a5eb17ab08de92412f23b57"
+     },
+     {
+      "fichero": "evaluar_atribucion_c10.py",
+      "antes": null,
+      "despues": "868279d195ca1df3ae7a2c5307a2bbbfc1daf0820eda0b9fb59e21dfa09aaf82"
+     },
+     {
+      "fichero": "hora_controlador.py",
+      "antes": null,
+      "despues": "532e758677130d5f6413977558736ea1a972aae1d342733d8811cd04de2c35c1"
+     },
+     {
+      "fichero": "hora_integrada.py",
+      "antes": null,
+      "despues": "1b5f31e12c419bbdb19dc558808e136e3f4127fe48f238b8432df0f3fa676dde"
+     },
+     {
+      "fichero": "instalar_acotada_r2_sensor.py",
+      "antes": null,
+      "despues": "2701cae80ee59557d8640f23fb578039656a08a47285f1803b43d21aa0d6506f"
+     },
+     {
+      "fichero": "instalar_acotada_r3_sensor.py",
+      "antes": null,
+      "despues": "bda4943b3347a18b3183e7d3bc102d1522489aac74c2f7034a1ab4fe7c7df9b7"
+     },
+     {
+      "fichero": "integridad_captura.py",
+      "antes": null,
+      "despues": "4f09751f4c4851d478023b9132a73320f9c2fdc1f6c28f9a5552252fadd942c9"
+     },
+     {
+      "fichero": "lanzador_acotada.py",
+      "antes": null,
+      "despues": "b778ab4269b6ad3baebe2c52483f6d4f49a81261e1b1008ef3f5085184f8dd7f"
+     },
+     {
+      "fichero": "preflight_acotada.py",
+      "antes": null,
+      "despues": "66a56ace8e165c029dc741d3b61b83d60d1ff6a78bc97c69b2a9850e18d19e2e"
+     },
+     {
+      "fichero": "preflight_hora.py",
+      "antes": null,
+      "despues": "3b73a07e96edfe8d31040a914e801919801d5ede7121f826e4a156cec5ea2e1f"
+     },
+     {
+      "fichero": "preparacion_captura_real.py",
+      "antes": null,
+      "despues": "beeffa96175e32924d8ce7932d35a17f078f57089d631337df2bf79c156c319e"
+     },
+     {
+      "fichero": "preparar_fuentes_acotada.py",
+      "antes": null,
+      "despues": "0ca5c0c22ae52299b0fef6c3ed3f8910437e437ff96d06108b76b706be349a97"
+     },
+     {
+      "fichero": "probar_socket_timestamping.py",
+      "antes": null,
+      "despues": "58de583ce9c61b7cf23a69c5e1451f2be2ac3ec25e6083ba7a9581ab61da77c7"
+     },
+     {
+      "fichero": "reevaluar_ntp_conservado.py",
+      "antes": null,
+      "despues": "cb3f7e702fd9f752bb586a05ea7cce9bbdcdf3a54e1694c1dc13ad51ac5c589a"
+     },
+     {
+      "fichero": "registrar_intervalos_piloto.py",
+      "antes": null,
+      "despues": "dd48f519e42e848096ee314bfe1cacedc4d0018431d4b2b1348046ae10f8efac"
+     },
+     {
+      "fichero": "reproducir_ntp_dos_vip.py",
+      "antes": null,
+      "despues": "dee88f7df3840ad02665aa252c8736c42cd91c836dcacadc0182028f1513081e"
+     },
+     {
+      "fichero": "sonda_absoluta.py",
+      "antes": null,
+      "despues": "90cc3f8efe902064dae619aae495495762fb9e62910582a99bac858fe8adec0a"
+     },
+     {
+      "fichero": "sonda_hora.py",
+      "antes": null,
+      "despues": "989751faf9c11213e829a253aab0d3733406de80f0c4310b1f8504ba291a0d3c"
+     },
+     {
+      "fichero": "sondar_ntp_comun.py",
+      "antes": null,
+      "despues": "a4853a59c81f84a9670c87dd3f21d2ba931cfd3b485abe1f80b1df36ce3cfe9b"
+     },
+     {
+      "fichero": "sondar_ntp_kernel.py",
+      "antes": "1b563a316d64d26a0ca8ec72a273a8bee48dca305f2c51ba6921f1e903c805b6",
+      "despues": "44021d63df957e0c80f061960e0dcb8a05066f5f7de96793add0c87709d09e41"
+     },
+     {
+      "fichero": "sondar_ntp_rx_kernel.py",
+      "antes": null,
+      "despues": "8b45246673a2d84ca498da3b8ef90b94a188c2e90418d8e1e35ab222106225ea"
+     },
+     {
+      "fichero": "trabajador_acotada.py",
+      "antes": null,
+      "despues": "53601a372a9622113752f90cfbde10b4adc786dc61c3fa57c1556a92345ca2f7"
+     },
+     {
+      "fichero": "validar_reloj_vips.py",
+      "antes": "1c82fc65118f2bc9f6efebedc8ca087ff11fab6b3f1bfd3b558328e5ea16b523",
+      "despues": "f3e3729300eea9a81fc2e3835a5a9f7092b2ca74cddf60f52633b843226d8959"
+     }
+    ]
+   }
+  },
+  {
+   "host": "sensor1",
+   "rc": 0,
+   "resultado": {
+    "host": "cyberflow-sensor",
+    "stage": "/home/m4rk/cyberflow-v2/revisiones/HORA-INT-20261207",
+    "python": "3.12.3",
+    "maquina": "x86_64",
+    "so": true,
+    "codigo_difiere": [],
+    "codigo_ausente": [
+     "captura/extraer_dns_revision.py"
+    ]
+   }
+  },
+  {
+   "host": "dcadmin@10.10.10.20",
+   "rc": 0,
+   "resultado": {
+    "host": "VM-AD-DC",
+    "stage": "/home/dcadmin/cyberflow-v2/revisiones/HORA-INT-20261207",
+    "python": "3.13.5",
+    "maquina": "x86_64",
+    "so": true,
+    "codigo_difiere": [],
+    "codigo_ausente": [
+     "captura/archivar_v2.py",
+     "captura/clases_tramas.py",
+     "captura/cobertura_v2.py",
+     "captura/comparar_extremo.py",
+     "captura/contraste_dns.py",
+     "captura/copias_espejo.py",
+     "captura/extracto_experimento.py",
+     "captura/extracto_pcap.py",
+     "captura/extracto_rx_dropped.py",
+     "captura/extraer_dns_revision.py",
+     "captura/historico/comparar_extremo_v1.py",
+     "captura/historico/copias_espejo_v1.py",
+     "captura/lector_pcap.py",
+     "captura/prueba_rotacion_lab.py",
+     "captura/rx_dropped_prueba.py",
+     "captura/sanear_pcap_dns.py",
+     "captura/sanear_pcap_tcp.py",
+     "extraccion/comparar_modos.py",
+     "extraccion/deduplicar_v2.py",
+     "extraccion/extraer_v2.py",
+     "extraccion/metadatos_v2.py",
+     "extraccion/verificar_v2.py",
+     "generador/clientes_lab_v2.py",
+     "generador/distribuciones.py",
+     "generador/programa.py",
+     "generador/transacciones.py"
+    ]
+   }
+  },
+  {
+   "host": "clientes",
+   "rc": 0,
+   "resultado": {
+    "host": "clientesadmin",
+    "stage": "/home/adminclientes/cyberflow-v2/revisiones/HORA-INT-20261207",
+    "python": "3.12.3",
+    "maquina": "x86_64",
+    "so": true,
+    "codigo_difiere": [],
+    "codigo_ausente": [
+     "captura/extraer_dns_revision.py"
+    ]
+   }
+  }
+ ],
+ "manifiesto_candidato_sha256_tar": "d4ba674340522a9266cd4d62210a8b76179db234d6ab87d5258b0da50d6c372c"
+}

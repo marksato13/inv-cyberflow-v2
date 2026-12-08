@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "ssh",
+    "-n",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "sensor1",
+    "pkill -INT -f '[a]rchivar_v2.py --ejecucion V2-HORA-INT-20261207T232800Z'; rc=$?; test $rc -eq 0 -o $rc -eq 1"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": "",
+  "inicio_epoch": 1796690440.3605702,
+  "fin_epoch": 1796690440.7098968
+}

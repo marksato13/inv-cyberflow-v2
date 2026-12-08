@@ -1,0 +1,23 @@
+{
+  "epoch_bastion": 1796685716.9880233,
+  "consultas": [
+    {
+      "equipo": "sensor",
+      "rc": 0,
+      "stdout": "2026-12-07T23:21:56Z\nNTPSynchronized=yes\n       Server: 10.10.60.1 (10.10.60.1)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: C8A007C4\n    Precision: 1us (-23)\nRoot distance: 70.647ms (max: 5s)\n       Offset: +130us\n        Delay: 580us\n       Jitter: 512us\n Packet count: 393\n    Frequency: +13,507ppm\n",
+      "stderr": ""
+    },
+    {
+      "equipo": "dc1",
+      "rc": 0,
+      "stdout": "2026-12-07T23:21:56Z\nMS Name/IP address         Stratum Poll Reach LastRx Last sample               \n===============================================================================\n^* 10.10.10.1                    2   8   377   249  +7718ns[  +14us] +/-   66ms\nReference ID    : 0A0A0A01 (10.10.10.1)\nStratum         : 3\nRef time (UTC)  : Mon Dec 07 23:17:46 2026\nSystem time     : 0.000002551 seconds fast of NTP time\nLast offset     : +0.000006168 seconds\nRMS offset      : 0.000041763 seconds\nFrequency       : 8.302 ppm slow\nResidual freq   : +0.004 ppm\nSkew            : 0.087 ppm\nRoot delay      : 0.078954160 seconds\nRoot dispersion : 0.019119218 seconds\nUpdate interval : 257.2 seconds\nLeap status     : Normal\n",
+      "stderr": ""
+    },
+    {
+      "equipo": "a",
+      "rc": 0,
+      "stdout": "2026-12-07T23:21:56Z\nassocid=0 status=0615 leap_none, sync_ntp, 1 event, clock_sync,\nversion=\"ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)\",\nprocessor=\"amd64\", system=\"FreeBSD/16.0-CURRENT\", leap=00, stratum=2,\nprecision=-23, rootdelay=78.490, rootdisp=30.261, refid=200.160.7.196,\nreftime=eec1bae7.f0911321  Mon, Dec  7 2026 18:08:23.939,\nclock=eec1be14.3494c5f2  Mon, Dec  7 2026 18:21:56.205, peer=16262, tc=8,\nmintc=3, offset=+0.960699, frequency=+17.206, sys_jitter=5.140053,\nclk_jitter=0.357, clk_wander=0.009\n     remote           refid      st t when poll reach   delay   offset  jitter\n==============================================================================\n 2.pfsense.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000\n 0.south-america .POOL.          16 p    -   64    0    0.000   +0.000   0.000\n 2606:4700:f1::1 .INIT.          16 u    -  512    0    0.000   +0.000   0.000\n+168.181.126.28  200.20.186.76    2 u   41  256  377   90.588   +4.818   0.592\n*200.160.7.196   .ONBR.           1 u   25  256  373   78.475   -0.808  42.014\n+186.192.158.146 .GPS.            1 u  136  256  377  117.480   -0.876   0.757\n",
+      "stderr": ""
+    }
+  ]
+}

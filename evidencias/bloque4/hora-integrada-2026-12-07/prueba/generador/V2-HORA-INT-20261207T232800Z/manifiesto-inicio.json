@@ -1,0 +1,78 @@
+{
+ "duracion_s": 3600,
+ "ejecucion": "V2-HORA-INT-20261207T232800Z",
+ "entorno_inicio": {
+  "codigo": {
+   "clientes_lab_v2.py": "4e54513d195f4289854b2d2cdba591a9db6a1ae596d2d7f8e31154638ae4448d",
+   "distribuciones.py": "3e8429a5b68f5b8cdd7c18834b07d689808cdfe3807f1f9fe3dd079665196649",
+   "programa.py": "4c86bdda6203d181d83b052a755f37b781e14ac7ffdb53b98e84b65cea013b2e",
+   "transacciones.py": "7eef88868e5e407bd1e65e4ceba319324253888eeb90013edae90708ba8e36a1",
+   "v2ctl.py": "5394d6d0df87c1fe12aa1430db524e605faa337c44faa08322d398f1d44f45d7"
+  },
+  "host": "clientesadmin",
+  "monotonic": 421851.788758683,
+  "ntp_sincronizado": "yes",
+  "python": "3.12.3",
+  "timesync": "Server: 10.10.20.1 (10.10.20.1)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: C8A007C4\n    Precision: 1us (-23)\nRoot distance: 59.348ms (max: 5s)\n       Offset: -215us\n        Delay: 826us\n       Jitter: 489us\n Packet count: 20\n    Frequency: +6,040ppm",
+  "utc": "2026-12-07T23:38:03.431788Z"
+ },
+ "jornada_id": null,
+ "perfiles": {
+  "P1": "10.10.20.21",
+  "P2": "10.10.20.22",
+  "P3": "10.10.20.23",
+  "P4": "10.10.20.24",
+  "P5": "10.10.20.25",
+  "P6": "10.10.20.26"
+ },
+ "preflight_fallos_forzados": [],
+ "preflight_forzado": false,
+ "programa_id": "V2-DIAG-C10-60",
+ "programa_origen": "/home/adminclientes/cyberflow-v2/codigo/programas/diagnostico-c10-60m.json",
+ "programa_sha256": "3b33964d2e9b5541a79a3e8ca30387bcbebf52a16fc229f53c94b3c77eaccfc7",
+ "semillas": {
+  "D-B1": {
+   "P1": {
+    "contenido": 19144554050836,
+    "espera": 47776576718429,
+    "red": 41300216457952
+   },
+   "P2": {
+    "contenido": 274915169574574,
+    "espera": 2808093103781,
+    "red": 210505889383675
+   },
+   "P3": {
+    "contenido": 5794347203765,
+    "espera": 74186191858123,
+    "red": 101415266293666
+   },
+   "P4": {
+    "contenido": 192139359386860,
+    "espera": 116107719336755,
+    "red": 200064838847907
+   },
+   "P5": {
+    "contenido": 106849723536601,
+    "espera": 214004192583598,
+    "red": 224037686148556
+   },
+   "P6": {
+    "contenido": 204576228032136,
+    "espera": 206524370682868,
+    "red": 166053153536677
+   }
+  }
+ },
+ "sondas": {
+  "margen_exigido_s": 240.0,
+  "modo": "previas",
+  "registro": "preflight.jsonl",
+  "resumen_previas": {
+   "margen_real_s": 542.67094373703,
+   "margen_s": 240.0,
+   "sondas": 5,
+   "ultima_sonda_fin_epoch": 1796686140.758485
+  }
+ }
+}

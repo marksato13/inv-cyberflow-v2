@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "ssh",
+    "-n",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "sensor1",
+    "pkill -TERM -f '[v]igilar_reloj_c10.py.*--hasta-epoch 1796690437'; pkill -TERM -f '[s]onda_hora.py'; rc=$?; test $rc -eq 0 -o $rc -eq 1"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": "",
+  "inicio_epoch": 1796690440.71022,
+  "fin_epoch": 1796690441.0836189
+}

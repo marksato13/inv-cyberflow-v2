@@ -1,0 +1,32 @@
+{
+  "sensor": {
+    "servidor": {
+      "rc": 0,
+      "stdout": "18:12:45.560877 IP 10.10.60.46 > 10.10.60.1: ICMP echo request, id 55729, seq 1, length 64\n",
+      "stderr": "tcpdump: verbose output suppressed, use -v[v]... for full protocol decode\nlistening on vmx3.60, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n1 packet captured\n87 packets received by filter\n0 packets dropped by kernel\n",
+      "epoch": 1796685165.5840755
+    },
+    "eco": {
+      "rc": 0,
+      "stdout": "PING 10.10.60.1 (10.10.60.1) from 10.10.60.46 : 56(84) bytes of data.\n64 bytes from 10.10.60.1: icmp_seq=1 ttl=64 time=0.540 ms\n\n--- 10.10.60.1 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 0.540/0.540/0.540/0.000 ms\n",
+      "stderr": "",
+      "epoch": 1796685165.5549858
+    },
+    "ok": true
+  },
+  "dc1": {
+    "servidor": {
+      "rc": 0,
+      "stdout": "18:12:47.097425 IP 10.10.10.46 > 10.10.10.1: ICMP echo request, id 12, seq 1, length 64\n",
+      "stderr": "tcpdump: verbose output suppressed, use -v[v]... for full protocol decode\nlistening on vmx3.10, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n1 packet captured\n38 packets received by filter\n0 packets dropped by kernel\n",
+      "epoch": 1796685167.3639684
+    },
+    "eco": {
+      "rc": 0,
+      "stdout": "PING 10.10.10.1 (10.10.10.1) from 10.10.10.46 : 56(84) bytes of data.\n64 bytes from 10.10.10.1: icmp_seq=1 ttl=64 time=0.495 ms\n\n--- 10.10.10.1 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 0.495/0.495/0.495/0.000 ms\n",
+      "stderr": "",
+      "epoch": 1796685167.0910826
+    },
+    "ok": true
+  }
+}

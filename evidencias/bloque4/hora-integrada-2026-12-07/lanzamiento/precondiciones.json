@@ -1,0 +1,101 @@
+{
+  "epoch": 1796685185.5523653,
+  "plan_sha256": "6c163cb23960ff1f9f482ed3f35dcb95ef3d0b35c7f1e94a68512f7aeab43a16",
+  "comprobaciones": {
+    "fuentes": {
+      "ok": true,
+      "archivo": "previa-fuentes.json",
+      "sha256": "c3a0871b65e3ff3e0ba10d48d0d39320c827843eecb275f17d54bcc13525cc8b"
+    },
+    "rutas": {
+      "ok": true,
+      "archivo": "previa-rutas.json",
+      "sha256": "1ebf51b41f81db6d3a67e4370d3a0ac6171e01c3723fd3ef1ddce5a6fa765ba2"
+    },
+    "origen_servidor": {
+      "ok": true,
+      "archivo": "previa-origen_servidor.json",
+      "sha256": "9afdbed88eaa300e4958092751ea008758e9058013c6bbfaac060bb66cbc502d"
+    },
+    "relojes": {
+      "ok": true,
+      "archivo": "previa-relojes.json",
+      "sha256": "83c5fef6c5e3a3ac33f1a35deb2d36c613678e88ee566607507eabb4c8f075d8"
+    },
+    "daemons": {
+      "ok": true,
+      "archivo": "previa-daemons.json",
+      "sha256": "739dcd9eb438a30ecfe2d36b38f42d8eafb65cf157af3cddbff9edd2a25519ca"
+    },
+    "protecciones_ntp": {
+      "ok": true,
+      "archivo": "previa-protecciones_ntp.json",
+      "sha256": "8fae9c17ae1b9a7bd4c4c3817f8d615966ecad5da639bc7249e797fbeb25c5a0"
+    },
+    "v2_parado": {
+      "ok": true,
+      "archivo": "previa-v2_parado.json",
+      "sha256": "33e6c7abc510f65156eb2c8491acd61c03e24374b5bb0e67f21f6ff2ffa705f9"
+    },
+    "aislamiento_v1": {
+      "ok": true,
+      "archivo": "previa-aislamiento_v1.json",
+      "sha256": "0e4f335844c58d98b948c2cb015f3860dd8fa575bfe8cc75ed9fc868acbd0818"
+    },
+    "span": {
+      "ok": true,
+      "archivo": "previa-span.json",
+      "sha256": "8fd6ec9e00abd7ba530b524bb15a0a7ff443b27e95cb5cf201657ce7a4cc4b63"
+    },
+    "almacenamiento": {
+      "ok": true,
+      "archivo": "previa-almacenamiento.json",
+      "sha256": "e4fe88d1d5a1a57f7e3d9884f40cb4ee007bc3bd3e02498786a3e94fe2bf30a7"
+    },
+    "referencias": {
+      "ok": true,
+      "archivo": "previa-referencias.json",
+      "sha256": "3aa7d09b211553c3370e699e1e10033098faa63f93f6820b9c3d375e64cb33e1"
+    },
+    "permisos": {
+      "ok": true,
+      "archivo": "previa-permisos.json",
+      "sha256": "687150baf44b587fd98e59b0105daee2b9d7ec63327e3620976cfa290e97d438"
+    },
+    "hashes": {
+      "ok": true,
+      "archivo": "previa-hashes.json",
+      "sha256": "183d33545b7ad8358e1beff84d09c8606c1d5babe71b7de37421b6304570435a"
+    }
+  },
+  "relojes_inicio": {
+    "sensor1": {
+      "rc": 0,
+      "stdout": "NTPSynchronized=yes\n       Server: 10.10.60.1 (10.10.60.1)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: C8A007C4\n    Precision: 1us (-23)\nRoot distance: 70.647ms (max: 5s)\n       Offset: +130us\n        Delay: 580us\n       Jitter: 512us\n Packet count: 393\n    Frequency: +13,507ppm\n",
+      "stderr": "",
+      "epoch": 1796685167.7644887,
+      "ok": true
+    },
+    "dc1": {
+      "rc": 0,
+      "stdout": "NTPSynchronized=yes\nMS Name/IP address         Stratum Poll Reach LastRx Last sample               \n===============================================================================\n^* 10.10.10.1                    2   8   377   216    +23us[  +37us] +/-   58ms\n",
+      "stderr": "",
+      "epoch": 1796685168.0459363,
+      "ok": true
+    },
+    "clientes": {
+      "rc": 0,
+      "stdout": "NTPSynchronized=yes\n       Server: 10.10.20.1 (10.10.20.1)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: C8A007C4\n    Precision: 1us (-23)\nRoot distance: 59.348ms (max: 5s)\n       Offset: -215us\n        Delay: 826us\n       Jitter: 489us\n Packet count: 20\n    Frequency: +6,040ppm\n",
+      "stderr": "",
+      "epoch": 1796685169.0279975,
+      "ok": true
+    },
+    "srvdmz": {
+      "rc": 0,
+      "stdout": "NTPSynchronized=yes\n       Server: 185.125.190.58 (ntp.ubuntu.com)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: DA45F1D0\n    Precision: 1us (-25)\nRoot distance: 853us (max: 5s)\n       Offset: +116us\n        Delay: 179.596ms\n       Jitter: 1.874ms\n Packet count: 661\n    Frequency: +8,308ppm\n",
+      "stderr": "",
+      "epoch": 1796685170.2297287,
+      "ok": true
+    }
+  }
+}

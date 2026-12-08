@@ -1,0 +1,23 @@
+{
+  "epoch_bastion": 1796686976.770706,
+  "consultas": [
+    {
+      "equipo": "sensor",
+      "rc": 0,
+      "stdout": "2026-12-07T23:42:56Z\nNTPSynchronized=yes\n       Server: 10.10.60.1 (10.10.60.1)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: BAC09E92\n    Precision: 1us (-23)\nRoot distance: 91.552ms (max: 5s)\n       Offset: -436us\n        Delay: 460us\n       Jitter: 525us\n Packet count: 394\n",
+      "stderr": ""
+    },
+    {
+      "equipo": "dc1",
+      "rc": 0,
+      "stdout": "2026-12-07T23:42:56Z\nMS Name/IP address         Stratum Poll Reach LastRx Last sample               \n===============================================================================\n^* 10.10.10.1                    2   8   377   214    -35us[  -58us] +/-   76ms\nReference ID    : 0A0A0A01 (10.10.10.1)\nStratum         : 3\nRef time (UTC)  : Mon Dec 07 23:39:21 2026\nSystem time     : 0.000012595 seconds slow of NTP time\nLast offset     : -0.000023050 seconds\nRMS offset      : 0.000038372 seconds\nFrequency       : 8.272 ppm slow\nResidual freq   : -0.003 ppm\nSkew            : 0.215 ppm\nRoot delay      : 0.078771025 seconds\nRoot dispersion : 0.023253715 seconds\nUpdate interval : 257.1 seconds\nLeap status     : Normal\n",
+      "stderr": ""
+    },
+    {
+      "equipo": "a",
+      "rc": 0,
+      "stdout": "2026-12-07T23:42:56Z\nassocid=0 status=0615 leap_none, sync_ntp, 1 event, clock_sync,\nversion=\"ntpd 4.2.8p18@1.4062-o Mon Aug  3 17:20:50 UTC 2026 (1)\",\nprocessor=\"amd64\", system=\"FreeBSD/16.0-CURRENT\", leap=00, stratum=2,\nprecision=-23, rootdelay=118.652, rootdisp=19.856, refid=186.192.158.146,\nreftime=eec1c1b0.c2443cf2  Mon, Dec  7 2026 18:37:20.758,\nclock=eec1c300.7a788b1b  Mon, Dec  7 2026 18:42:56.478, peer=16263, tc=8,\nmintc=3, offset=+1.061267, frequency=+17.212, sys_jitter=4.399102,\nclk_jitter=0.315, clk_wander=0.008\n     remote           refid      st t when poll reach   delay   offset  jitter\n==============================================================================\n 2.pfsense.pool. .POOL.          16 p    -   64    0    0.000   +0.000   0.000\n 0.south-america .POOL.          16 p    -   64    0    0.000   +0.000   0.000\n 2606:4700:f1::1 .INIT.          16 u    -  512    0    0.000   +0.000   0.000\n+168.181.126.28  200.20.186.76    2 u  244  256  377   91.117   +4.332   0.671\n+200.160.7.196   .ONBR.           1 u  752  256  264   78.817   -0.487  59.232\n*186.192.158.146 .GPS.            1 u   69  256  377  118.637   -0.565   0.457\n",
+      "stderr": ""
+    }
+  ]
+}

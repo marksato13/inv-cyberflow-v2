@@ -1,0 +1,11 @@
+{
+  "cmd": [
+    "bash",
+    "/home/gadmin/cyberflow-v2/codigo/operacion/comprobar_parado.sh"
+  ],
+  "rc": 0,
+  "stdout": "{\"comprobacion\":\"bastion_candado\",\"resultado\":\"ok\",\"detalle\":\"sin candado\"}\n{\"comprobacion\":\"bastion_procesos\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"sensor1_procesos_v2\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"sensor1_v1_servicios\",\"resultado\":\"ok\",\"detalle\":\"ppi-motor-capture, suricata, limpieza activos\"}\n{\"comprobacion\":\"sensor1_anillo\",\"resultado\":\"ok\",\"detalle\":\"ultimo PCAP hace 0 s\"}\n{\"comprobacion\":\"sensor1_unidad_tcpdump_ring\",\"resultado\":\"ok\",\"detalle\":\"LoadState not-found (no es el anillo; solo informativo)\"}\n{\"comprobacion\":\"sensor1_codigo\",\"resultado\":\"ok\",\"detalle\":\"078d3bf\"}\n{\"comprobacion\":\"clientes_esxi\",\"resultado\":\"ok\",\"detalle\":\"LAB-CLIENTES VMID=6 VMX=LAB-CLIENTES/LAB-CLIENTES.vmx; Powered on\"}\n{\"comprobacion\":\"clientes_procesos\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"srvdmz_tcpdump_v2\",\"resultado\":\"ok\",\"detalle\":\"ninguno\"}\n{\"comprobacion\":\"dc1_registro_dns\",\"resultado\":\"ok\",\"detalle\":\"ninguna unidad cf-v2-dns-* activa\"}\n{\"parado\":\"si\",\"fallos\":0,\"no_verificados\":0}\n",
+  "stderr": "",
+  "inicio_epoch": 1796691350.1738045,
+  "fin_epoch": 1796691356.655246
+}

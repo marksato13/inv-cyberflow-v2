@@ -1,0 +1,30 @@
+{
+  "sensor1": {
+    "rc": 0,
+    "stdout": "NTPSynchronized=yes\n       Server: 10.10.60.1 (10.10.60.1)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: C8A007C4\n    Precision: 1us (-23)\nRoot distance: 70.647ms (max: 5s)\n       Offset: +130us\n        Delay: 580us\n       Jitter: 512us\n Packet count: 393\n    Frequency: +13,507ppm\n",
+    "stderr": "",
+    "epoch": 1796685167.7644887,
+    "ok": true
+  },
+  "dc1": {
+    "rc": 0,
+    "stdout": "NTPSynchronized=yes\nMS Name/IP address         Stratum Poll Reach LastRx Last sample               \n===============================================================================\n^* 10.10.10.1                    2   8   377   216    +23us[  +37us] +/-   58ms\n",
+    "stderr": "",
+    "epoch": 1796685168.0459363,
+    "ok": true
+  },
+  "clientes": {
+    "rc": 0,
+    "stdout": "NTPSynchronized=yes\n       Server: 10.10.20.1 (10.10.20.1)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: C8A007C4\n    Precision: 1us (-23)\nRoot distance: 59.348ms (max: 5s)\n       Offset: -215us\n        Delay: 826us\n       Jitter: 489us\n Packet count: 20\n    Frequency: +6,040ppm\n",
+    "stderr": "",
+    "epoch": 1796685169.0279975,
+    "ok": true
+  },
+  "srvdmz": {
+    "rc": 0,
+    "stdout": "NTPSynchronized=yes\n       Server: 185.125.190.58 (ntp.ubuntu.com)\nPoll interval: 34min 8s (min: 32s; max 34min 8s)\n         Leap: normal\n      Version: 4\n      Stratum: 2\n    Reference: DA45F1D0\n    Precision: 1us (-25)\nRoot distance: 853us (max: 5s)\n       Offset: +116us\n        Delay: 179.596ms\n       Jitter: 1.874ms\n Packet count: 661\n    Frequency: +8,308ppm\n",
+    "stderr": "",
+    "epoch": 1796685170.2297287,
+    "ok": true
+  }
+}

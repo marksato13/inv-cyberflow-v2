@@ -1,0 +1,2990 @@
+[
+  {
+    "ip": "0.0.0.0",
+    "regla": "otra_excluida",
+    "paquetes": 5742,
+    "bytes_ip": 345064,
+    "vlan": [
+      20
+    ],
+    "primero_utc": "2026-12-07T23:28:29.887624+00:00",
+    "ultimo_utc": "2026-12-08T00:40:12.072454+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        5740
+      ],
+      [
+        "255.255.255.255",
+        2
+      ]
+    ]
+  },
+  {
+    "ip": "3.254.173.149",
+    "regla": "otra_excluida",
+    "paquetes": 10,
+    "bytes_ip": 600,
+    "vlan": [
+      60
+    ],
+    "primero_utc": "2026-12-08T00:16:30.235382+00:00",
+    "ultimo_utc": "2026-12-08T00:17:06.342281+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.13",
+        10
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.10.1",
+    "regla": "otra_excluida",
+    "paquetes": 1321,
+    "bytes_ip": 81743,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:32.500412+00:00",
+    "ultimo_utc": "2026-12-08T00:40:00.084704+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        925
+      ],
+      [
+        "10.10.10.46",
+        336
+      ],
+      [
+        "10.10.10.20",
+        60
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.10.2",
+    "regla": "otra_excluida",
+    "paquetes": 155422,
+    "bytes_ip": 32866532,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710689+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.629179+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        134827
+      ],
+      [
+        "10.10.10.3",
+        11480
+      ],
+      [
+        "224.0.0.18",
+        8530
+      ],
+      [
+        "10.10.10.20",
+        585
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.10.3",
+    "regla": "otra_excluida",
+    "paquetes": 144407,
+    "bytes_ip": 32033405,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:28.046517+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.628365+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        132927
+      ],
+      [
+        "10.10.10.2",
+        11480
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.10.20",
+    "regla": "respuesta_servicio_a_poblacion",
+    "paquetes": 6026,
+    "bytes_ip": 904643,
+    "vlan": [
+      10,
+      20,
+      40,
+      60
+    ],
+    "primero_utc": "2026-12-07T23:28:33.074974+00:00",
+    "ultimo_utc": "2026-12-08T00:40:13.596252+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.13",
+        764
+      ],
+      [
+        "10.10.60.20",
+        746
+      ],
+      [
+        "10.10.60.50",
+        688
+      ],
+      [
+        "10.10.10.2",
+        585
+      ],
+      [
+        "10.10.60.10",
+        517
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.10.21",
+    "regla": "otra_excluida",
+    "paquetes": 53,
+    "bytes_ip": 3468,
+    "vlan": [
+      40,
+      60
+    ],
+    "primero_utc": "2026-12-07T23:29:28.686323+00:00",
+    "ultimo_utc": "2026-12-08T00:38:45.347249+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.13",
+        21
+      ],
+      [
+        "10.10.60.20",
+        17
+      ],
+      [
+        "10.10.60.50",
+        10
+      ],
+      [
+        "10.10.40.10",
+        5
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.10.30",
+    "regla": "gestion_excluida",
+    "paquetes": 1870333,
+    "bytes_ip": 214543937,
+    "vlan": [
+      10,
+      20,
+      30,
+      60,
+      99
+    ],
+    "primero_utc": "2026-12-07T23:28:27.582529+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.629179+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.99.10",
+        1150064
+      ],
+      [
+        "10.10.60.11",
+        325828
+      ],
+      [
+        "10.10.10.2",
+        134827
+      ],
+      [
+        "10.10.10.3",
+        132927
+      ],
+      [
+        "10.10.20.20",
+        61678
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.10.46",
+    "regla": "otra_excluida",
+    "paquetes": 336,
+    "bytes_ip": 25536,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:38:00.009416+00:00",
+    "ultimo_utc": "2026-12-08T00:39:52.001225+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.1",
+        336
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.10.255",
+    "regla": "otra_excluida",
+    "paquetes": 12,
+    "bytes_ip": 1152,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-08T00:24:53.873357+00:00",
+    "ultimo_utc": "2026-12-08T00:24:53.873387+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.20",
+        12
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.1",
+    "regla": "otra_excluida",
+    "paquetes": 4,
+    "bytes_ip": 304,
+    "vlan": [
+      20
+    ],
+    "primero_utc": "2026-12-07T23:44:48.085099+00:00",
+    "ultimo_utc": "2026-12-08T00:18:56.335561+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.20.20",
+        4
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.2",
+    "regla": "otra_excluida",
+    "paquetes": 20023,
+    "bytes_ip": 1144992,
+    "vlan": [
+      20
+    ],
+    "primero_utc": "2026-12-07T23:28:27.704178+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350245+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.20.3",
+        11492
+      ],
+      [
+        "224.0.0.18",
+        8530
+      ],
+      [
+        "10.10.20.50",
+        1
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.3",
+    "regla": "otra_excluida",
+    "paquetes": 11493,
+    "bytes_ip": 667312,
+    "vlan": [
+      20
+    ],
+    "primero_utc": "2026-12-07T23:28:27.704178+00:00",
+    "ultimo_utc": "2026-12-08T00:40:12.208314+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.20.2",
+        11492
+      ],
+      [
+        "10.10.20.50",
+        1
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.10",
+    "regla": "otra_excluida",
+    "paquetes": 224,
+    "bytes_ip": 17024,
+    "vlan": [
+      20
+    ],
+    "primero_utc": "2026-12-07T23:30:31.001772+00:00",
+    "ultimo_utc": "2026-12-08T00:38:28.098983+00:00",
+    "interlocutores_principales": [
+      [
+        "143.107.229.210",
+        80
+      ],
+      [
+        "162.159.200.1",
+        80
+      ],
+      [
+        "179.49.24.172",
+        64
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.20",
+    "regla": "gestion_excluida",
+    "paquetes": 61922,
+    "bytes_ip": 14175664,
+    "vlan": [
+      10,
+      20
+    ],
+    "primero_utc": "2026-12-07T23:28:39.829737+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.848596+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        61678
+      ],
+      [
+        "10.10.10.20",
+        240
+      ],
+      [
+        "10.10.20.1",
+        4
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.21",
+    "regla": "poblacion",
+    "paquetes": 6644,
+    "bytes_ip": 3207146,
+    "vlan": [
+      10,
+      20,
+      30
+    ],
+    "primero_utc": "2026-12-07T23:29:00.737721+00:00",
+    "ultimo_utc": "2026-12-08T00:37:55.612066+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.30.10",
+        6208
+      ],
+      [
+        "10.10.10.20",
+        436
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.22",
+    "regla": "poblacion",
+    "paquetes": 18758,
+    "bytes_ip": 13268492,
+    "vlan": [
+      10,
+      20,
+      30
+    ],
+    "primero_utc": "2026-12-07T23:38:09.988218+00:00",
+    "ultimo_utc": "2026-12-08T00:37:23.198832+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.30.10",
+        18318
+      ],
+      [
+        "10.10.10.20",
+        440
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.23",
+    "regla": "poblacion",
+    "paquetes": 80890,
+    "bytes_ip": 86719192,
+    "vlan": [
+      10,
+      20,
+      30
+    ],
+    "primero_utc": "2026-12-07T23:41:23.723256+00:00",
+    "ultimo_utc": "2026-12-08T00:34:49.283212+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.30.10",
+        80814
+      ],
+      [
+        "10.10.10.20",
+        76
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.24",
+    "regla": "poblacion",
+    "paquetes": 9280,
+    "bytes_ip": 2039196,
+    "vlan": [
+      10,
+      20,
+      30
+    ],
+    "primero_utc": "2026-12-07T23:38:06.691453+00:00",
+    "ultimo_utc": "2026-12-08T00:38:03.465776+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.30.10",
+        8792
+      ],
+      [
+        "10.10.10.20",
+        488
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.25",
+    "regla": "poblacion",
+    "paquetes": 1808,
+    "bytes_ip": 886242,
+    "vlan": [
+      10,
+      20,
+      30
+    ],
+    "primero_utc": "2026-12-07T23:41:08.258977+00:00",
+    "ultimo_utc": "2026-12-08T00:37:38.521414+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.30.10",
+        1684
+      ],
+      [
+        "10.10.10.20",
+        124
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.26",
+    "regla": "poblacion",
+    "paquetes": 6142,
+    "bytes_ip": 2701882,
+    "vlan": [
+      10,
+      20,
+      30
+    ],
+    "primero_utc": "2026-12-07T23:38:04.316752+00:00",
+    "ultimo_utc": "2026-12-08T00:36:01.308779+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.30.10",
+        5662
+      ],
+      [
+        "10.10.10.20",
+        480
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.20.50",
+    "regla": "otra_excluida",
+    "paquetes": 144,
+    "bytes_ip": 18264,
+    "vlan": [
+      20
+    ],
+    "primero_utc": "2026-12-07T23:28:29.782319+00:00",
+    "ultimo_utc": "2026-12-08T00:39:31.918244+00:00",
+    "interlocutores_principales": [
+      [
+        "255.255.255.255",
+        142
+      ],
+      [
+        "10.10.20.3",
+        1
+      ],
+      [
+        "10.10.20.2",
+        1
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.30.2",
+    "regla": "otra_excluida",
+    "paquetes": 8530,
+    "bytes_ip": 477680,
+    "vlan": [
+      30
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710690+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350080+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        8530
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.30.10",
+    "regla": "respuesta_servicio_a_poblacion",
+    "paquetes": 153196,
+    "bytes_ip": 114749974,
+    "vlan": [
+      10,
+      20,
+      30
+    ],
+    "primero_utc": "2026-12-07T23:28:38.592957+00:00",
+    "ultimo_utc": "2026-12-08T00:40:08.747940+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.20.23",
+        80814
+      ],
+      [
+        "10.10.10.30",
+        31714
+      ],
+      [
+        "10.10.20.22",
+        18318
+      ],
+      [
+        "10.10.20.24",
+        8792
+      ],
+      [
+        "10.10.20.21",
+        6208
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.40.2",
+    "regla": "otra_excluida",
+    "paquetes": 9114,
+    "bytes_ip": 529072,
+    "vlan": [
+      40
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710532+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350263+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        8530
+      ],
+      [
+        "10.10.40.10",
+        584
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.40.10",
+    "regla": "otra_excluida",
+    "paquetes": 1557,
+    "bytes_ip": 126860,
+    "vlan": [
+      10,
+      40
+    ],
+    "primero_utc": "2026-12-07T23:28:34.356987+00:00",
+    "ultimo_utc": "2026-12-08T00:40:04.869214+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.40.2",
+        584
+      ],
+      [
+        "10.10.60.10",
+        516
+      ],
+      [
+        "10.10.60.45",
+        340
+      ],
+      [
+        "192.168.13.150",
+        55
+      ],
+      [
+        "10.10.10.20",
+        30
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.50.2",
+    "regla": "otra_excluida",
+    "paquetes": 8530,
+    "bytes_ip": 477680,
+    "vlan": [
+      50
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710690+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350112+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        8530
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.60.1",
+    "regla": "otra_excluida",
+    "paquetes": 342,
+    "bytes_ip": 25992,
+    "vlan": [
+      60
+    ],
+    "primero_utc": "2026-12-07T23:29:16.069470+00:00",
+    "ultimo_utc": "2026-12-08T00:39:52.001237+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.46",
+        336
+      ],
+      [
+        "10.10.60.11",
+        6
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.60.2",
+    "regla": "otra_excluida",
+    "paquetes": 8537,
+    "bytes_ip": 478312,
+    "vlan": [
+      60
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710605+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350263+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        8530
+      ],
+      [
+        "10.10.60.13",
+        3
+      ],
+      [
+        "10.10.60.50",
+        2
+      ],
+      [
+        "10.10.60.20",
+        2
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.60.10",
+    "regla": "otra_excluida",
+    "paquetes": 1602,
+    "bytes_ip": 104224,
+    "vlan": [
+      10,
+      40,
+      90,
+      99
+    ],
+    "primero_utc": "2026-12-07T23:28:29.222879+00:00",
+    "ultimo_utc": "2026-12-08T00:40:13.595944+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        517
+      ],
+      [
+        "10.10.10.20",
+        517
+      ],
+      [
+        "10.10.40.10",
+        516
+      ],
+      [
+        "10.10.99.10",
+        46
+      ],
+      [
+        "10.10.90.10",
+        6
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.60.11",
+    "regla": "otra_excluida",
+    "paquetes": 325834,
+    "bytes_ip": 48812184,
+    "vlan": [
+      10,
+      60
+    ],
+    "primero_utc": "2026-12-07T23:28:27.582529+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.582603+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        325828
+      ],
+      [
+        "10.10.60.1",
+        6
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.60.13",
+    "regla": "otra_excluida",
+    "paquetes": 848,
+    "bytes_ip": 207116,
+    "vlan": [
+      10,
+      60
+    ],
+    "primero_utc": "2026-12-07T23:31:02.005965+00:00",
+    "ultimo_utc": "2026-12-08T00:40:03.679284+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.20",
+        764
+      ],
+      [
+        "10.10.10.21",
+        21
+      ],
+      [
+        "34.245.102.249",
+        10
+      ],
+      [
+        "34.253.181.30",
+        10
+      ],
+      [
+        "54.154.251.197",
+        10
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.60.20",
+    "regla": "otra_excluida",
+    "paquetes": 765,
+    "bytes_ip": 177244,
+    "vlan": [
+      10,
+      60
+    ],
+    "primero_utc": "2026-12-07T23:29:28.686323+00:00",
+    "ultimo_utc": "2026-12-08T00:38:48.031201+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.20",
+        746
+      ],
+      [
+        "10.10.10.21",
+        17
+      ],
+      [
+        "10.10.60.2",
+        2
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.60.45",
+    "regla": "otra_excluida",
+    "paquetes": 952,
+    "bytes_ip": 57120,
+    "vlan": [
+      10,
+      40
+    ],
+    "primero_utc": "2026-12-07T23:29:13.156935+00:00",
+    "ultimo_utc": "2026-12-08T00:39:39.017089+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.40.10",
+        340
+      ],
+      [
+        "10.10.10.20",
+        340
+      ],
+      [
+        "10.10.10.30",
+        272
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.60.46",
+    "regla": "otra_excluida",
+    "paquetes": 336,
+    "bytes_ip": 25536,
+    "vlan": [
+      60
+    ],
+    "primero_utc": "2026-12-07T23:38:00.009357+00:00",
+    "ultimo_utc": "2026-12-08T00:39:52.001237+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.1",
+        336
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.60.50",
+    "regla": "otra_excluida",
+    "paquetes": 700,
+    "bytes_ip": 170490,
+    "vlan": [
+      10,
+      60
+    ],
+    "primero_utc": "2026-12-07T23:29:49.373741+00:00",
+    "ultimo_utc": "2026-12-08T00:38:57.411910+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.20",
+        688
+      ],
+      [
+        "10.10.10.21",
+        10
+      ],
+      [
+        "10.10.60.2",
+        2
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.70.2",
+    "regla": "otra_excluida",
+    "paquetes": 20010,
+    "bytes_ip": 1143520,
+    "vlan": [
+      70
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710690+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350158+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.70.3",
+        11480
+      ],
+      [
+        "224.0.0.18",
+        8530
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.70.3",
+    "regla": "otra_excluida",
+    "paquetes": 11480,
+    "bytes_ip": 665840,
+    "vlan": [
+      70
+    ],
+    "primero_utc": "2026-12-07T23:28:28.333987+00:00",
+    "ultimo_utc": "2026-12-08T00:40:12.980650+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.70.2",
+        11480
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.80.2",
+    "regla": "otra_excluida",
+    "paquetes": 8530,
+    "bytes_ip": 477680,
+    "vlan": [
+      80
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710712+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350158+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        8530
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.85.2",
+    "regla": "otra_excluida",
+    "paquetes": 8530,
+    "bytes_ip": 477680,
+    "vlan": [
+      85
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710650+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350263+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        8530
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.88.2",
+    "regla": "otra_excluida",
+    "paquetes": 8530,
+    "bytes_ip": 477680,
+    "vlan": [
+      88
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710681+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350245+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        8530
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.90.2",
+    "regla": "otra_excluida",
+    "paquetes": 8536,
+    "bytes_ip": 478638,
+    "vlan": [
+      90
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710681+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350245+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        8530
+      ],
+      [
+        "10.10.90.10",
+        6
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.90.10",
+    "regla": "otra_excluida",
+    "paquetes": 12,
+    "bytes_ip": 1748,
+    "vlan": [
+      90
+    ],
+    "primero_utc": "2026-12-08T00:17:44.000239+00:00",
+    "ultimo_utc": "2026-12-08T00:17:44.003210+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.10",
+        6
+      ],
+      [
+        "10.10.90.2",
+        6
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.95.2",
+    "regla": "otra_excluida",
+    "paquetes": 20010,
+    "bytes_ip": 1143520,
+    "vlan": [
+      95
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710680+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350160+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.95.3",
+        11480
+      ],
+      [
+        "224.0.0.18",
+        8530
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.95.3",
+    "regla": "otra_excluida",
+    "paquetes": 11480,
+    "bytes_ip": 665840,
+    "vlan": [
+      95
+    ],
+    "primero_utc": "2026-12-07T23:28:29.204537+00:00",
+    "ultimo_utc": "2026-12-08T00:40:13.709959+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.95.2",
+        11480
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.99.10",
+    "regla": "otra_excluida",
+    "paquetes": 1158220,
+    "bytes_ip": 77797920,
+    "vlan": [
+      10,
+      99
+    ],
+    "primero_utc": "2026-12-07T23:28:27.675709+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.103775+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        1150064
+      ],
+      [
+        "10.10.99.254",
+        4066
+      ],
+      [
+        "10.10.99.253",
+        4020
+      ],
+      [
+        "10.10.60.10",
+        46
+      ],
+      [
+        "255.255.255.255",
+        24
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.99.253",
+    "regla": "otra_excluida",
+    "paquetes": 4020,
+    "bytes_ip": 337680,
+    "vlan": [
+      99
+    ],
+    "primero_utc": "2026-12-07T23:28:28.193217+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.103775+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.99.10",
+        4020
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.99.254",
+    "regla": "otra_excluida",
+    "paquetes": 12596,
+    "bytes_ip": 823658,
+    "vlan": [
+      99
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710681+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350245+00:00",
+    "interlocutores_principales": [
+      [
+        "224.0.0.18",
+        8530
+      ],
+      [
+        "10.10.99.10",
+        4066
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.100.2",
+    "regla": "otra_excluida",
+    "paquetes": 137470,
+    "bytes_ip": 47441128,
+    "vlan": [
+      100
+    ],
+    "primero_utc": "2026-12-07T23:28:27.580858+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.580079+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.100.3",
+        137470
+      ]
+    ]
+  },
+  {
+    "ip": "10.10.100.3",
+    "regla": "otra_excluida",
+    "paquetes": 137470,
+    "bytes_ip": 47441128,
+    "vlan": [
+      100
+    ],
+    "primero_utc": "2026-12-07T23:28:27.580858+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.580079+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.100.2",
+        137470
+      ]
+    ]
+  },
+  {
+    "ip": "34.244.58.147",
+    "regla": "otra_excluida",
+    "paquetes": 10,
+    "bytes_ip": 600,
+    "vlan": [
+      60
+    ],
+    "primero_utc": "2026-12-08T00:17:30.235549+00:00",
+    "ultimo_utc": "2026-12-08T00:18:06.246372+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.13",
+        10
+      ]
+    ]
+  },
+  {
+    "ip": "34.245.102.249",
+    "regla": "otra_excluida",
+    "paquetes": 10,
+    "bytes_ip": 600,
+    "vlan": [
+      60
+    ],
+    "primero_utc": "2026-12-08T00:13:30.234515+00:00",
+    "ultimo_utc": "2026-12-08T00:14:06.118724+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.13",
+        10
+      ]
+    ]
+  },
+  {
+    "ip": "34.253.181.30",
+    "regla": "otra_excluida",
+    "paquetes": 10,
+    "bytes_ip": 600,
+    "vlan": [
+      60
+    ],
+    "primero_utc": "2026-12-08T00:14:30.234997+00:00",
+    "ultimo_utc": "2026-12-08T00:15:06.022387+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.13",
+        10
+      ]
+    ]
+  },
+  {
+    "ip": "38.225.34.112",
+    "regla": "otra_excluida",
+    "paquetes": 1610,
+    "bytes_ip": 265244,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869957+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.205128+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        1610
+      ]
+    ]
+  },
+  {
+    "ip": "38.225.34.113",
+    "regla": "otra_excluida",
+    "paquetes": 1729,
+    "bytes_ip": 286664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869799+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.206674+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        1729
+      ]
+    ]
+  },
+  {
+    "ip": "38.225.34.114",
+    "regla": "otra_excluida",
+    "paquetes": 1402,
+    "bytes_ip": 227804,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869770+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.205028+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        1402
+      ]
+    ]
+  },
+  {
+    "ip": "38.225.34.115",
+    "regla": "otra_excluida",
+    "paquetes": 1512,
+    "bytes_ip": 247604,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869647+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.206309+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        1512
+      ]
+    ]
+  },
+  {
+    "ip": "38.225.34.116",
+    "regla": "otra_excluida",
+    "paquetes": 1582,
+    "bytes_ip": 260204,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869928+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.204702+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        1582
+      ]
+    ]
+  },
+  {
+    "ip": "38.225.34.117",
+    "regla": "otra_excluida",
+    "paquetes": 1478,
+    "bytes_ip": 241484,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869763+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.206930+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        1478
+      ]
+    ]
+  },
+  {
+    "ip": "38.225.34.118",
+    "regla": "otra_excluida",
+    "paquetes": 1441,
+    "bytes_ip": 234824,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869918+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.206399+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        1441
+      ]
+    ]
+  },
+  {
+    "ip": "38.225.34.119",
+    "regla": "otra_excluida",
+    "paquetes": 1530,
+    "bytes_ip": 250844,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869702+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.206191+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        1530
+      ]
+    ]
+  },
+  {
+    "ip": "45.159.97.61",
+    "regla": "otra_excluida",
+    "paquetes": 42,
+    "bytes_ip": 3404,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327323+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.776871+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        42
+      ]
+    ]
+  },
+  {
+    "ip": "45.159.97.144",
+    "regla": "otra_excluida",
+    "paquetes": 66,
+    "bytes_ip": 5668,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227098+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.688675+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        66
+      ]
+    ]
+  },
+  {
+    "ip": "45.159.97.233",
+    "regla": "otra_excluida",
+    "paquetes": 66,
+    "bytes_ip": 5668,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126794+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.583557+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        66
+      ]
+    ]
+  },
+  {
+    "ip": "45.159.98.145",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126613+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.592847+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "45.159.98.196",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227340+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.691546+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "45.159.98.253",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327299+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.790314+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "46.62.141.44",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3660,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227755+00:00",
+    "ultimo_utc": "2026-12-08T00:35:20.550702+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "49.12.193.137",
+    "regla": "otra_excluida",
+    "paquetes": 24,
+    "bytes_ip": 1536,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327638+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.791377+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        24
+      ]
+    ]
+  },
+  {
+    "ip": "49.13.204.141",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.127057+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.595954+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "54.154.251.197",
+    "regla": "otra_excluida",
+    "paquetes": 10,
+    "bytes_ip": 600,
+    "vlan": [
+      60
+    ],
+    "primero_utc": "2026-12-08T00:15:30.235050+00:00",
+    "ultimo_utc": "2026-12-08T00:16:05.926338+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.13",
+        10
+      ]
+    ]
+  },
+  {
+    "ip": "65.109.143.62",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327705+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.803737+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "102.67.165.36",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.127011+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.714394+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "102.67.165.90",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227436+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.811311+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "102.67.165.185",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.326990+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.928157+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "102.67.167.37",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327641+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.928672+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "102.67.167.188",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3672,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126726+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.718654+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "102.67.167.245",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3672,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.228014+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.821400+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "103.6.84.152",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227310+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.900198+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "143.107.229.210",
+    "regla": "otra_excluida",
+    "paquetes": 90,
+    "bytes_ip": 6840,
+    "vlan": [
+      10,
+      20
+    ],
+    "primero_utc": "2026-12-07T23:30:25.764508+00:00",
+    "ultimo_utc": "2026-12-08T00:39:35.397828+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.20.10",
+        80
+      ],
+      [
+        "10.10.10.30",
+        10
+      ]
+    ]
+  },
+  {
+    "ip": "151.101.230.49",
+    "regla": "otra_excluida",
+    "paquetes": 10,
+    "bytes_ip": 600,
+    "vlan": [
+      60
+    ],
+    "primero_utc": "2026-12-08T00:39:20.372257+00:00",
+    "ultimo_utc": "2026-12-08T00:39:56.454292+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.60.13",
+        10
+      ]
+    ]
+  },
+  {
+    "ip": "157.180.28.32",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126972+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.603108+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "162.159.200.1",
+    "regla": "otra_excluida",
+    "paquetes": 80,
+    "bytes_ip": 6080,
+    "vlan": [
+      20
+    ],
+    "primero_utc": "2026-12-07T23:31:56.001337+00:00",
+    "ultimo_utc": "2026-12-08T00:33:46.034701+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.20.10",
+        80
+      ]
+    ]
+  },
+  {
+    "ip": "162.248.221.199",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227562+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.601587+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "162.248.221.248",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126973+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.501810+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "167.235.72.200",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227690+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.684759+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "172.105.166.103",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327762+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.856511+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "172.105.169.57",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3672,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126972+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.655458+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "172.105.179.230",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3678,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.228134+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.757795+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "172.236.162.33",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227261+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.794034+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "172.236.162.40",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327299+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.892870+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "172.236.162.42",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126829+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.709721+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "172.237.28.183",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227813+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.688731+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "172.237.61.190",
+    "regla": "otra_excluida",
+    "paquetes": 390,
+    "bytes_ip": 25688,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:32.500715+00:00",
+    "ultimo_utc": "2026-12-08T00:40:00.168895+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        390
+      ]
+    ]
+  },
+  {
+    "ip": "172.237.61.194",
+    "regla": "otra_excluida",
+    "paquetes": 20,
+    "bytes_ip": 2008,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-08T00:04:10.613207+00:00",
+    "ultimo_utc": "2026-12-08T00:04:10.940710+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        20
+      ]
+    ]
+  },
+  {
+    "ip": "172.237.66.30",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3666,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.228045+00:00",
+    "ultimo_utc": "2026-12-08T00:35:20.655797+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "172.237.72.43",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327700+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.850987+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "172.237.72.79",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126857+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.644102+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "172.238.6.34",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327615+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.808684+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "172.238.6.179",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.127813+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.608123+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "176.58.90.104",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.127813+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.567223+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "176.58.90.147",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227360+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.668107+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "176.58.90.207",
+    "regla": "otra_excluida",
+    "paquetes": 2,
+    "bytes_ip": 128,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327299+00:00",
+    "ultimo_utc": "2026-12-07T23:33:19.515516+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        2
+      ]
+    ]
+  },
+  {
+    "ip": "176.58.92.144",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227962+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.670393+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "176.58.92.254",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.127813+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.564232+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "176.58.93.27",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227563+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.672683+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "176.58.93.154",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.127813+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.571678+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "176.58.93.248",
+    "regla": "otra_excluida",
+    "paquetes": 2,
+    "bytes_ip": 128,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:53:44.930733+00:00",
+    "ultimo_utc": "2026-12-07T23:53:45.123818+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        2
+      ]
+    ]
+  },
+  {
+    "ip": "178.156.134.232",
+    "regla": "otra_excluida",
+    "paquetes": 24,
+    "bytes_ip": 1536,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227505+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.585648+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        24
+      ]
+    ]
+  },
+  {
+    "ip": "178.156.152.106",
+    "regla": "otra_excluida",
+    "paquetes": 370,
+    "bytes_ip": 23680,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:32.500245+00:00",
+    "ultimo_utc": "2026-12-08T00:40:00.192685+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        370
+      ]
+    ]
+  },
+  {
+    "ip": "179.49.24.172",
+    "regla": "otra_excluida",
+    "paquetes": 64,
+    "bytes_ip": 4864,
+    "vlan": [
+      20
+    ],
+    "primero_utc": "2026-12-07T23:45:23.001552+00:00",
+    "ultimo_utc": "2026-12-08T00:38:28.098983+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.20.10",
+        64
+      ]
+    ]
+  },
+  {
+    "ip": "185.34.3.75",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3654,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126972+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.663083+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "185.34.3.207",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327255+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.865976+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "185.34.3.232",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3660,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227310+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.764608+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "185.40.234.77",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3666,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227403+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.671951+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "185.40.234.219",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3672,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126893+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.570605+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "185.125.190.58",
+    "regla": "otra_excluida",
+    "paquetes": 4,
+    "bytes_ip": 304,
+    "vlan": [
+      30
+    ],
+    "primero_utc": "2026-12-07T23:34:21.203490+00:00",
+    "ultimo_utc": "2026-12-08T00:08:29.634517+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.30.10",
+        4
+      ]
+    ]
+  },
+  {
+    "ip": "185.178.202.33",
+    "regla": "otra_excluida",
+    "paquetes": 2,
+    "bytes_ip": 128,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:53:44.930678+00:00",
+    "ultimo_utc": "2026-12-07T23:53:45.127245+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        2
+      ]
+    ]
+  },
+  {
+    "ip": "186.144.41.5",
+    "regla": "otra_excluida",
+    "paquetes": 8,
+    "bytes_ip": 608,
+    "vlan": [
+      40
+    ],
+    "primero_utc": "2026-12-07T23:31:47.030529+00:00",
+    "ultimo_utc": "2026-12-08T00:23:17.398416+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.40.10",
+        8
+      ]
+    ]
+  },
+  {
+    "ip": "192.73.240.132",
+    "regla": "otra_excluida",
+    "paquetes": 66,
+    "bytes_ip": 5680,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126594+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.526264+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        66
+      ]
+    ]
+  },
+  {
+    "ip": "192.73.240.161",
+    "regla": "otra_excluida",
+    "paquetes": 66,
+    "bytes_ip": 5680,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227736+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.624640+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        66
+      ]
+    ]
+  },
+  {
+    "ip": "192.73.242.187",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3672,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227126+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.604968+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "192.73.242.204",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3672,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126972+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.503299+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "192.73.243.135",
+    "regla": "otra_excluida",
+    "paquetes": 261,
+    "bytes_ip": 26156,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.328373+00:00",
+    "ultimo_utc": "2026-12-08T00:35:20.274639+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        261
+      ]
+    ]
+  },
+  {
+    "ip": "192.73.243.141",
+    "regla": "otra_excluida",
+    "paquetes": 7594,
+    "bytes_ip": 1544539,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:27.832934+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.200964+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        7594
+      ]
+    ]
+  },
+  {
+    "ip": "192.73.243.229",
+    "regla": "otra_excluida",
+    "paquetes": 260,
+    "bytes_ip": 26104,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.330425+00:00",
+    "ultimo_utc": "2026-12-08T00:35:20.271330+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        260
+      ]
+    ]
+  },
+  {
+    "ip": "192.73.244.245",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3672,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227991+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.599823+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "192.73.252.65",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227126+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.613594+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "192.168.1.3",
+    "regla": "otra_excluida",
+    "paquetes": 877,
+    "bytes_ip": 133304,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869645+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.204151+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        877
+      ]
+    ]
+  },
+  {
+    "ip": "192.168.10.1",
+    "regla": "otra_excluida",
+    "paquetes": 877,
+    "bytes_ip": 133304,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869679+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.204571+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        877
+      ]
+    ]
+  },
+  {
+    "ip": "192.168.13.150",
+    "regla": "otra_excluida",
+    "paquetes": 110,
+    "bytes_ip": 36355,
+    "vlan": [
+      10,
+      40
+    ],
+    "primero_utc": "2026-12-07T23:45:33.250659+00:00",
+    "ultimo_utc": "2026-12-08T00:39:57.418134+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.40.10",
+        55
+      ],
+      [
+        "10.10.10.30",
+        55
+      ]
+    ]
+  },
+  {
+    "ip": "192.168.56.1",
+    "regla": "otra_excluida",
+    "paquetes": 877,
+    "bytes_ip": 133304,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869645+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.204402+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        877
+      ]
+    ]
+  },
+  {
+    "ip": "192.168.224.1",
+    "regla": "otra_excluida",
+    "paquetes": 877,
+    "bytes_ip": 133304,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869645+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.204454+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        877
+      ]
+    ]
+  },
+  {
+    "ip": "192.168.242.1",
+    "regla": "otra_excluida",
+    "paquetes": 877,
+    "bytes_ip": 133304,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:31.869881+00:00",
+    "ultimo_utc": "2026-12-08T00:40:09.205237+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        877
+      ]
+    ]
+  },
+  {
+    "ip": "192.200.0.101",
+    "regla": "otra_excluida",
+    "paquetes": 400,
+    "bytes_ip": 51841,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:39.436723+00:00",
+    "ultimo_utc": "2026-12-08T00:40:06.032618+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        400
+      ]
+    ]
+  },
+  {
+    "ip": "199.38.181.104",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3672,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126972+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.491296+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "199.38.182.118",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126536+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.507562+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "199.165.136.100",
+    "regla": "otra_excluida",
+    "paquetes": 2152,
+    "bytes_ip": 428631,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:42:05.900376+00:00",
+    "ultimo_utc": "2026-12-08T00:40:11.335303+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        2152
+      ]
+    ]
+  },
+  {
+    "ip": "199.165.136.101",
+    "regla": "otra_excluida",
+    "paquetes": 573,
+    "bytes_ip": 111710,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:28.569083+00:00",
+    "ultimo_utc": "2026-12-07T23:41:22.832150+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        573
+      ]
+    ]
+  },
+  {
+    "ip": "200.160.0.8",
+    "regla": "otra_excluida",
+    "paquetes": 14,
+    "bytes_ip": 1064,
+    "vlan": [
+      10,
+      40
+    ],
+    "primero_utc": "2026-12-07T23:32:49.795827+00:00",
+    "ultimo_utc": "2026-12-08T00:33:03.737526+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        8
+      ],
+      [
+        "10.10.40.10",
+        6
+      ]
+    ]
+  },
+  {
+    "ip": "200.160.7.193",
+    "regla": "otra_excluida",
+    "paquetes": 7,
+    "bytes_ip": 532,
+    "vlan": [
+      40
+    ],
+    "primero_utc": "2026-12-07T23:29:12.356732+00:00",
+    "ultimo_utc": "2026-12-08T00:38:13.491251+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.40.10",
+        7
+      ]
+    ]
+  },
+  {
+    "ip": "200.189.40.8",
+    "regla": "otra_excluida",
+    "paquetes": 13,
+    "bytes_ip": 988,
+    "vlan": [
+      10,
+      40
+    ],
+    "primero_utc": "2026-12-07T23:34:53.483879+00:00",
+    "ultimo_utc": "2026-12-08T00:30:57.222916+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        7
+      ],
+      [
+        "10.10.40.10",
+        6
+      ]
+    ]
+  },
+  {
+    "ip": "200.192.232.8",
+    "regla": "otra_excluida",
+    "paquetes": 8,
+    "bytes_ip": 608,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:34:29.113776+00:00",
+    "ultimo_utc": "2026-12-08T00:26:10.426715+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        8
+      ]
+    ]
+  },
+  {
+    "ip": "205.147.105.30",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.327255+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.869237+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "205.147.105.78",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126794+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.804677+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "208.111.34.178",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126829+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.511939+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "208.111.40.216",
+    "regla": "otra_excluida",
+    "paquetes": 46,
+    "bytes_ip": 3672,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.126972+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.496787+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        46
+      ]
+    ]
+  },
+  {
+    "ip": "209.177.145.118",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.228134+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.594928+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "209.177.156.94",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227991+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.596812+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "209.177.156.197",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.127069+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.514073+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "209.177.158.246",
+    "regla": "otra_excluida",
+    "paquetes": 26,
+    "bytes_ip": 1664,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:33:19.227540+00:00",
+    "ultimo_utc": "2026-12-08T00:35:19.607241+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        26
+      ]
+    ]
+  },
+  {
+    "ip": "224.0.0.18",
+    "regla": "otra_excluida",
+    "paquetes": 116630,
+    "bytes_ip": 6554240,
+    "vlan": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      85,
+      88,
+      90,
+      95,
+      99
+    ],
+    "primero_utc": "2026-12-07T23:28:27.710532+00:00",
+    "ultimo_utc": "2026-12-08T00:40:14.350263+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.40.2",
+        8530
+      ],
+      [
+        "10.10.60.2",
+        8530
+      ],
+      [
+        "10.10.85.2",
+        8530
+      ],
+      [
+        "10.10.20.2",
+        8530
+      ],
+      [
+        "10.10.95.2",
+        8530
+      ]
+    ]
+  },
+  {
+    "ip": "239.255.255.250",
+    "regla": "otra_excluida",
+    "paquetes": 740,
+    "bytes_ip": 106190,
+    "vlan": [
+      10
+    ],
+    "primero_utc": "2026-12-07T23:28:32.500609+00:00",
+    "ultimo_utc": "2026-12-08T00:40:00.084729+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.10.30",
+        740
+      ]
+    ]
+  },
+  {
+    "ip": "255.255.255.255",
+    "regla": "otra_excluida",
+    "paquetes": 168,
+    "bytes_ip": 20492,
+    "vlan": [
+      20,
+      99
+    ],
+    "primero_utc": "2026-12-07T23:28:29.782319+00:00",
+    "ultimo_utc": "2026-12-08T00:39:31.918244+00:00",
+    "interlocutores_principales": [
+      [
+        "10.10.20.50",
+        142
+      ],
+      [
+        "10.10.99.10",
+        24
+      ],
+      [
+        "0.0.0.0",
+        2
+      ]
+    ]
+  }
+]

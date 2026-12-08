@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "ssh",
+    "-n",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "dcadmin@10.10.10.20",
+    "pkill -TERM -f '[c]aptura_anclas_dc1.py'; rc=$?; test $rc -eq 0 -o $rc -eq 1"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": "",
+  "inicio_epoch": 1796690441.6973307,
+  "fin_epoch": 1796690441.878131
+}

@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "ssh",
+    "-n",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "clientes",
+    "python3 /home/adminclientes/cyberflow-v2/codigo/operacion/v2ctl.py parar --ejecucion V2-HORA-INT-20261207T232800Z --motivo secuencia_detenida"
+  ],
+  "rc": 0,
+  "stdout": "supervisor terminado\n",
+  "stderr": "",
+  "inicio_epoch": 1796690439.396831,
+  "fin_epoch": 1796690440.359922
+}

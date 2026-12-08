@@ -1,0 +1,94 @@
+{
+ "ok": true,
+ "previstas": 60,
+ "filas": 60,
+ "errores": [],
+ "dc1_pcap_integro": true,
+ "c10": {
+  "ok": true,
+  "revision": "automatica (revisar_criterios.py)",
+  "comprobaciones": [
+   {
+    "que": "NTP sincronizado al inicio en sensor1",
+    "ok": true,
+    "valor": "ok",
+    "fuente": "preflight-lab.jsonl"
+   },
+   {
+    "que": "NTP sincronizado al inicio en clientes",
+    "ok": true,
+    "valor": "ok",
+    "fuente": "preflight-lab.jsonl"
+   },
+   {
+    "que": "NTP sincronizado al inicio en srvdmz",
+    "ok": true,
+    "valor": "ok",
+    "fuente": "preflight-lab.jsonl"
+   },
+   {
+    "que": "NTP sincronizado al inicio en dc1",
+    "ok": true,
+    "valor": "ok",
+    "fuente": "preflight-lab.jsonl"
+   },
+   {
+    "que": "NTP sincronizado al final en srvdmz",
+    "ok": true,
+    "valor": true,
+    "fuente": "relojes-fin / manifiesto-fin"
+   },
+   {
+    "que": "NTP sincronizado al final en dc1",
+    "ok": true,
+    "valor": true,
+    "fuente": "relojes-fin / manifiesto-fin"
+   },
+   {
+    "que": "NTP sincronizado al final en sensor1",
+    "ok": true,
+    "valor": true,
+    "fuente": "relojes-fin / manifiesto-fin"
+   },
+   {
+    "que": "NTP sincronizado al final en clientes",
+    "ok": true,
+    "valor": true,
+    "fuente": "relojes-fin / manifiesto-fin"
+   },
+   {
+    "que": "|desfase aparente| mediano <= 5 ms",
+    "ok": true,
+    "valor": {
+     "transacciones": 60,
+     "mediana_absoluta_s": 0.000779
+    },
+    "fuente": "cobertura.json"
+   },
+   {
+    "que": "DC1-Sensor1: |desfase aparente| mediano <= 5 ms",
+    "ok": true,
+    "valor": {
+     "transacciones": 60,
+     "pares": 120,
+     "mediana_absoluta_s": 0.000447,
+     "mediana_firmada_s": -0.00044,
+     "primer_par_epoch": 1796686710.000504,
+     "ultimo_par_epoch": 1796690250.000715
+    },
+    "fuente": "calidad-contraste-dns.json / capturas/manifiesto.json"
+   }
+  ],
+  "falta_evidencia": [],
+  "requiere_duracion_prolongada": [
+   "deriva por bloque durante las 49 h (bloque 4)"
+  ],
+  "pendiente_otra_comprobacion": []
+ },
+ "errores_cobertura": [],
+ "ambiguos": 0,
+ "comprobadas": 60,
+ "pcap_sensor_ficheros": 858,
+ "regla": "anclas_identificadas_fuera_de_poblacion",
+ "nota": "medida auxiliar preregistrada; no sustituye ni modifica C10 de la ejecucion"
+}
