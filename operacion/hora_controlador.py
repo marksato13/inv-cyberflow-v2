@@ -232,6 +232,18 @@ class Controlador:
                     self.resultado['anclas'] = dict(ok=False, motivo=str(exc)[:300])
             r = self.run('parada-final-integrada.json', ['bash', str(OP / 'comprobar_parado.sh')], timeout=120)
             self.resultado['parada_rc'] = r.returncode
+            # Compresión al cierre (decisión 11-dic): solo con el supervisor terminado; la escritura en vivo
+            # no cambia. Un fichero que no verifica conserva su original (comprimir_cierre.py).
+            sup = self.procs.get('supervisor')
+            if sup is not None and sup.poll() is None:
+                self.resultado['compresion'] = dict(ok=False, motivo='supervisor_en_curso_no_se_comprime')
+            elif sup is not None:
+                try:
+                    import comprimir_cierre
+                    c = comprimir_cierre.comprimir(self.base)
+                    self.resultado['compresion'] = dict(ok=c['ok'], resultados=c['resultados'])
+                except Exception as exc:  # noqa: BLE001 - nunca afecta al dictamen ni retira originales
+                    self.resultado['compresion'] = dict(ok=False, motivo=str(exc)[:300])
             for f in self.archivos:
                 f.close()
             guardar(self.base / 'resultado-integrado.json', self.resultado)

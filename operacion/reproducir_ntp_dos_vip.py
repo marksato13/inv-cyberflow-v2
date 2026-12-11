@@ -6,6 +6,7 @@ from pathlib import Path
 
 import auditar_ntp_kernel as auditor
 import validar_reloj_vips as vip
+from comprimir_cierre import abrir
 
 
 def leer(ruta):
@@ -16,8 +17,8 @@ def recalcular(base, historico=None):
     control = leer(base / "control.json")
     t0 = control["t0"]
     s, d = (leer(base / f"tanda-{t0}-{n}.json") for n in ("sensor", "dc1"))
-    cortes = [json.loads(x) for x in (base / "vigilante-vips.jsonl").read_text(
-        encoding="utf-8-sig").splitlines() if x.strip()]
+    with abrir(base / "vigilante-vips.jsonl", encoding="utf-8-sig") as f:   # o su .gz tras el cierre
+        cortes = [json.loads(x) for x in f.read().splitlines() if x.strip()]
     identidad = vip.validar(cortes, t0, t0 + 30)
     resultado = auditor.auditar(s, d, modo="vip_mismo_reloj",
                                 evidencia_vips=identidad)

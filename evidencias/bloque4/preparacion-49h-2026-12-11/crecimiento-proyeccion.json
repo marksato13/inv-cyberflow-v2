@@ -1,0 +1,46 @@
+{
+  "antes": {
+    "epoch": 1796952239.3512247,
+    "eve_v2_bytes": 2109370541.0,
+    "eve_v2_inodo": 1966371.0,
+    "csv_v1": 3813386947.0
+  },
+  "despues": {
+    "epoch": 1796962929.3806598,
+    "eve": {
+      "bytes": 2133231080,
+      "inode": 1966371,
+      "mtime_ns": 1796962928441851140
+    },
+    "csv": {
+      "bytes": 3823692639,
+      "inode": 671405,
+      "mtime_ns": 1796962361563612549
+    },
+    "servicios": {
+      "rc": 0,
+      "stdout": "active\n",
+      "stderr": ""
+    },
+    "espacio": {
+      "rc": 0,
+      "stdout": "Filesystem                           1B-blocks        Used    Available Use% Mounted on\n/dev/mapper/ubuntu--vg-ubuntu--lv 207953018880 66323369984 132966559744  34% /\n",
+      "stderr": ""
+    },
+    "procesos": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "tamano_entradas": {
+      "rc": 0,
+      "stdout": "211038954\t/home/m4rk/cyberflow-v2/capturas/V2-HORA-INT-20261207T232800Z\n110042264\t/home/m4rk/cyberflow-v2/pruebas/V2-HORA-INT-20261207T232800Z\n126163222\t/home/m4rk/cyberflow-v2/codigo\n",
+      "stderr": ""
+    }
+  },
+  "intervalo_s": 10690.029435157776,
+  "eve_bytes_h": 8035332.448898184,
+  "csv_bytes_h": 3470569.6017994573,
+  "limitacion": "La foto original no es JSON valido: journal=2.2G sin comillas. Solo se extrajeron lexicamente los cuatro campos numericos presentes; no se reconstruyo journal ni se corrigio el original. Tasas de este intervalo en reposo, no cotas para carga futura.",
+  "foto_original_sha256": "8e1d5f29cd22204280d9147ff711592a05bba91fe91d51721b1eb6d8096cb29c"
+}

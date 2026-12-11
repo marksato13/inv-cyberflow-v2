@@ -160,8 +160,10 @@ def auditar_serie(tandas, vig_sensor, vig_dc, desde, hasta, periodo_s=60,
 
 
 def leer_jsonl(ruta):
-    return [json.loads(line) for line in ruta.read_text(encoding="utf-8-sig").splitlines()
-            if line.strip()]
+    from comprimir_cierre import abrir
+    with abrir(ruta, encoding="utf-8-sig") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,302 @@
+{
+  "pasos": {
+    "A": [
+      {
+        "paso": "conciliar",
+        "rc": 0,
+        "inicio": 1796952624.418,
+        "fin": 1796952624.634,
+        "duracion_s": 0.2,
+        "pico_vmrss_kb": 5120,
+        "pico_vmpeak_kb": 16156,
+        "limite_as_kib": 4000000,
+        "muestras": 1
+      },
+      {
+        "paso": "cobertura",
+        "rc": 0,
+        "inicio": 1796952624.706,
+        "fin": 1796952652.945,
+        "duracion_s": 28.2,
+        "pico_vmrss_kb": 64976,
+        "pico_vmpeak_kb": 72884,
+        "limite_as_kib": 4000000,
+        "muestras": 113
+      },
+      {
+        "paso": "fronteras",
+        "rc": 0,
+        "inicio": 1796952653.011,
+        "fin": 1796952653.144,
+        "duracion_s": 0.1,
+        "pico_vmrss_kb": 5248,
+        "pico_vmpeak_kb": 16156,
+        "limite_as_kib": 4000000,
+        "muestras": 1
+      },
+      {
+        "paso": "extraer",
+        "rc": 0,
+        "inicio": 1796952653.213,
+        "fin": 1796952997.718,
+        "duracion_s": 344.5,
+        "pico_vmrss_kb": 90352,
+        "pico_vmpeak_kb": 98876,
+        "limite_as_kib": 4000000,
+        "muestras": 1374
+      },
+      {
+        "paso": "verificar",
+        "rc": 0,
+        "inicio": 1796952997.786,
+        "fin": 1796953296.136,
+        "duracion_s": 298.3,
+        "pico_vmrss_kb": 201308,
+        "pico_vmpeak_kb": 212608,
+        "limite_as_kib": 4000000,
+        "muestras": 1190
+      },
+      {
+        "paso": "calidad_copias",
+        "rc": 0,
+        "inicio": 1796953296.204,
+        "fin": 1796953367.225,
+        "duracion_s": 71.0,
+        "pico_vmrss_kb": 126008,
+        "pico_vmpeak_kb": 136404,
+        "limite_as_kib": 4000000,
+        "muestras": 284
+      },
+      {
+        "paso": "calidad_dns",
+        "rc": 0,
+        "inicio": 1796953367.304,
+        "fin": 1796953380.625,
+        "duracion_s": 13.3,
+        "pico_vmrss_kb": 31960,
+        "pico_vmpeak_kb": 50276,
+        "limite_as_kib": 4000000,
+        "muestras": 54
+      },
+      {
+        "paso": "calidad_extremo",
+        "rc": 0,
+        "inicio": 1796953380.696,
+        "fin": 1796953419.996,
+        "duracion_s": 39.3,
+        "pico_vmrss_kb": 225368,
+        "pico_vmpeak_kb": 235628,
+        "limite_as_kib": 4000000,
+        "muestras": 157
+      },
+      {
+        "paso": "metadatos",
+        "rc": 0,
+        "inicio": 1796953420.065,
+        "fin": 1796953420.626,
+        "duracion_s": 0.6,
+        "pico_vmrss_kb": 29580,
+        "pico_vmpeak_kb": 39380,
+        "limite_as_kib": 4000000,
+        "muestras": 3
+      },
+      {
+        "paso": "calidad_sonda",
+        "rc": 0,
+        "inicio": 1796953420.697,
+        "fin": 1796953420.84,
+        "duracion_s": 0.1,
+        "pico_vmrss_kb": 3968,
+        "pico_vmpeak_kb": 14740,
+        "limite_as_kib": 4000000,
+        "muestras": 1
+      }
+    ],
+    "B-x1": [
+      {
+        "paso": "extraer",
+        "rc": 0,
+        "inicio": 1796953448.214,
+        "fin": 1796953789.625,
+        "duracion_s": 341.4,
+        "pico_vmrss_kb": 89988,
+        "pico_vmpeak_kb": 99584,
+        "limite_as_kib": 4000000,
+        "muestras": 1359
+      },
+      {
+        "paso": "verificar",
+        "rc": 0,
+        "inicio": 1796953789.709,
+        "fin": 1796954089.438,
+        "duracion_s": 299.7,
+        "pico_vmrss_kb": 198200,
+        "pico_vmpeak_kb": 213752,
+        "limite_as_kib": 4000000,
+        "muestras": 1194
+      },
+      {
+        "paso": "calidad_copias",
+        "rc": 0,
+        "inicio": 1796954089.508,
+        "fin": 1796954160.463,
+        "duracion_s": 71.0,
+        "pico_vmrss_kb": 124776,
+        "pico_vmpeak_kb": 135220,
+        "limite_as_kib": 4000000,
+        "muestras": 283
+      },
+      {
+        "paso": "calidad_extremo",
+        "rc": 0,
+        "inicio": 1796954160.533,
+        "fin": 1796954199.627,
+        "duracion_s": 39.1,
+        "pico_vmrss_kb": 225760,
+        "pico_vmpeak_kb": 235800,
+        "limite_as_kib": 4000000,
+        "muestras": 156
+      }
+    ],
+    "B-x8": [
+      {
+        "paso": "extraer",
+        "rc": 0,
+        "inicio": 1796957989.317,
+        "fin": 1796960326.714,
+        "duracion_s": 2337.4,
+        "pico_vmrss_kb": 92788,
+        "pico_vmpeak_kb": 102132,
+        "limite_as_kib": 4000000,
+        "muestras": 9162
+      },
+      {
+        "paso": "calidad_copias",
+        "rc": 0,
+        "inicio": 1796960326.847,
+        "fin": 1796960794.653,
+        "duracion_s": 467.8,
+        "pico_vmrss_kb": 421868,
+        "pico_vmpeak_kb": 434884,
+        "limite_as_kib": 4000000,
+        "muestras": 1834
+      },
+      {
+        "paso": "calidad_extremo",
+        "rc": 1,
+        "inicio": 1796960794.755,
+        "fin": 1796961053.775,
+        "duracion_s": 259.0,
+        "pico_vmrss_kb": 1349940,
+        "pico_vmpeak_kb": 1374580,
+        "limite_as_kib": 4000000,
+        "muestras": 1016
+      }
+    ],
+    "B-x2": [
+      {
+        "paso": "extraer",
+        "rc": 0,
+        "inicio": 1796954244.672,
+        "fin": 1796954813.231,
+        "duracion_s": 568.6,
+        "pico_vmrss_kb": 87340,
+        "pico_vmpeak_kb": 99296,
+        "limite_as_kib": 4000000,
+        "muestras": 2259
+      },
+      {
+        "paso": "verificar",
+        "rc": 0,
+        "inicio": 1796954813.304,
+        "fin": 1796955402.405,
+        "duracion_s": 589.1,
+        "pico_vmrss_kb": 195164,
+        "pico_vmpeak_kb": 206064,
+        "limite_as_kib": 4000000,
+        "muestras": 2341
+      },
+      {
+        "paso": "calidad_copias",
+        "rc": 0,
+        "inicio": 1796955402.484,
+        "fin": 1796955518.158,
+        "duracion_s": 115.7,
+        "pico_vmrss_kb": 144056,
+        "pico_vmpeak_kb": 154228,
+        "limite_as_kib": 4000000,
+        "muestras": 460
+      },
+      {
+        "paso": "calidad_extremo",
+        "rc": 1,
+        "inicio": 1796955518.233,
+        "fin": 1796955582.917,
+        "duracion_s": 64.7,
+        "pico_vmrss_kb": 351588,
+        "pico_vmpeak_kb": 363728,
+        "limite_as_kib": 4000000,
+        "muestras": 257
+      }
+    ],
+    "B-x4": [
+      {
+        "paso": "extraer",
+        "rc": 0,
+        "inicio": 1796955672.663,
+        "fin": 1796956821.27,
+        "duracion_s": 1148.6,
+        "pico_vmrss_kb": 90116,
+        "pico_vmpeak_kb": 99436,
+        "limite_as_kib": 4000000,
+        "muestras": 4543
+      },
+      {
+        "paso": "verificar",
+        "rc": 0,
+        "inicio": 1796956821.371,
+        "fin": 1796957451.669,
+        "duracion_s": 630.3,
+        "pico_vmrss_kb": 201788,
+        "pico_vmpeak_kb": 217268,
+        "limite_as_kib": 4000000,
+        "muestras": 2493
+      },
+      {
+        "paso": "calidad_copias",
+        "rc": 0,
+        "inicio": 1796957451.758,
+        "fin": 1796957682.304,
+        "duracion_s": 230.5,
+        "pico_vmrss_kb": 234456,
+        "pico_vmpeak_kb": 248060,
+        "limite_as_kib": 4000000,
+        "muestras": 912
+      },
+      {
+        "paso": "calidad_extremo",
+        "rc": 1,
+        "inicio": 1796957682.389,
+        "fin": 1796957810.861,
+        "duracion_s": 128.5,
+        "pico_vmrss_kb": 686208,
+        "pico_vmpeak_kb": 701688,
+        "limite_as_kib": 4000000,
+        "muestras": 508
+      }
+    ]
+  },
+  "fases_con_colision": [
+    "B-x2",
+    "B-x4",
+    "B-x8"
+  ],
+  "fuentes_sha256": {
+    "A/pasos.jsonl": "751031c090265ab6f5f27678fc09cd683c7c78ac45c33fda0e758c71885a7fe8",
+    "B-x1/pasos.jsonl": "fbb7e51f332e0a6abf9b5c4103cc4a5e204b1967f35eb7bae7915f926ca3da6c",
+    "B-x8/pasos.jsonl": "3425ea59165708471796661957ef47b207ec0a59b3ef884de6c696ed92287c37",
+    "B-x2/pasos.jsonl": "0e5650c40834b1830269ce6229b80c5c30d40c17527575bceb48a176ba868b9a",
+    "B-x4/pasos.jsonl": "0ccbe1b97a89d87b0db88f066fd747fe5b5f5f4f7f05761c3ed83001ba365422"
+  },
+  "registro_sha256": "347cdf872249e4d18c3934688d1fdd2de10a14b54af8defe7f1fffec8669c2b0"
+}

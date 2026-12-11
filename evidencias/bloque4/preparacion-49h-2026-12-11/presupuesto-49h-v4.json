@@ -1,0 +1,133 @@
+{
+  "version": 4,
+  "horas": 49,
+  "csv_base_mb_h": 4.25,
+  "reserva": {
+    "fraccion": 0.2,
+    "base": "libre_al_iniciar",
+    "regla": "necesidad <= 0.8 * libre"
+  },
+  "compresion": {
+    "ratio_peor_observado": 0.08502985470033217,
+    "tratamiento": "se mantiene todo el original y se suma el gzip durante el cierre",
+    "limite": "ratio observado, no cota universal de compresibilidad"
+  },
+  "equipos": {
+    "sensor1": {
+      "media_hora": {
+        "factor_carga": 1.0,
+        "csv_mb_h": 4.25,
+        "partes_gb": {
+          "capturas_pcap_gz": 8.31,
+          "eve_v2_crecimiento": 0.799,
+          "eve_copia_en_capturas": 0.899,
+          "pruebas_registros": 4.583,
+          "pruebas_resto": 0.809,
+          "temporales_cierre_cota": 20.409,
+          "csv_v1": 0.20825,
+          "registros_v1_provision_heredada": 0.5,
+          "journal_provision_heredada": 0.11
+        },
+        "necesidad_gb": 36.62725,
+        "libre_inicial_gb": 132.966559744,
+        "restante_gb": 96.33930974399999,
+        "cabe_segun_hipotesis": true,
+        "aceptacion_operativa": "pendiente"
+      },
+      "p95_sostenido": {
+        "factor_carga": 1.788968824940048,
+        "csv_mb_h": 7.603117505995204,
+        "partes_gb": {
+          "capturas_pcap_gz": 14.878,
+          "eve_v2_crecimiento": 1.431,
+          "eve_copia_en_capturas": 1.609,
+          "pruebas_registros": 6.653,
+          "pruebas_resto": 1.448,
+          "temporales_cierre_cota": 36.539,
+          "csv_v1": 0.372552757793765,
+          "registros_v1_provision_heredada": 0.65,
+          "journal_provision_heredada": 0.2
+        },
+        "necesidad_gb": 63.780552757793764,
+        "libre_inicial_gb": 132.966559744,
+        "restante_gb": 69.18600698620622,
+        "cabe_segun_hipotesis": true,
+        "aceptacion_operativa": "pendiente"
+      },
+      "pico_sostenido": {
+        "factor_carga": 2.745803357314149,
+        "csv_mb_h": 11.669664268585134,
+        "partes_gb": {
+          "capturas_pcap_gz": 22.837,
+          "eve_v2_crecimiento": 2.197,
+          "eve_copia_en_capturas": 2.469,
+          "pruebas_registros": 9.162,
+          "pruebas_resto": 2.223,
+          "temporales_cierre_cota": 56.087,
+          "csv_v1": 0.5718135491606715,
+          "registros_v1_provision_heredada": 0.8,
+          "journal_provision_heredada": 0.3
+        },
+        "necesidad_gb": 96.64681354916067,
+        "libre_inicial_gb": 132.966559744,
+        "restante_gb": 36.319746194839325,
+        "cabe_segun_hipotesis": true,
+        "aceptacion_operativa": "pendiente"
+      }
+    },
+    "bastion": {
+      "media_hora": {
+        "factor_carga": 1.0,
+        "csv_mb_h": null,
+        "partes_gb": {
+          "vigilantes_sin_comprimir": 3.068,
+          "otros": 0.067,
+          "auditor_eventos": 0.011,
+          "gzip_coexistente_estimado": 0.2608715942206191
+        },
+        "necesidad_gb": 3.406871594220619,
+        "libre_inicial_gb": 79.607013376,
+        "restante_gb": 76.20014178177938,
+        "cabe_segun_hipotesis": true,
+        "aceptacion_operativa": "pendiente"
+      },
+      "p95_sostenido": {
+        "factor_carga": 1.788968824940048,
+        "csv_mb_h": null,
+        "partes_gb": {
+          "vigilantes_sin_comprimir": 3.068,
+          "otros": 0.121,
+          "auditor_eventos": 0.011,
+          "gzip_coexistente_estimado": 0.2608715942206191
+        },
+        "necesidad_gb": 3.460871594220619,
+        "libre_inicial_gb": 79.607013376,
+        "restante_gb": 76.14614178177938,
+        "cabe_segun_hipotesis": true,
+        "aceptacion_operativa": "pendiente"
+      },
+      "pico_sostenido": {
+        "factor_carga": 2.745803357314149,
+        "csv_mb_h": null,
+        "partes_gb": {
+          "vigilantes_sin_comprimir": 3.068,
+          "otros": 0.185,
+          "auditor_eventos": 0.011,
+          "gzip_coexistente_estimado": 0.2608715942206191
+        },
+        "necesidad_gb": 3.524871594220619,
+        "libre_inicial_gb": 79.607013376,
+        "restante_gb": 76.08214178177938,
+        "cabe_segun_hipotesis": true,
+        "aceptacion_operativa": "pendiente"
+      }
+    }
+  },
+  "limites": [
+    "La cota original de temporales se conserva: la primera medicion carece de evidencia suficiente y las escalas posteriores fallaron.",
+    "La repeticion corregida esta separada; no se sustituye su resultado por una extrapolacion.",
+    "El crecimiento del EVE se incluye en la partida heredada y su nueva tasa en reposo se documenta aparte.",
+    "Las provisiones de journal y logs no son cotas verificadas de crecimiento de todos los servicios.",
+    "No se han iniciado ni autorizado las 49 h."
+  ]
+}

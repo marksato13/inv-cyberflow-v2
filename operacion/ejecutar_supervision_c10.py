@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auditar_ntp_kernel  # noqa: E402
 import auditar_serie_ntp_c10  # noqa: E402
 import regla_temporal_prospectiva  # noqa: E402
+from comprimir_cierre import abrir  # noqa: E402
 
 SENSOR = "sensor1"
 DC1 = "dcadmin@10.10.10.20"
@@ -293,12 +294,13 @@ def verificar_serie(base, desde, hasta, salida, modo="misma_ip",
         ruta = base / f"vigilante-{nombre}.jsonl"
         if regla in ("observacion_intervalos_v2", "diagnostico_adquisicion_v3") and nombre != "vips":
             def filas():
-                with ruta.open(encoding="utf-8") as f:
+                with abrir(ruta) as f:
                     for linea in f:
                         if linea.strip():
                             yield json.loads(linea)
             return filas()
-        return [json.loads(x) for x in ruta.read_text(encoding="utf-8").splitlines() if x.strip()]
+        with abrir(ruta) as f:   # original o, tras comprimir al cierre, <ruta>.gz
+            return [json.loads(x) for x in f.read().splitlines() if x.strip()]
     if regla in ("prospectiva_v1", "observacion_intervalos_v2", "diagnostico_adquisicion_v3"):
         tandas_prospectivas = []
         for t in tandas:

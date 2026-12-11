@@ -1,0 +1,56 @@
+{
+  "epoch": 1796962928.3931925,
+  "mount": {
+    "rc": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/srv/cf-datos\",\n         \"source\": \"/dev/sda3\",\n         \"fstype\": \"ext4\",\n         \"options\": \"rw,relatime\"\n      }\n   ]\n}\n",
+    "stderr": ""
+  },
+  "reload": {
+    "rc": 0,
+    "stdout": "LoadState=loaded\nActiveState=active\nNeedDaemonReload=no\n",
+    "stderr": ""
+  },
+  "sudo": {
+    "rc": 1,
+    "stdout": "",
+    "stderr": "sudo: a password is required\n"
+  },
+  "disco": {
+    "rc": 0,
+    "stdout": "Filesystem       1B-blocks        Used   Available Use% Mounted on\n/dev/sda1      19817906176 15038009344  3747262464  81% /\n/dev/sda3      83953082368    34328576 79607013376   1% /srv/cf-datos\n",
+    "stderr": ""
+  },
+  "sensor": {
+    "epoch": 1796962929.3806598,
+    "eve": {
+      "bytes": 2133231080,
+      "inode": 1966371,
+      "mtime_ns": 1796962928441851140
+    },
+    "csv": {
+      "bytes": 3823692639,
+      "inode": 671405,
+      "mtime_ns": 1796962361563612549
+    },
+    "servicios": {
+      "rc": 0,
+      "stdout": "active\n",
+      "stderr": ""
+    },
+    "espacio": {
+      "rc": 0,
+      "stdout": "Filesystem                           1B-blocks        Used    Available Use% Mounted on\n/dev/mapper/ubuntu--vg-ubuntu--lv 207953018880 66323369984 132966559744  34% /\n",
+      "stderr": ""
+    },
+    "procesos": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "tamano_entradas": {
+      "rc": 0,
+      "stdout": "211038954\t/home/m4rk/cyberflow-v2/capturas/V2-HORA-INT-20261207T232800Z\n110042264\t/home/m4rk/cyberflow-v2/pruebas/V2-HORA-INT-20261207T232800Z\n126163222\t/home/m4rk/cyberflow-v2/codigo\n",
+      "stderr": ""
+    }
+  }
+}

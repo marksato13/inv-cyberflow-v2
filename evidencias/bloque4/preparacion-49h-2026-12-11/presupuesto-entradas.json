@@ -1,0 +1,76 @@
+{
+  "libre_bytes": {
+    "sensor1": 132966559744,
+    "bastion": 79607013376
+  },
+  "fecha_medicion_epoch": 1796962928.3931925,
+  "compresion": {
+    "version": 1,
+    "regla": "compresion_cierre_v1",
+    "ficheros": {
+      "vigilante-dc1.jsonl": {
+        "original": {
+          "sha256": "e5720d70c2047664e251b68ceb1bb5146cd824710de55c3dac8c5e44781368f7",
+          "bytes": 4514532,
+          "lineas": 5253,
+          "termina_en_salto": true,
+          "nombre": "vigilante-dc1.jsonl",
+          "inode": 262666,
+          "mtime_ns": 1796964088466853340,
+          "modo": "0o664"
+        },
+        "comprimido": {
+          "nombre": "vigilante-dc1.jsonl.gz",
+          "sha256": "c77e12cb386782762a8385dda454d1026c31d2d8c91ce22fb65eabbe5f4eaeb1",
+          "bytes": 383870,
+          "nivel": 6
+        },
+        "verificado_epoch": 1796964088.9976532,
+        "estado": "retirado",
+        "retirado_epoch": 1796964089.001339
+      },
+      "vigilante-sensor.jsonl": {
+        "original": {
+          "sha256": "35958d3d4e413a05b5186b95333503e291f1dd26e0cd9a666cbf59864a0bb622",
+          "bytes": 4550467,
+          "lineas": 5253,
+          "termina_en_salto": true,
+          "nombre": "vigilante-sensor.jsonl",
+          "inode": 262674,
+          "mtime_ns": 1796964088502853604,
+          "modo": "0o664"
+        },
+        "comprimido": {
+          "nombre": "vigilante-sensor.jsonl.gz",
+          "sha256": "d1320075bdae860deb3d604251a970e24779592c781805c1ce5e5a02e8c2522e",
+          "bytes": 384782,
+          "nivel": 6
+        },
+        "verificado_epoch": 1796964089.2094157,
+        "estado": "retirado",
+        "retirado_epoch": 1796964089.2123826
+      },
+      "vigilante-vips.jsonl": {
+        "original": {
+          "sha256": "27df5ad252e9bb31b0360c701c4adaef3e40f6eb354517f9d6dbcfc17a6f01cc",
+          "bytes": 21479575,
+          "lineas": 2437,
+          "termina_en_salto": true,
+          "nombre": "vigilante-vips.jsonl",
+          "inode": 262733,
+          "mtime_ns": 1796964088566854075,
+          "modo": "0o664"
+        },
+        "comprimido": {
+          "nombre": "vigilante-vips.jsonl.gz",
+          "sha256": "bab22f055794d0f826ddcd31b5bd2c1400f3d706c1d8b763a4d98025e382151a",
+          "bytes": 359997,
+          "nivel": 6
+        },
+        "verificado_epoch": 1796964089.8152404,
+        "estado": "retirado",
+        "retirado_epoch": 1796964089.8210795
+      }
+    }
+  }
+}

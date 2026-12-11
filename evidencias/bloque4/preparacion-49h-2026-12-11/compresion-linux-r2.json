@@ -1,0 +1,115 @@
+{
+  "tests": {
+    "rc": 0,
+    "stdout": "...............                                                          [100%]\n15 passed in 0.20s\n",
+    "stderr": ""
+  },
+  "medicion": {
+    "rc": 0,
+    "stdout": "{\"paso\": \"comprimir\", \"orden\": \"ionice -c3 python3 /srv/cf-datos/compresion-candidata-20261211-r2/operacion/comprimir_cierre.py comprimir /srv/cf-datos/compresion-candidata-20261211-r2/copias\", \"limite_as_kib\": 4000000, \"nice\": 19, \"rc\": 0, \"inicio\": 1796964088.718, \"fin\": 1796964090.052, \"duracion_s\": 1.3, \"cpu_user_s\": 1.2, \"cpu_sys_s\": 0.1, \"ru_maxrss_kb\": 22324, \"pico_vmrss_kb\": 22404, \"pico_vmhwm_kb\": 22404, \"pico_vmsize_kb\": 32532, \"pico_vmpeak_kb\": 32532, \"margen_virtual_kib\": 3967468, \"libre_min\": 79565651968, \"du_trabajo_max\": 30544574, \"du_trabajo_final\": 1130576, \"muestras\": 6}\n",
+    "stderr": ""
+  },
+  "verificacion": {
+    "rc": 0,
+    "resultado": {
+      "ok": true,
+      "directorio": "/srv/cf-datos/compresion-candidata-20261211-r2/copias",
+      "resultados": [
+        {
+          "fichero": "vigilante-dc1.jsonl",
+          "estado_manifiesto": "retirado",
+          "gz_ok": true,
+          "contenido_ok": true,
+          "original_presente": false,
+          "ok": true
+        },
+        {
+          "fichero": "vigilante-sensor.jsonl",
+          "estado_manifiesto": "retirado",
+          "gz_ok": true,
+          "contenido_ok": true,
+          "original_presente": false,
+          "ok": true
+        },
+        {
+          "fichero": "vigilante-vips.jsonl",
+          "estado_manifiesto": "retirado",
+          "gz_ok": true,
+          "contenido_ok": true,
+          "original_presente": false,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "version": 1,
+    "regla": "compresion_cierre_v1",
+    "ficheros": {
+      "vigilante-dc1.jsonl": {
+        "original": {
+          "sha256": "e5720d70c2047664e251b68ceb1bb5146cd824710de55c3dac8c5e44781368f7",
+          "bytes": 4514532,
+          "lineas": 5253,
+          "termina_en_salto": true,
+          "nombre": "vigilante-dc1.jsonl",
+          "inode": 262666,
+          "mtime_ns": 1796964088466853340,
+          "modo": "0o664"
+        },
+        "comprimido": {
+          "nombre": "vigilante-dc1.jsonl.gz",
+          "sha256": "c77e12cb386782762a8385dda454d1026c31d2d8c91ce22fb65eabbe5f4eaeb1",
+          "bytes": 383870,
+          "nivel": 6
+        },
+        "verificado_epoch": 1796964088.9976532,
+        "estado": "retirado",
+        "retirado_epoch": 1796964089.001339
+      },
+      "vigilante-sensor.jsonl": {
+        "original": {
+          "sha256": "35958d3d4e413a05b5186b95333503e291f1dd26e0cd9a666cbf59864a0bb622",
+          "bytes": 4550467,
+          "lineas": 5253,
+          "termina_en_salto": true,
+          "nombre": "vigilante-sensor.jsonl",
+          "inode": 262674,
+          "mtime_ns": 1796964088502853604,
+          "modo": "0o664"
+        },
+        "comprimido": {
+          "nombre": "vigilante-sensor.jsonl.gz",
+          "sha256": "d1320075bdae860deb3d604251a970e24779592c781805c1ce5e5a02e8c2522e",
+          "bytes": 384782,
+          "nivel": 6
+        },
+        "verificado_epoch": 1796964089.2094157,
+        "estado": "retirado",
+        "retirado_epoch": 1796964089.2123826
+      },
+      "vigilante-vips.jsonl": {
+        "original": {
+          "sha256": "27df5ad252e9bb31b0360c701c4adaef3e40f6eb354517f9d6dbcfc17a6f01cc",
+          "bytes": 21479575,
+          "lineas": 2437,
+          "termina_en_salto": true,
+          "nombre": "vigilante-vips.jsonl",
+          "inode": 262733,
+          "mtime_ns": 1796964088566854075,
+          "modo": "0o664"
+        },
+        "comprimido": {
+          "nombre": "vigilante-vips.jsonl.gz",
+          "sha256": "bab22f055794d0f826ddcd31b5bd2c1400f3d706c1d8b763a4d98025e382151a",
+          "bytes": 359997,
+          "nivel": 6
+        },
+        "verificado_epoch": 1796964089.8152404,
+        "estado": "retirado",
+        "retirado_epoch": 1796964089.8210795
+      }
+    }
+  },
+  "muestras": "{\"t\": 1796964088.724, \"libre\": 79566036992, \"du_trabajo\": 30544574, \"VmPeak\": 2460, \"VmSize\": 2460, \"VmHWM\": 464, \"VmRSS\": 464}\n{\"t\": 1796964088.974, \"libre\": 79565651968, \"du_trabajo\": 30544574, \"VmPeak\": 32120, \"VmSize\": 30384, \"VmHWM\": 21792, \"VmRSS\": 19904}\n{\"t\": 1796964089.225, \"libre\": 79574331392, \"du_trabajo\": 30544574, \"VmPeak\": 32156, \"VmSize\": 30496, \"VmHWM\": 21824, \"VmRSS\": 20364}\n{\"t\": 1796964089.475, \"libre\": 79574102016, \"du_trabajo\": 30544574, \"VmPeak\": 32156, \"VmSize\": 30784, \"VmHWM\": 21824, \"VmRSS\": 20624}\n{\"t\": 1796964089.725, \"libre\": 79573970944, \"du_trabajo\": 30544574, \"VmPeak\": 32304, \"VmSize\": 31280, \"VmHWM\": 22100, \"VmRSS\": 21148}\n{\"t\": 1796964089.976, \"libre\": 79595454464, \"du_trabajo\": 30544574, \"VmPeak\": 32532, \"VmSize\": 32532, \"VmHWM\": 22404, \"VmRSS\": 22404}\n"
+}

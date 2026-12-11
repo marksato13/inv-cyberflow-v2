@@ -6,6 +6,8 @@ import json
 import shutil
 from pathlib import Path
 
+from comprimir_cierre import abrir
+
 
 def guardar(ruta, dato):
     ruta.write_text(json.dumps(dato, ensure_ascii=False, indent=2) + "\n",
@@ -25,10 +27,14 @@ def publicar(origen, destino):
         ruta = origen / nombre
         if ruta.exists():
             shutil.copyfile(ruta, destino / nombre)
+        elif ruta.with_name(nombre + ".gz").exists():   # comprimido al cierre
+            shutil.copyfile(ruta.with_name(nombre + ".gz"), destino / (nombre + ".gz"))
     for ruta in sorted(origen.glob("tanda-*.json")):
         shutil.copyfile(ruta, destino / ruta.name)
     monitor = []
-    for linea in (origen / "vigilante-vips.jsonl").read_text(encoding="utf-8").splitlines():
+    with abrir(origen / "vigilante-vips.jsonl") as f:
+        texto_vips = f.read()
+    for linea in texto_vips.splitlines():
         if not linea.strip():
             continue
         x = json.loads(linea)

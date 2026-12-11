@@ -1,0 +1,35 @@
+{
+  "id": "CIERRE-OFFLINE-R2-20261211",
+  "tipo": "medicion_offline_sobre_copias",
+  "historico_conservado": "/home/m4rk/medir-cierre-v2-20261211",
+  "salida": "/home/m4rk/medir-cierre-v2-20261211-r2",
+  "fuente": "V2-HORA-INT-20261207T232800Z",
+  "escalas": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "desfase_s": 7200,
+  "limite_virtual_por_paso_kib": 4000000,
+  "limite_duracion_s": 14400,
+  "aceptacion": [
+    "todos los pasos terminan con rc=0",
+    "replicas completas sin colisiones ni descarte de EVE",
+    "hashes de copia coinciden con fuentes",
+    "estado final rc=0 y TERMINADO presente",
+    "muestras RSS y VM separadas; ninguna extrapolacion certifica 49 h"
+  ],
+  "reserva_previa": "al menos 30 GB libres y no hay generador, archivador ni medicion activos",
+  "reintentos_automaticos": false,
+  "trafico_generado": false,
+  "transferencia_de_datos": false,
+  "borrado_de_datos": false,
+  "hashes_arnes": {
+    "planificar_escala.py": "12935a48bb041f824e4f06ebd2c4ac5bdb8597ef5b8d95db6182c9c359495010",
+    "replicar_pcap.py": "1551efc4a61c6717e0c82b72d9eb32bbf679c19b330cd6b10bb3ef5bde9dc1dd",
+    "test_arnes.py": "17ff5824cb5080cbbe036e72a77a786000b8f147ff74988785009fdcbbc154aa",
+    "medir_cierre_v2.sh": "a9ba883fbfc37fc37dc15e21435aab26e20acf7573bebf13624749441e8a5412",
+    "medir_paso.py": "31eab9ed03ca7b32deeaef8855329c9a29ff53122329a662953c2b82004d0421"
+  }
+}

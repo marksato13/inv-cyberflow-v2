@@ -1,0 +1,98 @@
+[
+  {
+    "codigo_salida": 1,
+    "cuentas": {
+      "passed": 800,
+      "skipped": 13,
+      "error": 3,
+      "failed": 1
+    },
+    "fallidas": [
+      {
+        "id": "tests/test_empaquetar_desde_commit.py::test_shebang_crlf_rechazado",
+        "fase": "setup"
+      },
+      {
+        "id": "tests/test_empaquetar_desde_commit.py::test_lee_blob_no_copia_de_trabajo",
+        "fase": "setup"
+      },
+      {
+        "id": "tests/test_empaquetar_desde_commit.py::test_ruta_fuera_del_repo",
+        "fase": "setup"
+      },
+      {
+        "id": "tests/test_empaquetar_desde_commit.py::test_auxiliar_publicado_es_el_lf_instalable",
+        "fase": "call"
+      }
+    ],
+    "duracion_s": 614.37,
+    "inicio_utc": "2026-12-11T04:25:57Z",
+    "argumentos": [
+      "tests",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "python": "3.14.3",
+    "pytest": "9.0.3",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "cpu": 14,
+    "commit": "",
+    "arbol_con_cambios": false,
+    "registro": "20261211T042557Z-36580",
+    "nota": "suite completa; fallo de entorno Git, no aprobado en esta pasada",
+    "resumen_original_sha256": "6d83b097d7cfbfa8b6466071b5495c10bfa5b18cf672e70f3ca84d2d1d67317b",
+    "advertencia_metadatos": "El commit vacio y arbol_con_cambios=false de la pasada con Git averiado no describen el checkout real."
+  },
+  {
+    "codigo_salida": 0,
+    "cuentas": {
+      "passed": 4
+    },
+    "fallidas": [],
+    "duracion_s": 1.33,
+    "inicio_utc": "2026-12-11T04:38:46Z",
+    "argumentos": [
+      "tests/test_empaquetar_desde_commit.py",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "python": "3.14.3",
+    "pytest": "9.0.3",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "cpu": 14,
+    "commit": "e42087ce9e133459d9cf5b8989af41b5c9e39a8d",
+    "arbol_con_cambios": true,
+    "registro": "20261211T043846Z-22492",
+    "nota": "repeticion exclusiva de las cuatro pruebas de Git, opciones preservadas",
+    "resumen_original_sha256": "3232b5f3c008edc0ebf277c9627c4aed9972b16a00314e5af3dfce3b32916378",
+    "advertencia_metadatos": "El commit vacio y arbol_con_cambios=false de la pasada con Git averiado no describen el checkout real."
+  },
+  {
+    "codigo_salida": 0,
+    "cuentas": {
+      "passed": 14,
+      "skipped": 1
+    },
+    "fallidas": [],
+    "duracion_s": 0.42,
+    "inicio_utc": "2026-12-11T04:41:07Z",
+    "argumentos": [
+      "tests/test_comprimir_cierre.py",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "python": "3.14.3",
+    "pytest": "9.0.3",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "cpu": 14,
+    "commit": "e42087ce9e133459d9cf5b8989af41b5c9e39a8d",
+    "arbol_con_cambios": true,
+    "registro": "20261211T044107Z-59896",
+    "nota": "compresion tras corregir zlib.error",
+    "resumen_original_sha256": "cd38245d1b62460e482005f27642bf9fcea1dadd05a1c3681374251e224429dc",
+    "advertencia_metadatos": "El commit vacio y arbol_con_cambios=false de la pasada con Git averiado no describen el checkout real."
+  }
+]

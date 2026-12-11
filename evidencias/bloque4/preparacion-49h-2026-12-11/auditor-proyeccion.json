@@ -1,0 +1,123 @@
+{
+  "orden": "python3 auditoria_eventos_pf.py --dir DIRECTORIO_PRIVADO/eventos --hasta-epoch 1796956002 --periodo 60\n",
+  "codigo_sha256": "44b13109bf501eeb593ba63053272401599ebcb888d7d36e09e4bc298eaf8fd0",
+  "estado_salida_proceso": "no_conservado",
+  "registros": {
+    "a:ntpd.log": {
+      "estado": {
+        "base": "/var/log/ntpd.log",
+        "inicio_epoch": 1796952103.361678,
+        "ultimo_poll_epoch": 1796956004.2937431,
+        "limite_inicial_ts": 1796942443.0,
+        "continuidad": true,
+        "polls": 66,
+        "rotaciones": 0,
+        "tramos": 0,
+        "lineas": 0,
+        "ilegibles": 0,
+        "hueco_max_poll_s": 60.13457775115967,
+        "eventos": [],
+        "incidencias": []
+      },
+      "estado_original_sha256": "a4f18357160806e678d7c151ded79cc911a14f47a76f1716b2b80d8e1b4db3af",
+      "almacen_cotejado": {
+        "tramos": 0,
+        "problemas": [],
+        "lineas": 0,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 0
+      },
+      "hashes_originales": {
+        "estado.json": "a4f18357160806e678d7c151ded79cc911a14f47a76f1716b2b80d8e1b4db3af"
+      }
+    },
+    "a:system.log": {
+      "estado": {
+        "base": "/var/log/system.log",
+        "inicio_epoch": 1796952103.1569822,
+        "ultimo_poll_epoch": 1796956004.1938064,
+        "limite_inicial_ts": 1796952105.0,
+        "continuidad": true,
+        "polls": 66,
+        "rotaciones": 1,
+        "tramos": 67,
+        "lineas": 13345,
+        "ilegibles": 0,
+        "hueco_max_poll_s": 60.02441072463989,
+        "eventos": [],
+        "incidencias": []
+      },
+      "estado_original_sha256": "d4f7f0a7aca3757f778fa2f63c102435c1561d5548e2ebe4a560721aa66d7f08",
+      "almacen_cotejado": {
+        "tramos": 67,
+        "problemas": [],
+        "lineas": 13345,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 33222
+      },
+      "hashes_originales": {
+        "estado.json": "d4f7f0a7aca3757f778fa2f63c102435c1561d5548e2ebe4a560721aa66d7f08",
+        "tramos.jsonl": "1c6e660c2897624687fb7ffbc9ac8acd9856f1539aa95b6acb1e49aac924ff8f",
+        "tramos.gz": "c42532789eea806b9f671c5622d485d4eeff8f7cb4c3ca0672109cbb0ffbcb58"
+      }
+    },
+    "b:ntpd.log": {
+      "estado": {
+        "base": "/var/log/ntpd.log",
+        "inicio_epoch": 1796952103.8637826,
+        "ultimo_poll_epoch": 1796956004.6446714,
+        "limite_inicial_ts": 1796942426.0,
+        "continuidad": true,
+        "polls": 66,
+        "rotaciones": 0,
+        "tramos": 0,
+        "lineas": 0,
+        "ilegibles": 0,
+        "hueco_max_poll_s": 60.14397668838501,
+        "eventos": [],
+        "incidencias": []
+      },
+      "estado_original_sha256": "a1bf5262574cb11088f6fe0b7117b6b1e2bc27b3f32fab19f4a733fde4ec03c8",
+      "almacen_cotejado": {
+        "tramos": 0,
+        "problemas": [],
+        "lineas": 0,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 0
+      },
+      "hashes_originales": {
+        "estado.json": "a1bf5262574cb11088f6fe0b7117b6b1e2bc27b3f32fab19f4a733fde4ec03c8"
+      }
+    },
+    "b:system.log": {
+      "estado": {
+        "base": "/var/log/system.log",
+        "inicio_epoch": 1796952103.6669946,
+        "ultimo_poll_epoch": 1796956004.5269547,
+        "limite_inicial_ts": 1796952105.0,
+        "continuidad": true,
+        "polls": 66,
+        "rotaciones": 2,
+        "tramos": 68,
+        "lineas": 11926,
+        "ilegibles": 0,
+        "hueco_max_poll_s": 60.15386605262756,
+        "eventos": [],
+        "incidencias": []
+      },
+      "estado_original_sha256": "d469006d971baaff79a9eabc5b4b795cc2c81e95ea8182685b46b8dcbc80e613",
+      "almacen_cotejado": {
+        "tramos": 68,
+        "problemas": [],
+        "lineas": 11926,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 32813
+      },
+      "hashes_originales": {
+        "estado.json": "d469006d971baaff79a9eabc5b4b795cc2c81e95ea8182685b46b8dcbc80e613",
+        "tramos.jsonl": "744f9b523eab92e1f1dab2ad251cc8befa164001419b5828e9a6b18eb03c7bdc",
+        "tramos.gz": "e8a56cd1b8267f858f42796aca6f7999c451dccb6897dafa638b08f7dc91db90"
+      }
+    }
+  }
+}
