@@ -171,6 +171,29 @@ class CompararExtremo(unittest.TestCase):
         self.assertEqual(r["parciales_extremo"]["total"], 1)
         self.assertEqual(r["parciales_extremo"]["detalles"][0]["eventos"]["total"], 2)
 
+    def test_particiones_cruzan_archivos_y_guardas(self):
+        previos = base()
+        actuales = [(ts + 2, d) for ts, d in base(200)]
+        guardas = [trama(13, pd=9999), trama(14, pd=9999)]
+        filas = previos + actuales + guardas
+        espejos = sensor_de(filas)
+        extremo, sensor = self.dir / 'extremo.pcap', self.dir / 'sensor'
+        sensor.mkdir()
+        extremo.write_bytes(pcap(filas, nano=True))
+        # Separar la primera copia VLAN de la segunda en cada archivo. La fecha
+        # aparente de los ficheros no permite decidir pertenencia ni orden.
+        for i in (0, 1):
+            (sensor / f'{i}.pcap').write_bytes(pcap(espejos[i::2], nano=True))
+        salida = self.dir / 'salida.json'
+        args = ['--extremo', str(extremo), '--sensor', str(sensor), '--salida', str(salida), '--margen-s', '0.3']
+        self.assertEqual(cmp.main(args), 0)
+        esperado = salida.read_bytes()
+        informe = json.loads(esperado)
+        self.assertEqual(informe['denominadores']['conexiones_sensor'], 1)
+        self.assertGreater(informe['parciales_sensor']['total'], 0)
+        self.assertEqual(cmp.main([*args, '--temporales', str(self.dir)]), 0)
+        self.assertEqual(salida.read_bytes(), esperado)
+
     def test_desfase_constante(self):
         filas = base()
         # Tramas de guarda amplían el periodo común sin entrar en el contraste.

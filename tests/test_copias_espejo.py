@@ -88,6 +88,17 @@ class CopiasEspejoTest(unittest.TestCase):
                           trama(100.0001, ipid=0, vlan=30, ttl=63, flags=4, payload=b"")])
         self.assertEqual(self.clases(r), {"completo": 2})
 
+    def test_identidad_y_referencia_cruzan_archivos(self):
+        pcap(self.fichero, [trama(100, flags=4), trama(100, flags=4)])
+        segundo = self.pcap_dir / 'live-20250101000005.pcap'
+        pcap(segundo, [trama(100.0002, vlan=30, ttl=63, flags=4)] * 2)
+        referencia = self.raiz / 'extremo.pcap'
+        pcap(referencia, [trama(100, flags=4)])
+        esperado = ce.analizar(self.pcap_dir, referencia=referencia)
+        self.assertEqual(self.clases(esperado), {'completo': 2})
+        self.assertEqual(esperado['referencia']['eventos_con_copia_sensor'], 1)
+        self.assertEqual(ce.analizar(self.pcap_dir, referencia=referencia, temporales=self.raiz), esperado)
+
     def test_copias_separadas_mas_de_5_ms(self):
         # E3: bajo ráfaga la segunda copia llegó 5,1 ms después de la primera
         r = self.analizar([trama(100), trama(100.0051, vlan=30, ttl=63)])

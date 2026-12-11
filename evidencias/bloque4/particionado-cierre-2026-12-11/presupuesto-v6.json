@@ -1,0 +1,46 @@
+{
+  "version": 6,
+  "decision": "bloqueado",
+  "coexistencia_tecnica": {
+    "platform": "Windows, fixture local previa",
+    "conexiones": 1800,
+    "archivos_comprimidos": 9,
+    "originales_bytes": 2459505,
+    "gzip_bytes": 213850,
+    "salidas_y_registros_bytes": 173422,
+    "coexistencia_real_bytes": 2846777
+  },
+  "temporales_linux_medidos_bytes": {
+    "calidad_extremo": 58054160,
+    "calidad_copias": 76146192
+  },
+  "pico_secuencial_bytes": 76146192,
+  "provision_adicional_sensor_bytes": 134200352,
+  "pico_provisional": {
+    "sensor1": {
+      "v5_bytes": 96646813550,
+      "libre_observado_bytes": 127960752128,
+      "reserva_bytes": 25592150426,
+      "total_provisional_bytes": 96781013902,
+      "margen_bytes": 5587587800
+    },
+    "bastion": {
+      "v5_bytes": 6429788864,
+      "libre_observado_bytes": 79515570176,
+      "reserva_bytes": 15903114036,
+      "total_provisional_bytes": 6429788864,
+      "margen_bytes": 57182667276
+    }
+  },
+  "tiempos_s": {
+    "memoria": 73.92449548400002,
+    "particionado": 79.60433977800002
+  },
+  "entradas_sha256": {
+    "presupuesto-49h-v5.json": "77022a187498528f2dc9e84d0f8bb97fb51c04fe5ead90003399e18e85740b11",
+    "cotejo.json": "b2beea6c01a6c0ff5aa089a11f4105f15018f2f5ba3e9754670d5200581e3594",
+    "coexistencia-tecnica.json": "8289a28e7a08899509c48e39a68c296d3817a3cc6aecf5efe0a1d68a2f463ac6",
+    "campo-actual.json": "68253a9524988793433fc8197f5dae2a5dd4e9c9d6618e7c6ffbaf702e003ee1"
+  },
+  "alcance": "Se conserva v5 íntegro. Suma de dos picos SQL técnicos como suplemento provisional, sin afirmar simultaneidad observada ni cota para 49 h. Las salidas y gzip medidos localmente no reducen ninguna provisión."
+}

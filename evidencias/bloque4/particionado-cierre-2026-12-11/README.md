@@ -1,5 +1,7 @@
 # Cierre técnico particionado — 11 de diciembre de 2026
 
+[Decisión y estado de campo posteriores](DECISION.md). La sección de campo de este informe conserva el estado del primer corte.
+
 El [ensayo offline R2 conforme y el despliegue conciliado](../preparacion-49h-2026-12-11/CIERRE-FINAL.md) conservan sus dictámenes. Esta rama añade una opción para analizar archivos técnicos o copias fuera del despliegue. No toca ejecuciones anteriores.
 
 El comparador particiona por tupla TCP antes de separar reutilizaciones de puerto por ISN. Conserva los tiempos de guarda, la deduplicación estable, el emparejamiento y las estadísticas exactas de los pares, incluidos percentiles y desempates. Copias espejo particiona por identidad y conserva el orden temporal con desempate por orden de aparición. Las dos herramientas usan SQLite en un directorio de temporales explícito seleccionado con `--temporales`. El modo habitual y el lanzador desplegado mantienen su invocación anterior.

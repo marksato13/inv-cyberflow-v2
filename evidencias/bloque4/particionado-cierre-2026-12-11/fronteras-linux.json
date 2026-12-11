@@ -1,0 +1,56 @@
+{
+  "epoch": 1797019219.4092696,
+  "python": "3.13.5",
+  "rc": 0,
+  "orden": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import sys,unittest;sys.path.insert(0,\"tests\");from test_comparar_extremo import CompararExtremo;from test_copias_espejo import CopiasEspejoTest;s=unittest.TestSuite([CompararExtremo(\"test_particiones_cruzan_archivos_y_guardas\"),CopiasEspejoTest(\"test_identidad_y_referencia_cruzan_archivos\")]);raise SystemExit(not unittest.TextTestRunner(verbosity=2).run(s).wasSuccessful())"
+  ],
+  "stdout": "{\"modo\": \"paquetes\", \"discrepancias\": 0}\n{\"modo\": \"paquetes\", \"discrepancias\": 0}\n",
+  "stderr": "test_particiones_cruzan_archivos_y_guardas (test_comparar_extremo.CompararExtremo.test_particiones_cruzan_archivos_y_guardas) ... ok\ntest_identidad_y_referencia_cruzan_archivos (test_copias_espejo.CopiasEspejoTest.test_identidad_y_referencia_cruzan_archivos) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.031s\n\nOK\n",
+  "sha256": {
+    "captura/comparar_extremo.py": "5c8e07119162a9276c56a24f77bdb8256dc9d800e731e8113b3c1570159bcdaa",
+    "captura/copias_espejo.py": "4111bf4677a0a65bcbfa65588bb12766fc758ca416feb9271dc09895d4061afc",
+    "captura/particiones_extremo.py": "4cd8aab1979e8eed73909cd7b224918a420f5f650e1049a17b01de4e096e8691",
+    "captura/particiones_espejo.py": "c7cc21db93115e443bad4e5f72039ddb09cedb0db78f2a173917d2cd3ec648a5",
+    "captura/lector_pcap.py": "af7db908b645608598d11a621d8235493caf785d30c528471f80eb6d6b2eab17",
+    "captura/rutas_span.json": "4267375a74081ae6b01d45583acb2d9772707dfd2b3f6951130543f7e9455227",
+    "tests/test_comparar_extremo.py": "6e0b514ca359259b1124e0fb868d905b43da72a6436d95c07753fab0fca6feb0",
+    "tests/test_copias_espejo.py": "2d820c06488e5128ceb77a69973b1678779ec876c939b690cd0a6524729d712d"
+  },
+  "auditor": {
+    "final_disponible": false,
+    "fuentes": {
+      "a/system.log": {
+        "inicio_epoch": 1797019185.1707551,
+        "ultimo_poll_epoch": 1797019186.2226243,
+        "polls": 1,
+        "continuidad": true,
+        "rotaciones": 0
+      },
+      "a/ntpd.log": {
+        "inicio_epoch": 1797019185.3759797,
+        "ultimo_poll_epoch": 1797019186.3364186,
+        "polls": 1,
+        "continuidad": true,
+        "rotaciones": 0
+      },
+      "b/system.log": {
+        "inicio_epoch": 1797019185.684405,
+        "ultimo_poll_epoch": 1797019186.5382059,
+        "polls": 1,
+        "continuidad": true,
+        "rotaciones": 0
+      },
+      "b/ntpd.log": {
+        "inicio_epoch": 1797019185.8975303,
+        "ultimo_poll_epoch": 1797019186.6474051,
+        "polls": 1,
+        "continuidad": true,
+        "rotaciones": 0
+      }
+    }
+  }
+}

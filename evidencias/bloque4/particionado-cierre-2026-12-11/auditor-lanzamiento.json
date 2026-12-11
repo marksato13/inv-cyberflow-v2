@@ -1,0 +1,43 @@
+{
+  "pid": 314848,
+  "plan": {
+    "id": "auditor-pasivo-cobertura-20261211-r1",
+    "inicio_previsto": 1797019185,
+    "desde": 1797019365,
+    "hasta": 1797033765,
+    "plazo_externo": 1797034305,
+    "hueco_max_s": 90,
+    "calendario_utc": {
+      "inicio": "2026-12-11T19:59:45+00:00",
+      "desde": "2026-12-11T20:02:45+00:00",
+      "hasta": "2026-12-12T00:02:45+00:00",
+      "plazo_externo": "2026-12-12T00:11:45+00:00"
+    },
+    "fuentes": [
+      "a:system.log",
+      "a:ntpd.log",
+      "b:system.log",
+      "b:ntpd.log"
+    ],
+    "periodo_s": 60,
+    "rotaciones_system_minimas_por_equipo": 2,
+    "orden": [
+      "python3",
+      "-B",
+      "/srv/cf-datos/auditor-pasivo-cobertura-20261211-r1/operacion/auditoria_eventos_pf.py",
+      "--dir",
+      "/srv/cf-datos/auditor-pasivo-cobertura-20261211-r1",
+      "--hasta-epoch",
+      "1797033765",
+      "--periodo",
+      "60"
+    ],
+    "trafico_de_prueba": false,
+    "solo_ssh_lectura": true,
+    "codigo_sha256": {
+      "operacion/auditoria_eventos_pf.py": "69bd0c538a5a3aa77aa4cb86501b7ccc7f9147b94cb17d15252e9c7493ed112c",
+      "evidencias/bloque4/cierre-prolongado-2026-12-11/evaluar_auditor.py": "0c46c51c4dc49a2b409463b6da1915cc0c261ed94cf9ed9689140cf2ac77933f"
+    }
+  },
+  "plan_sha256": "498e97845708125815a86028534bf1df1b6dcc339a572eb6fd0be4ab58a4a212"
+}

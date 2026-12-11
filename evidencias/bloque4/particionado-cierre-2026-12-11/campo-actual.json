@@ -1,0 +1,134 @@
+{
+  "fecha_epoch": 1797019039.2513535,
+  "lectura_solo_administrativa": true,
+  "pfsense": {
+    "pfA": {
+      "regla": "newsyslog cada minuto; 500 KiB, siete generaciones, por tamaño",
+      "simulacion_rc": 0,
+      "lectura_system_ntpd": true,
+      "rotaciones_anteriores_system_epoch": [
+        1797016560,
+        1797013560,
+        1797010560,
+        1797007560,
+        1797004560,
+        1797001560,
+        1796998560
+      ],
+      "inodo_antes": 193,
+      "inodo_despues": 193,
+      "inodo_generacion_cero_despues": 445,
+      "rotacion_natural_observada": false
+    },
+    "pfB": {
+      "regla": "newsyslog cada minuto; 500 KiB, siete generaciones, por tamaño",
+      "simulacion_rc": 0,
+      "lectura_system_ntpd": true,
+      "rotaciones_anteriores_system_epoch": [
+        1797015660,
+        1797012300,
+        1797008940,
+        1797005580,
+        1797002220,
+        1796998860,
+        1796995500
+      ],
+      "inodo_antes": 461,
+      "inodo_despues": 340,
+      "inodo_generacion_cero_despues": 461,
+      "rotacion_natural_observada": true
+    }
+  },
+  "eve": {
+    "antes": {
+      "epoch": 1797019019.174123,
+      "bytes": 2224657378,
+      "dispositivo": 64512,
+      "inodo": 1966371,
+      "libre_bytes": 127963348992
+    },
+    "despues": {
+      "epoch": 1797019039.2428563,
+      "bytes": 2224692728,
+      "dispositivo": 64512,
+      "inodo": 1966371,
+      "libre_bytes": 127962693632
+    },
+    "bytes_nuevos": 35350,
+    "segundos": 20.06873321533203,
+    "reglas": [
+      "/var/log/suricata/*.log",
+      "/var/log/suricata/*.json"
+    ],
+    "servicio": [
+      "MainPID=1420",
+      "ActiveState=active",
+      "SubState=running"
+    ],
+    "descriptor": {
+      "mainpid": 1420,
+      "coincidencias": [],
+      "bloqueo": "permiso_denegado_proc_fd"
+    },
+    "sudo_no_interactivo_rc": 1,
+    "logrotate_estado_lectura_denegada": true
+  },
+  "instalado": {
+    "bastion": {
+      "version": "43c27453ef9f2efee50cdc2e20a11007cbabc051",
+      "sha256": {
+        "VERSION": "11aca9cbe585e34502644c7079ef5e216b3df26ab5665760ed82f9c9b6f262c1",
+        "captura/comparar_extremo.py": "5dee8656738d5f0f82654ef1586e0251ae154cb1d4d7c2eab2b693d4186174fa",
+        "captura/copias_espejo.py": "34d5964454596b7f5139c3f1e191bb5b033c782c9c44cd07920abd4f6fa7d0e2",
+        "captura/particiones_extremo.py": null,
+        "captura/particiones_espejo.py": null,
+        "operacion/cerrar_v2.sh": "27495d4f8dc286429ee2eb1b984af45db35b9c0caf69b12b6b85bd268ea9963e"
+      },
+      "libre_bytes": 79515570176,
+      "sqlite": "3.46.1",
+      "python": "3.13.5"
+    },
+    "sensor1": {
+      "version": "43c27453ef9f2efee50cdc2e20a11007cbabc051",
+      "sha256": {
+        "VERSION": "11aca9cbe585e34502644c7079ef5e216b3df26ab5665760ed82f9c9b6f262c1",
+        "captura/comparar_extremo.py": "5dee8656738d5f0f82654ef1586e0251ae154cb1d4d7c2eab2b693d4186174fa",
+        "captura/copias_espejo.py": "34d5964454596b7f5139c3f1e191bb5b033c782c9c44cd07920abd4f6fa7d0e2",
+        "captura/particiones_extremo.py": null,
+        "captura/particiones_espejo.py": null,
+        "operacion/cerrar_v2.sh": "27495d4f8dc286429ee2eb1b984af45db35b9c0caf69b12b6b85bd268ea9963e"
+      },
+      "libre_bytes": 127960752128,
+      "sqlite": "3.45.1",
+      "python": "3.12.3"
+    },
+    "clientes": {
+      "version": "43c27453ef9f2efee50cdc2e20a11007cbabc051",
+      "sha256": {
+        "VERSION": "11aca9cbe585e34502644c7079ef5e216b3df26ab5665760ed82f9c9b6f262c1",
+        "captura/comparar_extremo.py": "5dee8656738d5f0f82654ef1586e0251ae154cb1d4d7c2eab2b693d4186174fa",
+        "captura/copias_espejo.py": "34d5964454596b7f5139c3f1e191bb5b033c782c9c44cd07920abd4f6fa7d0e2",
+        "captura/particiones_extremo.py": null,
+        "captura/particiones_espejo.py": null,
+        "operacion/cerrar_v2.sh": "27495d4f8dc286429ee2eb1b984af45db35b9c0caf69b12b6b85bd268ea9963e"
+      },
+      "libre_bytes": 4385976320,
+      "sqlite": "3.45.1",
+      "python": "3.12.3"
+    },
+    "dc1": {
+      "version": "43c27453ef9f2efee50cdc2e20a11007cbabc051",
+      "sha256": {
+        "VERSION": "11aca9cbe585e34502644c7079ef5e216b3df26ab5665760ed82f9c9b6f262c1",
+        "captura/comparar_extremo.py": "5dee8656738d5f0f82654ef1586e0251ae154cb1d4d7c2eab2b693d4186174fa",
+        "captura/copias_espejo.py": "34d5964454596b7f5139c3f1e191bb5b033c782c9c44cd07920abd4f6fa7d0e2",
+        "captura/particiones_extremo.py": null,
+        "captura/particiones_espejo.py": null,
+        "operacion/cerrar_v2.sh": "27495d4f8dc286429ee2eb1b984af45db35b9c0caf69b12b6b85bd268ea9963e"
+      },
+      "libre_bytes": 35169935360,
+      "sqlite": "3.46.1",
+      "python": "3.13.5"
+    }
+  }
+}
