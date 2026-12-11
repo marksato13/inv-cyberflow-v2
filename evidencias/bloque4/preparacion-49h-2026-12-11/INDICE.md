@@ -22,3 +22,9 @@ privados no se incluyen ni se sustituyen con datos sintéticos.
 | Clon limpio remoto | `verificacion-clon.json` | Hashes y decisiones recalculados, 4+18 pruebas aprobadas y una omision |
 | Candidato y diferencias por equipo | `candidato-manifiesto.json`, `inventario-antes-despliegue.json`, `plan-despliegue.json` | 168 fuentes; no se confunde VERSION nominal con hashes reales |
 | Compatibilidad y reversion preparadas | `staging-candidato.json`, `instalar_candidato.py`, `test_instalar_candidato.py` | Cuatro equipos, 136 modulos, 16 shell y siete regresiones por equipo; sin instalacion |
+
+La revisión estática y los límites de escala están en `REVISION-CIERRE.md`.
+`comparacion-salidas-A-r2.json` y `comparacion-csv-A-r2.json` documentan el cotejo
+privado de 2.142 filas: 28 características idénticas; diferencias de identificadores
+y rutas de copia. `colectar_medicion.py` selecciona muestras y hashes sin publicar
+PCAP/EVE; `evaluar_medicion.py` aplica la aceptación fijada al resumen de cierre.
