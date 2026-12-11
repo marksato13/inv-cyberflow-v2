@@ -15,6 +15,13 @@ import socket
 import struct
 from pathlib import Path
 
+if __package__:
+    from .particiones_espejo import CopiasDisco
+    from .particiones_extremo import Particiones
+else:
+    from particiones_espejo import CopiasDisco
+    from particiones_extremo import Particiones
+
 LINEA_BPS = 1e9
 EXTRA_TRAMA = 20
 # Población por omisión: las IP de los perfiles. Todo el tráfico experimental (HTTP/HTTPS con
@@ -186,7 +193,17 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
              ventana_copia_s=0.02, inventario: Path | None = None,
              referencia: Path | None = None, margen_referencia_s=0.005,
              max_anomalias=20000, subredes: list[str] | None = None,
-             rutas: Path | None = None) -> dict:
+             rutas: Path | None = None, temporales: Path | None = None) -> dict:
+    argumentos = (carpeta, ips, desde, hasta, ventana_copia_s, inventario, referencia,
+                  margen_referencia_s, max_anomalias, subredes, rutas)
+    if temporales is None:
+        return _analizar(*argumentos)
+    with Particiones(temporales) as almacen:
+        return _analizar(*argumentos, disco=CopiasDisco(almacen.db))
+
+
+def _analizar(carpeta, ips, desde, hasta, ventana_copia_s, inventario, referencia,
+              margen_referencia_s, max_anomalias, subredes, rutas, disco=None):
     if ventana_copia_s <= 0 or margen_referencia_s < 0 or max_anomalias < 0:
         raise ValueError("ventanas y máximo de anomalías inválidos")
     cfg, redes = configuracion(rutas)
@@ -232,8 +249,11 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
                     por_s[s][2] += 1
                     por_s[s][3] += bytes_trama
                     por_vlan_exp[str(vlan)] += bytes_trama
-                    por_clave[dato[1]].append((ts, vlan, dato[4], fichero.name,
-                                                dato[5], dato[6], dato[7]))
+                    copia = (ts, vlan, dato[4], fichero.name, dato[5], dato[6], dato[7])
+                    if disco is None:
+                        por_clave[dato[1]].append(copia)
+                    else:
+                        disco.agregar(dato[1], copia)
         except EntradaError as e:
             if intervalo["primer_paquete_epoch"] is None:
                 intervalo["primer_paquete_epoch"] = primero_leido
@@ -242,9 +262,11 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
             problemas.append({"tipo": e.tipo, "fichero": fichero.name, "detalle": str(e), **intervalo})
 
     eventos = []
-    for clave in por_clave:
-        copias = por_clave[clave]
-        por_clave[clave] = None  # Los grupos pasan a eventos; no conservar también la lista original.
+    eventos_total = 0
+    grupos_entrada = por_clave.items() if disco is None else disco.grupos()
+    for clave, copias in grupos_entrada:
+        if disco is None:
+            por_clave[clave] = None
         copias.sort()
         grupos = []
         primero_abierto = 0
@@ -270,7 +292,11 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
             if grupos[i][0][0] - grupos[i - 1][0][0] < 2 * ventana_copia_s:
                 ambiguos.update((i - 1, i))
         for i, grupo in enumerate(grupos):
-            eventos.append((clave, grupo, i in ambiguos))
+            eventos_total += 1
+            if disco is None:
+                eventos.append((clave, grupo, i in ambiguos))
+            else:
+                disco.evento(clave, grupo, i in ambiguos)
     por_clave.clear()
     eventos.sort(key=lambda x: x[1][0][0])
     clases = collections.Counter()
@@ -284,10 +310,13 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
     indicios = {"ttl_incorrecto": 0, "orden_incorrecto": 0,
                 "carga_distinta": 0, "mac_igual": 0}
     marcas_sensor = collections.defaultdict(list)
-    for clave, grupo, ambiguo in eventos:
+    for clave, grupo, ambiguo in (eventos if disco is None else disco.eventos()):
         ts, _, _, fichero, multicast, _, _ = grupo[0]
         if referencia:
-            marcas_sensor[clave].append(ts)
+            if disco is None:
+                marcas_sensor[clave].append(ts)
+            else:
+                disco.marca(clave, ts)
         etiqueta, esperado, motivo = ruta_esperada(
             clave[1], clave[2], multicast, redes, cfg.get("difusion_multidifusion", "no_determinable"))
         vistos = [x[1] for x in grupo]
@@ -346,14 +375,17 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
                 for ts, _, d in tramas(referencia):
                     dato = identidad(d)
                     if dato and dato[1] and en_poblacion(dato[2], dato[3]):
-                        ref_claves[dato[1]].append(ts)
+                        if disco is None:
+                            ref_claves[dato[1]].append(ts)
+                        else:
+                            disco.referencia(dato[1], ts)
             except EntradaError as e:
                 problemas.append({"tipo": e.tipo, "fichero": str(referencia),
                                    "detalle": str(e), "origen": "referencia"})
         sin_copia, ejemplos, ref_total = 0, [], 0
-        for clave, tiempos in ref_claves.items():
+        for clave, tiempos in (ref_claves.items() if disco is None else disco.referencias()):
             tiempos.sort()
-            sensor = sorted(marcas_sensor.get(clave, []))
+            sensor = sorted(marcas_sensor.get(clave, [])) if disco is None else disco.marcas(clave)
             previo = None
             for ts in tiempos:
                 if previo is not None and ts - previo <= ventana_copia_s:
@@ -385,7 +417,7 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
         "configuracion_espejo": cfg,
         "denominadores": {"tramas_leidas": leidas, "tramas_en_ventana": total,
                           "tramas_en_poblacion": exp,
-                          "eventos": len(eventos), "eventos_por_clase": dict(clases)},
+                          "eventos": eventos_total, "eventos_por_clase": dict(clases)},
         "por_ruta": {k: {"eventos": sum(v.values()), "clases": dict(v),
                         "faltantes_por_vlan": dict(faltantes_ruta[k]),
                         "fraccion_falta_por_vlan": {
@@ -486,12 +518,13 @@ def main(argv=None) -> int:
     ap.add_argument("--margen-referencia-s", type=float, default=.005)
     ap.add_argument("--max-anomalias", type=int, default=20000)
     ap.add_argument("--detalle-umbral", type=float, default=.5)
+    ap.add_argument("--temporales", type=Path, help="directorio explícito para particionar copias en disco")
     a = ap.parse_args(argv)
     ips = set(a.ips.split(",")) if a.ips else None
     subredes = a.subredes.split(",") if a.subredes else None
     resultado = analizar(a.carpeta, ips, a.desde, a.hasta, a.ventana_copia_s,
                          a.inventario, a.referencia, a.margen_referencia_s,
-                         a.max_anomalias, subredes)
+                         a.max_anomalias, subredes, temporales=a.temporales)
     if a.detalle_umbral > 0:
         ips_detalle = ips if ips is not None else (set() if subredes else set(IP_EXPERIMENTALES))
         resultado["detalle_10ms"] = detallar(a.carpeta, ips_detalle,

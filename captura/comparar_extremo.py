@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lector_pcap import PcapDañado, tcp, tramas  # noqa: E402
+from particiones_extremo import Pares, Particiones, ParticionesError  # noqa: E402
 
 CLASES = ("syn", "syn_ack", "fin", "rst", "ack_puro", "datos")
 LIMITE = 20
@@ -54,6 +55,24 @@ def lista(xs):
     return {"total": len(xs), "detalles": xs[:LIMITE]}
 
 
+class Detalles:
+    def __init__(self):
+        self.cantidad = 0
+        self.primeros = []
+
+    def append(self, elemento):
+        self.cantidad += 1
+        if len(self.primeros) < LIMITE:
+            self.primeros.append(elemento)
+
+    def extend(self, elementos):
+        for elemento in elementos:
+            self.append(elemento)
+
+    def resumen(self):
+        return {"total": self.cantidad, "detalles": self.primeros}
+
+
 @dataclass
 class Cobertura:
     cantidad: int = 0
@@ -66,7 +85,7 @@ class Cobertura:
         self.ultimo = ts if self.ultimo is None else max(self.ultimo, ts)
 
 
-def cargar(rutas, servidor):
+def cargar(rutas, servidor, destino=None):
     paquetes, cobertura = [], Cobertura()
     for ruta in rutas:
         for ts, trama, _ in tramas(ruta):
@@ -74,7 +93,10 @@ def cargar(rutas, servidor):
             p = tcp(ts, trama)
             if p and ((p.destino == servidor and p.puerto_destino in (80, 443)) or
                       (p.origen == servidor and p.puerto_origen in (80, 443))):
-                paquetes.append(p)
+                if destino is None:
+                    paquetes.append(p)
+                else:
+                    destino(base_y_sentido(p, servidor)[0], cobertura.cantidad, p)
     return paquetes, cobertura
 
 
@@ -229,15 +251,16 @@ def resumen_tiempo(pares, desfase):
             "orden_conservado": instantes_sensor == sorted(instantes_sensor)}
 
 
-def comparar(ext, sen, modo, desfase, margen):
+def comparar(ext, sen, modo, desfase, margen, almacen=None):
     solo_ext = [list(k) for k in sorted(ext.keys() - sen.keys())]
     solo_sen = [list(k) for k in sorted(sen.keys() - ext.keys())]
     diferencias = len(solo_ext) + len(solo_sen)
-    por_clase = {c: {"extremo": 0, "sensor": 0, "sin_sensor": [], "sin_extremo": []}
+    por_clase = {c: {"extremo": 0, "sensor": 0, "sin_sensor": Detalles(), "sin_extremo": Detalles()}
                  for c in CLASES}
-    pares_todos, rangos = [], []
+    pares_todos = [] if almacen is None else Pares(almacen.db, desfase)
+    rangos = Detalles()
     transmisiones_verificadas = 0
-    retrans = {"extremo": 0, "sensor": 0, "coinciden": True, "por_conexion": []}
+    retrans = {"extremo": 0, "sensor": 0, "coinciden": True, "por_conexion": Detalles()}
     for claves, origen, ausente in ((ext.keys() - sen.keys(), ext, "sin_sensor"),
                                     (sen.keys() - ext.keys(), sen, "sin_extremo")):
         lado = "extremo" if ausente == "sin_sensor" else "sensor"
@@ -248,9 +271,10 @@ def comparar(ext, sen, modo, desfase, margen):
                     por_clase[c][lado] += 1
                     por_clase[c][ausente].append(detalle(ev))
     for clave in sorted(ext.keys() & sen.keys()):
+        filas_ext, filas_sen = ext[clave], sen[clave]
         for sentido in ("c2s", "s2c"):
-            e = [(v, d) for v, d in ext[clave] if d == sentido]
-            s = [(v, d) for v, d in sen[clave] if d == sentido]
+            e = [(v, d) for v, d in filas_ext if d == sentido]
+            s = [(v, d) for v, d in filas_sen if d == sentido]
             for c in CLASES:
                 ee = [fila for fila in e if clase(fila[0].p) == c]
                 ss = [fila for fila in s if clase(fila[0].p) == c]
@@ -299,23 +323,26 @@ def comparar(ext, sen, modo, desfase, margen):
                             vistos[p.seq] += 1
                     retrans[lado] += conteo[lado]
                 conteo["coinciden"] = conteo["extremo"] == conteo["sensor"]
+                retrans["coinciden"] &= conteo["coinciden"]
+                diferencias += not conteo["coinciden"]
                 retrans["por_conexion"].append(conteo)
-    if modo == "paquetes":
-        retrans["coinciden"] = all(x["coinciden"] for x in retrans["por_conexion"])
-        diferencias += sum(not x["coinciden"] for x in retrans["por_conexion"])
-    retrans["por_conexion"] = lista(retrans["por_conexion"])
+    retrans["por_conexion"] = retrans["por_conexion"].resumen()
     for r in por_clase.values():
-        r["sin_sensor"] = lista(r["sin_sensor"])
-        r["sin_extremo"] = lista(r["sin_extremo"])
-    tamaños = [s.p.longitud_ip - e.p.longitud_ip for e, s, _ in pares_todos]
-    diferencias += sum(x != 0 for x in tamaños)
+        r["sin_sensor"] = r["sin_sensor"].resumen()
+        r["sin_extremo"] = r["sin_extremo"].resumen()
+    if almacen is None:
+        tamaños_distintos = sum(s.p.longitud_ip != e.p.longitud_ip for e, s, _ in pares_todos)
+        tiempo = resumen_tiempo(pares_todos, desfase)
+    else:
+        tamaños_distintos = pares_todos.tamanos_distintos
+        tiempo = pares_todos.resumen()
+    diferencias += tamaños_distintos
     return {"conexiones_solo_extremo": lista(solo_ext),
             "conexiones_solo_sensor": lista(solo_sen), "por_clase": por_clase,
-            "rangos": lista(rangos),
+            "rangos": rangos.resumen(),
             "transmisiones_verificadas_en_rangos": transmisiones_verificadas,
-            "tamaños": {"pares": len(tamaños),
-                                          "diferencias": sum(x != 0 for x in tamaños)},
-            "desfases": resumen_tiempo(pares_todos, desfase),
+            "tamaños": {"pares": tiempo["pares"], "diferencias": tamaños_distintos},
+            "desfases": tiempo,
             "retransmisiones": retrans, "discrepancias": diferencias}
 
 
@@ -327,21 +354,59 @@ def fuentes_sensor(ruta):
 
 
 def ejecutar(a):
-    ep, et = cargar([a.extremo], a.servidor)
+    temporales = getattr(a, 'temporales', None)
+    if temporales is None:
+        return _ejecutar(a)
+    with Particiones(temporales) as almacen:
+        return _ejecutar(a, almacen)
+
+
+def separar_particiones(almacen, lado, a, inicio, fin):
+    conexiones = almacen.conexiones(lado, Evento)
+    parciales, fuera = Detalles(), Detalles()
+    eventos_total = copias_total = tamaño_maximo = 0
+    for paquetes in almacen.grupos(lado):
+        if lado:
+            eventos = agrupar(paquetes, a.ventana_copia_s)
+        else:
+            eventos = [Evento(p) for p in paquetes]
+            tamaño_maximo = max(tamaño_maximo, max((e.p.longitud_ip for e in eventos), default=0))
+        eventos_total += len(eventos)
+        copias_total += sum(e.copias for e in eventos)
+        completas, p, f = separar(eventos, a.servidor, inicio, fin, a.margen_par_s if lado else 0)
+        for clave, filas in completas.items():
+            conexiones.guardar(clave, filas)
+        parciales.extend(p)
+        fuera.extend(f)
+    return conexiones, parciales.resumen(), fuera.resumen(), eventos_total, copias_total, tamaño_maximo
+
+
+def _ejecutar(a, almacen=None):
+    def destino(lado):
+        return None if almacen is None else lambda base, orden, p: almacen.registrar(lado, base, orden, p)
+
+    ep, et = cargar([a.extremo], a.servidor, destino(0))
     rutas = fuentes_sensor(a.sensor)
-    sp, st = cargar(rutas, a.servidor)
-    eventos = agrupar(sp, a.ventana_copia_s)
-    offload = any(p.longitud_ip > 1500 for p in ep)
-    modo = "rangos" if offload else "paquetes"
+    sp, st = cargar(rutas, a.servidor, destino(1))
     inicio = max(et.primero, st.primero) + a.margen_s if et.cantidad and st.cantidad else None
     fin = min(et.ultimo, st.ultimo) - a.margen_s if et.cantidad and st.cantidad else None
     sin_periodo = inicio is None or inicio > fin
     if sin_periodo:
         inicio, fin = float("inf"), float("-inf")
-    ext, pe, fe = separar([Evento(p) for p in ep], a.servidor, inicio, fin)
-    sen, ps, fs = separar(eventos, a.servidor, inicio, fin, a.margen_par_s)
+    if almacen is None:
+        eventos = agrupar(sp, a.ventana_copia_s)
+        eventos_total, copias_total = len(eventos), sum(v.copias for v in eventos)
+        tamaño_maximo = max((p.longitud_ip for p in ep), default=0)
+        ext, pe, fe = separar([Evento(p) for p in ep], a.servidor, inicio, fin)
+        sen, ps, fs = separar(eventos, a.servidor, inicio, fin, a.margen_par_s)
+        pe, ps, fe, fs = map(lista, (pe, ps, fe, fs))
+    else:
+        ext, pe, fe, _, _, tamaño_maximo = separar_particiones(almacen, 0, a, inicio, fin)
+        sen, ps, fs, eventos_total, copias_total, _ = separar_particiones(almacen, 1, a, inicio, fin)
+    offload = tamaño_maximo > 1500
+    modo = "rangos" if offload else "paquetes"
     desfase = estimar(ext, sen)
-    r = comparar(ext, sen, modo, desfase, a.margen_par_s)
+    r = comparar(ext, sen, modo, desfase, a.margen_par_s, almacen)
     if sin_periodo:
         r["discrepancias"] += 1
     comprobado = ["conexiones por tupla e ISN", "eventos de control uno a uno",
@@ -365,17 +430,19 @@ def ejecutar(a):
             "primer_instante": et.primero,
             "ultimo_instante": et.ultimo,
             "offload_detectado": offload,
-            "tamaño_maximo_ip": max((p.longitud_ip for p in ep), default=0)},
+            "tamaño_maximo_ip": tamaño_maximo},
         "sensor": {"ficheros": [str(p) for p in rutas], "paquetes": st.cantidad,
-                   "eventos": len(eventos), "copias": sum(v.copias for v in eventos)},
+                   "eventos": eventos_total, "copias": copias_total},
         "periodo_comun": {"inicio": inicio if inicio != float("inf") else None,
                            "fin": fin if fin != float("-inf") else None},
         "modo": modo, "sin_periodo_comun": sin_periodo,
         "denominadores": {"conexiones_extremo": len(ext),
             "conexiones_sensor": len(sen), "eventos_extremo": sum(map(len, ext.values())),
-            "eventos_sensor": sum(map(len, sen.values()))},
-        "parciales_extremo": lista(pe), "parciales_sensor": lista(ps),
-        "fuera_de_periodo_comun": {"extremo": lista(fe), "sensor": lista(fs)},
+            "eventos_sensor": sum(map(len, sen.values()))} if almacen is None else {
+            "conexiones_extremo": len(ext), "conexiones_sensor": len(sen),
+            "eventos_extremo": sum(ext.cantidades.values()), "eventos_sensor": sum(sen.cantidades.values())},
+        "parciales_extremo": pe, "parciales_sensor": ps,
+        "fuera_de_periodo_comun": {"extremo": fe, "sensor": fs},
         "comprobado": comprobado, "no_comprobado": no_comprobado})
     return r
 
@@ -389,12 +456,13 @@ def main(argv=None):
     ap.add_argument("--margen-s", type=float, default=2.0)
     ap.add_argument("--ventana-copia-s", type=float, default=.02)
     ap.add_argument("--margen-par-s", type=float, default=.05)
+    ap.add_argument("--temporales", type=Path, help="directorio explícito para particionar el contraste en disco")
     a = ap.parse_args(argv)
     if min(a.margen_s, a.ventana_copia_s, a.margen_par_s) < 0:
         ap.error("los márgenes deben ser no negativos")
     try:
         r = ejecutar(a)
-    except (PcapDañado, OSError, ValueError) as exc:
+    except (PcapDañado, OSError, ValueError, ParticionesError) as exc:
         print(f"entrada dañada: {exc}", file=sys.stderr)
         return 3
     a.salida.write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

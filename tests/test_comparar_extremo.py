@@ -79,9 +79,13 @@ class CompararExtremo(unittest.TestCase):
         e.write_bytes(pcap(extremo))
         contenido = pcap(sensor, nano=True)
         s.write_bytes(gzip.compress(contenido) if gz else contenido)
-        codigo = cmp.main(["--extremo", str(e), "--sensor", str(s),
-                           "--salida", str(salida), "--margen-s", str(margen)])
-        return codigo, json.loads(salida.read_text(encoding="utf-8"))
+        args = ["--extremo", str(e), "--sensor", str(s), "--salida", str(salida), "--margen-s", str(margen)]
+        codigo = cmp.main(args)
+        informe = salida.read_bytes()
+        self.assertEqual(cmp.main([*args, "--temporales", str(self.dir)]), codigo)
+        self.assertEqual(salida.read_bytes(), informe)
+        self.assertFalse(list(self.dir.glob('extremo-*')))
+        return codigo, json.loads(informe)
 
     def test_todo_coincide_por_paquete(self):
         filas = base()

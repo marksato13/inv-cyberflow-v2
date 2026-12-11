@@ -1,0 +1,45 @@
+name: Cierre técnico Linux sin red
+on:
+  push:
+    branches: [codex/particiones-cierre-linux-20261211]
+    paths: ['.github/workflows/cierre-tecnico-linux.yml']
+permissions:
+  contents: read
+jobs:
+  cierre:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reproducir y comparar los diez pasos
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=evidencias/bloque4/particionado-cierre-2026-12-11
+          mkdir -p resultado
+          python3 --version
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" bash -euo pipefail -c '
+            cat /proc/net/dev > resultado/aislamiento.txt
+            for archivo in test_archivado.py test_cierre_ventana.py test_comparar_extremo.py test_copias_espejo.py; do
+              python3 -m unittest discover -s tests -p "$archivo" >> resultado/regresiones.txt 2>&1
+            done
+            python3 "$1/cierre_tecnico.py" resultado/memoria --conexiones 16384
+            python3 "$1/cierre_tecnico.py" resultado/particionado --conexiones 16384 --particionado
+            python3 "$1/cotejar.py" resultado/memoria resultado/particionado > resultado/cotejo.json
+          ' bash "$d"
+      - name: Conservar muestras y estado
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cierre-tecnico-linux
+          path: |
+            resultado/aislamiento.txt
+            resultado/regresiones.txt
+            resultado/cotejo.json
+            resultado/*/pasos.jsonl
+            resultado/*/fin.json
+            resultado/*/*.stdout
+            resultado/*/*.stderr
+          retention-days: 14

@@ -44,7 +44,10 @@ class CopiasEspejoTest(unittest.TestCase):
 
     def analizar(self, tramas, **opciones):
         pcap(self.fichero, tramas)
-        return ce.analizar(self.pcap_dir, **opciones)
+        resultado = ce.analizar(self.pcap_dir, **opciones)
+        self.assertEqual(ce.analizar(self.pcap_dir, **opciones, temporales=self.raiz), resultado)
+        self.assertFalse(list(self.raiz.glob('extremo-*')))
+        return resultado
 
     def clases(self, resultado):
         return resultado["denominadores"]["eventos_por_clase"]
