@@ -1,3 +1,5 @@
+> **Cierre actualizado:** ensayo offline conforme; candidato `43c2745` desplegado y verificado en cuatro equipos. Véase [CIERRE-FINAL.md](CIERRE-FINAL.md). Los apartados de preparación inferiores conservan el estado anterior.
+
 # Preparación de cierre y recursos — corte 10-dic (Lima) / 11-dic-2026 (UTC)
 
 **Preparación en curso; candidato `43c27453ef9f2efee50cdc2e20a11007cbabc051` publicado y sin desplegar. Las 49 h no están autorizadas.**
@@ -143,22 +145,21 @@ El registrador externo de DC1 ya coincide con el candidato y no requiere cambio.
 
 ## Lista única de pendientes
 
-1. Recoger el cierre del ensayo offline R2 y comprobar entradas, muestras,
-   hashes y crecimiento de memoria, disco y duración. Si falla, conservarlo y
-   no reintentar automáticamente.
-2. Con ese resultado, revisar las hipótesis del presupuesto y la capacidad del
-   cierre completo. La escala ×8 no demuestra por sí sola capacidad de 49 h.
-3. Solo tras las comprobaciones offline: despliegue coordinado, respaldos,
-   hashes por equipo, reversión y verificación de rutas/temporales/lectura
-   incremental. No se declara desplegado el candidato local.
-4. La auditoría pasiva conserva una cobertura insuficiente para el objetivo de
-   dos rotaciones en A. Una verificación real adicional deberá fijar previamente
-   extremos y cierre verificable; no requiere una hora con generadores.
-5. La gestión de EVE V2 sigue sin rotación y el crecimiento de todos los servicios
-   no tiene cotas verificadas. Documentar o resolver antes de declarar preparación
-   prolongada. No habilitar `copytruncate` sobre evidencia activa sin revisar la
-   continuidad y los lectores.
-6. Las 49 h y otra hora integrada **no se inician** en esta preparación.
+1. Capacidad del cierre prolongado: ×8 es una entrada repetida y omite `verificar`;
+   no se han acreditado memoria, tiempo ni diversidad para 49 h. Mantener las
+   provisiones conservadoras; no interpretar el ajuste del presupuesto como aprobación.
+2. La auditoría pasiva no acreditó dos rotaciones en A ni un cierre con RC registrado;
+   el intervalo inferido sigue indeterminado. Cualquier verificación adicional debe
+   fijar previamente extremos y cierre; no se reintentó en esta continuación.
+3. EVE V2 sigue sin rotación acreditada y el crecimiento de servicios no tiene cotas
+   verificadas. Resolver o documentar estas limitaciones antes de preparación prolongada.
+4. PCAP/EVE y logs originales permanecen privados: repetir sus análisis completos
+   requiere esos originales; el extracto permite reproducir recursos y decisión,
+   no verificar independientemente su contenido.
+5. Otra hora integrada y las 49 h siguen sin iniciarse. No hay reintentos automáticos.
+
+La medición R2, la recogida, el despliegue con respaldo y la verificación posterior
+quedaron completados; no siguen pendientes. Los resultados están en `CIERRE-FINAL.md`.
 
 ## Reproducción y límites de publicación
 

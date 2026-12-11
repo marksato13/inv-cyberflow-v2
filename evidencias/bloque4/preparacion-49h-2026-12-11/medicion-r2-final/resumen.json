@@ -1,0 +1,1029 @@
+{
+  "final": {
+    "rc": 0,
+    "inicio": 1796963027.7009888,
+    "fin": 1796975042.6304228,
+    "orden": [
+      "timeout",
+      "--signal=TERM",
+      "--kill-after=30s",
+      "14400s",
+      "bash",
+      "/home/m4rk/retoma-preparacion-20261210-r2/medir_cierre_v2.sh",
+      "V2-HORA-INT-20261207T232800Z",
+      "/home/m4rk/medir-cierre-v2-20261211-r2"
+    ]
+  },
+  "terminado": true,
+  "fases": {
+    "A": {
+      "pasos_esperados": 10,
+      "pasos": [
+        {
+          "paso": "conciliar",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/operacion/conciliar_v2.py --transacciones generador/V2-HORA-INT-20261207T232800Z/transacciones-P1.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P2.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P3.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P4.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P5.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P6.jsonl --servidor registros/servidor-http-80.jsonl registros/servidor-https-443.jsonl --dns registros/dns-V2-HORA-INT-20261207T232800Z.jsonl --salida conciliacion",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963042.992,
+          "fin": 1796963043.202,
+          "duracion_s": 0.2,
+          "cpu_user_s": 0.2,
+          "cpu_sys_s": 0.0,
+          "ru_maxrss_kb": 30464,
+          "pico_vmrss_kb": 5120,
+          "pico_vmhwm_kb": 5120,
+          "pico_vmsize_kb": 16156,
+          "pico_vmpeak_kb": 16156,
+          "margen_virtual_kib": 3983844,
+          "libre_min": 132517793792,
+          "du_trabajo_max": 97378438,
+          "du_trabajo_final": 97836743,
+          "muestras": 1
+        },
+        {
+          "paso": "cobertura",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/cobertura_v2.py --capturas /home/m4rk/medir-cierre-v2-20261211-r2/entrada-capturas --transacciones generador/V2-HORA-INT-20261207T232800Z/transacciones-P1.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P2.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P3.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P4.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P5.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P6.jsonl --salida cobertura/cobertura.json --csv cobertura/cobertura.csv",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963043.277,
+          "fin": 1796963071.374,
+          "duracion_s": 28.1,
+          "cpu_user_s": 27.9,
+          "cpu_sys_s": 0.2,
+          "ru_maxrss_kb": 67616,
+          "pico_vmrss_kb": 55328,
+          "pico_vmhwm_kb": 55328,
+          "pico_vmsize_kb": 63284,
+          "pico_vmpeak_kb": 63284,
+          "margen_virtual_kib": 3936716,
+          "libre_min": 132513263616,
+          "du_trabajo_max": 100896035,
+          "du_trabajo_final": 100902983,
+          "muestras": 113
+        },
+        {
+          "paso": "fronteras",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/metadatos_v2.py fronteras --generador generador/V2-HORA-INT-20261207T232800Z --salida fronteras.json",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963071.443,
+          "fin": 1796963071.577,
+          "duracion_s": 0.1,
+          "cpu_user_s": 0.1,
+          "cpu_sys_s": 0.0,
+          "ru_maxrss_kb": 22400,
+          "pico_vmrss_kb": 5120,
+          "pico_vmhwm_kb": 5120,
+          "pico_vmsize_kb": 16156,
+          "pico_vmpeak_kb": 16156,
+          "margen_virtual_kib": 3983844,
+          "libre_min": 132513259520,
+          "du_trabajo_max": 100904035,
+          "du_trabajo_final": 100904609,
+          "muestras": 1
+        },
+        {
+          "paso": "extraer",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/extraer_v2.py /home/m4rk/medir-cierre-v2-20261211-r2/entrada-capturas --salida extraccion --fronteras fronteras.json",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963071.652,
+          "fin": 1796963415.31,
+          "duracion_s": 343.7,
+          "cpu_user_s": 342.6,
+          "cpu_sys_s": 1.0,
+          "ru_maxrss_kb": 89500,
+          "pico_vmrss_kb": 89500,
+          "pico_vmhwm_kb": 89500,
+          "pico_vmsize_kb": 98896,
+          "pico_vmpeak_kb": 98896,
+          "margen_virtual_kib": 3901104,
+          "libre_min": 132495114240,
+          "du_trabajo_max": 115036937,
+          "du_trabajo_final": 101701532,
+          "muestras": 1371
+        },
+        {
+          "paso": "verificar",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/verificar_v2.py /home/m4rk/medir-cierre-v2-20261211-r2/entrada-capturas --salida extraccion --fronteras fronteras.json --max-filas 40 --historia-s 230",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963415.382,
+          "fin": 1796963713.718,
+          "duracion_s": 298.3,
+          "cpu_user_s": 295.5,
+          "cpu_sys_s": 2.7,
+          "ru_maxrss_kb": 202520,
+          "pico_vmrss_kb": 194072,
+          "pico_vmhwm_kb": 202520,
+          "pico_vmsize_kb": 205412,
+          "pico_vmpeak_kb": 213888,
+          "margen_virtual_kib": 3786112,
+          "libre_min": 132502392832,
+          "du_trabajo_max": 101859206,
+          "du_trabajo_final": 101883921,
+          "muestras": 1190
+        },
+        {
+          "paso": "calidad_copias",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/copias_espejo.py /home/m4rk/medir-cierre-v2-20261211-r2/entrada-capturas/pcap --salida calidad-copias-espejo.json --detalle-umbral 0.4",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963713.787,
+          "fin": 1796963785.217,
+          "duracion_s": 71.4,
+          "cpu_user_s": 71.1,
+          "cpu_sys_s": 0.3,
+          "ru_maxrss_kb": 127344,
+          "pico_vmrss_kb": 126064,
+          "pico_vmhwm_kb": 127344,
+          "pico_vmsize_kb": 135380,
+          "pico_vmpeak_kb": 136404,
+          "margen_virtual_kib": 3863596,
+          "libre_min": 132506849280,
+          "du_trabajo_max": 101917750,
+          "du_trabajo_final": 102260242,
+          "muestras": 285
+        },
+        {
+          "paso": "calidad_dns",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/contraste_dns.py --transacciones generador/V2-HORA-INT-20261207T232800Z/transacciones-P1.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P2.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P3.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P4.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P5.jsonl generador/V2-HORA-INT-20261207T232800Z/transacciones-P6.jsonl --dc1 registros/dns-V2-HORA-INT-20261207T232800Z.jsonl --capturas /home/m4rk/medir-cierre-v2-20261211-r2/entrada-capturas --pcap registros/dns-V2-HORA-INT-20261207T232800Z.pcap --sondas generador/V2-HORA-INT-20261207T232800Z/preflight.jsonl --salida calidad-contraste-dns.json --csv calidad-contraste-dns.csv",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963785.286,
+          "fin": 1796963798.328,
+          "duracion_s": 13.0,
+          "cpu_user_s": 12.9,
+          "cpu_sys_s": 0.1,
+          "ru_maxrss_kb": 41984,
+          "pico_vmrss_kb": 28416,
+          "pico_vmhwm_kb": 28416,
+          "pico_vmsize_kb": 35632,
+          "pico_vmpeak_kb": 35632,
+          "margen_virtual_kib": 3964368,
+          "libre_min": 132506079232,
+          "du_trabajo_max": 102260904,
+          "du_trabajo_final": 105792502,
+          "muestras": 52
+        },
+        {
+          "paso": "calidad_extremo",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/comparar_extremo.py --extremo registros/extremo-V2-HORA-INT-20261207T232800Z.pcap --sensor /home/m4rk/medir-cierre-v2-20261211-r2/entrada-capturas/pcap --salida calidad-extremo.json",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963798.398,
+          "fin": 1796963837.665,
+          "duracion_s": 39.3,
+          "cpu_user_s": 38.9,
+          "cpu_sys_s": 0.3,
+          "ru_maxrss_kb": 225852,
+          "pico_vmrss_kb": 224800,
+          "pico_vmhwm_kb": 225852,
+          "pico_vmsize_kb": 235092,
+          "pico_vmpeak_kb": 235824,
+          "margen_virtual_kib": 3764176,
+          "libre_min": 132501331968,
+          "du_trabajo_max": 105810246,
+          "du_trabajo_final": 105929335,
+          "muestras": 157
+        },
+        {
+          "paso": "metadatos",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/metadatos_v2.py metadatos --capturas /home/m4rk/medir-cierre-v2-20261211-r2/entrada-capturas --extraccion extraccion --generador generador/V2-HORA-INT-20261207T232800Z --cobertura cobertura/cobertura.csv --conciliacion conciliacion/conciliacion.jsonl",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963837.733,
+          "fin": 1796963838.293,
+          "duracion_s": 0.6,
+          "cpu_user_s": 0.5,
+          "cpu_sys_s": 0.0,
+          "ru_maxrss_kb": 29784,
+          "pico_vmrss_kb": 29656,
+          "pico_vmhwm_kb": 29656,
+          "pico_vmsize_kb": 39524,
+          "pico_vmpeak_kb": 39524,
+          "margen_virtual_kib": 3960476,
+          "libre_min": 132499750912,
+          "du_trabajo_max": 105930045,
+          "du_trabajo_final": 107425571,
+          "muestras": 3
+        },
+        {
+          "paso": "calidad_sonda",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/operacion/ventanas_sonda.py --ventanas extraccion/ventanas_meta.csv --preflight generador/V2-HORA-INT-20261207T232800Z/preflight.jsonl --dns calidad-contraste-dns.json --salida calidad-sonda.json",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963838.361,
+          "fin": 1796963838.5,
+          "duracion_s": 0.1,
+          "cpu_user_s": 0.1,
+          "cpu_sys_s": 0.0,
+          "ru_maxrss_kb": 22140,
+          "pico_vmrss_kb": 5120,
+          "pico_vmhwm_kb": 5120,
+          "pico_vmsize_kb": 16156,
+          "pico_vmpeak_kb": 16156,
+          "margen_virtual_kib": 3983844,
+          "libre_min": 132499668992,
+          "du_trabajo_max": 107426338,
+          "du_trabajo_final": 107428599,
+          "muestras": 1
+        }
+      ],
+      "muestras": {
+        "conciliar": {
+          "n": 1,
+          "n_coincide": true,
+          "sha256_original": "f445b7ca0e34a8e28abeb5dd25e5b1b09767b3ced107de5003709df8c1cdca57",
+          "maximos_recalculados": {
+            "VmRSS": 5120,
+            "VmHWM": 5120,
+            "VmSize": 16156,
+            "VmPeak": 16156,
+            "du_trabajo": 97378438
+          },
+          "libre_min_recalculado": 132517793792
+        },
+        "cobertura": {
+          "n": 113,
+          "n_coincide": true,
+          "sha256_original": "d6953f4e97c8400924243988c9ceb137f413d9ebf3eea98bd36fcbda7c5ff49a",
+          "maximos_recalculados": {
+            "VmRSS": 55328,
+            "VmHWM": 55328,
+            "VmSize": 63284,
+            "VmPeak": 63284,
+            "du_trabajo": 100896035
+          },
+          "libre_min_recalculado": 132513263616
+        },
+        "fronteras": {
+          "n": 1,
+          "n_coincide": true,
+          "sha256_original": "ddad34e015e97aaa1bb8c98058fee9278c12eba803c5cef0aa7d92b97bc19e2b",
+          "maximos_recalculados": {
+            "VmRSS": 5120,
+            "VmHWM": 5120,
+            "VmSize": 16156,
+            "VmPeak": 16156,
+            "du_trabajo": 100904035
+          },
+          "libre_min_recalculado": 132513259520
+        },
+        "extraer": {
+          "n": 1371,
+          "n_coincide": true,
+          "sha256_original": "59ed25e619668b96bd2c362662d0b64e6ef2dea4ed8dd557d2415e7d9f598ca2",
+          "maximos_recalculados": {
+            "VmRSS": 89500,
+            "VmHWM": 89500,
+            "VmSize": 98896,
+            "VmPeak": 98896,
+            "du_trabajo": 115036937
+          },
+          "libre_min_recalculado": 132495114240
+        },
+        "verificar": {
+          "n": 1190,
+          "n_coincide": true,
+          "sha256_original": "1b8d79856b5f86af7364d4f905a62ba26099a3a0841c7ce5c87f2d10e4ea245d",
+          "maximos_recalculados": {
+            "VmRSS": 194072,
+            "VmHWM": 202520,
+            "VmSize": 205412,
+            "VmPeak": 213888,
+            "du_trabajo": 101859206
+          },
+          "libre_min_recalculado": 132502392832
+        },
+        "calidad_copias": {
+          "n": 285,
+          "n_coincide": true,
+          "sha256_original": "1101f9945e4df9185d53932ad74ce3e1852c00c0af6a6d828f96e6e4e6688a77",
+          "maximos_recalculados": {
+            "VmRSS": 126064,
+            "VmHWM": 127344,
+            "VmSize": 135380,
+            "VmPeak": 136404,
+            "du_trabajo": 101917750
+          },
+          "libre_min_recalculado": 132506849280
+        },
+        "calidad_dns": {
+          "n": 52,
+          "n_coincide": true,
+          "sha256_original": "315969e0b05f95f35e932d161d5184c03be3bfff270827b9dbd737d83c58683c",
+          "maximos_recalculados": {
+            "VmRSS": 28416,
+            "VmHWM": 28416,
+            "VmSize": 35632,
+            "VmPeak": 35632,
+            "du_trabajo": 102260904
+          },
+          "libre_min_recalculado": 132506079232
+        },
+        "calidad_extremo": {
+          "n": 157,
+          "n_coincide": true,
+          "sha256_original": "652dc21876cd52cf497793cba74c1a7ee74c51ffe646e7bbcb56068ebd8ba092",
+          "maximos_recalculados": {
+            "VmRSS": 224800,
+            "VmHWM": 225852,
+            "VmSize": 235092,
+            "VmPeak": 235824,
+            "du_trabajo": 105810246
+          },
+          "libre_min_recalculado": 132501331968
+        },
+        "metadatos": {
+          "n": 3,
+          "n_coincide": true,
+          "sha256_original": "30683731fcf4c9a9d02d110a58e1b813e13069dc116dabac7306fbed0df2edf0",
+          "maximos_recalculados": {
+            "VmRSS": 29656,
+            "VmHWM": 29656,
+            "VmSize": 39524,
+            "VmPeak": 39524,
+            "du_trabajo": 105930045
+          },
+          "libre_min_recalculado": 132499750912
+        },
+        "calidad_sonda": {
+          "n": 1,
+          "n_coincide": true,
+          "sha256_original": "82a2b5bf174ca7c1ca8908c8680baa71c2d5bc3e5efa41b48fa17ab11a2bc0ee",
+          "maximos_recalculados": {
+            "VmRSS": 5120,
+            "VmHWM": 5120,
+            "VmSize": 16156,
+            "VmPeak": 16156,
+            "du_trabajo": 107426338
+          },
+          "libre_min_recalculado": 132499668992
+        }
+      },
+      "replicas": {}
+    },
+    "B-x1": {
+      "pasos_esperados": 4,
+      "pasos": [
+        {
+          "paso": "extraer",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/extraer_v2.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x1/cap --salida extraccion",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796963865.795,
+          "fin": 1796964209.828,
+          "duracion_s": 344.0,
+          "cpu_user_s": 343.0,
+          "cpu_sys_s": 0.9,
+          "ru_maxrss_kb": 90400,
+          "pico_vmrss_kb": 90400,
+          "pico_vmhwm_kb": 90400,
+          "pico_vmsize_kb": 99924,
+          "pico_vmpeak_kb": 99924,
+          "margen_virtual_kib": 3900076,
+          "libre_min": 132204658688,
+          "du_trabajo_max": 279705036,
+          "du_trabajo_final": 266370922,
+          "muestras": 1370
+        },
+        {
+          "paso": "verificar",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/verificar_v2.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x1/cap --salida extraccion --max-filas 40 --historia-s 230",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796964209.909,
+          "fin": 1796964507.299,
+          "duracion_s": 297.4,
+          "cpu_user_s": 294.5,
+          "cpu_sys_s": 2.8,
+          "ru_maxrss_kb": 202388,
+          "pico_vmrss_kb": 191764,
+          "pico_vmhwm_kb": 202388,
+          "pico_vmsize_kb": 202628,
+          "pico_vmpeak_kb": 213896,
+          "margen_virtual_kib": 3786104,
+          "libre_min": 132200275968,
+          "du_trabajo_max": 266613972,
+          "du_trabajo_final": 266552414,
+          "muestras": 1184
+        },
+        {
+          "paso": "calidad_copias",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/copias_espejo.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x1/cap/pcap --salida calidad-copias-espejo.json --detalle-umbral 0.4",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796964507.372,
+          "fin": 1796964578.355,
+          "duracion_s": 71.0,
+          "cpu_user_s": 70.6,
+          "cpu_sys_s": 0.4,
+          "ru_maxrss_kb": 126184,
+          "pico_vmrss_kb": 124904,
+          "pico_vmhwm_kb": 126184,
+          "pico_vmsize_kb": 134196,
+          "pico_vmpeak_kb": 135220,
+          "margen_virtual_kib": 3864780,
+          "libre_min": 132197216256,
+          "du_trabajo_max": 266586183,
+          "du_trabajo_final": 266928392,
+          "muestras": 283
+        },
+        {
+          "paso": "calidad_extremo",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/comparar_extremo.py --extremo /home/m4rk/medir-cierre-v2-20261211-r2/B-x1/extremo.pcap --sensor /home/m4rk/medir-cierre-v2-20261211-r2/B-x1/cap/pcap --salida calidad-extremo.json",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796964578.434,
+          "fin": 1796964617.843,
+          "duracion_s": 39.4,
+          "cpu_user_s": 39.1,
+          "cpu_sys_s": 0.3,
+          "ru_maxrss_kb": 225772,
+          "pico_vmrss_kb": 225388,
+          "pico_vmhwm_kb": 225388,
+          "pico_vmsize_kb": 235460,
+          "pico_vmpeak_kb": 235460,
+          "margen_virtual_kib": 3764540,
+          "libre_min": 132197007360,
+          "du_trabajo_max": 266945574,
+          "du_trabajo_final": 267057807,
+          "muestras": 157
+        }
+      ],
+      "muestras": {
+        "extraer": {
+          "n": 1370,
+          "n_coincide": true,
+          "sha256_original": "67fec2da703c39db8bc6716d848c04b1cfdbec0d1a5c0467ed3050ec003a7ffa",
+          "maximos_recalculados": {
+            "VmRSS": 90400,
+            "VmHWM": 90400,
+            "VmSize": 99924,
+            "VmPeak": 99924,
+            "du_trabajo": 279705036
+          },
+          "libre_min_recalculado": 132204658688
+        },
+        "verificar": {
+          "n": 1184,
+          "n_coincide": true,
+          "sha256_original": "c3c1a5200c02e6ee8d51d7b88cf0a789d9c409fc6d1d125c7d2fed0c707065e2",
+          "maximos_recalculados": {
+            "VmRSS": 191764,
+            "VmHWM": 202388,
+            "VmSize": 202628,
+            "VmPeak": 213896,
+            "du_trabajo": 266613972
+          },
+          "libre_min_recalculado": 132200275968
+        },
+        "calidad_copias": {
+          "n": 283,
+          "n_coincide": true,
+          "sha256_original": "985b21784bcac1a45dce7abd46f4102f7c96e1a1fbe0c101a3fc90a95aa66c6c",
+          "maximos_recalculados": {
+            "VmRSS": 124904,
+            "VmHWM": 126184,
+            "VmSize": 134196,
+            "VmPeak": 135220,
+            "du_trabajo": 266586183
+          },
+          "libre_min_recalculado": 132197216256
+        },
+        "calidad_extremo": {
+          "n": 157,
+          "n_coincide": true,
+          "sha256_original": "1e874d793335dd976ba32a3fce7eb7b24a7d985ae792db3df19f88763ac4242b",
+          "maximos_recalculados": {
+            "VmRSS": 225388,
+            "VmHWM": 225388,
+            "VmSize": 235460,
+            "VmPeak": 235460,
+            "du_trabajo": 266945574
+          },
+          "libre_min_recalculado": 132197007360
+        }
+      },
+      "replicas": {
+        "cap/pcap/manifiesto-replica.json": {
+          "ficheros": 858,
+          "veces": 1,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        },
+        "cap/eve/manifiesto-replica.json": {
+          "ficheros": 1,
+          "veces": 1,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        },
+        "extremo.pcap.replica.json": {
+          "ficheros": 1,
+          "veces": 1,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        }
+      }
+    },
+    "B-x2": {
+      "pasos_esperados": 4,
+      "pasos": [
+        {
+          "paso": "extraer",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/extraer_v2.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x2/cap --salida extraccion",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796964671.859,
+          "fin": 1796965363.649,
+          "duracion_s": 691.8,
+          "cpu_user_s": 690.6,
+          "cpu_sys_s": 1.1,
+          "ru_maxrss_kb": 90460,
+          "pico_vmrss_kb": 90460,
+          "pico_vmhwm_kb": 90460,
+          "pico_vmsize_kb": 98952,
+          "pico_vmpeak_kb": 98952,
+          "margen_virtual_kib": 3901048,
+          "libre_min": 131623165952,
+          "du_trabajo_max": 550563768,
+          "du_trabajo_final": 533147367,
+          "muestras": 2746
+        },
+        {
+          "paso": "verificar",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/verificar_v2.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x2/cap --salida extraccion --max-filas 40 --historia-s 230",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796965363.735,
+          "fin": 1796966503.416,
+          "duracion_s": 1139.7,
+          "cpu_user_s": 1135.5,
+          "cpu_sys_s": 3.9,
+          "ru_maxrss_kb": 201520,
+          "pico_vmrss_kb": 197220,
+          "pico_vmhwm_kb": 201520,
+          "pico_vmsize_kb": 208084,
+          "pico_vmpeak_kb": 212484,
+          "margen_virtual_kib": 3787516,
+          "libre_min": 131642208256,
+          "du_trabajo_max": 533773370,
+          "du_trabajo_final": 533794459,
+          "muestras": 4525
+        },
+        {
+          "paso": "calidad_copias",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/copias_espejo.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x2/cap/pcap --salida calidad-copias-espejo.json --detalle-umbral 0.4",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796966503.496,
+          "fin": 1796966645.3,
+          "duracion_s": 141.8,
+          "cpu_user_s": 141.2,
+          "cpu_sys_s": 0.5,
+          "ru_maxrss_kb": 185564,
+          "pico_vmrss_kb": 183132,
+          "pico_vmhwm_kb": 185564,
+          "pico_vmsize_kb": 192404,
+          "pico_vmpeak_kb": 194904,
+          "margen_virtual_kib": 3805096,
+          "libre_min": 131648929792,
+          "du_trabajo_max": 533869536,
+          "du_trabajo_final": 534542087,
+          "muestras": 563
+        },
+        {
+          "paso": "calidad_extremo",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/comparar_extremo.py --extremo /home/m4rk/medir-cierre-v2-20261211-r2/B-x2/extremo.pcap --sensor /home/m4rk/medir-cierre-v2-20261211-r2/B-x2/cap/pcap --salida calidad-extremo.json",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796966645.384,
+          "fin": 1796966723.622,
+          "duracion_s": 78.2,
+          "cpu_user_s": 77.7,
+          "cpu_sys_s": 0.6,
+          "ru_maxrss_kb": 432512,
+          "pico_vmrss_kb": 431744,
+          "pico_vmhwm_kb": 432512,
+          "pico_vmsize_kb": 441544,
+          "pico_vmpeak_kb": 442416,
+          "margen_virtual_kib": 3557584,
+          "libre_min": 131646201856,
+          "du_trabajo_max": 534584076,
+          "du_trabajo_final": 534770313,
+          "muestras": 311
+        }
+      ],
+      "muestras": {
+        "extraer": {
+          "n": 2746,
+          "n_coincide": true,
+          "sha256_original": "68ad00d13de1d424deaea6e724cf6a4a2e39858c647669576e437fbe45c46754",
+          "maximos_recalculados": {
+            "VmRSS": 90460,
+            "VmHWM": 90460,
+            "VmSize": 98952,
+            "VmPeak": 98952,
+            "du_trabajo": 550563768
+          },
+          "libre_min_recalculado": 131623165952
+        },
+        "verificar": {
+          "n": 4525,
+          "n_coincide": true,
+          "sha256_original": "92d32bb97271da13e03b28f1442f21ad4a7821e84aa9aca7c7fd1fa14405aae9",
+          "maximos_recalculados": {
+            "VmRSS": 197220,
+            "VmHWM": 201520,
+            "VmSize": 208084,
+            "VmPeak": 212484,
+            "du_trabajo": 533773370
+          },
+          "libre_min_recalculado": 131642208256
+        },
+        "calidad_copias": {
+          "n": 563,
+          "n_coincide": true,
+          "sha256_original": "fac63fe47d3a034fef20ede64803982436b4663ebdc1a9348d91bfd90445e9af",
+          "maximos_recalculados": {
+            "VmRSS": 183132,
+            "VmHWM": 185564,
+            "VmSize": 192404,
+            "VmPeak": 194904,
+            "du_trabajo": 533869536
+          },
+          "libre_min_recalculado": 131648929792
+        },
+        "calidad_extremo": {
+          "n": 311,
+          "n_coincide": true,
+          "sha256_original": "06dc8260f095c1d84d11573189fd17c26f2c209088e3d6382ada5c351500bf63",
+          "maximos_recalculados": {
+            "VmRSS": 431744,
+            "VmHWM": 432512,
+            "VmSize": 441544,
+            "VmPeak": 442416,
+            "du_trabajo": 534584076
+          },
+          "libre_min_recalculado": 131646201856
+        }
+      },
+      "replicas": {
+        "cap/pcap/manifiesto-replica.json": {
+          "ficheros": 1716,
+          "veces": 2,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        },
+        "cap/eve/manifiesto-replica.json": {
+          "ficheros": 2,
+          "veces": 2,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        },
+        "extremo.pcap.replica.json": {
+          "ficheros": 1,
+          "veces": 2,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        }
+      }
+    },
+    "B-x4": {
+      "pasos_esperados": 4,
+      "pasos": [
+        {
+          "paso": "extraer",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/extraer_v2.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x4/cap --salida extraccion",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796966831.229,
+          "fin": 1796968226.184,
+          "duracion_s": 1395.0,
+          "cpu_user_s": 1390.9,
+          "cpu_sys_s": 2.9,
+          "ru_maxrss_kb": 93464,
+          "pico_vmrss_kb": 93464,
+          "pico_vmhwm_kb": 93464,
+          "pico_vmsize_kb": 102868,
+          "pico_vmpeak_kb": 102868,
+          "margen_virtual_kib": 3897132,
+          "libre_min": 130500206592,
+          "du_trabajo_max": 1091832950,
+          "du_trabajo_final": 1066714012,
+          "muestras": 5507
+        },
+        {
+          "paso": "verificar",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/verificar_v2.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x4/cap --salida extraccion --max-filas 40 --historia-s 230",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796968226.273,
+          "fin": 1796970637.275,
+          "duracion_s": 2411.0,
+          "cpu_user_s": 2402.1,
+          "cpu_sys_s": 7.0,
+          "ru_maxrss_kb": 225500,
+          "pico_vmrss_kb": 225500,
+          "pico_vmhwm_kb": 225500,
+          "pico_vmsize_kb": 236860,
+          "pico_vmpeak_kb": 236860,
+          "margen_virtual_kib": 3763140,
+          "libre_min": 130537889792,
+          "du_trabajo_max": 1068052657,
+          "du_trabajo_final": 1068070972,
+          "muestras": 9519
+        },
+        {
+          "paso": "calidad_copias",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/copias_espejo.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x4/cap/pcap --salida calidad-copias-espejo.json --detalle-umbral 0.4",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796970637.387,
+          "fin": 1796970921.958,
+          "duracion_s": 284.6,
+          "cpu_user_s": 283.0,
+          "cpu_sys_s": 1.4,
+          "ru_maxrss_kb": 308080,
+          "pico_vmrss_kb": 306032,
+          "pico_vmhwm_kb": 308080,
+          "pico_vmsize_kb": 315152,
+          "pico_vmpeak_kb": 317200,
+          "margen_virtual_kib": 3682800,
+          "libre_min": 130537234432,
+          "du_trabajo_max": 1068220980,
+          "du_trabajo_final": 1069563054,
+          "muestras": 1124
+        },
+        {
+          "paso": "calidad_extremo",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/comparar_extremo.py --extremo /home/m4rk/medir-cierre-v2-20261211-r2/B-x4/extremo.pcap --sensor /home/m4rk/medir-cierre-v2-20261211-r2/B-x4/cap/pcap --salida calidad-extremo.json",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796970922.045,
+          "fin": 1796971078.485,
+          "duracion_s": 156.4,
+          "cpu_user_s": 155.0,
+          "cpu_sys_s": 1.4,
+          "ru_maxrss_kb": 843872,
+          "pico_vmrss_kb": 843872,
+          "pico_vmhwm_kb": 843872,
+          "pico_vmsize_kb": 857116,
+          "pico_vmpeak_kb": 857116,
+          "margen_virtual_kib": 3142884,
+          "libre_min": 130536955904,
+          "du_trabajo_max": 1069646831,
+          "du_trabajo_final": 1069989357,
+          "muestras": 618
+        }
+      ],
+      "muestras": {
+        "extraer": {
+          "n": 5507,
+          "n_coincide": true,
+          "sha256_original": "5105c70acced4db848e1d676e55d50443453e2579b6a0097da7d9cec8e1b1528",
+          "maximos_recalculados": {
+            "VmRSS": 93464,
+            "VmHWM": 93464,
+            "VmSize": 102868,
+            "VmPeak": 102868,
+            "du_trabajo": 1091832950
+          },
+          "libre_min_recalculado": 130500206592
+        },
+        "verificar": {
+          "n": 9519,
+          "n_coincide": true,
+          "sha256_original": "0b6be5d07c85afce4658e4205b3d117be2ce29d68060e766054038a9104214de",
+          "maximos_recalculados": {
+            "VmRSS": 225500,
+            "VmHWM": 225500,
+            "VmSize": 236860,
+            "VmPeak": 236860,
+            "du_trabajo": 1068052657
+          },
+          "libre_min_recalculado": 130537889792
+        },
+        "calidad_copias": {
+          "n": 1124,
+          "n_coincide": true,
+          "sha256_original": "1c7c009a645f8aefc1114c949b9818e786f3e70c40f3013dd3d3e0bbb5427a31",
+          "maximos_recalculados": {
+            "VmRSS": 306032,
+            "VmHWM": 308080,
+            "VmSize": 315152,
+            "VmPeak": 317200,
+            "du_trabajo": 1068220980
+          },
+          "libre_min_recalculado": 130537234432
+        },
+        "calidad_extremo": {
+          "n": 618,
+          "n_coincide": true,
+          "sha256_original": "59369cd15fff421975a60a8dc154a0f95b778e449eb5379e9adbc4ab5390a54a",
+          "maximos_recalculados": {
+            "VmRSS": 843872,
+            "VmHWM": 843872,
+            "VmSize": 857116,
+            "VmPeak": 857116,
+            "du_trabajo": 1069646831
+          },
+          "libre_min_recalculado": 130536955904
+        }
+      },
+      "replicas": {
+        "cap/pcap/manifiesto-replica.json": {
+          "ficheros": 3432,
+          "veces": 4,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        },
+        "cap/eve/manifiesto-replica.json": {
+          "ficheros": 4,
+          "veces": 4,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        },
+        "extremo.pcap.replica.json": {
+          "ficheros": 1,
+          "veces": 4,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        }
+      }
+    },
+    "B-x8": {
+      "pasos_esperados": 3,
+      "pasos": [
+        {
+          "paso": "extraer",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/extraccion/extraer_v2.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x8/cap --salida extraccion",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796971294.461,
+          "fin": 1796974141.044,
+          "duracion_s": 2846.6,
+          "cpu_user_s": 2834.9,
+          "cpu_sys_s": 7.4,
+          "ru_maxrss_kb": 95116,
+          "pico_vmrss_kb": 95116,
+          "pico_vmhwm_kb": 95116,
+          "pico_vmsize_kb": 104272,
+          "pico_vmpeak_kb": 104272,
+          "margen_virtual_kib": 3895728,
+          "libre_min": 128314707968,
+          "du_trabajo_max": 2175326602,
+          "du_trabajo_final": 2133854859,
+          "muestras": 11118
+        },
+        {
+          "paso": "calidad_copias",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/copias_espejo.py /home/m4rk/medir-cierre-v2-20261211-r2/B-x8/cap/pcap --salida calidad-copias-espejo.json --detalle-umbral 0.4",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796974141.154,
+          "fin": 1796974728.06,
+          "duracion_s": 586.9,
+          "cpu_user_s": 578.0,
+          "cpu_sys_s": 4.8,
+          "ru_maxrss_kb": 555276,
+          "pico_vmrss_kb": 553100,
+          "pico_vmhwm_kb": 555276,
+          "pico_vmsize_kb": 562908,
+          "pico_vmpeak_kb": 564956,
+          "margen_virtual_kib": 3435044,
+          "libre_min": 128353288192,
+          "du_trabajo_max": 2134171100,
+          "du_trabajo_final": 2136841254,
+          "muestras": 2293
+        },
+        {
+          "paso": "calidad_extremo",
+          "orden": "ionice -c3 python3 /home/m4rk/medir-cierre-v2-20261211-r2/codigo/captura/comparar_extremo.py --extremo /home/m4rk/medir-cierre-v2-20261211-r2/B-x8/extremo.pcap --sensor /home/m4rk/medir-cierre-v2-20261211-r2/B-x8/cap/pcap --salida calidad-extremo.json",
+          "limite_as_kib": 4000000,
+          "nice": 19,
+          "rc": 0,
+          "inicio": 1796974728.174,
+          "fin": 1796975042.524,
+          "duracion_s": 314.3,
+          "cpu_user_s": 310.1,
+          "cpu_sys_s": 3.4,
+          "ru_maxrss_kb": 1668332,
+          "pico_vmrss_kb": 1660524,
+          "pico_vmhwm_kb": 1668332,
+          "pico_vmsize_kb": 1678480,
+          "pico_vmpeak_kb": 1686036,
+          "margen_virtual_kib": 2313964,
+          "libre_min": 128349822976,
+          "du_trabajo_max": 2137007817,
+          "du_trabajo_final": 2137664120,
+          "muestras": 1228
+        }
+      ],
+      "muestras": {
+        "extraer": {
+          "n": 11118,
+          "n_coincide": true,
+          "sha256_original": "3c9fe32fe74e295713cffd12236a5be21873499a112c898e801004f167a8ffb7",
+          "maximos_recalculados": {
+            "VmRSS": 95116,
+            "VmHWM": 95116,
+            "VmSize": 104272,
+            "VmPeak": 104272,
+            "du_trabajo": 2175326602
+          },
+          "libre_min_recalculado": 128314707968
+        },
+        "calidad_copias": {
+          "n": 2293,
+          "n_coincide": true,
+          "sha256_original": "6edbf387a9575ddea10719a43cb4aece1000b1a799dcc16b1f3199423a508899",
+          "maximos_recalculados": {
+            "VmRSS": 553100,
+            "VmHWM": 555276,
+            "VmSize": 562908,
+            "VmPeak": 564956,
+            "du_trabajo": 2134171100
+          },
+          "libre_min_recalculado": 128353288192
+        },
+        "calidad_extremo": {
+          "n": 1228,
+          "n_coincide": true,
+          "sha256_original": "1b38e7803d29d6cee72a62c542fdf19ada3921c3c5a6ba2c08178d07a8753ba2",
+          "maximos_recalculados": {
+            "VmRSS": 1660524,
+            "VmHWM": 1668332,
+            "VmSize": 1678480,
+            "VmPeak": 1686036,
+            "du_trabajo": 2137007817
+          },
+          "libre_min_recalculado": 128349822976
+        }
+      },
+      "replicas": {
+        "cap/pcap/manifiesto-replica.json": {
+          "ficheros": 6864,
+          "veces": 8,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        },
+        "cap/eve/manifiesto-replica.json": {
+          "ficheros": 8,
+          "veces": 8,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        },
+        "extremo.pcap.replica.json": {
+          "ficheros": 1,
+          "veces": 8,
+          "desfase_s": 7200,
+          "fallos_hash": []
+        }
+      }
+    }
+  },
+  "limites": [
+    "No se exportan salidas que puedan contener paquetes o transacciones.",
+    "Los hashes de entradas privadas solo se cotejan en laboratorio."
+  ],
+  "copias_y_originales": {
+    "copia": {
+      "rc": 0,
+      "lineas": 870,
+      "stdout_sha256": "a0974bda328d1d7c4ef4360ed0ae963ff0e6c6165cbe634579eb7a0f9f95f8a5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original": {
+      "rc": 0,
+      "lineas": 870,
+      "stdout_sha256": "a0974bda328d1d7c4ef4360ed0ae963ff0e6c6165cbe634579eb7a0f9f95f8a5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

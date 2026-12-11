@@ -28,3 +28,18 @@ La revisión estática y los límites de escala están en `REVISION-CIERRE.md`.
 privado de 2.142 filas: 28 características idénticas; diferencias de identificadores
 y rutas de copia. `colectar_medicion.py` selecciona muestras y hashes sin publicar
 PCAP/EVE; `evaluar_medicion.py` aplica la aceptación fijada al resumen de cierre.
+
+
+## Cierre final
+
+| Conclusión | Evidencia | Tipo de verificación |
+|---|---|---|
+| 25 pasos correctos, duración y recursos | `medicion-r2-final/resumen.json`, `*/pasos.jsonl`, `*/muestras-*.jsonl.gz` | Muestras completas; máximos y duración recalculados |
+| Réplicas completas e integridad | `medicion-r2-final/plan-escala.json`, manifiestos por fase, `SHA256SUMS` | Nombres/hash del extracto recalculados; contenido cotejado en privado |
+| Decisión final offline | `verificar_final_r2.py`, `resultado-final-r2.json` | Reproducible con Python |
+| Instalación y respaldos coordinados | `precheck-final-despliegue.json`, `coordinacion-despliegue.json` | Registros de los cuatro equipos |
+| Hashes instalados, rutas y 43 regresiones | `verificacion-despliegue.json` | Verificación sobre código instalado, sin experimento |
+| Resultado y límites del presupuesto | `CIERRE-FINAL.md`, presupuesto v4 anterior | Comparación de hipótesis, sin certificar 49 h |
+
+Los scripts `*_final.py` y `recoger_final_r2.py` documentan la orquestación realizada;
+no son órdenes para repetir automáticamente una instalación o una medición.
