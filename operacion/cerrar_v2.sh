@@ -10,7 +10,18 @@ set -euo pipefail
 ID=${1:?ID}
 CL=/home/adminclientes/cyberflow-v2; S1=/home/m4rk/cyberflow-v2
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
-E=$HOME/cyberflow-v2/ejecuciones/$ID
+# Ejecuciones anteriores al 10-dic se cierran donde están (~/cyberflow-v2/ejecuciones). Las nuevas viven en
+# /srv/cf-datos/ejecuciones: si el volumen no es conforme no se cierra (sin vuelta a la raíz).
+if [ -d "$HOME/cyberflow-v2/ejecuciones/$ID" ]; then
+  E=$HOME/cyberflow-v2/ejecuciones/$ID
+else
+  VD=$HOME/cyberflow-v2/codigo/operacion/volumen_datos.py
+  EJ=$(python3 "$VD" ruta ejecuciones) || { echo "volumen /srv/cf-datos no conforme: no se cierra" >&2; exit 4; }
+  TMPV=$(python3 "$VD" ruta tmp) || { echo "volumen /srv/cf-datos no conforme: no se cierra" >&2; exit 4; }
+  export TMPDIR=$TMPV
+  E=$EJ/$ID
+  [ -d "$E" ] || { echo "ejecución $ID no encontrada en $EJ" >&2; exit 2; }
+fi
 P=$S1/pruebas/$ID
 if [ -f "$E/lanzamiento.json" ]; then
   CONTROL_TIEMPO_DIR=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("control_temporal_c10") or "")' "$E/lanzamiento.json")

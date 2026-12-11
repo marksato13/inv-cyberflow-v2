@@ -316,7 +316,11 @@ class Guiones(unittest.TestCase):
         self.assertLess(guardar, comprobar)
         self.assertLess(comprobar, abortar)
         self.assertLess(abortar, generar)
-        self.assertIn('E=$HOME/cyberflow-v2/ejecuciones/$ID; mkdir "$E"', t)
+        # 10-dic: la ejecución vive en el volumen de datos, comprobado antes de crear nada; sin vuelta a $HOME.
+        self.assertIn('E=$EJ/$ID; mkdir "$E"', t)
+        self.assertLess(t.index('volumen_datos.py" ruta ejecuciones) || {'), t.index('E=$EJ/$ID'))
+        self.assertLess(t.index('export TMPDIR=$TMPV'), t.index('E=$EJ/$ID'))
+        self.assertNotIn('E=$HOME/cyberflow-v2/ejecuciones', t)
 
     def test_lanzar_crea_candado_antes_de_todo_y_lo_quita_al_deshacer(self):
         t = (RAIZ / "operacion" / "lanzar_v2.sh").read_text(encoding="utf-8")

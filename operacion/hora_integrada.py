@@ -51,6 +51,60 @@ def lineas_completas(path):
     return [json.loads(x) for x in texto.split('\n')[:-1]]
 
 
+class SerieVips:
+    """Lectura incremental de vigilante-vips.jsonl (10-dic, 49 h).
+
+    Equivale a validar_reloj_vips.validar(lineas_completas(ruta), ...) sobre el contenido actual, pero
+    solo lee las filas nuevas terminadas en salto de linea y conserva el estado acumulado de identidad
+    (validar_reloj_vips._Identidad: sin listas de filas), la ultima fila y el numero de filas. Memoria
+    acotada y coste por llamada proporcional a lo nuevo. Si el fichero fue sustituido, truncado o su
+    ultima fila consumida ya no coincide, se relee desde el principio (misma semantica que la lectura
+    integra). Una fila ilegible lanza ValueError sin avanzar: cada llamada posterior vuelve a fallar.
+    """
+
+    def __init__(self, ruta):
+        self.ruta = Path(ruta)
+        self._reiniciar()
+
+    def _reiniciar(self, ident=None):
+        import validar_reloj_vips as vip
+        self.estado, self.ultima, self.pos, self.ident, self.cola = vip._Identidad(), None, 0, ident, b''
+
+    def actualizar(self):
+        with self.ruta.open('rb') as f:
+            st = os.fstat(f.fileno())
+            ident = (st.st_dev, st.st_ino)
+            coherente = self.ident == ident and st.st_size >= self.pos
+            if coherente and self.cola:
+                f.seek(self.pos - len(self.cola))
+                coherente = f.read(len(self.cola)) == self.cola
+            if not coherente:
+                self._reiniciar(ident)
+            f.seek(self.pos)
+            for raw in f:
+                if not raw.endswith(b'\n'):
+                    break                                   # escritura en curso
+                fila = json.loads(raw.decode('utf-8'))   # como lineas_completas: sin BOM
+                self.estado.consumir(fila)
+                self.ultima, self.cola = fila, raw
+                self.pos += len(raw)
+        return self
+
+    def resumen(self, desde, hasta):
+        return self.estado.resumen(desde, hasta)
+
+
+_series = {}
+
+
+def serie_vips(ruta):
+    """Lector incremental por proceso y por fichero (supervisor, vigia, control temporal)."""
+    clave = str(Path(ruta).resolve())
+    if clave not in _series:
+        _series[clave] = SerieVips(ruta)
+    return _series[clave].actualizar()
+
+
 def evento(base, tipo, **datos):
     with (Path(base) / 'registro.jsonl').open('a', encoding='utf-8', newline='\n') as f:
         f.write(json.dumps(dict(epoch=time.time(), tipo=tipo, **datos), ensure_ascii=False) + '\n')
@@ -96,29 +150,30 @@ def decidir(base, t0, ahora):
             return dict(estado='fallo', motivo='tanda_fuera_de_plazo:ntp_final_ausente')
         return dict(estado='pendiente', motivo='ntp_final_ausente')
     try:
-        filas = lineas_completas(base / 'vigilante-vips.jsonl')
+        # Lectura incremental (49 h): mismo resultado que validar(lineas_completas(...)) sin releer el fichero.
+        serie = serie_vips(base / 'vigilante-vips.jsonl')
     except (OSError, ValueError) as e:
         return dict(estado='fallo', motivo='identidad_ilegible:' + type(e).__name__,
                     auditoria=auditar(sensor, dc1, dict(estado='indeterminado', problemas=[],
                                       insuficiencias=['archivo de identidad ilegible']), MODO))
-    ident = vip.validar(filas, desde, hasta)
+    ident = serie.resumen(desde, hasta)
     previa = auditar(sensor, dc1, dict(estado='valido'), MODO)
-    tiempos = [x.get('wall_ns', 0) / 1e9 for x in filas if isinstance(x, dict) and x.get('equipo') == 'vips']
+    e = serie.estado   # primero/ultimo: primera y ultima lectura 'vips'; filas: todas las filas completas
     solo_extremo_final = (ident['estado'] == 'indeterminado' and not ident['problemas'] and
                           ident['insuficiencias'] == ['cobertura de identidad incompleta'] and
-                          bool(tiempos) and tiempos[0] <= desde and tiempos[-1] < hasta)
+                          e.lecturas > 0 and e.primero <= desde and e.ultimo < hasta)
     if solo_extremo_final and previa['estado'] == APTO and not vencido:
-        return dict(estado='pendiente', motivo='identidad_sin_extremo_final', lecturas=len(filas))
+        return dict(estado='pendiente', motivo='identidad_sin_extremo_final', lecturas=e.filas)
     val = auditar(sensor, dc1, ident, MODO)
     if val['estado'] == APTO and not vencido:
-        return dict(estado='apta', auditoria=val, lecturas=len(filas))
+        return dict(estado='apta', auditoria=val, lecturas=e.filas)
     if val['estado'] == APTO:
         motivo = 'tanda_fuera_de_plazo:decision_tras_fin_tanda'
     elif solo_extremo_final and previa['estado'] == APTO:
         motivo = 'tanda_fuera_de_plazo:identidad_sin_extremo_final'
     else:
         motivo = 'tanda_no_conforme'
-    return dict(estado='fallo', motivo=motivo, auditoria=val, lecturas=len(filas))
+    return dict(estado='fallo', motivo=motivo, auditoria=val, lecturas=e.filas)
 
 
 def comprobar(base, ahora=None, vivo=None, solo_preflight=False):
@@ -158,7 +213,9 @@ def comprobar(base, ahora=None, vivo=None, solo_preflight=False):
                 if not r['ok']:
                     return no('exceso_observado' if r.get('fallos') else 'observacion_insuficiente', json.dumps(r))
             try:
-                ultima = lineas_completas(base / 'vigilante-vips.jsonl')[-1]
+                ultima = serie_vips(base / 'vigilante-vips.jsonl').ultima
+                if ultima is None:
+                    raise IndexError('sin filas completas')
                 marca = float(ultima['wall_ns']) / 1e9
                 if ultima.get('alerta'):
                     return no('alerta_reloj', ultima['alerta'])
@@ -415,7 +472,7 @@ def ejecutar(base, supervisor_factory=Supervisor, preflight=precondiciones, relo
             guardar(base / f'cierre-vigilante-{rol}.json', obs)
             if not obs['ok']:
                 raise RuntimeError('cierre_vigilante_no_conforme:' + rol)
-        ident = vip.validar(lineas_completas(base / 'vigilante-vips.jsonl'), x['p'], x['hora'][-1] + AUDITORIA_DESDE)
+        ident = serie_vips(base / 'vigilante-vips.jsonl').resumen(x['p'], x['hora'][-1] + AUDITORIA_DESDE)
         guardar(base / 'serie-identidad.json', ident)
         if ident['estado'] != 'valido':
             raise RuntimeError('identidad_serie_no_valida')

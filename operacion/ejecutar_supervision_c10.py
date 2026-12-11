@@ -91,8 +91,28 @@ def verificar_scripts(base, regla="historica_025"):
         raise RuntimeError("hash remoto de sonda/vigilante ausente o distinto")
 
 
+def _cola(ruta, bloque=65536):
+    """Final de ruta con la ultima fila completa entera, sin cargar el fichero (10-dic, 49 h).
+
+    Devuelve lo mismo que read_text(encoding="utf-8-sig") a efectos de ultima_linea: si hace falta leer
+    hasta el principio, el texto completo; si no, desde el salto anterior a la ultima fila completa."""
+    with Path(ruta).open("rb") as f:
+        tam = f.seek(0, 2)
+        n = bloque
+        while True:
+            ini = max(0, tam - n)
+            f.seek(ini)
+            datos = f.read(tam - ini)
+            fin = datos.rfind(b"\n")                       # fin de la ultima fila completa
+            previo = datos.rfind(b"\n", 0, fin) if fin > 0 else -1
+            if ini == 0:
+                return datos.decode("utf-8-sig")
+            if previo >= 0:
+                return datos[previo + 1:].decode("utf-8")
+            n *= 4
+
 def ultima_linea(ruta):
-    texto = ruta.read_text(encoding="utf-8-sig")
+    texto = _cola(ruta)
     # Un fragmento sin salto final es una escritura en curso: se usa la ultima
     # fila completa. Sin ninguna fila completa sigue siendo ilegible.
     lineas = texto.split("\n")[:-1] if "\n" in texto else texto.splitlines()

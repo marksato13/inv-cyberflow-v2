@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import calendario_hora as cal
+import volumen_datos as vd
 from hora_integrada import guardar, REQUISITOS, HOSTS as HOSTS_NTP
 
 HOSTS = dict(HOSTS_NTP, clientes='clientes', srvdmz='srvdmz')
@@ -90,10 +91,13 @@ def ejecutar(base):
     record('aislamiento_v1', dict(exclusion=excl, preflight_lab=lineas), excl['rc'] == 0 and res.get('exclusion_v1') == 'ok'
            and res.get('agente_v1_sombra') == 'ok')
     record('span', lineas, lab.returncode == 0 and all(v == 'ok' for v in res.values()))
-    bas = ssh('localhost', 'df -B1M --output=avail ~ | tail -1')
-    libre = int(bas['stdout'].strip() or 0) if bas['stdout'].strip().isdigit() else 0
-    record('almacenamiento', dict(bastion=bas, bastion_min_mb=BASTION_MIN_MB, sensor1=res.get('sensor1_espacio')),
-           libre >= BASTION_MIN_MB and res.get('sensor1_espacio') == 'ok')
+    # Bastión: volumen /srv/cf-datos montado (ext4, LABEL=cf-datos, distinto de la raíz), en rw, con
+    # escritura+fsync comprobada y espacio; y el directorio del intento dentro de él. Sin alternativa.
+    vol = vd.comprobar(minimo_mb=BASTION_MIN_MB)
+    en_vol = vd.dentro(base)
+    record('almacenamiento', dict(bastion_volumen=vol, directorio_en_volumen=en_vol, bastion_min_mb=BASTION_MIN_MB,
+                                  sensor1=res.get('sensor1_espacio')),
+           vol['ok'] and en_vol and res.get('sensor1_espacio') == 'ok')
     ref = dict(eve=ssh('sensor1', 'f=/var/log/suricata/v2/eve.json; echo $(( $(date +%s) - $(stat -c %Y $f) ))'),
                anillo=res.get('sensor1_anillo'), servidor_dmz=res.get('servidor_v2'),
                dc1_registro=ssh(HOSTS['dc1'], 'test -f /home/dcadmin/cyberflow-v2/servidor/registro_dns_v2.py && echo ok'))

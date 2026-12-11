@@ -83,56 +83,73 @@ def corte():
             "a": a, "b": b}
 
 
-def validar(muestras, desde, hasta, max_gap_s=5):
-    problemas, insuficiencias = [], []
-    if not muestras:
-        return {"estado": "indeterminado", "problemas": [],
-                "insuficiencias": ["sin lecturas de identidad/CARP"]}
-    if any(not isinstance(x, dict) or x.get("equipo") != "vips" for x in muestras):
-        insuficiencias.append("lectura de identidad ilegible")
-    lecturas = [x for x in muestras if isinstance(x, dict) and x.get("equipo") == "vips"]
-    if not lecturas:
-        return {"estado": "indeterminado", "problemas": problemas,
-                "insuficiencias": insuficiencias}
-    tiempos = [x.get("wall_ns", 0) / 1e9 for x in lecturas]
-    if tiempos[0] > desde or tiempos[-1] < hasta:
-        insuficiencias.append("cobertura de identidad incompleta")
-    if any(b <= a or b-a > max_gap_s for a, b in zip(tiempos, tiempos[1:])):
-        insuficiencias.append("hueco o tiempo no creciente en identidad")
-    anclas = {}
-    for x in lecturas:
+class _Identidad:
+    def __init__(self, max_gap_s=5):
+        self.max_gap_s = max_gap_s
+        self.filas = self.lecturas = 0
+        self.primero = self.ultimo = None
+        self.problemas, self.insuficiencias = set(), set()
+        self.anclas = {}
+
+    def consumir(self, x):
+        self.filas += 1
+        problemas, insuficiencias, anclas = self.problemas, self.insuficiencias, self.anclas
+        if not isinstance(x, dict) or x.get("equipo") != "vips":
+            insuficiencias.add("lectura de identidad ilegible")
+            return
+        tiempo = x.get("wall_ns", 0) / 1e9
+        if self.lecturas == 0:
+            self.primero = tiempo
+        elif tiempo <= self.ultimo or tiempo - self.ultimo > self.max_gap_s:
+            insuficiencias.add("hueco o tiempo no creciente en identidad")
+        self.ultimo = tiempo
+        self.lecturas += 1
         for nombre, carp_esperado, hostname in (("a", "MASTER", "pfsense-a.ninjasec.lab"),
                                                 ("b", "BACKUP", "pfsense-b.ninjasec.lab")):
             entrada = x.get(nombre, {})
             estado = entrada.get("estado")
             if entrada.get("error") or not isinstance(estado, dict):
-                insuficiencias.append("consulta ilegible de " + nombre)
+                insuficiencias.add("consulta ilegible de " + nombre)
                 continue
             if entrada.get("recepcion_epoch", 0) - entrada.get("envio_epoch", 0) > 2:
-                insuficiencias.append("consulta lenta de " + nombre)
+                insuficiencias.add("consulta lenta de " + nombre)
             if estado.get("hostname") != hostname:
-                problemas.append("identidad de " + nombre + " distinta")
+                problemas.add("identidad de " + nombre + " distinta")
             clave = (estado.get("hostname"), estado.get("boot_sec"),
                      estado.get("pid"), estado.get("inicio"), estado.get("comando"))
             if nombre in anclas and clave != anclas[nombre]:
-                problemas.append("reinicio o cambio de ntpd en " + nombre)
+                problemas.add("reinicio o cambio de ntpd en " + nombre)
             anclas.setdefault(nombre, clave)
             for vlan, (ip, vhid) in VIP.items():
                 interfaz = estado.get("interfaces", {}).get(vlan, {})
                 if (interfaz.get("ip") != ip or interfaz.get("vhid") != int(vhid)
                         or interfaz.get("carp") != carp_esperado):
-                    problemas.append("CARP/IP cambió en " + nombre + "/" + vlan)
+                    problemas.add("CARP/IP cambió en " + nombre + "/" + vlan)
                 if estado.get("sockets", {}).get(ip) != estado.get("pid"):
-                    problemas.append("VIP atendida por otro daemon en " + nombre)
+                    problemas.add("VIP atendida por otro daemon en " + nombre)
             if entrada.get("recepcion_epoch", 0) < entrada.get("envio_epoch", 0):
-                insuficiencias.append("marcas de consulta invertidas")
-    if len(anclas) != 2:
-        insuficiencias.append("faltan ambos equipos")
-    estado = "fallo" if problemas else "indeterminado" if insuficiencias else "valido"
-    return {"estado": estado, "problemas": sorted(set(problemas)),
-            "insuficiencias": sorted(set(insuficiencias)),
-            "lecturas": len(lecturas), "desde_epoch": desde, "hasta_epoch": hasta,
-            "anclas": anclas}
+                insuficiencias.add("marcas de consulta invertidas")
+
+    def resumen(self, desde, hasta):
+        if not self.lecturas:
+            return {"estado": "indeterminado", "problemas": [], "insuficiencias":
+                    sorted(self.insuficiencias) if self.filas else ["sin lecturas de identidad/CARP"]}
+        faltas = self.insuficiencias.copy()
+        if self.primero > desde or self.ultimo < hasta:
+            faltas.add("cobertura de identidad incompleta")
+        if len(self.anclas) != 2:
+            faltas.add("faltan ambos equipos")
+        estado = "fallo" if self.problemas else "indeterminado" if faltas else "valido"
+        return {"estado": estado, "problemas": sorted(self.problemas), "insuficiencias": sorted(faltas),
+                "lecturas": self.lecturas, "desde_epoch": desde, "hasta_epoch": hasta,
+                "anclas": self.anclas.copy()}
+
+
+def validar(muestras, desde, hasta, max_gap_s=5):
+    identidad = _Identidad(max_gap_s)
+    for fila in muestras:
+        identidad.consumir(fila)
+    return identidad.resumen(desde, hasta)
 
 
 def vigilar(hasta, periodo=2):

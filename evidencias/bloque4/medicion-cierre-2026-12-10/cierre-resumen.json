@@ -1,0 +1,64 @@
+{
+ "inicio_epoch": 1796949030.492677,
+ "duracion_s": 800.0,
+ "muestras": 790,
+ "copia_entradas_bytes": 98103296,
+ "pico_disco_bytes": 128270336,
+ "pico_trabajo_bytes": 114847893,
+ "final_trabajo_bytes": 107158299,
+ "pico_tmp_sobre_inicio_bytes": 3694583,
+ "salidas_bytes": {
+  "calidad-extremo.json": 119021,
+  "cobertura": 3049678,
+  "fronteras.json": 397,
+  "calidad-copias-espejo.json": 336162,
+  "extraccion": 2248462,
+  "calidad-sonda.json": 2037,
+  "calidad-contraste-dns.csv": 1156669,
+  "calidad-contraste-dns.json": 2367555,
+  "conciliacion": 458107
+ },
+ "salidas_total_bytes": 9738088,
+ "rss_max_kb": {
+  "conciliar": 30336,
+  "cobertura": 68088,
+  "fronteras": 22528,
+  "extraer": 90396,
+  "verificar": 201164,
+  "calidad_copias": 127156,
+  "calidad_dns": 42084,
+  "calidad_extremo": 225992,
+  "metadatos": 29388,
+  "calidad_sonda": 22152
+ },
+ "rc": {
+  "conciliar": 0,
+  "cobertura": 0,
+  "fronteras": 0,
+  "extraer": 0,
+  "verificar": 0,
+  "calidad_copias": 0,
+  "calidad_dns": 0,
+  "calidad_extremo": 0,
+  "metadatos": 0,
+  "calidad_sonda": 0
+ },
+ "duracion_paso_s": {
+  "conciliar": 0.2,
+  "cobertura": 29.7,
+  "fronteras": 0.1,
+  "extraer": 344.9,
+  "verificar": 299.1,
+  "calidad_copias": 71.4,
+  "calidad_dns": 13.2,
+  "calidad_extremo": 39.2,
+  "metadatos": 0.6,
+  "calidad_sonda": 0.1
+ },
+ "salidas_iguales_al_cierre_original": {
+  "fronteras.json": true,
+  "cobertura/cobertura.csv": true,
+  "extraccion/ventanas_meta.csv": true,
+  "calidad-copias-espejo.json": true
+ }
+}

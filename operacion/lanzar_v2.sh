@@ -29,7 +29,12 @@ RETRASO_PRUEBA_S=${RETRASO_PRUEBA_S:-0}
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
 
 ID="V2-${TAG}-$(date -u +%Y%m%dT%H%M%SZ)"
-E=$HOME/cyberflow-v2/ejecuciones/$ID; mkdir "$E"  # nunca reutilizar un ID anterior
+# Salidas, copias intermedias y temporales en el volumen de datos /srv/cf-datos (10-dic). Si no está
+# montado, no es el esperado o no es escribible: no se lanza nada (sin vuelta a la raíz del bastión).
+EJ=$(python3 "$B/operacion/volumen_datos.py" ruta ejecuciones) || { echo "volumen /srv/cf-datos no conforme: no se lanza" >&2; exit 4; }
+TMPV=$(python3 "$B/operacion/volumen_datos.py" ruta tmp) || { echo "volumen /srv/cf-datos no conforme: no se lanza" >&2; exit 4; }
+export TMPDIR=$TMPV
+E=$EJ/$ID; mkdir "$E"  # nunca reutilizar un ID anterior
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/lanzamiento.jsonl"; }
 DUR=$(python3 -c "import json,sys;print(int(json.load(open(sys.argv[1]))['duracion_s']))" "$B/programas/$PROG")
 SHA=$(sha256sum "$B/programas/$PROG" | cut -c1-64)

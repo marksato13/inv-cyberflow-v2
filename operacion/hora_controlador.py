@@ -18,10 +18,12 @@ import time
 from pathlib import Path
 
 import calendario_hora as cal
+import volumen_datos as vd
 from hora_integrada import guardar, leer, sha
 
-ROOT = Path('/home/gadmin/cyberflow-v2')
+ROOT = Path('/home/gadmin/cyberflow-v2')   # solo código; los datos van a /srv/cf-datos (volumen_datos)
 OP = ROOT / 'codigo/operacion'
+EJECUCIONES = vd.RAIZ / 'ejecuciones'      # lanzar_v2.sh crea aquí <ID> desde el 10-dic
 REV = 'cyberflow-v2/revisiones/HORA-INT-20261207'
 REMOTO = {'sensor': dict(dir='/home/m4rk/' + REV + '/operacion', registros='/home/m4rk/' + REV + '/registros-{id}'),
           'dc1': dict(dir='/home/dcadmin/' + REV + '/operacion', registros='/home/dcadmin/' + REV + '/registros-{id}'),
@@ -95,7 +97,7 @@ class Controlador:
         return plan, x
 
     def detectar_ejecucion(self, antes):
-        nuevos = set((ROOT / 'ejecuciones').glob('V2-HORA-INT-*')) - antes
+        nuevos = set(EJECUCIONES.glob('V2-HORA-INT-*')) - antes
         return nuevos.pop() if len(nuevos) == 1 else None
 
     def lanzar_anclas(self, plan, x):
@@ -153,7 +155,16 @@ class Controlador:
         return dict(ok=r.returncode == 0, rc=r.returncode)
 
     def ejecutar(self):
+        # Volumen de datos antes de escribir nada: el directorio debe estar en /srv/cf-datos montado y
+        # escribible; si no, se sale con rc 4 sin crear el directorio (sin vuelta a la raíz).
+        vol = vd.comprobar(minimo_mb=vd.MINIMO_HORA_MB)
+        if not (vol['ok'] and vd.dentro(self.base.parent)):
+            print(json.dumps(dict(estado='no_iniciada', motivo='volumen_datos_no_conforme', base=str(self.base),
+                                  base_en_volumen=vd.dentro(self.base.parent), volumen=vol)), flush=True)
+            return 4
+        os.environ['TMPDIR'] = str(vd.ruta('tmp', minimo_mb=vd.MINIMO_HORA_MB))   # temporales de todos los hijos
         self.base.mkdir(parents=False, exist_ok=False)
+        guardar(self.base / 'volumen-datos.json', vol)
         plan, x = self.plan()
         try:
             r = self.run('preflight.json', ['python3', str(OP / 'preflight_hora.py'), str(self.base)], timeout=300)
@@ -177,7 +188,7 @@ class Controlador:
             if r.returncode:
                 raise RuntimeError('puerta_temporal_no_conforme')
             self.registrar(evento='tres_tandas_aprobadas_lanzador_unico')
-            antes = set((ROOT / 'ejecuciones').glob('V2-HORA-INT-*'))
+            antes = set(EJECUCIONES.glob('V2-HORA-INT-*'))
             env = dict(os.environ, CF_TIPO_EJECUCION='verificacion_dirigida', CF_CONTROL_TIEMPO_C10_DIR=str(self.base))
             r = self.run('lanzador-resultado.json', ['bash', str(OP / 'lanzar_v2.sh'), 'diagnostico-c10-60m.json', 'HORA-INT', '10'],
                          env=env, stdout_file='lanzador.log', timeout=x['desde'] - time.time() + 300)

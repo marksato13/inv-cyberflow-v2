@@ -1,0 +1,155 @@
+{
+ "horas": 49,
+ "version": 3,
+ "reserva": {
+  "regla": "necesidad <= 0.8 x libre_de_partida",
+  "fraccion": 0.2,
+  "base": "libre_de_partida",
+  "aclaracion": "20 % del espacio LIBRE al empezar, no del tamaño total del disco"
+ },
+ "temporales_cierre": {
+  "medido_bytes_por_hora": 11384177,
+  "margen": 2,
+  "cota_v2_sustituida_gb": {
+   "media_hora": 20.409,
+   "p95_sostenido": 36.539,
+   "pico_sostenido": 56.087
+  }
+ },
+ "equipos": {
+  "sensor1": {
+   "volumen": "/ (ubuntu-lv)",
+   "libre_partida_gb": 136.663,
+   "total_gb": 207.953,
+   "escenarios": {
+    "media_hora": {
+     "partes_gb": {
+      "capturas_pcap_gz": 8.31,
+      "eve_v2_crecimiento": 0.799,
+      "eve_copia_en_capturas": 0.899,
+      "pruebas_registros": 4.583,
+      "pruebas_resto": 0.809,
+      "temporales_cierre_medido": 1.116,
+      "multilayer_v3_csv_v1": 0.214,
+      "registros_v1_logrotate_cota": 0.5,
+      "journal": 0.11
+     },
+     "necesidad_gb": 17.34,
+     "libre_necesario_gb": 21.675,
+     "queda_tras_49h_gb": 119.323,
+     "queda_pct_del_libre": 87.3,
+     "cabe_con_reserva": true,
+     "referencia_20pct_del_total": {
+      "queda_gb": 119.323,
+      "minimo_gb": 41.591,
+      "cumple": true
+     }
+    },
+    "p95_sostenido": {
+     "partes_gb": {
+      "capturas_pcap_gz": 14.878,
+      "eve_v2_crecimiento": 1.431,
+      "eve_copia_en_capturas": 1.609,
+      "pruebas_registros": 6.653,
+      "pruebas_resto": 1.448,
+      "temporales_cierre_medido": 1.996,
+      "multilayer_v3_csv_v1": 0.32,
+      "registros_v1_logrotate_cota": 0.65,
+      "journal": 0.2
+     },
+     "necesidad_gb": 29.185,
+     "libre_necesario_gb": 36.481,
+     "queda_tras_49h_gb": 107.478,
+     "queda_pct_del_libre": 78.6,
+     "cabe_con_reserva": true,
+     "referencia_20pct_del_total": {
+      "queda_gb": 107.478,
+      "minimo_gb": 41.591,
+      "cumple": true
+     }
+    },
+    "pico_sostenido": {
+     "partes_gb": {
+      "capturas_pcap_gz": 22.837,
+      "eve_v2_crecimiento": 2.197,
+      "eve_copia_en_capturas": 2.469,
+      "pruebas_registros": 9.162,
+      "pruebas_resto": 2.223,
+      "temporales_cierre_medido": 3.063,
+      "multilayer_v3_csv_v1": 0.427,
+      "registros_v1_logrotate_cota": 0.8,
+      "journal": 0.3
+     },
+     "necesidad_gb": 43.478,
+     "libre_necesario_gb": 54.347,
+     "queda_tras_49h_gb": 93.185,
+     "queda_pct_del_libre": 68.2,
+     "cabe_con_reserva": true,
+     "referencia_20pct_del_total": {
+      "queda_gb": 93.185,
+      "minimo_gb": 41.591,
+      "cumple": true
+     }
+    }
+   }
+  },
+  "bastion": {
+   "volumen": "/srv/cf-datos (sda3)",
+   "libre_partida_gb": 79.627,
+   "total_gb": 83.953,
+   "escenarios": {
+    "media_hora": {
+     "partes_gb": {
+      "vigilantes_sin_comprimir": 3.068,
+      "otros": 0.067,
+      "auditor_eventos": 0.011
+     },
+     "necesidad_gb": 3.146,
+     "libre_necesario_gb": 3.932,
+     "queda_tras_49h_gb": 76.481,
+     "queda_pct_del_libre": 96.0,
+     "cabe_con_reserva": true,
+     "referencia_20pct_del_total": {
+      "queda_gb": 76.481,
+      "minimo_gb": 16.791,
+      "cumple": true
+     }
+    },
+    "p95_sostenido": {
+     "partes_gb": {
+      "vigilantes_sin_comprimir": 3.068,
+      "otros": 0.121,
+      "auditor_eventos": 0.011
+     },
+     "necesidad_gb": 3.2,
+     "libre_necesario_gb": 4.0,
+     "queda_tras_49h_gb": 76.427,
+     "queda_pct_del_libre": 96.0,
+     "cabe_con_reserva": true,
+     "referencia_20pct_del_total": {
+      "queda_gb": 76.427,
+      "minimo_gb": 16.791,
+      "cumple": true
+     }
+    },
+    "pico_sostenido": {
+     "partes_gb": {
+      "vigilantes_sin_comprimir": 3.068,
+      "otros": 0.185,
+      "auditor_eventos": 0.011
+     },
+     "necesidad_gb": 3.264,
+     "libre_necesario_gb": 4.08,
+     "queda_tras_49h_gb": 76.363,
+     "queda_pct_del_libre": 95.9,
+     "cabe_con_reserva": true,
+     "referencia_20pct_del_total": {
+      "queda_gb": 76.363,
+      "minimo_gb": 16.791,
+      "cumple": true
+     }
+    }
+   }
+  }
+ }
+}
