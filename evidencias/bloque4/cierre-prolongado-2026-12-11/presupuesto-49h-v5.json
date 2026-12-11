@@ -1,0 +1,128 @@
+{
+  "aprobacion_operativa": "pendiente",
+  "autoriza_ejecucion": false,
+  "controles_pendientes": [
+    "Medir crecimiento de otros servicios por montaje y refrescar la capacidad libre.",
+    "Medir coexistencia de PCAP originales/en cola y comprimidos, spill, temporales concurrentes y drenaje.",
+    "Validar el techo operativo de escritura por intervalo y la autentica secuencia de cierre."
+  ],
+  "crecimiento_en_reposo_bytes_h": {
+    "csv_v1": 3470569.6017994573,
+    "eve_v2": 8035332.448898184
+  },
+  "entradas_sha256": {
+    "crecimiento-proyeccion.json": "c0006d19c7e987fd920908fecf8c44a09787d3064e15c90a7586968ace445d65",
+    "presupuesto-49h-v4.json": "f764c9846e11da266136fd77a7867d0922706d75af7a6b584017ba9deb0c18f1",
+    "verificacion-despliegue.json": "e22f5b49e0a12108ddcbd67eea859cfbc8c7442c037e8ae35201c96ceb6c57cb"
+  },
+  "equipos": {
+    "bastion": {
+      "escenarios": {
+        "media_hora": {
+          "cabe_segun_hipotesis": true,
+          "libre_necesario_con_reserva_bytes": 7889736080,
+          "margen_sobre_reserva_bytes": 57357011136,
+          "necesidad_bytes": 6311788864,
+          "partes_bytes": {
+            "auditor_eventos": 11000000,
+            "gzip_coexistente_incompresible_provision": 3165788864,
+            "otros": 67000000,
+            "vigilantes_sin_comprimir": 3068000000
+          }
+        },
+        "p95_sostenido": {
+          "cabe_segun_hipotesis": true,
+          "libre_necesario_con_reserva_bytes": 7957236080,
+          "margen_sobre_reserva_bytes": 57303011136,
+          "necesidad_bytes": 6365788864,
+          "partes_bytes": {
+            "auditor_eventos": 11000000,
+            "gzip_coexistente_incompresible_provision": 3165788864,
+            "otros": 121000000,
+            "vigilantes_sin_comprimir": 3068000000
+          }
+        },
+        "pico_sostenido": {
+          "cabe_segun_hipotesis": true,
+          "libre_necesario_con_reserva_bytes": 8037236080,
+          "margen_sobre_reserva_bytes": 57239011136,
+          "necesidad_bytes": 6429788864,
+          "partes_bytes": {
+            "auditor_eventos": 11000000,
+            "gzip_coexistente_incompresible_provision": 3165788864,
+            "otros": 185000000,
+            "vigilantes_sin_comprimir": 3068000000
+          }
+        }
+      },
+      "libre_observado_bytes": 79586000000,
+      "reserva_bytes": 15917200000
+    },
+    "sensor1": {
+      "escenarios": {
+        "media_hora": {
+          "cabe_segun_hipotesis": true,
+          "libre_necesario_con_reserva_bytes": 45784062500,
+          "margen_sobre_reserva_bytes": 65868632444,
+          "necesidad_bytes": 36627250000,
+          "partes_bytes": {
+            "capturas_pcap_gz": 8310000000,
+            "csv_v1": 208250000,
+            "eve_copia_en_capturas": 899000000,
+            "eve_v2_crecimiento": 799000000,
+            "journal_provision_heredada": 110000000,
+            "pruebas_registros": 4583000000,
+            "pruebas_resto": 809000000,
+            "registros_v1_provision_heredada": 500000000,
+            "temporales_cierre_cota": 20409000000
+          }
+        },
+        "p95_sostenido": {
+          "cabe_segun_hipotesis": true,
+          "libre_necesario_con_reserva_bytes": 79725690948,
+          "margen_sobre_reserva_bytes": 38715329686,
+          "necesidad_bytes": 63780552758,
+          "partes_bytes": {
+            "capturas_pcap_gz": 14878000000,
+            "csv_v1": 372552758,
+            "eve_copia_en_capturas": 1609000000,
+            "eve_v2_crecimiento": 1431000000,
+            "journal_provision_heredada": 200000000,
+            "pruebas_registros": 6653000000,
+            "pruebas_resto": 1448000000,
+            "registros_v1_provision_heredada": 650000000,
+            "temporales_cierre_cota": 36539000000
+          }
+        },
+        "pico_sostenido": {
+          "cabe_segun_hipotesis": true,
+          "libre_necesario_con_reserva_bytes": 120808516938,
+          "margen_sobre_reserva_bytes": 5849068894,
+          "necesidad_bytes": 96646813550,
+          "partes_bytes": {
+            "capturas_pcap_gz": 22837000000,
+            "csv_v1": 571813550,
+            "eve_copia_en_capturas": 2469000000,
+            "eve_v2_crecimiento": 2197000000,
+            "journal_provision_heredada": 300000000,
+            "pruebas_registros": 9162000000,
+            "pruebas_resto": 2223000000,
+            "registros_v1_provision_heredada": 800000000,
+            "temporales_cierre_cota": 56087000000
+          }
+        }
+      },
+      "libre_observado_bytes": 128119853056,
+      "reserva_bytes": 25623970612
+    }
+  },
+  "horizonte_de_presupuesto_h": 49,
+  "limites": [
+    "Tasas de reposo medidas; no son estimaciones de pico. Se mantienen las partidas v4 de Sensor1.",
+    "Bastion: libre redondeado hacia abajo a partir del df publicado en MB.",
+    "Gzip: se prev\u00e9 101% del original m\u00e1s 64 MiB. Provisi\u00f3n presupuestaria, no garant\u00eda de cuota.",
+    "Se cuentan EVE fuente y copia, originales de vigilantes y gzip, as\u00ed como temporales heredados.",
+    "Reconciliar cualquier volumen adicional por encima de las partidas con medici\u00f3n y reserva positiva."
+  ],
+  "version": 5
+}

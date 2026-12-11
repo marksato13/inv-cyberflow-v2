@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import heapq
 import json
 import statistics
 import sys
@@ -53,24 +54,44 @@ def lista(xs):
     return {"total": len(xs), "detalles": xs[:LIMITE]}
 
 
+@dataclass
+class Cobertura:
+    cantidad: int = 0
+    primero: float | None = None
+    ultimo: float | None = None
+
+    def registrar(self, ts):
+        self.cantidad += 1
+        self.primero = ts if self.primero is None else min(self.primero, ts)
+        self.ultimo = ts if self.ultimo is None else max(self.ultimo, ts)
+
+
 def cargar(rutas, servidor):
-    paquetes, tiempos = [], []
+    paquetes, cobertura = [], Cobertura()
     for ruta in rutas:
         for ts, trama, _ in tramas(ruta):
-            tiempos.append(ts)
+            cobertura.registrar(ts)
             p = tcp(ts, trama)
             if p and ((p.destino == servidor and p.puerto_destino in (80, 443)) or
                       (p.origen == servidor and p.puerto_origen in (80, 443))):
                 paquetes.append(p)
-    return paquetes, tiempos
+    return paquetes, cobertura
 
 
 def agrupar(paquetes, ventana):
-    por_identidad = collections.defaultdict(list)
+    por_identidad = collections.defaultdict(collections.deque)
     eventos = []
+    pendientes = []
     for p in sorted(paquetes, key=lambda x: x.ts):
+        while pendientes and p.ts - pendientes[0][0] > ventana:
+            _, _, identidad = heapq.heappop(pendientes)
+            vencidos = por_identidad[identidad]
+            vencidos.popleft()
+            if not vencidos:
+                del por_identidad[identidad]
         # una copia del espejo nunca se repite en la misma VLAN: si ya está, es otra transmisión
-        previos = por_identidad[p.identidad]
+        identidad = p.identidad
+        previos = por_identidad[identidad]
         e = next((x for x in previos if p.ts - x.ts <= ventana and p.vlan not in x.vlan), None)
         if e is not None:
             e.copias += 1
@@ -78,8 +99,9 @@ def agrupar(paquetes, ventana):
         else:
             e = Evento(p, vlan={p.vlan})
             previos.append(e)
+            heapq.heappush(pendientes, (p.ts, len(eventos), identidad))
             eventos.append(e)
-    return sorted(eventos, key=lambda x: x.ts)
+    return eventos
 
 
 def base_y_sentido(p, servidor):
@@ -120,16 +142,20 @@ def separar(eventos, servidor, inicio, fin, adelanto_syn=0.0):
 
 
 def estimar(ext, sen):
-    difs = []
-    for clave in ext.keys() & sen.keys():
-        a, b = collections.defaultdict(list), collections.defaultdict(list)
-        for e, sentido in ext[clave]:
-            a[(sentido, e.p.identidad)].append(e.ts)
-        for e, sentido in sen[clave]:
-            b[(sentido, e.p.identidad)].append(e.ts)
-        for ident in a.keys() & b.keys():
-            difs.extend(y - x for x, y in zip(sorted(a[ident]), sorted(b[ident])))
-    return statistics.mean(difs) if difs else 0.0
+    def diferencias():
+        for clave in ext.keys() & sen.keys():
+            a, b = collections.defaultdict(list), collections.defaultdict(list)
+            for e, sentido in ext[clave]:
+                a[(sentido, e.p.identidad)].append(e.ts)
+            for e, sentido in sen[clave]:
+                b[(sentido, e.p.identidad)].append(e.ts)
+            for ident in a.keys() & b.keys():
+                yield from (y - x for x, y in zip(sorted(a[ident]), sorted(b[ident])))
+
+    try:
+        return statistics.mean(diferencias())
+    except statistics.StatisticsError:
+        return 0.0
 
 
 def emparejar(ext, sen, desfase, margen):
@@ -307,8 +333,8 @@ def ejecutar(a):
     eventos = agrupar(sp, a.ventana_copia_s)
     offload = any(p.longitud_ip > 1500 for p in ep)
     modo = "rangos" if offload else "paquetes"
-    inicio = max(min(et), min(st)) + a.margen_s if et and st else None
-    fin = min(max(et), max(st)) - a.margen_s if et and st else None
+    inicio = max(et.primero, st.primero) + a.margen_s if et.cantidad and st.cantidad else None
+    fin = min(et.ultimo, st.ultimo) - a.margen_s if et.cantidad and st.cantidad else None
     sin_periodo = inicio is None or inicio > fin
     if sin_periodo:
         inicio, fin = float("inf"), float("-inf")
@@ -335,12 +361,12 @@ def ejecutar(a):
     r.update({"version": 2, "parametros": {"servidor": a.servidor,
         "margen_s": a.margen_s, "ventana_copia_s": a.ventana_copia_s,
         "margen_par_s": a.margen_par_s},
-        "captura_extremo": {"fichero": str(a.extremo), "paquetes": len(et),
-            "primer_instante": min(et) if et else None,
-            "ultimo_instante": max(et) if et else None,
+        "captura_extremo": {"fichero": str(a.extremo), "paquetes": et.cantidad,
+            "primer_instante": et.primero,
+            "ultimo_instante": et.ultimo,
             "offload_detectado": offload,
             "tamaño_maximo_ip": max((p.longitud_ip for p in ep), default=0)},
-        "sensor": {"ficheros": [str(p) for p in rutas], "paquetes": len(st),
+        "sensor": {"ficheros": [str(p) for p in rutas], "paquetes": st.cantidad,
                    "eventos": len(eventos), "copias": sum(v.copias for v in eventos)},
         "periodo_comun": {"inicio": inicio if inicio != float("inf") else None,
                            "fin": fin if fin != float("-inf") else None},

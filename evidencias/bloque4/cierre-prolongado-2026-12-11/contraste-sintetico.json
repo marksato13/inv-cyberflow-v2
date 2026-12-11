@@ -1,0 +1,1361 @@
+{
+  "plataforma": "win32",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "concurrencia_procesos": 1,
+  "escalas": [
+    {
+      "tipo": "sintetico",
+      "conexiones_generadas": 1000,
+      "tramas_extremo": 6002,
+      "entradas": {
+        "extremo.pcap": {
+          "bytes": 439164,
+          "sha256": "c33c528bb83c8eea17db5773e3cd9b5891fa9f5c5257416e44cb1ff394a12e67"
+        },
+        "live-0001.pcap": {
+          "bytes": 926320,
+          "sha256": "d6d31ac9e379466a4620d04963f65fb05ca2fcc7c657061e4218eead22ac1e4d"
+        }
+      },
+      "archivos_bytes": 3861814,
+      "resultados": {
+        "anterior": {
+          "rc": 0,
+          "wall_s": 0.8317325999960303,
+          "muestras": [
+            {
+              "t_s": 0.026625600003171712,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 9142272,
+              "virtual_bytes": 4386746368
+            },
+            {
+              "t_s": 0.10249280001153238,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 11321344,
+              "virtual_bytes": 4386746368
+            },
+            {
+              "t_s": 0.15461950001190417,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 14725120,
+              "virtual_bytes": 4388646912
+            },
+            {
+              "t_s": 0.20635560000664555,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 16240640,
+              "virtual_bytes": 4390420480
+            },
+            {
+              "t_s": 0.25868860000628047,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 18280448,
+              "virtual_bytes": 4391772160
+            },
+            {
+              "t_s": 0.31053470002370887,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 19775488,
+              "virtual_bytes": 4392820736
+            },
+            {
+              "t_s": 0.36295560002326965,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 21782528,
+              "virtual_bytes": 4394668032
+            },
+            {
+              "t_s": 0.41474370000651106,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 24285184,
+              "virtual_bytes": 4396765184
+            },
+            {
+              "t_s": 0.46681370001169853,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 26472448,
+              "virtual_bytes": 4398862336
+            },
+            {
+              "t_s": 0.518445800000336,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 28635136,
+              "virtual_bytes": 4400959488
+            },
+            {
+              "t_s": 0.5696722000138834,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 34701312,
+              "virtual_bytes": 4406202368
+            },
+            {
+              "t_s": 0.6220801000017673,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 35368960,
+              "virtual_bytes": 4407250944
+            },
+            {
+              "t_s": 0.6741297999978997,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 36384768,
+              "virtual_bytes": 4408299520
+            },
+            {
+              "t_s": 0.7260262000199873,
+              "directorio_bytes": 1365484,
+              "rss_bytes": 37421056,
+              "virtual_bytes": 4409348096
+            },
+            {
+              "t_s": 0.7785721000109334,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 32768,
+              "virtual_bytes": 0
+            }
+          ],
+          "stderr": "",
+          "sha256": "3e616a30653f0f7fa3c2bcf8a7c296114854e930c4a528cc6c2d3b6f4991d767"
+        },
+        "candidato": {
+          "rc": 0,
+          "wall_s": 0.8637339000124484,
+          "muestras": [
+            {
+              "t_s": 0.021078499994473532,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 2494464,
+              "virtual_bytes": 4358950912
+            },
+            {
+              "t_s": 0.07376410000142641,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 11087872,
+              "virtual_bytes": 4386746368
+            },
+            {
+              "t_s": 0.12609700000029989,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 14761984,
+              "virtual_bytes": 4388646912
+            },
+            {
+              "t_s": 0.17854749999241903,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 17166336,
+              "virtual_bytes": 4390723584
+            },
+            {
+              "t_s": 0.23110340000130236,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 18710528,
+              "virtual_bytes": 4391772160
+            },
+            {
+              "t_s": 0.28331649999017827,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 20119552,
+              "virtual_bytes": 4393619456
+            },
+            {
+              "t_s": 0.3358537000021897,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 22073344,
+              "virtual_bytes": 4395716608
+            },
+            {
+              "t_s": 0.3872444999869913,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 24051712,
+              "virtual_bytes": 4396765184
+            },
+            {
+              "t_s": 0.4404283000039868,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 26189824,
+              "virtual_bytes": 4398862336
+            },
+            {
+              "t_s": 0.4938737000047695,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 28545024,
+              "virtual_bytes": 4400959488
+            },
+            {
+              "t_s": 0.5462401999975555,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 33656832,
+              "virtual_bytes": 4406202368
+            },
+            {
+              "t_s": 0.5987098999903537,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 33996800,
+              "virtual_bytes": 4407250944
+            },
+            {
+              "t_s": 0.6513889000052586,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 34725888,
+              "virtual_bytes": 4407250944
+            },
+            {
+              "t_s": 0.7040834999934305,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 35676160,
+              "virtual_bytes": 4408299520
+            },
+            {
+              "t_s": 0.757969400001457,
+              "directorio_bytes": 2613643,
+              "rss_bytes": 36429824,
+              "virtual_bytes": 4409348096
+            },
+            {
+              "t_s": 0.8104466999939177,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 17973248,
+              "virtual_bytes": 4389539840
+            }
+          ],
+          "stderr": "",
+          "sha256": "3e616a30653f0f7fa3c2bcf8a7c296114854e930c4a528cc6c2d3b6f4991d767"
+        }
+      },
+      "igualdad_byte_a_byte": true,
+      "copias_espejo": {
+        "anterior": {
+          "rc": 0,
+          "wall_s": 0.491931199998362,
+          "muestras": [
+            {
+              "t_s": 0.01880610000807792,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 2351104,
+              "virtual_bytes": 4353847296
+            },
+            {
+              "t_s": 0.07033600000431761,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 11083776,
+              "virtual_bytes": 4386746368
+            },
+            {
+              "t_s": 0.12273900001309812,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 14913536,
+              "virtual_bytes": 4388646912
+            },
+            {
+              "t_s": 0.17528210001182742,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 15933440,
+              "virtual_bytes": 4389695488
+            },
+            {
+              "t_s": 0.22716400001081638,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 19632128,
+              "virtual_bytes": 4424544256
+            },
+            {
+              "t_s": 0.28166939999209717,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 20557824,
+              "virtual_bytes": 4426391552
+            },
+            {
+              "t_s": 0.33347070001764223,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 22806528,
+              "virtual_bytes": 4427440128
+            },
+            {
+              "t_s": 0.38587030000053346,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 25255936,
+              "virtual_bytes": 4429537280
+            },
+            {
+              "t_s": 0.43846030000713654,
+              "directorio_bytes": 1385955,
+              "rss_bytes": 28540928,
+              "virtual_bytes": 4449460224
+            }
+          ],
+          "stderr": "",
+          "sha256_resultado_normalizado": "93fc5854c11cfe6623ec4628c80d48b0bff88fe139fc69d7a60f6bed32266031"
+        },
+        "candidato": {
+          "rc": 0,
+          "wall_s": 0.4956786999828182,
+          "muestras": [
+            {
+              "t_s": 0.021160000003874302,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 2351104,
+              "virtual_bytes": 4353855488
+            },
+            {
+              "t_s": 0.07304540000041015,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 11096064,
+              "virtual_bytes": 4386746368
+            },
+            {
+              "t_s": 0.12678650001180358,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 14934016,
+              "virtual_bytes": 4388646912
+            },
+            {
+              "t_s": 0.1797482999972999,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 16056320,
+              "virtual_bytes": 4389695488
+            },
+            {
+              "t_s": 0.23137779999524355,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 19312640,
+              "virtual_bytes": 4424544256
+            },
+            {
+              "t_s": 0.2833344000100624,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 20508672,
+              "virtual_bytes": 4426379264
+            },
+            {
+              "t_s": 0.3365590999892447,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 22790144,
+              "virtual_bytes": 4427440128
+            },
+            {
+              "t_s": 0.3892933999886736,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 25137152,
+              "virtual_bytes": 4429537280
+            },
+            {
+              "t_s": 0.4425774999835994,
+              "directorio_bytes": 2634114,
+              "rss_bytes": 31334400,
+              "virtual_bytes": 4449460224
+            }
+          ],
+          "stderr": "",
+          "sha256_resultado_normalizado": "93fc5854c11cfe6623ec4628c80d48b0bff88fe139fc69d7a60f6bed32266031"
+        }
+      }
+    },
+    {
+      "tipo": "sintetico",
+      "conexiones_generadas": 8000,
+      "tramas_extremo": 48002,
+      "entradas": {
+        "extremo.pcap": {
+          "bytes": 3512164,
+          "sha256": "007387019db31f49c553d7646baea46828f3d21f319cf92f2cc544b40b7e0c52"
+        },
+        "live-0001.pcap": {
+          "bytes": 7408320,
+          "sha256": "dc85aa74fe5ee1f4a56af69743b3c60eb0e52e04c9d53b5cbdc9e091519e6907"
+        }
+      },
+      "archivos_bytes": 19167318,
+      "resultados": {
+        "anterior": {
+          "rc": 0,
+          "wall_s": 4.008337000006577,
+          "muestras": [
+            {
+              "t_s": 0.023574400023790076,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 2347008,
+              "virtual_bytes": 4353847296
+            },
+            {
+              "t_s": 0.07536230000550859,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 10711040,
+              "virtual_bytes": 4386746368
+            },
+            {
+              "t_s": 0.12786960002267733,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 13844480,
+              "virtual_bytes": 4388646912
+            },
+            {
+              "t_s": 0.18309580002096482,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 15507456,
+              "virtual_bytes": 4389695488
+            },
+            {
+              "t_s": 0.23544690001290292,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 17100800,
+              "virtual_bytes": 4390723584
+            },
+            {
+              "t_s": 0.2876686000090558,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 18452480,
+              "virtual_bytes": 4391772160
+            },
+            {
+              "t_s": 0.3395093000144698,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 20062208,
+              "virtual_bytes": 4393619456
+            },
+            {
+              "t_s": 0.3915899000130594,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 21938176,
+              "virtual_bytes": 4394668032
+            },
+            {
+              "t_s": 0.44392220000736415,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 24338432,
+              "virtual_bytes": 4396765184
+            },
+            {
+              "t_s": 0.4965053000196349,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 26537984,
+              "virtual_bytes": 4398862336
+            },
+            {
+              "t_s": 0.5495218000141904,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 29290496,
+              "virtual_bytes": 4402008064
+            },
+            {
+              "t_s": 0.6017935000127181,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 31531008,
+              "virtual_bytes": 4404105216
+            },
+            {
+              "t_s": 0.6538923000043724,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 33677312,
+              "virtual_bytes": 4406202368
+            },
+            {
+              "t_s": 0.7068855999968946,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 36188160,
+              "virtual_bytes": 4408299520
+            },
+            {
+              "t_s": 0.7592460000014398,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 38510592,
+              "virtual_bytes": 4410396672
+            },
+            {
+              "t_s": 0.8112520000140648,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 41013248,
+              "virtual_bytes": 4412493824
+            },
+            {
+              "t_s": 0.8641904000251088,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 43216896,
+              "virtual_bytes": 4414590976
+            },
+            {
+              "t_s": 0.9164812000235543,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 45187072,
+              "virtual_bytes": 4416688128
+            },
+            {
+              "t_s": 0.9686675000120886,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 47341568,
+              "virtual_bytes": 4418785280
+            },
+            {
+              "t_s": 1.020967999997083,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 48963584,
+              "virtual_bytes": 4419833856
+            },
+            {
+              "t_s": 1.0734775000019,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 49303552,
+              "virtual_bytes": 4421931008
+            },
+            {
+              "t_s": 1.1261319000041112,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 51666944,
+              "virtual_bytes": 4424028160
+            },
+            {
+              "t_s": 1.1780855000251904,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 53952512,
+              "virtual_bytes": 4426125312
+            },
+            {
+              "t_s": 1.2309578999993391,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 56221696,
+              "virtual_bytes": 4428222464
+            },
+            {
+              "t_s": 1.2837077000003774,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 58826752,
+              "virtual_bytes": 4430319616
+            },
+            {
+              "t_s": 1.335870300012175,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 60907520,
+              "virtual_bytes": 4432416768
+            },
+            {
+              "t_s": 1.3880196000100113,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 62803968,
+              "virtual_bytes": 4434513920
+            },
+            {
+              "t_s": 1.4398676000128035,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 65839104,
+              "virtual_bytes": 4436611072
+            },
+            {
+              "t_s": 1.4918399000016507,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 68034560,
+              "virtual_bytes": 4438708224
+            },
+            {
+              "t_s": 1.5437211000244133,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 70230016,
+              "virtual_bytes": 4440805376
+            },
+            {
+              "t_s": 1.596652800013544,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 72445952,
+              "virtual_bytes": 4459679744
+            },
+            {
+              "t_s": 1.6491448000015225,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 74588160,
+              "virtual_bytes": 4461776896
+            },
+            {
+              "t_s": 1.7015529000200331,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 76742656,
+              "virtual_bytes": 4463874048
+            },
+            {
+              "t_s": 1.754257000022335,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 78581760,
+              "virtual_bytes": 4464922624
+            },
+            {
+              "t_s": 1.8070469000085723,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 80699392,
+              "virtual_bytes": 4467019776
+            },
+            {
+              "t_s": 1.8592954000050668,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 82661376,
+              "virtual_bytes": 4469116928
+            },
+            {
+              "t_s": 1.9114609000098426,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 84901888,
+              "virtual_bytes": 4471214080
+            },
+            {
+              "t_s": 1.9655168000026606,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 89632768,
+              "virtual_bytes": 4474359808
+            },
+            {
+              "t_s": 2.0271695000119507,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 95391744,
+              "virtual_bytes": 4479602688
+            },
+            {
+              "t_s": 2.0801142000127584,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 100982784,
+              "virtual_bytes": 4486942720
+            },
+            {
+              "t_s": 2.1329611999972258,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 105697280,
+              "virtual_bytes": 4491137024
+            },
+            {
+              "t_s": 2.1851047000091057,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 115220480,
+              "virtual_bytes": 4498477056
+            },
+            {
+              "t_s": 2.2372228000022005,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 119869440,
+              "virtual_bytes": 4505817088
+            },
+            {
+              "t_s": 2.289142699999502,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 123580416,
+              "virtual_bytes": 4510011392
+            },
+            {
+              "t_s": 2.341412300011143,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 126484480,
+              "virtual_bytes": 4512108544
+            },
+            {
+              "t_s": 2.3935204000154044,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 127434752,
+              "virtual_bytes": 4513157120
+            },
+            {
+              "t_s": 2.445382600009907,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 131280896,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.4980743000051007,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 131280896,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.549899200006621,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 131280896,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.6018298999988474,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 131596288,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.653817300015362,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 131674112,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.7057542000256944,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 132300800,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.757928900013212,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 132378624,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.8103202000202145,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 132448256,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.862938900012523,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 133017600,
+              "virtual_bytes": 4517351424
+            },
+            {
+              "t_s": 2.916000700002769,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 134230016,
+              "virtual_bytes": 4518400000
+            },
+            {
+              "t_s": 2.968357300007483,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 135376896,
+              "virtual_bytes": 4519448576
+            },
+            {
+              "t_s": 3.020426800008863,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 136622080,
+              "virtual_bytes": 4520497152
+            },
+            {
+              "t_s": 3.072359100013273,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 135221248,
+              "virtual_bytes": 4521545728
+            },
+            {
+              "t_s": 3.1240709999983665,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 136441856,
+              "virtual_bytes": 4522594304
+            },
+            {
+              "t_s": 3.176231999997981,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 137682944,
+              "virtual_bytes": 4523642880
+            },
+            {
+              "t_s": 3.2275483999983408,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 138715136,
+              "virtual_bytes": 4524691456
+            },
+            {
+              "t_s": 3.2795274000091013,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 139919360,
+              "virtual_bytes": 4525740032
+            },
+            {
+              "t_s": 3.3319252000073902,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 140980224,
+              "virtual_bytes": 4526788608
+            },
+            {
+              "t_s": 3.384087800019188,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 142286848,
+              "virtual_bytes": 4527837184
+            },
+            {
+              "t_s": 3.435923700017156,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 143286272,
+              "virtual_bytes": 4528885760
+            },
+            {
+              "t_s": 3.4880842000129633,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 144601088,
+              "virtual_bytes": 4529934336
+            },
+            {
+              "t_s": 3.540300799999386,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 145596416,
+              "virtual_bytes": 4530982912
+            },
+            {
+              "t_s": 3.592199500009883,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 146735104,
+              "virtual_bytes": 4532031488
+            },
+            {
+              "t_s": 3.6443849000206683,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 147705856,
+              "virtual_bytes": 4533080064
+            },
+            {
+              "t_s": 3.6959107000147924,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 148770816,
+              "virtual_bytes": 4534128640
+            },
+            {
+              "t_s": 3.7481631000118796,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 150167552,
+              "virtual_bytes": 4535177216
+            },
+            {
+              "t_s": 3.800855200010119,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 151166976,
+              "virtual_bytes": 4536225792
+            },
+            {
+              "t_s": 3.8529993999982253,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 153583616,
+              "virtual_bytes": 4537274368
+            },
+            {
+              "t_s": 3.904609999997774,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 143376384,
+              "virtual_bytes": 4543565824
+            },
+            {
+              "t_s": 3.9562492000113707,
+              "directorio_bytes": 10920484,
+              "rss_bytes": 77672448,
+              "virtual_bytes": 4480651264
+            }
+          ],
+          "stderr": "",
+          "sha256": "a700bbc719cfb7b3d653e1777f76a4a18ad55789f2a703151d0149104b0488ad"
+        },
+        "candidato": {
+          "rc": 0,
+          "wall_s": 2.996489700017264,
+          "muestras": [
+            {
+              "t_s": 0.017504400020698085,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 2805760,
+              "virtual_bytes": 4361080832
+            },
+            {
+              "t_s": 0.07003200001781806,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 11501568,
+              "virtual_bytes": 4386811904
+            },
+            {
+              "t_s": 0.12223649999941699,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 16465920,
+              "virtual_bytes": 4390420480
+            },
+            {
+              "t_s": 0.17462750000413507,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 18780160,
+              "virtual_bytes": 4391772160
+            },
+            {
+              "t_s": 0.22703930002171546,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 21069824,
+              "virtual_bytes": 4393619456
+            },
+            {
+              "t_s": 0.27902950000134297,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 24035328,
+              "virtual_bytes": 4396765184
+            },
+            {
+              "t_s": 0.3311851000180468,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 26447872,
+              "virtual_bytes": 4398862336
+            },
+            {
+              "t_s": 0.3832897999964189,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 29265920,
+              "virtual_bytes": 4402008064
+            },
+            {
+              "t_s": 0.43521440000040457,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 32514048,
+              "virtual_bytes": 4404105216
+            },
+            {
+              "t_s": 0.48730670000077225,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 35225600,
+              "virtual_bytes": 4407250944
+            },
+            {
+              "t_s": 0.5402725000167266,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 37842944,
+              "virtual_bytes": 4409348096
+            },
+            {
+              "t_s": 0.5927402999950573,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 40153088,
+              "virtual_bytes": 4412493824
+            },
+            {
+              "t_s": 0.645050999999512,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 42565632,
+              "virtual_bytes": 4414590976
+            },
+            {
+              "t_s": 0.6970699999947101,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 45039616,
+              "virtual_bytes": 4416688128
+            },
+            {
+              "t_s": 0.7494621000078041,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 47349760,
+              "virtual_bytes": 4418785280
+            },
+            {
+              "t_s": 0.8015765000018291,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 49307648,
+              "virtual_bytes": 4420882432
+            },
+            {
+              "t_s": 0.8535832000197843,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 51253248,
+              "virtual_bytes": 4422979584
+            },
+            {
+              "t_s": 0.9058106000011321,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 53510144,
+              "virtual_bytes": 4425076736
+            },
+            {
+              "t_s": 0.9584220999968238,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 55808000,
+              "virtual_bytes": 4427173888
+            },
+            {
+              "t_s": 1.010793299996294,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 58044416,
+              "virtual_bytes": 4429271040
+            },
+            {
+              "t_s": 1.0630545000021812,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 58843136,
+              "virtual_bytes": 4431368192
+            },
+            {
+              "t_s": 1.1155629999993835,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 61460480,
+              "virtual_bytes": 4434513920
+            },
+            {
+              "t_s": 1.1676738999958616,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 64110592,
+              "virtual_bytes": 4436611072
+            },
+            {
+              "t_s": 1.219903899997007,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 66879488,
+              "virtual_bytes": 4439756800
+            },
+            {
+              "t_s": 1.2718388000212144,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 69861376,
+              "virtual_bytes": 4458631168
+            },
+            {
+              "t_s": 1.32424820002052,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 72306688,
+              "virtual_bytes": 4460728320
+            },
+            {
+              "t_s": 1.3767697000002954,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 75476992,
+              "virtual_bytes": 4463874048
+            },
+            {
+              "t_s": 1.429194099997403,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 78684160,
+              "virtual_bytes": 4465971200
+            },
+            {
+              "t_s": 1.481479300011415,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 81342464,
+              "virtual_bytes": 4469116928
+            },
+            {
+              "t_s": 1.5339468000165652,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 84086784,
+              "virtual_bytes": 4471214080
+            },
+            {
+              "t_s": 1.5855914000130724,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 87601152,
+              "virtual_bytes": 4474359808
+            },
+            {
+              "t_s": 1.6377355000004172,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 93044736,
+              "virtual_bytes": 4479602688
+            },
+            {
+              "t_s": 1.689997500012396,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 96911360,
+              "virtual_bytes": 4482748416
+            },
+            {
+              "t_s": 1.7431940000096802,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 99799040,
+              "virtual_bytes": 4487991296
+            },
+            {
+              "t_s": 1.7957699999969918,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 120090624,
+              "virtual_bytes": 4507914240
+            },
+            {
+              "t_s": 1.8477865000022575,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 124448768,
+              "virtual_bytes": 4512108544
+            },
+            {
+              "t_s": 1.9000140000134706,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 127512576,
+              "virtual_bytes": 4515254272
+            },
+            {
+              "t_s": 1.9521153999958187,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 129732608,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.004729000007501,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 129732608,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.0570013000105973,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 128512000,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.1096253000141587,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 128512000,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.1617188999953214,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 129814528,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.2137955000216607,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 130076672,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.2658911000180524,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 130150400,
+              "virtual_bytes": 4516302848
+            },
+            {
+              "t_s": 2.3179661000031047,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 131903488,
+              "virtual_bytes": 4518400000
+            },
+            {
+              "t_s": 2.370035400002962,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 133840896,
+              "virtual_bytes": 4520497152
+            },
+            {
+              "t_s": 2.4216691000037827,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 135639040,
+              "virtual_bytes": 4521545728
+            },
+            {
+              "t_s": 2.474191300017992,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 137527296,
+              "virtual_bytes": 4523642880
+            },
+            {
+              "t_s": 2.526923600002192,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 139464704,
+              "virtual_bytes": 4525740032
+            },
+            {
+              "t_s": 2.5786831000004895,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 141479936,
+              "virtual_bytes": 4526788608
+            },
+            {
+              "t_s": 2.6307664000196382,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 143286272,
+              "virtual_bytes": 4528885760
+            },
+            {
+              "t_s": 2.682946900022216,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 145055744,
+              "virtual_bytes": 4530982912
+            },
+            {
+              "t_s": 2.7349336000042967,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 147279872,
+              "virtual_bytes": 4532031488
+            },
+            {
+              "t_s": 2.787522700004047,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 149200896,
+              "virtual_bytes": 4534128640
+            },
+            {
+              "t_s": 2.839832800003933,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 150835200,
+              "virtual_bytes": 4535177216
+            },
+            {
+              "t_s": 2.8929253999958746,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 152952832,
+              "virtual_bytes": 4554051584
+            },
+            {
+              "t_s": 2.9440287000034004,
+              "directorio_bytes": 15043895,
+              "rss_bytes": 50970624,
+              "virtual_bytes": 4455485440
+            }
+          ],
+          "stderr": "",
+          "sha256": "a700bbc719cfb7b3d653e1777f76a4a18ad55789f2a703151d0149104b0488ad"
+        }
+      },
+      "igualdad_byte_a_byte": true,
+      "copias_espejo": {
+        "anterior": {
+          "rc": 0,
+          "wall_s": 0.6399151000077836,
+          "muestras": [
+            {
+              "t_s": 0.017649199988227338,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 2478080,
+              "virtual_bytes": 4358950912
+            },
+            {
+              "t_s": 0.06948959999135695,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 13856768,
+              "virtual_bytes": 4388646912
+            },
+            {
+              "t_s": 0.12156919998233207,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 18894848,
+              "virtual_bytes": 4424212480
+            },
+            {
+              "t_s": 0.1731615999888163,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 21835776,
+              "virtual_bytes": 4426391552
+            },
+            {
+              "t_s": 0.22480309999082237,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 26329088,
+              "virtual_bytes": 4430585856
+            },
+            {
+              "t_s": 0.2763775000057649,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 30965760,
+              "virtual_bytes": 4450508800
+            },
+            {
+              "t_s": 0.3279599999950733,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 34963456,
+              "virtual_bytes": 4454703104
+            },
+            {
+              "t_s": 0.3797255999816116,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 40742912,
+              "virtual_bytes": 4458897408
+            },
+            {
+              "t_s": 0.43145499998354353,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 44974080,
+              "virtual_bytes": 4464140288
+            },
+            {
+              "t_s": 0.48352509998949245,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 51761152,
+              "virtual_bytes": 4468334592
+            },
+            {
+              "t_s": 0.5348364999808837,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 60026880,
+              "virtual_bytes": 4475674624
+            },
+            {
+              "t_s": 0.5871971999877132,
+              "directorio_bytes": 10941025,
+              "rss_bytes": 48738304,
+              "virtual_bytes": 4464140288
+            }
+          ],
+          "stderr": "",
+          "sha256_resultado_normalizado": "11a08737fcf3631998e5ae2d06ec3cb73a9df10bd56f128c2356cebe969a39dd"
+        },
+        "candidato": {
+          "rc": 0,
+          "wall_s": 0.7484507999906782,
+          "muestras": [
+            {
+              "t_s": 0.01686800000607036,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 2523136,
+              "virtual_bytes": 4358950912
+            },
+            {
+              "t_s": 0.06863880000310019,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 14532608,
+              "virtual_bytes": 4388646912
+            },
+            {
+              "t_s": 0.12032190000172704,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 19193856,
+              "virtual_bytes": 4424544256
+            },
+            {
+              "t_s": 0.1723696000117343,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 22110208,
+              "virtual_bytes": 4426391552
+            },
+            {
+              "t_s": 0.2243546000099741,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 25321472,
+              "virtual_bytes": 4429537280
+            },
+            {
+              "t_s": 0.27739140001358464,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 28508160,
+              "virtual_bytes": 4432683008
+            },
+            {
+              "t_s": 0.329506100009894,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 32436224,
+              "virtual_bytes": 4452605952
+            },
+            {
+              "t_s": 0.38123780000023544,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 37814272,
+              "virtual_bytes": 4456800256
+            },
+            {
+              "t_s": 0.4335939000011422,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 41242624,
+              "virtual_bytes": 4459945984
+            },
+            {
+              "t_s": 0.4869286000030115,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 44171264,
+              "virtual_bytes": 4463091712
+            },
+            {
+              "t_s": 0.5394911000039428,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 47226880,
+              "virtual_bytes": 4466237440
+            },
+            {
+              "t_s": 0.5911692999943625,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 52105216,
+              "virtual_bytes": 4468334592
+            },
+            {
+              "t_s": 0.6433931000065058,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 59834368,
+              "virtual_bytes": 4475674624
+            },
+            {
+              "t_s": 0.6959421999927144,
+              "directorio_bytes": 15064436,
+              "rss_bytes": 48820224,
+              "virtual_bytes": 4464140288
+            }
+          ],
+          "stderr": "",
+          "sha256_resultado_normalizado": "11a08737fcf3631998e5ae2d06ec3cb73a9df10bd56f128c2356cebe969a39dd"
+        }
+      }
+    }
+  ]
+}

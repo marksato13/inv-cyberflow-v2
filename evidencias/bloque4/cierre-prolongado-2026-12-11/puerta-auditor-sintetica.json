@@ -1,0 +1,117 @@
+{
+  "conforme": {
+    "estado": "conforme_cobertura_y_rotaciones",
+    "desde": 180,
+    "hasta": 360,
+    "rc": 0,
+    "motivos": [],
+    "fuentes": {
+      "a:system.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 2,
+        "tramos": 0,
+        "eventos": 0
+      },
+      "a:ntpd.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 0,
+        "tramos": 0,
+        "eventos": 0
+      },
+      "b:system.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 2,
+        "tramos": 0,
+        "eventos": 0
+      },
+      "b:ntpd.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 0,
+        "tramos": 0,
+        "eventos": 0
+      }
+    }
+  },
+  "timeout": {
+    "estado": "indeterminado",
+    "desde": 180,
+    "hasta": 360,
+    "rc": 124,
+    "motivos": [
+      "cierre_fuera_de_plazo_o_sin_rc_cero"
+    ],
+    "fuentes": {
+      "a:system.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 2,
+        "tramos": 0,
+        "eventos": 0
+      },
+      "a:ntpd.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 0,
+        "tramos": 0,
+        "eventos": 0
+      },
+      "b:system.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 2,
+        "tramos": 0,
+        "eventos": 0
+      },
+      "b:ntpd.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 0,
+        "tramos": 0,
+        "eventos": 0
+      }
+    }
+  },
+  "rotacion_y_extremo_insuficientes": {
+    "estado": "indeterminado",
+    "desde": 180,
+    "hasta": 360,
+    "rc": 0,
+    "motivos": [
+      "b:system.log:cobertura_o_rotaciones_insuficientes"
+    ],
+    "fuentes": {
+      "a:system.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 2,
+        "tramos": 0,
+        "eventos": 0
+      },
+      "a:ntpd.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 0,
+        "tramos": 0,
+        "eventos": 0
+      },
+      "b:system.log": {
+        "cobertura": false,
+        "rotaciones_suficientes": false,
+        "rotaciones": 1,
+        "tramos": 0,
+        "eventos": null
+      },
+      "b:ntpd.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 0,
+        "tramos": 0,
+        "eventos": 0
+      }
+    }
+  }
+}

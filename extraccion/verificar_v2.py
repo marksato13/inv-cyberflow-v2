@@ -128,13 +128,13 @@ def referencia(archivo, ip, anchor, poblacion, fronteras, temp_dir=None,
     return encontrado or dict.fromkeys(v2.FEATURE_NAMES, 0.0)
 
 
-def muestra(filas: list, n: int | None) -> list:
-    """n filas repartidas a lo largo de la ejecución (no las n primeras), incluidas la primera y la última."""
-    if n is None or n >= len(filas):
-        return filas
+def indices_muestra(total: int, n: int | None):
+    """Preserva los índices históricos, incluido el corte de Python para n negativo."""
+    if n is None or n >= total:
+        return iter(range(total))
     if n <= 1:
-        return filas[:n]
-    return [filas[round(i * (len(filas) - 1) / (n - 1))] for i in range(n)]
+        return iter(range(total)[:n])
+    return (round(i * (total - 1) / (n - 1)) for i in range(n))
 
 
 def verificar(archivo: Path, salida: Path, poblacion: set[str], fronteras: list[float], max_filas: int | None = None,
@@ -142,10 +142,21 @@ def verificar(archivo: Path, salida: Path, poblacion: set[str], fronteras: list[
     contrato = json.loads(SCHEMA.read_text(encoding="utf-8"))
     nombres = [f["name"] for f in contrato["features"]]
     expr = formulas()
-    with (salida / "filas.csv").open(newline="", encoding="utf-8") as handle:
+    archivo_filas = salida / "filas.csv"
+    primero = {}
+    variables = set()
+    conteos = Counter()
+    total = 0
+    with archivo_filas.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         cabecera = reader.fieldnames
-        filas = list(reader)
+        for row in reader:
+            total += 1
+            conteos[row["ip"], row["bloque"]] += 1
+            for name in nombres:
+                valor = row[name]
+                if primero.setdefault(name, valor) != valor:
+                    variables.add(name)
     esquema_ok = nombres == list(v2.FEATURE_NAMES) == cabecera[len(ex.CONTROL):]
     tabla = [{"orden": f["order"], "nombre": f["name"], "formula_codigo": expr[f["name"]],
               "unidad": f["unit"], "denominador": denominador(expr[f["name"]]),
@@ -153,24 +164,32 @@ def verificar(archivo: Path, salida: Path, poblacion: set[str], fronteras: list[
              for f in contrato["features"]]
     constantes = []
     for name in nombres:
-        valores = {r[name] for r in filas}
-        if len(valores) <= 1:
+        if name not in variables:
             causa = ("sin eventos EVE de ese tipo o sin señal en los perfiles" if name.startswith(("http", "dns", "tls"))
                      else "sin actividad observable o tráfico homogéneo en esta población")
-            constantes.append({"columna": name, "valor": next(iter(valores), None), "todo_cero": valores <= {"0", "0.0"},
+            constantes.append({"columna": name, "valor": primero.get(name), "todo_cero": not total or primero[name] in {"0", "0.0"},
                                "causa_probable": causa})
-    conteos = Counter((r["ip"], r["bloque"]) for r in filas)
     errores = []
     verificadas = 0
     indice_pcap = indexar_pcap(archivo) if historia_s is not None else None
-    for row in muestra(filas, max_filas):
-        anchor = v2.parse_eve_timestamp(row["ventana_fin"])
-        esperado = referencia(archivo, row["ip"], anchor, poblacion, fronteras, salida, historia_s, estado,
-                              indice_pcap)
-        diferentes = [n for n in nombres if float(row[n]) != float(esperado[n])]
-        verificadas += 1
-        if diferentes:
-            errores.append({"ip": row["ip"], "ventana_fin": row["ventana_fin"], "columnas": diferentes})
+    indices = indices_muestra(total, max_filas)
+    siguiente = next(indices, None)
+    with archivo_filas.open(newline="", encoding="utf-8") as handle:
+        for pos, row in enumerate(csv.DictReader(handle)):
+            if siguiente is None:
+                break
+            if pos != siguiente:
+                continue
+            anchor = v2.parse_eve_timestamp(row["ventana_fin"])
+            esperado = referencia(archivo, row["ip"], anchor, poblacion, fronteras, salida, historia_s, estado,
+                                  indice_pcap)
+            diferentes = [n for n in nombres if float(row[n]) != float(esperado[n])]
+            verificadas += 1
+            if diferentes:
+                errores.append({"ip": row["ip"], "ventana_fin": row["ventana_fin"], "columnas": diferentes})
+            siguiente = next(indices, None)
+    if siguiente is not None:
+        raise ValueError("filas.csv perdió filas durante la verificación")
     motor = MOTOR.read_text(encoding="utf-8")
     funciones_motor = all(s in motor for s in ("import extract_multilayer_v2 as extractor", "extractor.build_rows",
                                                "extractor.attribute_packets"))
@@ -194,14 +213,14 @@ def verificar(archivo: Path, salida: Path, poblacion: set[str], fronteras: list[
                "referencia": ("prefijo completo hasta t_fin" if historia_s is None else
                               "solo [t_fin - %g s, t_fin], como el motor en operación" % historia_s),
                "filas_muestreadas": "repartidas a lo largo de la ejecución" if max_filas else "todas",
-               "filas_verificadas": verificadas, "filas_totales": len(filas), "diferencias": errores,
+               "filas_verificadas": verificadas, "filas_totales": total, "diferencias": errores,
                "filas_por_ip_bloque": [{"ip": ip, "bloque": bloque, "filas": n}
                                        for (ip, bloque), n in sorted(conteos.items())],
                "copias_espejo_quitadas": resumen.get("copias_espejo_quitadas", 0),
                "paquetes_descartados_poblacion": resumen.get("paquetes_descartados_poblacion", 0)}
     (salida / "verificacion.json").write_text(json.dumps(informe, indent=2, ensure_ascii=False), encoding="utf-8")
     md = ["# Verificación V2", "", f"Esquema: {esquema_ok}. Sin futuro: {not errores}. Paridad motor: {informe['paridad_motor_ok']}.",
-          f"Filas verificadas: {verificadas}/{len(filas)}. Copias quitadas: {informe['copias_espejo_quitadas']}.",
+          f"Filas verificadas: {verificadas}/{total}. Copias quitadas: {informe['copias_espejo_quitadas']}.",
           f"Paquetes descartados: {informe['paquetes_descartados_poblacion']}.", "",
           "| # | Columna | Fórmula del código | Unidad | Denominador | Ventana s | Sin datos |",
           "|---:|---|---|---|---|---:|---|"]

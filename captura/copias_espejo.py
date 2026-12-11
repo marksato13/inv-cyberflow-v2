@@ -242,16 +242,22 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
             problemas.append({"tipo": e.tipo, "fichero": fichero.name, "detalle": str(e), **intervalo})
 
     eventos = []
-    for clave, copias in por_clave.items():
+    for clave in por_clave:
+        copias = por_clave[clave]
+        por_clave[clave] = None  # Los grupos pasan a eventos; no conservar también la lista original.
         copias.sort()
         grupos = []
+        primero_abierto = 0
         # Una copia del espejo nunca se repite con la misma VLAN y el mismo TTL: si el grupo ya
         # tiene una trama con su (VLAN, TTL), es otra transmisión idéntica (p. ej. dos RST con
         # ipid 0). Cada trama va al grupo abierto más antiguo, dentro de la ventana, que aún no
         # tiene su (VLAN, TTL). Misma VLAN con TTL distinto sigue siendo copia (vlan_incorrecta).
         for copia in copias:
             destino = None
-            for g in grupos:
+            while primero_abierto < len(grupos) and copia[0] - grupos[primero_abierto][0][0] > ventana_copia_s:
+                primero_abierto += 1
+            for j in range(primero_abierto, len(grupos)):
+                g = grupos[j]
                 if copia[0] - g[0][0] <= ventana_copia_s and (copia[1], copia[2]) not in {(x[1], x[2]) for x in g}:
                     destino = g
                     break
@@ -265,6 +271,7 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
                 ambiguos.update((i - 1, i))
         for i, grupo in enumerate(grupos):
             eventos.append((clave, grupo, i in ambiguos))
+    por_clave.clear()
     eventos.sort(key=lambda x: x[1][0][0])
     clases = collections.Counter()
     rutas_resumen = collections.defaultdict(collections.Counter)
@@ -279,7 +286,8 @@ def analizar(carpeta: Path, ips: set[str] | None = None, desde=None, hasta=None,
     marcas_sensor = collections.defaultdict(list)
     for clave, grupo, ambiguo in eventos:
         ts, _, _, fichero, multicast, _, _ = grupo[0]
-        marcas_sensor[clave].append(ts)
+        if referencia:
+            marcas_sensor[clave].append(ts)
         etiqueta, esperado, motivo = ruta_esperada(
             clave[1], clave[2], multicast, redes, cfg.get("difusion_multidifusion", "no_determinable"))
         vistos = [x[1] for x in grupo]

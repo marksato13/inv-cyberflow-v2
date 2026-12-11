@@ -1,0 +1,621 @@
+{
+  "limite_admitido": {
+    "entrada": {
+      "plan": {
+        "max_hueco_s": 2,
+        "max_eve_bytes_s": 20,
+        "stats_max_edad_s": 5,
+        "montajes": {
+          "sensor": {
+            "libre_inicial_bytes": 1000
+          }
+        }
+      },
+      "anterior": {
+        "monotono_s": 5,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 100,
+        "offset_completo": 98,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      },
+      "actual": {
+        "monotono_s": 6,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 120,
+        "offset_completo": 118,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      }
+    },
+    "esperado": {
+      "decision": "continuidad_observada",
+      "razones": [],
+      "montajes": {
+        "sensor": {
+          "reserva_bytes": 200,
+          "umbral_bytes": 270,
+          "libre_bytes": 270
+        }
+      }
+    }
+  },
+  "sustitucion": {
+    "entrada": {
+      "plan": {
+        "max_hueco_s": 2,
+        "max_eve_bytes_s": 20,
+        "stats_max_edad_s": 5,
+        "montajes": {
+          "sensor": {
+            "libre_inicial_bytes": 1000
+          }
+        }
+      },
+      "anterior": {
+        "monotono_s": 5,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 100,
+        "offset_completo": 98,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      },
+      "actual": {
+        "monotono_s": 6,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 12,
+        "bytes": 120,
+        "offset_completo": 118,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      }
+    },
+    "esperado": {
+      "decision": "parar_y_conservar",
+      "razones": [
+        "identidad_eve_cambio"
+      ],
+      "montajes": {
+        "sensor": {
+          "reserva_bytes": 200,
+          "umbral_bytes": 270,
+          "libre_bytes": 270
+        }
+      }
+    }
+  },
+  "truncado": {
+    "entrada": {
+      "plan": {
+        "max_hueco_s": 2,
+        "max_eve_bytes_s": 20,
+        "stats_max_edad_s": 5,
+        "montajes": {
+          "sensor": {
+            "libre_inicial_bytes": 1000
+          }
+        }
+      },
+      "anterior": {
+        "monotono_s": 5,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 100,
+        "offset_completo": 98,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      },
+      "actual": {
+        "monotono_s": 6,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 90,
+        "offset_completo": 118,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      }
+    },
+    "esperado": {
+      "decision": "parar_y_conservar",
+      "razones": [
+        "eve_truncado"
+      ],
+      "montajes": {
+        "sensor": {
+          "reserva_bytes": 200,
+          "umbral_bytes": 270,
+          "libre_bytes": 270
+        }
+      }
+    }
+  },
+  "ancla": {
+    "entrada": {
+      "plan": {
+        "max_hueco_s": 2,
+        "max_eve_bytes_s": 20,
+        "stats_max_edad_s": 5,
+        "montajes": {
+          "sensor": {
+            "libre_inicial_bytes": 1000
+          }
+        }
+      },
+      "anterior": {
+        "monotono_s": 5,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 100,
+        "offset_completo": 98,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      },
+      "actual": {
+        "monotono_s": 6,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 120,
+        "offset_completo": 118,
+        "ancla_anterior_ok": false,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      }
+    },
+    "esperado": {
+      "decision": "parar_y_conservar",
+      "razones": [
+        "continuidad_lector_perdida"
+      ],
+      "montajes": {
+        "sensor": {
+          "reserva_bytes": 200,
+          "umbral_bytes": 270,
+          "libre_bytes": 270
+        }
+      }
+    }
+  },
+  "ausente": {
+    "entrada": {
+      "plan": {
+        "max_hueco_s": 2,
+        "max_eve_bytes_s": 20,
+        "stats_max_edad_s": 5,
+        "montajes": {
+          "sensor": {
+            "libre_inicial_bytes": 1000
+          }
+        }
+      },
+      "anterior": {
+        "monotono_s": 5,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 100,
+        "offset_completo": 98,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      },
+      "actual": {
+        "monotono_s": 6,
+        "presente": false,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 120,
+        "offset_completo": 118,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      }
+    },
+    "esperado": {
+      "decision": "parar_y_conservar",
+      "razones": [
+        "eve_ausente"
+      ],
+      "montajes": {
+        "sensor": {
+          "reserva_bytes": 200,
+          "umbral_bytes": 270,
+          "libre_bytes": 270
+        }
+      }
+    }
+  },
+  "stats": {
+    "entrada": {
+      "plan": {
+        "max_hueco_s": 2,
+        "max_eve_bytes_s": 20,
+        "stats_max_edad_s": 5,
+        "montajes": {
+          "sensor": {
+            "libre_inicial_bytes": 1000
+          }
+        }
+      },
+      "anterior": {
+        "monotono_s": 5,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 100,
+        "offset_completo": 98,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      },
+      "actual": {
+        "monotono_s": 6,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 120,
+        "offset_completo": 118,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 6,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      }
+    },
+    "esperado": {
+      "decision": "parar_y_conservar",
+      "razones": [
+        "stats_fuera_de_guarda"
+      ],
+      "montajes": {
+        "sensor": {
+          "reserva_bytes": 200,
+          "umbral_bytes": 270,
+          "libre_bytes": 270
+        }
+      }
+    }
+  },
+  "seguidor": {
+    "entrada": {
+      "plan": {
+        "max_hueco_s": 2,
+        "max_eve_bytes_s": 20,
+        "stats_max_edad_s": 5,
+        "montajes": {
+          "sensor": {
+            "libre_inicial_bytes": 1000
+          }
+        }
+      },
+      "anterior": {
+        "monotono_s": 5,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 100,
+        "offset_completo": 98,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      },
+      "actual": {
+        "monotono_s": 6,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 120,
+        "offset_completo": 118,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": false,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      }
+    },
+    "esperado": {
+      "decision": "parar_y_conservar",
+      "razones": [
+        "seguidor_o_stats_ausente"
+      ],
+      "montajes": {
+        "sensor": {
+          "reserva_bytes": 200,
+          "umbral_bytes": 270,
+          "libre_bytes": 270
+        }
+      }
+    }
+  },
+  "tasa": {
+    "entrada": {
+      "plan": {
+        "max_hueco_s": 2,
+        "max_eve_bytes_s": 20,
+        "stats_max_edad_s": 5,
+        "montajes": {
+          "sensor": {
+            "libre_inicial_bytes": 1000
+          }
+        }
+      },
+      "anterior": {
+        "monotono_s": 5,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 100,
+        "offset_completo": 98,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      },
+      "actual": {
+        "monotono_s": 6,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 121,
+        "offset_completo": 118,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      }
+    },
+    "esperado": {
+      "decision": "parar_y_conservar",
+      "razones": [
+        "crecimiento_eve_supera_envolvente"
+      ],
+      "montajes": {
+        "sensor": {
+          "reserva_bytes": 200,
+          "umbral_bytes": 270,
+          "libre_bytes": 270
+        }
+      }
+    }
+  },
+  "espacio": {
+    "entrada": {
+      "plan": {
+        "max_hueco_s": 2,
+        "max_eve_bytes_s": 20,
+        "stats_max_edad_s": 5,
+        "montajes": {
+          "sensor": {
+            "libre_inicial_bytes": 1000
+          }
+        }
+      },
+      "anterior": {
+        "monotono_s": 5,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 100,
+        "offset_completo": 98,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 270,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      },
+      "actual": {
+        "monotono_s": 6,
+        "presente": true,
+        "dispositivo": 1,
+        "inodo": 11,
+        "bytes": 120,
+        "offset_completo": 118,
+        "ancla_anterior_ok": true,
+        "seguidor_activo": true,
+        "stats_edad_s": 1,
+        "servicio_reinicio": false,
+        "continuidad_archivo_ok": true,
+        "montajes": {
+          "sensor": {
+            "libre_bytes": 269,
+            "restante_bytes": 30,
+            "temporales_adicionales_bytes": 30,
+            "drenaje_bytes": 10
+          }
+        }
+      }
+    },
+    "esperado": {
+      "decision": "parar_y_conservar",
+      "razones": [
+        "sensor:reserva_insuficiente"
+      ],
+      "montajes": {
+        "sensor": {
+          "reserva_bytes": 200,
+          "umbral_bytes": 270,
+          "libre_bytes": 269
+        }
+      }
+    }
+  }
+}

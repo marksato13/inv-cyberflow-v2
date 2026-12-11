@@ -1,0 +1,23 @@
+{
+  "plataforma": "Windows local",
+  "pruebas": [
+    {
+      "rutas": [
+        "tests/test_auditoria_eventos_pf.py",
+        "tests/test_comparar_extremo.py",
+        "tests/test_copias_espejo.py",
+        "tests/test_extraccion.py"
+      ],
+      "result": "56 passed, 2 subtests passed",
+      "rc": 0
+    },
+    {
+      "rutas": [
+        "tests/test_archivado.py"
+      ],
+      "result": "14 passed, 2 subtests passed",
+      "rc": 0
+    }
+  ],
+  "comando": "python -m pytest <rutas> -q -p no:cacheprovider"
+}

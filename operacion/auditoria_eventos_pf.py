@@ -16,6 +16,7 @@ continua desde antes de `desde` hasta una consulta posterior a `hasta`). Cualqui
 "indeterminado" con eventos=None; los eventos observados se informan aparte. Una ausencia nunca es cero.
 Memoria acotada: el estado es O(1) y cada consulta lee como mucho lo escrito desde la anterior.
 """
+from contextlib import nullcontext
 import bz2
 import datetime as dt
 import functools
@@ -382,26 +383,37 @@ def verificar_almacen(directorio, ref_desfase_s=None):
     anterior estaba cerrado (fin_fichero) y el nuevo empieza en 0.
     """
     d = Path(directorio)
-    bruto = (d / 'tramos.gz').read_bytes() if (d / 'tramos.gz').exists() else b''
+    archivo, indice = d / 'tramos.gz', d / 'tramos.jsonl'
+    bytes_almacen = archivo.stat().st_size if archivo.exists() else 0
     problemas, prev, eventos, lineas = [], None, 0, 0
-    for linea in (d / 'tramos.jsonl').read_text(encoding='utf-8').splitlines() if (d / 'tramos.jsonl').exists() else []:
-        m = json.loads(linea)
-        datos = gzip.decompress(bruto[m['gz_desde']:m['gz_desde'] + m['gz_bytes']])
-        if sha(datos) != m['sha256'] or len(datos) != m['hasta'] - m['desde']:
-            problemas.append(('sha', m['n']))
-        eventos += sum(1 for x in datos.split(b'\n') if PATRON.search(x.decode('latin-1')))
-        if prev is not None:
-            if m['inode'] == prev['inode'] and not prev['fin_fichero']:
-                if m['desde'] != prev['hasta']:
-                    problemas.append(('hueco_en_fichero', m['n']))
-            elif not prev['fin_fichero']:
-                problemas.append(('fichero_previo_sin_cerrar', m['n']))
-            elif m['desde'] != 0:
-                problemas.append(('fichero_nuevo_no_desde_0', m['n']))
-        prev = m
-        lineas += m['lineas']
+    cursor_gz = 0
+    with (archivo.open('rb') if archivo.exists() else nullcontext(None)) as bruto, (
+            indice.open(encoding='utf-8') if indice.exists() else nullcontext(())) as entradas:
+        for linea in entradas:
+            m = json.loads(linea)
+            if m['gz_desde'] != cursor_gz or m['gz_bytes'] <= 0 or m['n'] != (prev['n'] + 1 if prev else 1):
+                problemas.append(('indice_gzip_discontinuo', m['n']))
+            cursor_gz = m['gz_desde'] + m['gz_bytes']
+            if bruto is not None:
+                bruto.seek(m['gz_desde'])
+            datos = gzip.decompress(bruto.read(m['gz_bytes']) if bruto is not None else b'')
+            if sha(datos) != m['sha256'] or len(datos) != m['hasta'] - m['desde']:
+                problemas.append(('sha', m['n']))
+            eventos += sum(1 for x in datos.split(b'\n') if PATRON.search(x.decode('latin-1')))
+            if prev is not None:
+                if m['inode'] == prev['inode'] and not prev['fin_fichero']:
+                    if m['desde'] != prev['hasta']:
+                        problemas.append(('hueco_en_fichero', m['n']))
+                elif not prev['fin_fichero']:
+                    problemas.append(('fichero_previo_sin_cerrar', m['n']))
+                elif m['desde'] != 0:
+                    problemas.append(('fichero_nuevo_no_desde_0', m['n']))
+            prev = m
+            lineas += m['lineas']
+    if cursor_gz != bytes_almacen:
+        problemas.append(('tamaño_gzip_distinto', cursor_gz))
     return dict(tramos=0 if prev is None else prev['n'], problemas=problemas, lineas=lineas,
-                eventos_en_tramos=eventos, bytes_almacen=len(bruto))
+                eventos_en_tramos=eventos, bytes_almacen=bytes_almacen)
 
 
 # ---------------- acceso remoto (pfSense, FreeBSD) ----------------
