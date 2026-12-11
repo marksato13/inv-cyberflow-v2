@@ -1,0 +1,46 @@
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.016s
+
+OK
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.138s
+
+OK
+{"estado": "manifiesto_ilegible", "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"}
+.....entrada dañada: /tmp/tmpx_8jmp6n/sensor.pcap.gz:950: lectura o gzip roto: Compressed file ended before the end-of-stream marker was reached
+entrada dañada: /tmp/tmpx_8jmp6n/extremo.pcap:393: registro final truncado
+........
+----------------------------------------------------------------------
+Ran 13 tests in 0.062s
+
+OK
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 1}
+{"modo": "paquetes", "discrepancias": 1}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.073s
+
+OK
+{"resultado_global": "incompleto", "denominadores": {"tramas_leidas": 0, "tramas_en_ventana": 0, "tramas_en_poblacion": 0, "eventos": 0, "eventos_por_clase": {}}, "integridad_entrada": {"problemas": [{"tipo": "ausente", "fichero": "live-20250101000005.pcap", "primer_paquete_epoch": 105, "ultimo_paquete_epoch": 109}], "ficheros_esperados": 2, "ficheros_con_problemas": 1}}

@@ -1,0 +1,217 @@
+{
+  "iguales": true,
+  "modos": {
+    "memoria": {
+      "fin": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "plataforma": "linux",
+        "conexiones": 16384,
+        "tipo": "sintetico_offline",
+        "particionado": false,
+        "concurrencia": 1,
+        "limite_AS_KiB": 4000000,
+        "hashes": {
+          "copias.json": "e5a6f0f55447d02303d08292ed00e669ecc94115a2f6e77bae9bcd62e682dbe6",
+          "extremo.json": "4e1072037af90ae73b4dde43e0b4101c39f61f1f859069d849b499e83dc48880",
+          "extraccion/filas.csv": "e096de0b4cf9ef7f4739db1cbaca3cb5485fd43b09aad4dc82655f79b3fb5598",
+          "extraccion/verificacion.json": "89597c94489d1f03378d2e8755caf11b3e7cbd74f8a053e91db86e3c493981f8",
+          "extraccion/ventanas_meta.csv": "3b333a69a2895ea2625fc798c14f607f96204e74f5e7d83e6085dc112e0ead9f",
+          "extraccion/trazabilidad.json": "c82a0e849adb12767d09581c8e2f6c5789e9fc0253e39fd685417042678177e9",
+          "fronteras.json": "682ddc7189a4c17886820cf26e9eacb8397b60d6fb403679552ceb0a729eb4d9",
+          "contraste.json": "c24eeaeb7f87fb0bc42c3d71f1b9b01445d49deb4e9e6b019dcdf9dbedf41eb1",
+          "cobertura/cobertura.json": "069dee7b2c803eca0859a7c4fbb580a983315b1d062a66fc225360bdfb87d54a",
+          "conciliacion/conciliacion.jsonl": "41d423f6dfd756053b511cbbba91784a8a97ec68bc6f172cc07c4aaa17142b8c",
+          "sonda.json": "0e3a305fc8ef1731a41a706c3eb5daa31e2549b581eadf49821484a49d0b423e"
+        }
+      },
+      "pasos": {
+        "conciliar": {
+          "duracion_s": 0.05436279900000329,
+          "VmHWM_KiB": 3052,
+          "VmPeak_KiB": 14740,
+          "VmRSS_KiB": 3052,
+          "VmSize_KiB": 14740,
+          "temporales_bytes": 0
+        },
+        "cobertura": {
+          "duracion_s": 0.5576429970000021,
+          "VmHWM_KiB": 15708,
+          "VmPeak_KiB": 23440,
+          "VmRSS_KiB": 15708,
+          "VmSize_KiB": 23400,
+          "temporales_bytes": 0
+        },
+        "fronteras": {
+          "duracion_s": 0.10325887699998759,
+          "VmHWM_KiB": 23320,
+          "VmPeak_KiB": 33524,
+          "VmRSS_KiB": 23320,
+          "VmSize_KiB": 33524,
+          "temporales_bytes": 0
+        },
+        "extraer": {
+          "duracion_s": 15.476162288000012,
+          "VmHWM_KiB": 31312,
+          "VmPeak_KiB": 41004,
+          "VmRSS_KiB": 31260,
+          "VmSize_KiB": 41004,
+          "temporales_bytes": 0
+        },
+        "verificar": {
+          "duracion_s": 49.95207477600002,
+          "VmHWM_KiB": 38820,
+          "VmPeak_KiB": 48328,
+          "VmRSS_KiB": 38820,
+          "VmSize_KiB": 48308,
+          "temporales_bytes": 0
+        },
+        "calidad_copias": {
+          "duracion_s": 3.5315382020000072,
+          "VmHWM_KiB": 135804,
+          "VmPeak_KiB": 147544,
+          "VmRSS_KiB": 135140,
+          "VmSize_KiB": 146520,
+          "temporales_bytes": 0
+        },
+        "calidad_dns": {
+          "duracion_s": 0.2049065710000093,
+          "VmHWM_KiB": 16124,
+          "VmPeak_KiB": 23752,
+          "VmRSS_KiB": 16124,
+          "VmSize_KiB": 23712,
+          "temporales_bytes": 0
+        },
+        "calidad_extremo": {
+          "duracion_s": 3.8872572020000007,
+          "VmHWM_KiB": 245272,
+          "VmPeak_KiB": 256460,
+          "VmRSS_KiB": 240772,
+          "VmSize_KiB": 252092,
+          "temporales_bytes": 0
+        },
+        "metadatos": {
+          "duracion_s": 0.10369479699997441,
+          "VmHWM_KiB": 22640,
+          "VmPeak_KiB": 33008,
+          "VmRSS_KiB": 22640,
+          "VmSize_KiB": 33008,
+          "temporales_bytes": 0
+        },
+        "calidad_sonda": {
+          "duracion_s": 0.05359697500000493,
+          "VmHWM_KiB": 800,
+          "VmPeak_KiB": 11660,
+          "VmRSS_KiB": 800,
+          "VmSize_KiB": 11660,
+          "temporales_bytes": 0
+        }
+      }
+    },
+    "particionado": {
+      "fin": {
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "plataforma": "linux",
+        "conexiones": 16384,
+        "tipo": "sintetico_offline",
+        "particionado": true,
+        "concurrencia": 1,
+        "limite_AS_KiB": 4000000,
+        "hashes": {
+          "copias.json": "e5a6f0f55447d02303d08292ed00e669ecc94115a2f6e77bae9bcd62e682dbe6",
+          "extremo.json": "4e1072037af90ae73b4dde43e0b4101c39f61f1f859069d849b499e83dc48880",
+          "extraccion/filas.csv": "e096de0b4cf9ef7f4739db1cbaca3cb5485fd43b09aad4dc82655f79b3fb5598",
+          "extraccion/verificacion.json": "89597c94489d1f03378d2e8755caf11b3e7cbd74f8a053e91db86e3c493981f8",
+          "extraccion/ventanas_meta.csv": "3b333a69a2895ea2625fc798c14f607f96204e74f5e7d83e6085dc112e0ead9f",
+          "extraccion/trazabilidad.json": "c82a0e849adb12767d09581c8e2f6c5789e9fc0253e39fd685417042678177e9",
+          "fronteras.json": "682ddc7189a4c17886820cf26e9eacb8397b60d6fb403679552ceb0a729eb4d9",
+          "contraste.json": "c24eeaeb7f87fb0bc42c3d71f1b9b01445d49deb4e9e6b019dcdf9dbedf41eb1",
+          "cobertura/cobertura.json": "069dee7b2c803eca0859a7c4fbb580a983315b1d062a66fc225360bdfb87d54a",
+          "conciliacion/conciliacion.jsonl": "41d423f6dfd756053b511cbbba91784a8a97ec68bc6f172cc07c4aaa17142b8c",
+          "sonda.json": "0e3a305fc8ef1731a41a706c3eb5daa31e2549b581eadf49821484a49d0b423e"
+        }
+      },
+      "pasos": {
+        "conciliar": {
+          "duracion_s": 0.053439631000003374,
+          "VmHWM_KiB": 2936,
+          "VmPeak_KiB": 11752,
+          "VmRSS_KiB": 2936,
+          "VmSize_KiB": 11752,
+          "temporales_bytes": 0
+        },
+        "cobertura": {
+          "duracion_s": 0.5563141879999876,
+          "VmHWM_KiB": 15832,
+          "VmPeak_KiB": 23440,
+          "VmRSS_KiB": 15832,
+          "VmSize_KiB": 23400,
+          "temporales_bytes": 0
+        },
+        "fronteras": {
+          "duracion_s": 0.1037235990000056,
+          "VmHWM_KiB": 736,
+          "VmPeak_KiB": 11660,
+          "VmRSS_KiB": 736,
+          "VmSize_KiB": 11660,
+          "temporales_bytes": 0
+        },
+        "extraer": {
+          "duracion_s": 15.833411151000007,
+          "VmHWM_KiB": 31244,
+          "VmPeak_KiB": 41004,
+          "VmRSS_KiB": 31244,
+          "VmSize_KiB": 41004,
+          "temporales_bytes": 0
+        },
+        "verificar": {
+          "duracion_s": 49.665462072,
+          "VmHWM_KiB": 38852,
+          "VmPeak_KiB": 48328,
+          "VmRSS_KiB": 38852,
+          "VmSize_KiB": 48308,
+          "temporales_bytes": 0
+        },
+        "calidad_copias": {
+          "duracion_s": 4.798426849000009,
+          "VmHWM_KiB": 45344,
+          "VmPeak_KiB": 54932,
+          "VmRSS_KiB": 45344,
+          "VmSize_KiB": 54932,
+          "temporales_bytes": 76146192
+        },
+        "calidad_dns": {
+          "duracion_s": 0.20452516800000353,
+          "VmHWM_KiB": 16100,
+          "VmPeak_KiB": 23752,
+          "VmRSS_KiB": 16100,
+          "VmSize_KiB": 23712,
+          "temporales_bytes": 0
+        },
+        "calidad_extremo": {
+          "duracion_s": 8.231434465999996,
+          "VmHWM_KiB": 41600,
+          "VmPeak_KiB": 53564,
+          "VmRSS_KiB": 41600,
+          "VmSize_KiB": 53564,
+          "temporales_bytes": 58054160
+        },
+        "metadatos": {
+          "duracion_s": 0.10394614800000568,
+          "VmHWM_KiB": 22676,
+          "VmPeak_KiB": 33008,
+          "VmRSS_KiB": 22676,
+          "VmSize_KiB": 33008,
+          "temporales_bytes": 0
+        },
+        "calidad_sonda": {
+          "duracion_s": 0.05365650600001004,
+          "VmHWM_KiB": 1060,
+          "VmPeak_KiB": 11660,
+          "VmRSS_KiB": 1060,
+          "VmSize_KiB": 11660,
+          "temporales_bytes": 0
+        }
+      }
+    }
+  }
+}

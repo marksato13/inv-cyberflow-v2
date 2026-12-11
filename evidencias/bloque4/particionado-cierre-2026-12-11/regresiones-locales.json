@@ -1,0 +1,9 @@
+{
+  "modo": "Windows local",
+  "orden": "python -m pytest tests/test_comparar_extremo.py tests/test_copias_espejo.py tests/test_extraccion.py tests/test_archivado.py tests/test_cierre_ventana.py -q -p no:cacheprovider -k not FragmentoCerrar",
+  "rc": 0,
+  "pasaron": 57,
+  "subpruebas_pasaron": 2,
+  "deseleccionadas": 5,
+  "razon_deseleccion": "Los fragmentos dependientes de Bash se ejecutan en Linux."
+}

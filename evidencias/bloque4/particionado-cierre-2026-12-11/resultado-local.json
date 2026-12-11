@@ -1,0 +1,132 @@
+{
+  "iguales": true,
+  "modos": {
+    "memoria": {
+      "fin": {
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "plataforma": "win32",
+        "conexiones": 1800,
+        "tipo": "sintetico_offline",
+        "particionado": false,
+        "concurrencia": 1,
+        "limite_AS_KiB": null,
+        "hashes": {
+          "copias.json": "d54f8922e8da3069b1128fd9794c2f9088866e7a31db8f5313b4be3c3ac8939c",
+          "extremo.json": "0f6ae05b63df55ed1f3760f6651993cc9c7fa5be50a6b1dcc65aa25d414b8c32",
+          "extraccion/filas.csv": "706175964749b9be442db1753091d93f58b217359064bde8e932be3bc2158deb",
+          "extraccion/verificacion.json": "1e36fadcf1571ced8862e853d81cc558d9e25c4a51dd778d51a0ece83eb3e8c3",
+          "contraste.json": "20df749a806b7a00b21d18642344c078206343252de09e03e989ce2bb4a31e59",
+          "cobertura/cobertura.json": "732a5075373aba9ba8c7052176aa2814de79b480cfa9b120736f924f0b6b4d52",
+          "conciliacion/conciliacion.jsonl": "3cb572cdd995e49a5589357ac26ca5003727da3f981e1cde9c4a3bbc5076adae",
+          "sonda.json": "ef8ea2b4274fe03c650e8b44d6970e9c154ade1a9dd20b33f739c1a812227fc0"
+        }
+      },
+      "pasos": {
+        "conciliar": {
+          "duracion_s": 0.16470649998518638,
+          "temporales_bytes": 0
+        },
+        "cobertura": {
+          "duracion_s": 0.26438649999909103,
+          "temporales_bytes": 0
+        },
+        "fronteras": {
+          "duracion_s": 0.16273119999095798,
+          "temporales_bytes": 0
+        },
+        "extraer": {
+          "duracion_s": 2.4700295999937225,
+          "temporales_bytes": 0
+        },
+        "verificar": {
+          "duracion_s": 13.389319400012027,
+          "temporales_bytes": 0
+        },
+        "calidad_copias": {
+          "duracion_s": 0.7875370999972802,
+          "temporales_bytes": 0
+        },
+        "calidad_dns": {
+          "duracion_s": 0.16536390001419932,
+          "temporales_bytes": 0
+        },
+        "calidad_extremo": {
+          "duracion_s": 0.635669000010239,
+          "temporales_bytes": 0
+        },
+        "metadatos": {
+          "duracion_s": 0.16754079997190274,
+          "temporales_bytes": 0
+        },
+        "calidad_sonda": {
+          "duracion_s": 0.11137639998923987,
+          "temporales_bytes": 0
+        }
+      }
+    },
+    "particionado": {
+      "fin": {
+        "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+        "plataforma": "win32",
+        "conexiones": 1800,
+        "tipo": "sintetico_offline",
+        "particionado": true,
+        "concurrencia": 1,
+        "limite_AS_KiB": null,
+        "hashes": {
+          "copias.json": "d54f8922e8da3069b1128fd9794c2f9088866e7a31db8f5313b4be3c3ac8939c",
+          "extremo.json": "0f6ae05b63df55ed1f3760f6651993cc9c7fa5be50a6b1dcc65aa25d414b8c32",
+          "extraccion/filas.csv": "706175964749b9be442db1753091d93f58b217359064bde8e932be3bc2158deb",
+          "extraccion/verificacion.json": "1e36fadcf1571ced8862e853d81cc558d9e25c4a51dd778d51a0ece83eb3e8c3",
+          "contraste.json": "20df749a806b7a00b21d18642344c078206343252de09e03e989ce2bb4a31e59",
+          "cobertura/cobertura.json": "732a5075373aba9ba8c7052176aa2814de79b480cfa9b120736f924f0b6b4d52",
+          "conciliacion/conciliacion.jsonl": "3cb572cdd995e49a5589357ac26ca5003727da3f981e1cde9c4a3bbc5076adae",
+          "sonda.json": "ef8ea2b4274fe03c650e8b44d6970e9c154ade1a9dd20b33f739c1a812227fc0"
+        }
+      },
+      "pasos": {
+        "conciliar": {
+          "duracion_s": 0.11000159999821335,
+          "temporales_bytes": 0
+        },
+        "cobertura": {
+          "duracion_s": 0.21329119999427348,
+          "temporales_bytes": 0
+        },
+        "fronteras": {
+          "duracion_s": 0.1642213000159245,
+          "temporales_bytes": 0
+        },
+        "extraer": {
+          "duracion_s": 2.9156472999893595,
+          "temporales_bytes": 0
+        },
+        "verificar": {
+          "duracion_s": 14.40420770001947,
+          "temporales_bytes": 0
+        },
+        "calidad_copias": {
+          "duracion_s": 1.3493021999893244,
+          "temporales_bytes": 6137344
+        },
+        "calidad_dns": {
+          "duracion_s": 0.21955529999104328,
+          "temporales_bytes": 0
+        },
+        "calidad_extremo": {
+          "duracion_s": 1.6983397000003606,
+          "temporales_bytes": 33312
+        },
+        "metadatos": {
+          "duracion_s": 0.16540339999482967,
+          "temporales_bytes": 0
+        },
+        "calidad_sonda": {
+          "duracion_s": 0.11633940000319853,
+          "temporales_bytes": 0
+        }
+      }
+    }
+  },
+  "limite": "Windows. Diez pasos en cada modo. Ocho salidas cotejadas con el arnés anterior al manifiesto Linux ampliado. No se tomaron contadores /proc."
+}
