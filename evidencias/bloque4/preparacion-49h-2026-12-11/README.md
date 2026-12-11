@@ -1,6 +1,6 @@
 # Preparación de cierre y recursos — corte 10-dic (Lima) / 11-dic-2026 (UTC)
 
-**Preparación en curso; candidato sin desplegar. Las 49 h no están autorizadas.**
+**Preparación en curso; candidato `43c27453ef9f2efee50cdc2e20a11007cbabc051` publicado y sin desplegar. Las 49 h no están autorizadas.**
 Se conservan la hora `V2-HORA-INT-20261207T232800Z` y su dictamen `no_aprobada`, C10,
 los originales privados y todos los intentos de preparación anteriores. No se ha
 iniciado otra hora integrada, NTP ni perfiles como parte de este trabajo.
@@ -114,6 +114,33 @@ registrador con SHA-256 `f4d17e4d01b5d81344785192c3c5632184a77d9b56a1a37d742a21f
 ya la intervención pendiente de daemon-reload. No se atribuye su resolución a
 una acción realizada en esta continuación.
 
+## Candidato fijado y preparación de despliegue
+
+El candidato de código es `43c27453ef9f2efee50cdc2e20a11007cbabc051`, en la rama
+`codex/revision-ntp-dns-20261206`; no se ha modificado `main`.
+Desde un clon limpio remoto se verificaron todos los hashes publicados, la decisión
+proyectada del auditor y el presupuesto. Pasaron cuatro pruebas del arnés y
+18 regresiones, con una omisión exclusiva de Linux. Véase `verificacion-clon.json`.
+
+El paquete de fuentes contiene 168 archivos y SHA-256
+`6664a05b018ac1d422b07ca40a417bc985420ca68f07b44e9cf49c5bed043b6b`.
+Se preparó aislado en bastión, Sensor1, Clientes y DC1: en cada uno compilan
+136 módulos Python y se valida sintaxis de 16 scripts shell. Las siete pruebas
+sintéticas del instalador y la comprobación de hashes iniciales pasan en los
+cuatro equipos. Python real: 3.13.5 en bastión/DC1; 3.12.3 en Sensor1/Clientes.
+**Esto es preparación aislada, no instalación en `codigo/`.**
+
+El inventario muestra diferencias por archivo aunque varios `VERSION` digan
+`078d3bf`; esa etiqueta nominal no se usa como identidad completa del despliegue.
+Se publican hashes anterior/candidato por equipo. La instalación propuesta hace
+respaldo y reemplazo por archivo, con reversión probada, sin sustituir todo el
+directorio ni perder `libcf_reloj.so`. Las bibliotecas de Sensor1 y DC1 conservan
+SHA-256 `c973bec4bcaaec56a7124c90df714f6253d7d0350835e75d255dbfe49b60259f`, con
+símbolo ABI presente y fuente C idéntica al candidato. No se hizo ninguna consulta
+NTP para comprobarlo. Los permisos de instalación previstos son 0644/0755 según
+el carácter ejecutable, sin heredar el permiso de grupo del contenedor tar.
+El registrador externo de DC1 ya coincide con el candidato y no requiere cambio.
+
 ## Lista única de pendientes
 
 1. Recoger el cierre del ensayo offline R2 y comprobar entradas, muestras,
@@ -121,19 +148,17 @@ una acción realizada en esta continuación.
    no reintentar automáticamente.
 2. Con ese resultado, revisar las hipótesis del presupuesto y la capacidad del
    cierre completo. La escala ×8 no demuestra por sí sola capacidad de 49 h.
-3. Completar reproducción desde clon limpio del candidato publicado y confirmar
-   compatibilidad en las versiones reales de Python.
-4. Solo tras las comprobaciones offline: despliegue coordinado, respaldos,
+3. Solo tras las comprobaciones offline: despliegue coordinado, respaldos,
    hashes por equipo, reversión y verificación de rutas/temporales/lectura
    incremental. No se declara desplegado el candidato local.
-5. La auditoría pasiva conserva una cobertura insuficiente para el objetivo de
+4. La auditoría pasiva conserva una cobertura insuficiente para el objetivo de
    dos rotaciones en A. Una verificación real adicional deberá fijar previamente
    extremos y cierre verificable; no requiere una hora con generadores.
-6. La gestión de EVE V2 sigue sin rotación y el crecimiento de todos los servicios
+5. La gestión de EVE V2 sigue sin rotación y el crecimiento de todos los servicios
    no tiene cotas verificadas. Documentar o resolver antes de declarar preparación
    prolongada. No habilitar `copytruncate` sobre evidencia activa sin revisar la
    continuidad y los lectores.
-7. Las 49 h y otra hora integrada **no se inician** en esta preparación.
+6. Las 49 h y otra hora integrada **no se inician** en esta preparación.
 
 ## Reproducción y límites de publicación
 

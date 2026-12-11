@@ -16,3 +16,9 @@
 `README.md` contiene la lista única de pendientes y el estado del despliegue.
 `SHA256SUMS` identifica los archivos seleccionados de esta entrega. Los originales
 privados no se incluyen ni se sustituyen con datos sintéticos.
+
+| Verificacion adicional | Evidencia | Alcance |
+|---|---|---|
+| Clon limpio remoto | `verificacion-clon.json` | Hashes y decisiones recalculados, 4+18 pruebas aprobadas y una omision |
+| Candidato y diferencias por equipo | `candidato-manifiesto.json`, `inventario-antes-despliegue.json`, `plan-despliegue.json` | 168 fuentes; no se confunde VERSION nominal con hashes reales |
+| Compatibilidad y reversion preparadas | `staging-candidato.json`, `instalar_candidato.py`, `test_instalar_candidato.py` | Cuatro equipos, 136 modulos, 16 shell y siete regresiones por equipo; sin instalacion |
