@@ -32,6 +32,10 @@ La suma de los diez pasos Linux fue 73,924 s en memoria y 79,604 s con particion
 
 En la fixture previa de 1.800 conexiones, nueve entradas originales (2.459.505 bytes), sus gzip verificados (213.850 bytes) y las salidas/registros (173.422 bytes) coexistieron con un total medido de 2.846.777 bytes. Es una medición local posterior a los pasos y no incluye SQLite ya retirado. El pico SQLite de Linux y la coexistencia Windows se publican por separado y no se presentan como simultáneos. Reproducir sobre una fixture nueva con `presupuesto_v6.py --coexistencia FIXTURE DIRECTORIO_NUEVO`.
 
+## Seguimiento del auditor — 15:50 del 11-dic, Lima
+
+El proceso seguía activo y el hash de su plan coincidió. Las cuatro fuentes acumulaban 52 consultas con continuidad y un hueco máximo de 60,16 s. Rotaciones de `system.log` acumuladas en el intento: A = 2, B = 1. `ntpd.log` no rotó en ninguno de los equipos. El recuento es parcial y todavía faltan el extremo final, el RC y la verificación de almacenes. Se mantiene el plazo ya fijado y la comprobación posterior programada. [Corte saneado](auditor-corte-1550.json).
+
 ## Condiciones para cambiar el dictamen
 
 1. **Auditor.** La configuración efectiva de pfSense A/B se comprobó con `newsyslog -n -v`: consulta cron cada minuto, regla de 500 KiB, siete generaciones, sin frecuencia de rotación fija. B rotó naturalmente entre inventarios; el inodo anterior quedó en `.0`. Lectura comprobada en las cuatro fuentes. Está en curso una única observación pasiva con extremos prospectivos de **15:02:45 a 19:02:45 del 11-dic, Lima**, plazo externo **19:11:45**. El observador usa solo consultas administrativas de lectura, sin generar tráfico de prueba. El inventario inicial recuperó las cuatro fuentes. Antes de aprobar hacen falta `fin.json` con RC, verificación de los tramos, cobertura completa y dos rotaciones naturales por `system.log`. Si falla, conservar el dictamen sin ajustar los extremos y sin relanzar automáticamente.
