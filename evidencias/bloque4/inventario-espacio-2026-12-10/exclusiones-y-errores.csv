@@ -1,0 +1,12 @@
+ruta,tipo,detalle
+"sensor1:/home/m4rk/cyberflow-v2/{reanalisis,extractos-*,publicacion*,paquetes-r4,bloque1}",no_archivado,"copia detenida por decisión de Mark el 10-dic; parcial 2,94 GB conservado como intento fallido; se conserva en el laboratorio"
+"sensor1:/home/m4rk/cyberflow-v2/codigo-{antes-v3-20261125,a5c70ab}",no_archivado,copia detenida; se conserva en el laboratorio
+"bastion:/home/gadmin/cyberflow-v2/codigo-{antes-v3-20261125,desconocida,a5c70ab}",no_archivado,copia detenida; se conserva
+"sensor1:/home/m4rk/cf-vivo-20261112/{bateria,fb-complementaria,suricata-et,dns-episodios,dns-piloto,piloto}",no_archivado,copia detenida; se conserva
+sensor1:/home/m4rk/cf-e4,no_archivado,copia detenida; se conserva; 3 corridas canceladas tienen duplicado verificado en el bastión
+"bastion:/home/gadmin/{cf-vivo-20261112/piloto,relay-v2,archivo_tmp,cf-stage}",no_archivado,copia detenida; se conserva
+"sensor1:/tmp/{cf-piloto-v4a-extracto.tgz,cf-piloto-v4a-extracto-v2.tgz,cf-piloto-stats-relectura.jsonl,cf-verificador-tecnico-piloto}",perdido_por_reinicio,"los reinicios del 09/10-dic vaciaron /tmp antes de archivarlos; los .tgz eran idénticos (SHA-256) a los del bastión, también vaciados"
+"bastion:/tmp/{cf-piloto-v4a-extracto*.tgz,cf-piloto-stats-ventana.jsonl,cf-piloto-resumen,codigo-*.tar.gz}",perdido_por_reinicio,vaciado por el reinicio; los codigo-*.tar.gz eran reconstruibles desde git
+D:\CYBERFLOW-ARCHIVO-20261208\sensor1\home__m4rk\cf-e4.tar.intento1-detenido-sin-datos-desde-1967MB,intento_fallido,"primer copiador: tar pax no determinista, se estancó; conservado, no usable para reanudar"
+D:\CYBERFLOW-ARCHIVO-20261208\sensor1\home__m4rk__cyberflow-v2\v2-antiguos.tar.intento-detenido-por-decision-20261210.parcial,intento_fallido,"detenido por decisión; incompleto, no verificado"
+todos los conjuntos,exclusion_metadatos,no se guardan xattr ni ACL (tar sin --xattrs/--acls); atime/ctime excluidos a propósito para un tar determinista
