@@ -93,3 +93,10 @@ las muestras numéricas completas se publican comprimidas sin cambiar sus bytes.
 
 La lista única de pendientes permanece en `README.md`. El dictamen favorable de
 este ensayo offline no modifica el dictamen histórico ni aprueba una campaña.
+
+
+Verificación de publicación: clon limpio remoto del commit
+`f9bc09279cb9fc6ad5a14378fa1860d20e34fdb3`, 112 hashes correctos,
+resultado final idéntico, auditor y presupuesto reproducidos. Estado Git vacío
+antes y después. Constancia en `verificacion-clon-final.json`; los textos UTF-8
+se leen explícitamente como UTF-8 para evitar diferencias de codificación en Windows.

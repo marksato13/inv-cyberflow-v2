@@ -43,3 +43,5 @@ PCAP/EVE; `evaluar_medicion.py` aplica la aceptación fijada al resumen de cierr
 
 Los scripts `*_final.py` y `recoger_final_r2.py` documentan la orquestación realizada;
 no son órdenes para repetir automáticamente una instalación o una medición.
+
+Verificación remota del cierre publicado: `verificacion-clon-final.json` (112 hashes, resultado, auditor y presupuesto idénticos; clon limpio antes/después).

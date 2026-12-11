@@ -1,0 +1,64 @@
+{
+  "commit": "f9bc09279cb9fc6ad5a14378fa1860d20e34fdb3",
+  "estado_inicial": "",
+  "hashes_verificados": 112,
+  "resultado": {
+    "id": "CIERRE-OFFLINE-R2-20261211",
+    "decision": {
+      "estado": "conforme_ensayo_offline",
+      "motivos": [],
+      "autoriza_49h": false,
+      "autoriza_hora_integrada": false,
+      "limite": "No certifica toda la cadena ni diversidad real de una campaña de 49 h."
+    },
+    "duracion_total_s": 12014.92943406105,
+    "fases": [
+      {
+        "fase": "A",
+        "pasos": 10,
+        "duracion_pasos_s": 794.8,
+        "VmRSS": 224800,
+        "VmSize": 235092,
+        "du_trabajo": 115036937
+      },
+      {
+        "fase": "B-x1",
+        "pasos": 4,
+        "duracion_pasos_s": 751.8,
+        "VmRSS": 225388,
+        "VmSize": 235460,
+        "du_trabajo": 279705036
+      },
+      {
+        "fase": "B-x2",
+        "pasos": 4,
+        "duracion_pasos_s": 2051.5,
+        "VmRSS": 431744,
+        "VmSize": 441544,
+        "du_trabajo": 550563768
+      },
+      {
+        "fase": "B-x4",
+        "pasos": 4,
+        "duracion_pasos_s": 4247.0,
+        "VmRSS": 843872,
+        "VmSize": 857116,
+        "du_trabajo": 1091832950
+      },
+      {
+        "fase": "B-x8",
+        "pasos": 3,
+        "duracion_pasos_s": 3747.8,
+        "VmRSS": 1660524,
+        "VmSize": 1678480,
+        "du_trabajo": 2175326602
+      }
+    ],
+    "limite": "Contenido y hashes de originales privados cotejados en laboratorio; se recalculan muestras, integridad del extracto, nombres esperados y decisión, no los análisis de paquetes."
+  },
+  "coincide_esperado": true,
+  "auditor_y_modo_historico": true,
+  "presupuesto": true,
+  "estado_final": "",
+  "nota_entorno": "Primera comparación local leyó JSON UTF-8 con codificación implícita de Windows y falló por texto acentuado; con UTF-8 explícito coincide íntegramente. No se cambió el resultado ni se repitió el ensayo."
+}
