@@ -206,8 +206,9 @@ exec 9<\$C/operacion/cierre-analisis.lock
 flock -n 9 || exit 75
 TEMP_CIERRE=$S1/temporales-cierre
 mkdir -p \$TEMP_CIERRE
-# Conservar la provision heredada; no extrapolar una fixture a 49 h.
-CUOTA_CIERRE=56087000000
+# Spill adicional independiente de 1 GiB: no reduce la provision heredada de 56,087 GB.
+# Exceder la cota conserva parciales y rechaza el cotejo; no se extrapola a 49 h.
+CUOTA_CIERRE=1073741824
 RESERVA_CIERRE=25592150426
 export TMPDIR=\$TEMP_CIERRE SQLITE_TMPDIR=\$TEMP_CIERRE
 
