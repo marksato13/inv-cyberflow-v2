@@ -200,10 +200,11 @@ set -u; ulimit -v 4000000
 # línea «verificar rc=0» llegó partida («Si…verificar rc=0»), y estado_global dio analisis incompleto (E2, 25-nov).
 exec 2>&1
 C=$S1/codigo; cd $P; mkdir -p cobertura registros
+[ -f registros/pasos-analisis.jsonl ] && mv registros/pasos-analisis.jsonl registros/pasos-analisis.\$(date -u +%Y%m%dT%H%M%SZ).jsonl
 # Un cierre analitico instalado a la vez. Candados solo de lectura, inodo comun.
 exec 9<\$C/operacion/cierre-analisis.lock
 flock -n 9 || exit 75
-TEMP_CIERRE=\$PWD/temporales-cierre
+TEMP_CIERRE=$S1/temporales-cierre
 mkdir -p \$TEMP_CIERRE
 # Conservar la provision heredada; no extrapolar una fixture a 49 h.
 CUOTA_CIERRE=56087000000
@@ -213,7 +214,7 @@ export TMPDIR=\$TEMP_CIERRE SQLITE_TMPDIR=\$TEMP_CIERRE
 # Registro estructurado de pasos (una línea JSON por paso, con rc e instantes): es lo que lee
 # estado_global.py; el texto «paso rc=N» queda solo para leerlo una persona. Un análisis repetido
 # aparta el registro anterior en vez de mezclarlo.
-[ -f registros/pasos-analisis.jsonl ] && mv registros/pasos-analisis.jsonl registros/pasos-analisis.\$(date -u +%Y%m%dT%H%M%SZ).jsonl
+
 paso() { local n=\$1; shift; local t0=\$(date +%s.%N) rc
   if [ "\$CF_FALLO_PASO" = "\$n" ]; then echo "FALLO DELIBERADO de \$n (CF_FALLO_PASO)"; rc=97; else "\$@"; rc=\$?; fi
   printf '{"paso":"%s","rc":%d,"inicio_epoch":%s,"fin_epoch":%s,"obligatorio":%s,"fallo_deliberado":%s}\n' \
