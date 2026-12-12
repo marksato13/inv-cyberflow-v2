@@ -1,6 +1,7 @@
 """Almacén temporal del contraste, particionado por tupla TCP completa."""
 from collections.abc import Mapping
 import json
+import os
 from pathlib import Path
 import sqlite3
 import statistics
@@ -51,6 +52,17 @@ class Particiones:
         self.temporal = Path(mkdtemp(prefix='extremo-', dir=self.directorio))
         try:
             self.db = sqlite3.connect(self.temporal / 'particiones.sqlite')
+            # El runner fija cuota de DB/fichero y la raiz exclusiva; sin runner se
+            # conserva la interfaz tecnica previa, no una garantia de cuota.
+            limite = os.environ.get('CF_SQLITE_MAX_BYTES')
+            if limite is not None:
+                limite = int(limite)
+                pagina = self.db.execute('PRAGMA page_size').fetchone()[0]
+                if limite < 16 * pagina:
+                    raise ValueError('cuota SQLite insuficiente')
+                self.db.execute('PRAGMA max_page_count=' + str(limite // pagina))
+                self.db.execute('PRAGMA temp_store=MEMORY')
+                self.db.execute('PRAGMA journal_mode=DELETE')
             self.db.executescript('''
                 PRAGMA cache_size=-8192;
                 CREATE TABLE paquetes (lado INTEGER, base TEXT, orden INTEGER, ts REAL, trama TEXT,

@@ -200,6 +200,16 @@ set -u; ulimit -v 4000000
 # línea «verificar rc=0» llegó partida («Si…verificar rc=0»), y estado_global dio analisis incompleto (E2, 25-nov).
 exec 2>&1
 C=$S1/codigo; cd $P; mkdir -p cobertura registros
+# Un cierre analitico instalado a la vez. Candados solo de lectura, inodo comun.
+exec 9<\$C/operacion/cierre-analisis.lock
+flock -n 9 || exit 75
+TEMP_CIERRE=\$PWD/temporales-cierre
+mkdir -p \$TEMP_CIERRE
+# Conservar la provision heredada; no extrapolar una fixture a 49 h.
+CUOTA_CIERRE=56087000000
+RESERVA_CIERRE=25592150426
+export TMPDIR=\$TEMP_CIERRE SQLITE_TMPDIR=\$TEMP_CIERRE
+
 # Registro estructurado de pasos (una línea JSON por paso, con rc e instantes): es lo que lee
 # estado_global.py; el texto «paso rc=N» queda solo para leerlo una persona. Un análisis repetido
 # aparta el registro anterior en vez de mezclarlo.
@@ -221,14 +231,14 @@ paso verificar \$T python3 \$C/extraccion/verificar_v2.py $S1/capturas/$ID --sal
 # Calidad de captura (bloque 1): no son pasos obligatorios (su rc no decide), pero desde la revisión
 # del 26-nov estado_global.py LEE su resultado y lo integra en el dictamen
 # (docs/BLOQUE1-POLITICA-CALIDAD.md): pérdida o entrada dañada = fallo; ausencia = indeterminado.
-paso calidad_copias nice python3 \$C/captura/copias_espejo.py $S1/capturas/$ID/pcap --salida calidad-copias-espejo.json --detalle-umbral 0.4
+paso calidad_copias python3 \$C/operacion/cotejo_acotado.py --raiz \$TEMP_CIERRE --cuota-bytes \$CUOTA_CIERRE --reserva-bytes \$RESERVA_CIERRE --registro registros/temporales-cierre.jsonl -- nice python3 \$C/captura/copias_espejo.py $S1/capturas/$ID/pcap --salida calidad-copias-espejo.json --detalle-umbral 0.4
 DNSP=""; [ -s registros/dns-$ID.pcap ] && DNSP="--pcap registros/dns-$ID.pcap"
 # Registro de sondas: el de v2ctl (generador/ID/preflight.jsonl); sin él, ninguna sonda se explica.
 SONDASP=""; [ -s generador/$ID/preflight.jsonl ] && SONDASP="--sondas generador/$ID/preflight.jsonl"
 paso calidad_dns nice python3 \$C/captura/contraste_dns.py --transacciones generador/$ID/transacciones-*.jsonl --dc1 registros/dns-$ID.jsonl \
   --capturas $S1/capturas/$ID \$DNSP \$SONDASP --salida calidad-contraste-dns.json --csv calidad-contraste-dns.csv
 if [ -s registros/extremo-$ID.pcap ]; then
-  paso calidad_extremo nice python3 \$C/captura/comparar_extremo.py --extremo registros/extremo-$ID.pcap --sensor $S1/capturas/$ID/pcap \
+  paso calidad_extremo python3 \$C/operacion/cotejo_acotado.py --raiz \$TEMP_CIERRE --cuota-bytes \$CUOTA_CIERRE --reserva-bytes \$RESERVA_CIERRE --registro registros/temporales-cierre.jsonl -- nice python3 \$C/captura/comparar_extremo.py --extremo registros/extremo-$ID.pcap --sensor $S1/capturas/$ID/pcap \
     --salida calidad-extremo.json
 fi
 paso metadatos python3 \$C/extraccion/metadatos_v2.py metadatos --capturas $S1/capturas/$ID --extraccion extraccion --generador generador/$ID \
