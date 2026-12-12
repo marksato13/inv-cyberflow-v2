@@ -1,6 +1,7 @@
 """Almacén temporal del contraste, particionado por tupla TCP completa."""
 from collections.abc import Mapping
 import json
+import zlib
 import os
 from pathlib import Path
 import sqlite3
@@ -26,13 +27,13 @@ class Conexiones(Mapping):
         (serie,) = self.db.execute('SELECT serie FROM conexiones WHERE lado=? AND clave=?',
                                    (self.lado, json.dumps(clave))).fetchone()
         return [(self.tipo_evento(Paquete(*p), copias, set(vlans)), sentido)
-                for p, copias, vlans, sentido in json.loads(serie)]
+                for p, copias, vlans, sentido in json.loads(zlib.decompress(serie))]
 
     def guardar(self, clave, filas):
         self.cantidades[clave] = len(filas)
         serie = json.dumps([(tuple(vars(e.p).values()), e.copias, list(e.vlan), sentido)
                             for e, sentido in filas], separators=(',', ':'))
-        self.db.execute('INSERT INTO conexiones VALUES (?, ?, ?)', (self.lado, json.dumps(clave), serie))
+        self.db.execute('INSERT INTO conexiones VALUES (?, ?, ?)', (self.lado, json.dumps(clave), zlib.compress(serie.encode(), 1)))
 
     def __len__(self):
         return len(self.cantidades)
@@ -88,7 +89,7 @@ class Particiones:
     def registrar(self, lado, base, orden, paquete):
         self.db.execute('INSERT INTO paquetes VALUES (?, ?, ?, ?, ?)',
                         (lado, json.dumps(base), orden, paquete.ts,
-                         json.dumps(tuple(vars(paquete).values()), separators=(',', ':'))))
+                         zlib.compress(json.dumps(tuple(vars(paquete).values()), separators=(',', ':')).encode(), 1)))
 
     def grupos(self, lado):
         # Extremo: orden de lectura. Sensor: primer timestamp, con desempate por
@@ -101,7 +102,7 @@ class Particiones:
             ) WHERE n=1 ORDER BY {criterio}
         ''', (lado,))
         for (base,) in bases:
-            yield (Paquete(*json.loads(trama)) for (trama,) in self.db.execute(
+            yield (Paquete(*json.loads(zlib.decompress(trama))) for (trama,) in self.db.execute(
                 'SELECT trama FROM paquetes WHERE lado=? AND base=? ORDER BY orden', (lado, base)))
 
     def conexiones(self, lado, tipo_evento):

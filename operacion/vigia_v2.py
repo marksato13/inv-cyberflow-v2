@@ -288,8 +288,42 @@ class Vigia:
             return False
         return True
 
+    def presupuesto(self):
+        ruta = getattr(self.a, "presupuesto_plan", None)
+        if not ruta:
+            return True  # historicos: el lanzador definitivo exige plan antes de cualquier efecto
+        import presupuesto_vivo as pv
+        actual = {}
+        try:
+            plan = pv.validar(json.loads(Path(ruta).read_text()))
+            actual = pv.medir(plan, self.ejecutor)
+            r = pv.evaluar(plan, actual, getattr(self, "presupuesto_previo", None), self.reloj())
+        except Exception as e:
+            r = dict(ok=False, razones=["medicion_o_plan_ausente:" + type(e).__name__])
+        self.presupuesto_previo = actual
+        self.registrar_archivo("presupuesto.jsonl", **r)
+        if r["ok"]:
+            return True
+        motivo = "presupuesto:" + ",".join(r["razones"])
+        # Primero generacion; aun con fallo de transporte se solicita conservar el archivo.
+        self.parar(motivo)
+        parada_archivo = False
+        try:
+            ruta_parar = str(Path(self.a.estado_remoto).with_name("PARAR"))
+            self.ejecutor(["ssh", "sensor1", "touch " + shlex.quote(ruta_parar)])
+            parada_archivo = True
+        except Exception as e:
+            self.registrar("parada_archivo_fallida", error=type(e).__name__)
+        self.registrar_archivo("parada-presupuesto.jsonl", motivo=motivo,
+                               archivo_solicitado=parada_archivo,
+                               generacion_confirmada=False,
+                               nota="Solicitud no equivale a confirmacion de parada; conservar manifiestos y comprobar procesos")
+        return False
+
     def paso(self) -> bool:
         if self.detenido:
+            return False
+        if not self.presupuesto():
             return False
         try:
             estado = json.loads(self.ejecutor(
@@ -339,6 +373,7 @@ class Vigia:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--presupuesto-plan", help="plan inmutable por montaje, obligatorio para captura definitiva")
     p.add_argument("--ejecucion", required=True)
     p.add_argument("--estado-remoto")
     p.add_argument("--hasta-remoto")

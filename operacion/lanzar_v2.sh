@@ -24,6 +24,13 @@ FILTRO_EXT="host 10.10.30.10 and tcp and (port 80 or port 443) and (host 10.10.2
 TIPO=${CF_TIPO_EJECUCION:-}
 case "$TIPO" in verificacion_dirigida|piloto_final|captura_definitiva) ;;
   *) echo "CF_TIPO_EJECUCION debe ser verificacion_dirigida, piloto_final o captura_definitiva" >&2; exit 2;; esac
+# Antes de identificador, DNS, capturas o generacion: puerta presupuestaria.
+PRESUPUESTO_ARG=()
+if [ "$TIPO" = captura_definitiva ]; then
+  : "${CF_PRESUPUESTO_PLAN:?plan presupuestario validado obligatorio}"
+  python3 "$B/operacion/presupuesto_vivo.py" "$CF_PRESUPUESTO_PLAN" || exit 4
+  PRESUPUESTO_ARG=(--presupuesto-plan "$CF_PRESUPUESTO_PLAN")
+fi
 RETRASO_PRUEBA_S=${RETRASO_PRUEBA_S:-0}
 [[ $RETRASO_PRUEBA_S =~ ^[0-9]+$ ]] || { echo "RETRASO_PRUEBA_S debe ser entero no negativo" >&2; exit 2; }
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
@@ -216,7 +223,7 @@ setsid nohup python3 "$B/operacion/vigia_v2.py" --ejecucion "$ID" \
   --margen-fin-s "$MARGEN_FIN_S" \
   --permiso-remoto "$CL/ejecuciones/$ID/PERMISO_CAPTURA" \
   --v2ctl-remoto "$CL/codigo/operacion/v2ctl.py" \
-  --registro "$E/vigia.jsonl" "${CONTROL_ARG[@]}" > "$E/vigia-salida.txt" 2>&1 < /dev/null &
+  --registro "$E/vigia.jsonl" "${CONTROL_ARG[@]}" "${PRESUPUESTO_ARG[@]}" > "$E/vigia-salida.txt" 2>&1 < /dev/null &
 log vigia "pid $!"
 VER_CODIGO=$(cat "$B/VERSION" 2>/dev/null || echo no_registrada)
 python3 - "$E" "$ID" "$PROG" "$SHA" "$T_ARCH" "$T_CONF" "$INI" "$FIN_GEN" "$FIN" "$TOPE" "$DUR" "$RETRASO_PRUEBA_S" "$VER_CODIGO" "$MARGEN_SONDA_S" "$NO_ANTES" "$EXT/$ID.pcap" "$TIPO" "$CONTROL_TIEMPO_DIR" <<'PY'
