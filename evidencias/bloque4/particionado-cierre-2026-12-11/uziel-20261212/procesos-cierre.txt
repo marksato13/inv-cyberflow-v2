@@ -1,0 +1,9 @@
+    PID    PPID STAT COMMAND
+ 691205  691198 Sl   tailscaled
+ 691214       1 Ss   systemd
+ 691216  691214 S    (sd-pam)
+ 691238  691205 S    bash
+ 691241  691238 S    python3
+ 691243  691241 R    ps
+
+El python3 de esta instantanea es el recolector sin procesos persistentes.

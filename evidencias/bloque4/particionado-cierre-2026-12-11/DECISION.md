@@ -1,3 +1,52 @@
+# Dictamen único de preparación de las 49 h
+
+## Estado vigente — 12-dic-2026
+
+**Preparación técnica parcialmente comprobada; 49 h NO aprobadas.** Se cerró satisfactoriamente la observación pasiva existente, se completó la inspección privilegiada de EVE y se instaló un cierre particionado con recursos acotados. Persisten las condiciones operativas descritas abajo: esta entrega no convierte una fixture ni una inspección puntual en garantía de continuidad de 49 h.
+
+| Tramo | Resultado comprobado | Límite o pendiente concreto |
+|---|---|---|
+| Observación pasiva ya iniciada | Proceso y evaluador RC 0; cuatro fuentes continuas; A/B system.log con 6/5 rotaciones; almacenes sin problemas | Solo acredita el intervalo prospectivo original, no 49 h futuras ni sincronía NTP por ausencia de eventos |
+| EVE privilegiado | Suricata PID 1420, FD 6, dispositivo 64512/inodo 1966371, O_APPEND; logrotate efectivo no alcanza v2/eve.json | Inspección puntual: no acredita ausencia de truncados entre muestras, crecimiento bajo todos los perfiles ni continuidad futura |
+| Particionado desde cierre | Código 31f152f, cuota adicional 1 GiB, fichero SQLite/journal limitado, temporales de ordenación en memoria con límite virtual; análisis serializado | Exceder cuota/memoria o presupuesto rechaza el cotejo y conserva parciales; una fixture de 32 conexiones no prueba que todo el volumen de 49 h quepa |
+| Instalación coordinada | Bastión, Sensor1, Clientes y DC1: respaldo, hashes, sintaxis y CLI conformes; diez pasos del bloque real sobre código instalado de Sensor1 con RC 0 | VERSION 43c2745 se conserva como base; CIERRE-PARTICIONADO.json identifica la capa nueva. No se ejecutó el cierre operativo vivo |
+| Presupuesto y parada de captura | V5/V6 intactos; suplemento independiente de 1 GiB deja 3.495.547.608 bytes de margen según foto fechada e hipótesis heredadas | Faltan techo verificado de servicios y drenaje; conectar y validar la vigilancia integral reserva+restante+spill+drenaje al controlador. El control histórico de 4 GB no equivale a esa puerta |
+
+### Evidencias de esta actualización
+
+- [Observación final, estados, almacenes y hashes](uziel-20261212/auditor-final-saneado.json).
+- [Descriptor y política EVE inspeccionados con privilegios](uziel-20261212/eve-inspeccion-privilegiada.json).
+- [Pruebas nuevas de cuota, concurrencia, espacio y timeout](uziel-20261212/pruebas-cotas.txt).
+- [Bloque analítico real sobre código instalado](uziel-20261212/integracion-instalada.json).
+- [Plan de instalación](uziel-20261212/plan-despliegue.json), [coordinación y verificaciones por equipo](uziel-20261212/despliegue.json), [instalador/reversión](uziel-20261212/instalar_overlay.py).
+- [Presupuesto conservador actualizado](uziel-20261212/presupuesto-v7.json), [candidato de 56 GB insuficientemente financiado conservado](uziel-20261212/presupuesto-insuficiente-56GB.json).
+- [Procedencia, incidencias, conservación y continuidad](uziel-20261212/README.md).
+
+### Observación pasiva cerrada, sin relanzamiento
+
+Ventana evaluada inmutable: 2026-12-11 20:02:45Z → 2026-12-12 00:02:45Z (11-dic 15:02:45 → 19:02:45 EST/Lima). Inicio efectivo del proceso 19:59:45.000218Z, fin 00:02:48.190830Z; dentro del plazo externo 00:11:45Z. Plan SHA256 498e97845708125815a86028534bf1df1b6dcc339a572eb6fd0be4ab58a4a212. No se cambiaron extremos ni criterios.
+
+Cada fuente tuvo 245 consultas, sin consultas fallidas, reintentos ni ilegibles. Máximo hueco 60,179625 s, inferior a 90 s. A/system: 251 tramos, 49.284 líneas; B/system: 250 tramos, 44.592 líneas. ntpd.log no tuvo bytes nuevos: cero tramos con cobertura y consultas acreditadas. El verificador de almacenes comprobó hashes, cadena, rangos y totales sobre los originales privados conservados. Cero eventos de la clase buscada no equivale a una aprobación científica de relojes. PID original ausente al recoger el cierre.
+
+### Conservación EVE, presupuesto y condición de parada
+
+Se mantiene EVE dedicado solo en anexión hasta completar C9 y las guardas; no se rota/trunca ni elimina por esta entrega. Cualquier rotación posterior necesita intervención autorizada y verificación del cambio de descriptor y de las copias. Se conserva la política anterior sin alterar criterios científicos.
+
+La cota del nuevo spill es independiente: se añade al V6 íntegro. No se descuenta del presupuesto anterior de temporales ni se financia con la reserva. La cuota por fichero es 357.912.576 bytes; SQLite limita sus páginas, mantiene journal DELETE y temporales internos en memoria. RLIMIT_FSIZE limita ficheros del proceso y RLIMIT_AS conserva 4.000.000 KiB. La raíz temporal común conserva fallos anteriores y estos se descuentan antes de aceptar otro cotejo. Dos cierres analíticos no deben coexistir; el candado instalado rechaza el segundo, sin esperar ni reutilizar registros anteriores.
+
+Ante cuota agotada, espacio insuficiente, concurrencia o timeout de cotejo se conserva el fallo y sus parciales; no se relanza automáticamente ni se da por válido un JSON anterior. Para captura futura sigue siendo necesario aplicar la regla de POLITICA.md: reserva del 20 % del libre inicial por montaje más restante de artefactos, temporales y crecimiento durante parada/drenaje; parar y conservar ante pérdida de seguimiento, ancla, identidad EVE, truncado, stats vencidos, reinicio o crecimiento fuera de techo. **Esa vigilancia presupuestaria integral todavía no está conectada al controlador.** La inspección privilegiada y el nuevo wrapper de cierre no la sustituyen.
+
+### Lo que debe completarse antes de solicitar 49 h
+
+1. Fijar una envolvente prospectiva de crecimiento por montaje para EVE, V1, journal y servicios, con procedencia; acreditar el tiempo máximo de salida/drenaje y la concurrencia de todos los artefactos. Si no existe evidencia suficiente, mantener el dictamen bloqueado.
+2. Conectar la vigilancia integral anterior al controlador y comprobar offline el camino real de parada y conservación bajo sus fallos, sin invocar capturas ni cambiar plazos/criterios. Las pruebas previas del evaluador puro se conservan; no sustituyen esta integración.
+3. Declarar el límite de entrada soportado por el spill y las particiones excepcionales. Si el volumen previsto no cabe, aumentar capacidad financiada o mantener la limitación y el resultado insuficiente; no reducir denominadores ni eliminar originales para aprobar.
+4. Solo una campaña de 49 h expresamente autorizada podrá aportar su continuidad efectiva, cadencia, rotaciones, crecimiento, latencia y cierre completos. Nada de esta entrega la inicia o autoriza.
+
+## Corte histórico del 11-dic-2026, conservado
+
+El texto siguiente es evidencia histórica de los pendientes originales. El estado vigente es el anterior; no se reinterpretan resultados ni despliegues previos.
+
 # Decisión de preparación de las 49 h
 
 **Bloqueado.** Hay evidencia favorable del cierre analítico técnico, del particionado y del calendario de rotación. Faltan el cierre de la observación pasiva, la verificación privilegiada de EVE, una cota operativa de temporales y la activación validada del particionado. Se mantienen los dictámenes anteriores, el despliegue conciliado y el presupuesto conservador.

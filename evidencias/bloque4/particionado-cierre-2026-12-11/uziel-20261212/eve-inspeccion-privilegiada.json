@@ -1,0 +1,90 @@
+{
+  "fecha_utc": "2026-12-12T21:13:26.116912+00:00",
+  "suricata": {
+    "rc": 0,
+    "salida": "MainPID=1420\nActiveState=active\nSubState=running"
+  },
+  "eve": {
+    "ruta": "/var/log/suricata/v2/eve.json",
+    "dev": 64512,
+    "ino": 1966371,
+    "bytes": 2374995129,
+    "mtime_ns": 1797110004782900700
+  },
+  "descriptores_coincidentes": [
+    {
+      "fd": "6",
+      "destino": "/var/log/suricata/v2/eve.json",
+      "fdinfo": [
+        "pos:\t2374995129",
+        "flags:\t0102001",
+        "mnt_id:\t300",
+        "ino:\t1966371"
+      ]
+    }
+  ],
+  "logrotate_debug": {
+    "rc": 0,
+    "lineas_pertinentes": [
+      "warning: logrotate in debug mode does nothing except printing debug messages!  Consider using verbose mode (-v) instead if this is not what you want.",
+      "",
+      "reading config file /etc/logrotate.conf",
+      "including /etc/logrotate.d",
+      "reading config file alternatives",
+      "reading config file apport",
+      "reading config file apt",
+      "reading config file dpkg",
+      "reading config file rsyslog",
+      "reading config file suricata",
+      "reading config file ubuntu-pro-client",
+      "reading config file ufw",
+      "reading config file unattended-upgrades",
+      "reading config file wtmp",
+      "Reading state from file: /var/lib/logrotate/status",
+      "Allocating hash table for state file, size 64 entries",
+      "switching euid from 0 to 0 and egid from 4 to 0 (pid 569435)",
+      "",
+      "rotating pattern: /var/log/suricata/*.log",
+      "/var/log/suricata/*.json",
+      " after 1 days (7 rotations)",
+      "empty log files are rotated, log files >= 524288000 are rotated earlier, old logs are removed",
+      "switching euid from 0 to 0 and egid from 0 to 4 (pid 569435)",
+      "considering log /var/log/suricata/fast.log",
+      "  Now: 2026-12-12 21:13",
+      "  Last rotated at 2026-12-12 00:00",
+      "  log does not need rotating (log has been rotated at 2026-12-12 00:00, which is less than a day ago)",
+      "considering log /var/log/suricata/stats.log",
+      "  Now: 2026-12-12 21:13",
+      "  Last rotated at 2026-12-12 00:00",
+      "  log does not need rotating (log has been rotated at 2026-12-12 00:00, which is less than a day ago)",
+      "considering log /var/log/suricata/suricata.log",
+      "  Now: 2026-12-12 21:13",
+      "  Last rotated at 2026-12-12 00:00",
+      "  log does not need rotating (log has been rotated at 2026-12-12 00:00, which is less than a day ago)",
+      "considering log /var/log/suricata/eve.json",
+      "  Now: 2026-12-12 21:13",
+      "  Last rotated at 2026-12-12 00:00",
+      "  log does not need rotating (log has been rotated at 2026-12-12 00:00, which is less than a day ago)",
+      "not running postrotate script, since no logs were rotated",
+      "switching euid from 0 to 0 and egid from 4 to 0 (pid 569435)",
+      ""
+    ]
+  },
+  "discos": {
+    "rc": 0,
+    "salida": "Filesystem                           1B-blocks        Used    Available Use% Mounted on\n/dev/mapper/ubuntu--vg-ubuntu--lv 207953018880 71935610880 127354318848  37% /\n/dev/mapper/ubuntu--vg-ubuntu--lv 207953018880 71935610880 127354318848  37% /",
+    "error": ""
+  },
+  "journal": {
+    "rc": 0,
+    "salida": "Archived and active journals take up 2.2G in the file system.",
+    "error": ""
+  },
+  "eve_directorio": [
+    {
+      "nombre": "eve.json",
+      "bytes": 2374995129,
+      "ino": 1966371
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import tempfile
 import time
 ROOT = Path(__file__).resolve().parents[4]
 def ejecutar(codigo=ROOT):
-    spec = importlib.util.spec_from_file_location("arnes", codigo/"evidencias/bloque4/particionado-cierre-2026-12-11/cierre_tecnico.py")
+    spec = importlib.util.spec_from_file_location("arnes", ROOT/"evidencias/bloque4/particionado-cierre-2026-12-11/cierre_tecnico.py")
     arnes=importlib.util.module_from_spec(spec); spec.loader.exec_module(arnes)
     with tempfile.TemporaryDirectory(prefix="cf-integracion-") as td:
         d=Path(td); raw=d/"fixture"; raw.mkdir(); arnes.preparar(raw,32)

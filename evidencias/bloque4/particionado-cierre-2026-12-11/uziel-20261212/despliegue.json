@@ -1,0 +1,206 @@
+{
+  "inicio": 1797111439.6116035,
+  "pasos": [
+    {
+      "equipo": "bastion",
+      "accion": "respaldar",
+      "rc": 0,
+      "resultado": {
+        "accion": "respaldar",
+        "ok": true,
+        "respaldo": "/var/lib/cyberflow-respaldos/cierre-particionado-31f152f-20261212",
+        "archivos": 9
+      },
+      "error": ""
+    },
+    {
+      "equipo": "sensor1",
+      "accion": "respaldar",
+      "rc": 0,
+      "resultado": {
+        "accion": "respaldar",
+        "ok": true,
+        "respaldo": "/var/lib/cyberflow-respaldos/cierre-particionado-31f152f-20261212",
+        "archivos": 9
+      },
+      "error": ""
+    },
+    {
+      "equipo": "clientes",
+      "accion": "respaldar",
+      "rc": 0,
+      "resultado": {
+        "accion": "respaldar",
+        "ok": true,
+        "respaldo": "/var/lib/cyberflow-respaldos/cierre-particionado-31f152f-20261212",
+        "archivos": 9
+      },
+      "error": ""
+    },
+    {
+      "equipo": "dc1",
+      "accion": "respaldar",
+      "rc": 0,
+      "resultado": {
+        "accion": "respaldar",
+        "ok": true,
+        "respaldo": "/var/lib/cyberflow-respaldos/cierre-particionado-31f152f-20261212",
+        "archivos": 9
+      },
+      "error": ""
+    },
+    {
+      "equipo": "bastion",
+      "accion": "instalar",
+      "rc": 0,
+      "resultado": {
+        "accion": "instalar",
+        "ok": true,
+        "hashes": {
+          "captura/comparar_extremo.py": "5c8e07119162a9276c56a24f77bdb8256dc9d800e731e8113b3c1570159bcdaa",
+          "captura/copias_espejo.py": "4111bf4677a0a65bcbfa65588bb12766fc758ca416feb9271dc09895d4061afc",
+          "captura/particiones_extremo.py": "2a47dadf4e948a035f6fa9bbf20137d7a8e7e8000cc39db4698949ad2fdeb4ec",
+          "captura/particiones_espejo.py": "c7cc21db93115e443bad4e5f72039ddb09cedb0db78f2a173917d2cd3ec648a5",
+          "operacion/cotejo_acotado.py": "ef351438cb6883f969d3a3ef457d74f292873de6f777681c45652ce42b8efb9f",
+          "operacion/cerrar_v2.sh": "9637889a02a7166c269162dbe3ea659b13582060ce646ef0eeb2744958399596",
+          "operacion/cierre-temporales.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+          "operacion/cierre-analisis.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+          "CIERRE-PARTICIONADO.json": "9270ab7472001581188471537e31577ebcd9cec95c9139b02cf4e50284384fc2"
+        }
+      },
+      "error": ""
+    },
+    {
+      "equipo": "sensor1",
+      "accion": "instalar",
+      "rc": 0,
+      "resultado": {
+        "accion": "instalar",
+        "ok": true,
+        "hashes": {
+          "captura/comparar_extremo.py": "5c8e07119162a9276c56a24f77bdb8256dc9d800e731e8113b3c1570159bcdaa",
+          "captura/copias_espejo.py": "4111bf4677a0a65bcbfa65588bb12766fc758ca416feb9271dc09895d4061afc",
+          "captura/particiones_extremo.py": "2a47dadf4e948a035f6fa9bbf20137d7a8e7e8000cc39db4698949ad2fdeb4ec",
+          "captura/particiones_espejo.py": "c7cc21db93115e443bad4e5f72039ddb09cedb0db78f2a173917d2cd3ec648a5",
+          "operacion/cotejo_acotado.py": "ef351438cb6883f969d3a3ef457d74f292873de6f777681c45652ce42b8efb9f",
+          "operacion/cerrar_v2.sh": "9637889a02a7166c269162dbe3ea659b13582060ce646ef0eeb2744958399596",
+          "operacion/cierre-temporales.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+          "operacion/cierre-analisis.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+          "CIERRE-PARTICIONADO.json": "9270ab7472001581188471537e31577ebcd9cec95c9139b02cf4e50284384fc2"
+        }
+      },
+      "error": ""
+    },
+    {
+      "equipo": "clientes",
+      "accion": "instalar",
+      "rc": 0,
+      "resultado": {
+        "accion": "instalar",
+        "ok": true,
+        "hashes": {
+          "captura/comparar_extremo.py": "5c8e07119162a9276c56a24f77bdb8256dc9d800e731e8113b3c1570159bcdaa",
+          "captura/copias_espejo.py": "4111bf4677a0a65bcbfa65588bb12766fc758ca416feb9271dc09895d4061afc",
+          "captura/particiones_extremo.py": "2a47dadf4e948a035f6fa9bbf20137d7a8e7e8000cc39db4698949ad2fdeb4ec",
+          "captura/particiones_espejo.py": "c7cc21db93115e443bad4e5f72039ddb09cedb0db78f2a173917d2cd3ec648a5",
+          "operacion/cotejo_acotado.py": "ef351438cb6883f969d3a3ef457d74f292873de6f777681c45652ce42b8efb9f",
+          "operacion/cerrar_v2.sh": "9637889a02a7166c269162dbe3ea659b13582060ce646ef0eeb2744958399596",
+          "operacion/cierre-temporales.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+          "operacion/cierre-analisis.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+          "CIERRE-PARTICIONADO.json": "9270ab7472001581188471537e31577ebcd9cec95c9139b02cf4e50284384fc2"
+        }
+      },
+      "error": ""
+    },
+    {
+      "equipo": "dc1",
+      "accion": "instalar",
+      "rc": 0,
+      "resultado": {
+        "accion": "instalar",
+        "ok": true,
+        "hashes": {
+          "captura/comparar_extremo.py": "5c8e07119162a9276c56a24f77bdb8256dc9d800e731e8113b3c1570159bcdaa",
+          "captura/copias_espejo.py": "4111bf4677a0a65bcbfa65588bb12766fc758ca416feb9271dc09895d4061afc",
+          "captura/particiones_extremo.py": "2a47dadf4e948a035f6fa9bbf20137d7a8e7e8000cc39db4698949ad2fdeb4ec",
+          "captura/particiones_espejo.py": "c7cc21db93115e443bad4e5f72039ddb09cedb0db78f2a173917d2cd3ec648a5",
+          "operacion/cotejo_acotado.py": "ef351438cb6883f969d3a3ef457d74f292873de6f777681c45652ce42b8efb9f",
+          "operacion/cerrar_v2.sh": "9637889a02a7166c269162dbe3ea659b13582060ce646ef0eeb2744958399596",
+          "operacion/cierre-temporales.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+          "operacion/cierre-analisis.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+          "CIERRE-PARTICIONADO.json": "9270ab7472001581188471537e31577ebcd9cec95c9139b02cf4e50284384fc2"
+        }
+      },
+      "error": ""
+    },
+    {
+      "equipo": "bastion",
+      "accion": "verificar",
+      "rc": 0,
+      "resultado": {
+        "accion": "verificar",
+        "ok": true,
+        "cli_rc": {
+          "captura/comparar_extremo.py": 0,
+          "captura/copias_espejo.py": 0,
+          "operacion/cotejo_acotado.py": 0
+        },
+        "version_base": "43c27453ef9f2efee50cdc2e20a11007cbabc051"
+      },
+      "error": ""
+    },
+    {
+      "equipo": "sensor1",
+      "accion": "verificar",
+      "rc": 0,
+      "resultado": {
+        "accion": "verificar",
+        "ok": true,
+        "cli_rc": {
+          "captura/comparar_extremo.py": 0,
+          "captura/copias_espejo.py": 0,
+          "operacion/cotejo_acotado.py": 0
+        },
+        "version_base": "43c27453ef9f2efee50cdc2e20a11007cbabc051"
+      },
+      "error": ""
+    },
+    {
+      "equipo": "clientes",
+      "accion": "verificar",
+      "rc": 0,
+      "resultado": {
+        "accion": "verificar",
+        "ok": true,
+        "cli_rc": {
+          "captura/comparar_extremo.py": 0,
+          "captura/copias_espejo.py": 0,
+          "operacion/cotejo_acotado.py": 0
+        },
+        "version_base": "43c27453ef9f2efee50cdc2e20a11007cbabc051"
+      },
+      "error": ""
+    },
+    {
+      "equipo": "dc1",
+      "accion": "verificar",
+      "rc": 0,
+      "resultado": {
+        "accion": "verificar",
+        "ok": true,
+        "cli_rc": {
+          "captura/comparar_extremo.py": 0,
+          "captura/copias_espejo.py": 0,
+          "operacion/cotejo_acotado.py": 0
+        },
+        "version_base": "43c27453ef9f2efee50cdc2e20a11007cbabc051"
+      },
+      "error": ""
+    }
+  ],
+  "ok": true,
+  "experimentos": false,
+  "integracion_instalada_rc": 0,
+  "integracion_instalada_stderr": "",
+  "fin": 1797111448.6012878
+}

@@ -1,0 +1,28 @@
+{
+  "fecha_utc": "2026-12-12T21:34:43.308767+00:00",
+  "sensor1": {
+    "epoch": 1797111283.2990582,
+    "libre_bytes": 126942453760
+  },
+  "reserva_conservadora_bytes": 25592150426,
+  "v6_conservado_bytes": 96781013902,
+  "cota_nueva_sqlite_y_journal_bytes": 1073741824,
+  "necesidad_conservadora_sin_demostrar_solapamiento_bytes": 97854755726,
+  "margen_conservador_bytes": 3495547608,
+  "bastion_datos_libre_bytes": 79514804224,
+  "decision": "preparacion_instalada_acotada; 49h_no_aprobadas",
+  "limites": [
+    "No se elimina ni reduce la provision heredada de temporales de 56087000000 bytes.",
+    "Hasta demostrar que ambas cotas cubren exactamente el mismo consumo, se suman conservadoramente.",
+    "La puerta instalada rechaza el cotejo si el libre no alcanza reserva mas cuota residual; eso preserva parciales, no acredita capacidad para 49 h.",
+    "EVE, V1, journal y drenaje mantienen provisiones o tasas de reposo; no se inventa un techo de pico medido."
+  ],
+  "limite_por_fichero_sqlite_bytes": 357912576,
+  "concurrencia_analitica": 1,
+  "condiciones_no_demostradas": [
+    "Encaje del volumen real de 49 h en el limite SQLite; superar la cota debe fallar, no aprobar.",
+    "Techos reales de crecimiento de V1/journal/servicios y latencia maxima de parada/drenaje.",
+    "Vigilancia integral reserva+restante+spill+drenaje aun no conectada al controlador: el umbral historico de 4 GB no la sustituye.",
+    "Continuidad de EVE y stats durante 49 h: no verificable retrospectivamente con esta inspeccion puntual."
+  ]
+}
