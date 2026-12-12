@@ -332,6 +332,10 @@ def iniciar(a) -> int:
 
 def vivo(pid: int) -> bool:
     try:
+        # Un proceso zombie ya termino: kill(pid,0) por si solo no lo distingue.
+        stat = Path("/proc") / str(pid) / "stat"
+        if stat.exists() and stat.read_text().rsplit(")",1)[1].split()[0] == "Z":
+            return False
         os.kill(pid, 0)
         return True
     except OSError:
@@ -346,6 +350,9 @@ def estado(a) -> int:
     out = {"ejecucion": a.ejecucion, "terminado": fin.exists(), "terminada": fin.exists(),
            "fin_utc": (manifiesto.get("entorno_fin") or {}).get("utc") or manifiesto.get("utc"),
            "estado": manifiesto.get("estado"), "perfiles": {}}
+    out["perfiles"] = {k: {"pid": pid, "vivo": vivo(pid)} for k, pid in pids.items()}
+    out["manifiesto_presente"] = fin.exists()
+    out["terminado"] = out["terminada"] = fin.exists() and not any(x["vivo"] for x in out["perfiles"].values())
     if getattr(a, "json", False):
         print(json.dumps(out, sort_keys=True))
         return 0
@@ -381,11 +388,13 @@ def parar(a) -> int:
                                        "motivo": a.motivo or "supervisor_ausente", "utc": utc()},
                                       indent=1, sort_keys=True))
     for _ in range(60):  # la acción más larga posible ronda los 10 s de espera de red
-        if not vivo(pids["supervisor"]):
+        if not any(vivo(pid) for pid in pids.values()):
             break
         time.sleep(1)
-    print("supervisor %s" % ("terminado" if not vivo(pids["supervisor"]) else "SIGUE VIVO: revisar"))
-    return 0
+    vivos = {k:pid for k,pid in pids.items() if vivo(pid)}
+    (d / "parada.json").write_text(json.dumps({"motivo":a.motivo,"procesos_vivos":vivos,"confirmada":not vivos},indent=1))
+    print("generacion %s" % ("terminada" if not vivos else "SIGUE VIVA: revisar"))
+    return 3 if vivos else 0
 
 
 def main() -> int:

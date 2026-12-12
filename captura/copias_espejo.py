@@ -179,6 +179,8 @@ def inventario_entrada(carpeta: Path, inventario: Path | None):
         ficheros = [carpeta / n for n in sorted(registros)]
     else:
         ficheros = sorted(x for x in carpeta.iterdir() if NOMBRE.fullmatch(x.name))
+    if not ficheros:
+        problemas.append({"tipo": "sin_pcap_descubiertos", "fichero": str(carpeta)})
     return ficheros, registros, problemas
 
 

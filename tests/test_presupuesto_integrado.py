@@ -12,7 +12,14 @@ import presupuesto_vivo as pv
 
 class IntegracionPresupuesto(unittest.TestCase):
  def caso(self,tipo):
-  fixture=ta.TestArchivado("runTest");fixture.setUp();self.addCleanup(fixture.doCleanups)
+  eid="V2-TECNICA-20261212T000000Z"
+  ctor=ta.ar.Archivador
+  def crear(a):
+   a.ejecucion=eid
+   return ctor(a)
+  fixture=ta.TestArchivado("runTest")
+  with patch.object(ta.ar,"Archivador",side_effect=crear):fixture.setUp()
+  self.addCleanup(fixture.doCleanups)
   ar=fixture.arch
   original=ar.pasada_eve
   escrito=[False]
@@ -23,18 +30,26 @@ class IntegracionPresupuesto(unittest.TestCase):
    return original()
   ar.pasada_eve=llegada
   ar.a.margen_final_s=0
-  gen=fixture.base/"generador";gd=gen/"TECNICA";gd.mkdir(parents=True)
+  gen=fixture.base/"generador";gd=gen/eid;gd.mkdir(parents=True)
   proc=subprocess.Popen([sys.executable,"-c","import time;time.sleep(30)"])
   self.addCleanup(lambda: proc.poll() is None and proc.kill())
   (gd/"pids.json").write_text(json.dumps({"supervisor":99999999,"P1":proc.pid}))
-  plan={"version":1,"max_hueco_s":30,"montajes":[{"id":"sensor","host":"sensor1","ruta":"/","dispositivo":1,"libre_inicial":500000,"restante":100000,"temporales":100000,"drenaje":100000,"max_consumo_bytes_s":100}]}
+  plan={"version":1,"drenaje_max_s":0.1,"max_hueco_s":30,"montajes":[{"id":"sensor","host":"sensor1","ruta":"/","dispositivo":1,"libre_inicial":500000,"restante":100000,"temporales":100000,"drenaje":100000,"max_consumo_bytes_s":100,"partidas":[{"id":"datos","ruta":"/tecnico/nuevo","provision":100000,"inicial":0}]}]}
   pf=fixture.base/"plan.json";pf.write_text(json.dumps(plan))
-  a=SimpleNamespace(presupuesto_plan=str(pf),ejecucion="TECNICA",estado_remoto=str(ar.dir/"estado.json"),v2ctl_remoto="v2ctl.py",registro=str(fixture.base/"vigia.jsonl"))
+  a=SimpleNamespace(presupuesto_plan=str(pf),ejecucion=eid,estado_remoto=str(ar.dir/"estado.json"),v2ctl_remoto="v2ctl.py",registro=str(fixture.base/"vigia.jsonl"))
   calls=[]
   def comando(cmd):
    calls.append(cmd)
    if cmd[0]=="ssh" and cmd[1]=="clientes":
-    with patch.object(ctl,"RAIZ",gen):ctl.parar(SimpleNamespace(ejecucion="TECNICA",motivo="presupuesto"))
+    if " estado " in cmd[-1]:
+     if tipo=="fallo_parada":raise OSError("estado tambien inaccesible")
+     import io
+     from contextlib import redirect_stdout
+     buf=io.StringIO()
+     with patch.object(ctl,"RAIZ",gen),patch.object(sys,"argv",["v2ctl","estado","--ejecucion",eid,"--json"]),redirect_stdout(buf):
+      ctl.main()
+     return buf.getvalue()
+    with patch.object(ctl,"RAIZ",gen),patch.object(sys,"argv",["v2ctl","parar","--ejecucion",eid,"--motivo","presupuesto"]):ctl.main()
     proc.wait(timeout=3)
     if tipo=="fallo_parada":raise OSError("respuesta perdida tras enviar parada")
     return ""
@@ -44,10 +59,13 @@ class IntegracionPresupuesto(unittest.TestCase):
     with patch.object(ta.ar,"contadores",return_value=counter),patch.object(ta.ar,"relojes",return_value={}):
      ar.correr()
     return ""
+   if cmd[0]=="ssh" and cmd[1]=="sensor1" and cmd[-1].startswith("cat "):
+    name="manifiesto.json" if "manifiesto.json" in cmd[-1] else "estado.json"
+    return (ar.dir/name).read_text()
    if tipo=="ausente":raise OSError("sin medicion")
-   return json.dumps({"libre":0 if tipo=="espacio" else 1000000,"dispositivo":1,"epoch":1000})
+   return json.dumps({"libre":0 if tipo=="espacio" else 1000000,"dispositivo":1,"epoch":1000,"consumos":{"datos":0}})
   v=vg.Vigia(a,ejecutor=comando,reloj=lambda:1000)
-  v.presupuesto_previo={"sensor":{"libre":2000000,"dispositivo":1,"epoch":990}}
+  v.presupuesto_previo={"sensor":{"libre":2000000,"dispositivo":1,"epoch":990,"consumos":{"datos":0}}}
   self.assertFalse(v.presupuesto())
   self.assertIsNotNone(proc.poll())
   self.assertTrue(fixture.eve.read_bytes().endswith(b"parcial"))
@@ -57,9 +75,40 @@ class IntegracionPresupuesto(unittest.TestCase):
   self.assertTrue((gd/"motivo-parada.txt").exists())
   recibo=json.loads((fixture.base/"parada-presupuesto.jsonl").read_text())
   self.assertTrue(recibo["archivo_solicitado"])
-  self.assertFalse(recibo["generacion_confirmada"])
+  self.assertTrue(recibo["archivo_finalizado"])
+  self.assertEqual(recibo["generacion_confirmada"],tipo!="fallo_parada")
   self.assertTrue(any(cmd[1]=="clientes" for cmd in calls))
  def test_espacio_insuficiente(self):self.caso("espacio")
  def test_crecimiento_excesivo(self):self.caso("crecimiento")
  def test_medicion_ausente(self):self.caso("ausente")
  def test_fallo_respuesta_durante_parada(self):self.caso("fallo_parada")
+
+class Ledger(unittest.TestCase):
+ def plan(self):
+  return {"version":1,"drenaje_max_s":0.1,"max_hueco_s":30,"montajes":[{"id":"s","host":"sensor1","ruta":"/","dispositivo":1,"libre_inicial":1000,"restante":100,"temporales":20,"drenaje":10,"max_consumo_bytes_s":100,"partidas":[{"id":"datos","ruta":"/nuevo","provision":100,"inicial":0}]}]}
+ def test_escritura_descuenta_restante_sin_doble_conteo(self):
+  p=self.plan()
+  a={"s":{"libre":500,"epoch":1000,"dispositivo":1,"consumos":{"datos":0}}}
+  b={"s":{"libre":450,"epoch":1001,"dispositivo":1,"consumos":{"datos":50}}}
+  x=pv.evaluar(p,a,None,1000);y=pv.evaluar(p,b,a,1001)
+  self.assertEqual(x["montajes"]["s"]["libre"]-x["montajes"]["s"]["umbral"],y["montajes"]["s"]["libre"]-y["montajes"]["s"]["umbral"])
+ def test_mismo_montaje_dos_veces_rechazado(self):
+  p=self.plan();p["montajes"].append(p["montajes"][0].copy())
+  with self.assertRaises(ValueError):pv.validar(p)
+ def test_partidas_solapadas_rechazadas(self):
+  p=self.plan();p["montajes"][0]["partidas"]+=[{"id":"otra","ruta":"/nuevo/a","provision":0,"inicial":0}]
+  with self.assertRaises(ValueError):pv.validar(p)
+
+class ColectorReal(unittest.TestCase):
+ def test_bloques_y_ancla_sin_leer_contenido_al_receptor(self):
+  import tempfile,os,hashlib
+  with tempfile.TemporaryDirectory() as td:
+   p=Path(td);f=p/'eve';f.write_bytes(b'linea original\n')
+   st=f.stat();free=os.statvfs(p).f_bavail*os.statvfs(p).f_frsize
+   m={"id":"s","host":None,"ruta":td,"dispositivo":st.st_dev,"libre_inicial":free,"restante":8192,"temporales":0,"drenaje":0,"max_consumo_bytes_s":1000000,"partidas":[{"id":"eve","ruta":str(f),"provision":8192,"inicial":0,"requerida":True,"inodo_inicial":st.st_ino,"ancla_offset":0,"ancla_bytes":len(f.read_bytes()),"ancla_sha256":hashlib.sha256(f.read_bytes()).hexdigest()}]}
+   plan={"version":1,"drenaje_max_s":0.1,"max_hueco_s":30,"montajes":[m]}
+   out=pv.medir(plan,vg.ejecutar)
+   self.assertEqual(out["s"]["consumos"]["eve"],st.st_blocks*512)
+   self.assertNotIn("linea original",json.dumps(out))
+   f.write_bytes(b'linea alterada\n')
+   with self.assertRaises(RuntimeError):pv.medir(plan,vg.ejecutar)

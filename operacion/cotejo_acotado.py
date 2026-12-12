@@ -12,7 +12,7 @@ import time
 
 LOCK = Path(__file__).with_name("cierre-temporales.lock")
 
-def ejecutar(raiz, cuota, reserva, registro, orden):
+def ejecutar(raiz, cuota, reserva, registro, orden, cuota_fs=False):
     raiz = Path(raiz).resolve(strict=True)
     registro = Path(registro)
     if cuota < 3 * 4096 * 16 or reserva < 0:
@@ -25,9 +25,20 @@ def ejecutar(raiz, cuota, reserva, registro, orden):
             return 75
         usados = sum(p.stat().st_size for p in raiz.rglob("*") if p.is_file())
         restante = cuota - usados
-        if restante < 3 * 4096 * 16 or shutil.disk_usage(raiz).free < reserva + restante:
-            return 74
-        limite = (restante // (3 * 4096)) * 4096
+        if cuota_fs:
+            # El limite agregado lo impone un FS dedicado, no RLIMIT_FSIZE.
+            st = os.statvfs(raiz)
+            if not os.path.ismount(raiz) or st.f_blocks * st.f_frsize > cuota:
+                return 74
+            restante = st.f_bavail * st.f_frsize
+            if restante < 16 * 4096:
+                return 74
+            limite = (restante // 4096) * 4096
+        else:
+            # Compatibilidad de ensayos/historicos: limite conservador por fichero.
+            if restante < 3 * 4096 * 16 or shutil.disk_usage(raiz).free < reserva + restante:
+                return 74
+            limite = (restante // (3 * 4096)) * 4096
         env = dict(os.environ, CF_SQLITE_MAX_BYTES=str(limite), TMPDIR=str(raiz),
                    SQLITE_TMPDIR=str(raiz), PYTHONDONTWRITEBYTECODE="1")
         def limites():
@@ -44,13 +55,14 @@ def ejecutar(raiz, cuota, reserva, registro, orden):
         fila = dict(inicio=t0, fin=time.time(), rc=codigo,
                     cuota_bytes=cuota, retenido_antes_bytes=usados,
                     limite_por_fichero_bytes=limite, retenido_despues_bytes=despues,
-                    concurrencia_maxima=1, raiz=str(raiz))
+                    concurrencia_maxima=1, raiz=str(raiz), cuota_agregada_fs=cuota_fs)
         with registro.open("a", encoding="utf-8") as f:
             print(json.dumps(fila), file=f)
         return codigo
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--cuota-fs", action="store_true", help="exige filesystem dedicado con cota agregada")
     ap.add_argument("--raiz", type=Path, required=True)
     ap.add_argument("--cuota-bytes", type=int, required=True)
     ap.add_argument("--reserva-bytes", type=int, required=True)
@@ -61,7 +73,7 @@ def main():
     if not orden:
         ap.error("falta orden")
     try:
-        return ejecutar(a.raiz, a.cuota_bytes, a.reserva_bytes, a.registro, orden)
+        return ejecutar(a.raiz, a.cuota_bytes, a.reserva_bytes, a.registro, orden, a.cuota_fs)
     except (OSError, ValueError) as e:
         print(str(e), file=sys.stderr)
         return 74

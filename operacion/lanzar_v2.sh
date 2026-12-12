@@ -42,6 +42,21 @@ EJ=$(python3 "$B/operacion/volumen_datos.py" ruta ejecuciones) || { echo "volume
 TMPV=$(python3 "$B/operacion/volumen_datos.py" ruta tmp) || { echo "volumen /srv/cf-datos no conforme: no se lanza" >&2; exit 4; }
 export TMPDIR=$TMPV
 E=$EJ/$ID; mkdir "$E"  # nunca reutilizar un ID anterior
+# Congelar plantilla y resolver ID antes de cualquier captura o generador.
+if [ "$TIPO" = captura_definitiva ]; then
+  python3 - "$CF_PRESUPUESTO_PLAN" "$E/presupuesto-plan.json" "$ID" <<'PRESUPUESTO'
+import json,sys,hashlib
+from pathlib import Path
+raw=Path(sys.argv[1]).read_bytes()
+plan=json.loads(raw.decode().replace("{ID}",sys.argv[3]))
+plan["fuente_sha256"]=hashlib.sha256(raw).hexdigest()
+Path(sys.argv[2]).write_text(json.dumps(plan,sort_keys=True))
+PRESUPUESTO
+  python3 "$B/operacion/presupuesto_vivo.py" "$E/presupuesto-plan.json" || exit 4
+  PRESUPUESTO_SHA=$(sha256sum "$E/presupuesto-plan.json" | cut -c1-64)
+  PRESUPUESTO_ARG=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA")
+fi
+
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/lanzamiento.jsonl"; }
 DUR=$(python3 -c "import json,sys;print(int(json.load(open(sys.argv[1]))['duracion_s']))" "$B/programas/$PROG")
 SHA=$(sha256sum "$B/programas/$PROG" | cut -c1-64)
@@ -210,6 +225,10 @@ done
 if [ -n "$CONTROL_TIEMPO_DIR" ]; then
   python3 "$B/operacion/control_temporal_c10.py" comprobar "$CONTROL_TIEMPO_DIR" \
     > "$E/control-temporal-inicio.json" || deshacer "control temporal falló al inicio"
+fi
+# La preparacion puede haber consumido espacio: revalidar inmediatamente antes de generar.
+if [ "$TIPO" = captura_definitiva ]; then
+  python3 "$B/operacion/presupuesto_vivo.py" "$E/presupuesto-plan.json" || deshacer "presupuesto insuficiente antes de generacion"
 fi
 r=$($SSH clientes "python3 $CL/codigo/operacion/v2ctl.py iniciar --programa $CL/codigo/programas/$PROG --ejecucion $ID --requiere-permiso --sondas-previas $SONDAS --margen-sonda-s $MARGEN_SONDA_S") \
   || deshacer "v2ctl iniciar: $r"

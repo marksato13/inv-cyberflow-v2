@@ -288,14 +288,49 @@ class Vigia:
             return False
         return True
 
+    def drenaje_presupuesto(self, plan):
+        maximo = plan["drenaje_max_s"]
+        paso = min(getattr(self.a, "cada", 10), maximo)
+        limite = self.reloj() + maximo
+        intentos = max(1, int(maximo / paso) + 1)
+        for _ in range(intentos):
+            try:
+                estado = json.loads(self.ejecutor(["ssh", "sensor1", "cat " + shlex.quote(self.a.estado_remoto)]))
+                if estado.get("estado") in ("terminado", "fallo"):
+                    ruta = str(Path(self.a.estado_remoto).with_name("manifiesto.json"))
+                    manifiesto = json.loads(self.ejecutor(["ssh", "sensor1", "cat " + shlex.quote(ruta)]))
+                    if manifiesto.get("ejecucion") != self.a.ejecucion or manifiesto.get("estado") not in ("completa","incompleta"):
+                        raise ValueError("manifiesto_ajeno_o_invalido")
+                    self.registrar_archivo("drenaje-presupuesto.jsonl", finalizado=True,
+                                           estado=manifiesto.get("estado"), motivo=manifiesto.get("motivo"))
+                    return True
+                import presupuesto_vivo as pv
+                actual = pv.medir(plan, self.ejecutor)
+                r = pv.evaluar(plan, actual, getattr(self, "presupuesto_previo", None), self.reloj())
+                self.presupuesto_previo = actual
+                self.registrar_archivo("drenaje-presupuesto.jsonl", finalizado=False, **r)
+            except Exception as e:
+                self.registrar_archivo("drenaje-presupuesto.jsonl", finalizado=False, error=type(e).__name__)
+            if self.reloj() >= limite:
+                break
+            self.dormir(paso)
+        self.registrar("drenaje_no_confirmado", plazo_s=maximo)
+        return False
+
     def presupuesto(self):
         ruta = getattr(self.a, "presupuesto_plan", None)
         if not ruta:
             return True  # historicos: el lanzador definitivo exige plan antes de cualquier efecto
         import presupuesto_vivo as pv
         actual = {}
+        plan = None
         try:
-            plan = pv.validar(json.loads(Path(ruta).read_text()))
+            import hashlib
+            raw = Path(ruta).read_bytes()
+            esperado = getattr(self.a, "presupuesto_sha256", None)
+            if esperado and hashlib.sha256(raw).hexdigest() != esperado:
+                raise ValueError("plan_cambiado")
+            plan = pv.validar(json.loads(raw))
             actual = pv.medir(plan, self.ejecutor)
             r = pv.evaluar(plan, actual, getattr(self, "presupuesto_previo", None), self.reloj())
         except Exception as e:
@@ -307,6 +342,14 @@ class Vigia:
         motivo = "presupuesto:" + ",".join(r["razones"])
         # Primero generacion; aun con fallo de transporte se solicita conservar el archivo.
         self.parar(motivo)
+        generacion_confirmada = False
+        try:
+            orden_estado = "python3 %s estado --ejecucion %s --json" % (
+                shlex.quote(self.a.v2ctl_remoto), shlex.quote(self.a.ejecucion))
+            estado_fin = json.loads(self.ejecutor(["ssh", "clientes", orden_estado]))
+            generacion_confirmada = estado_fin.get("terminado") is True
+        except Exception as e:
+            self.registrar("parada_generacion_no_confirmada", error=type(e).__name__)
         parada_archivo = False
         try:
             ruta_parar = str(Path(self.a.estado_remoto).with_name("PARAR"))
@@ -314,9 +357,10 @@ class Vigia:
             parada_archivo = True
         except Exception as e:
             self.registrar("parada_archivo_fallida", error=type(e).__name__)
-        self.registrar_archivo("parada-presupuesto.jsonl", motivo=motivo,
+        archivo_finalizado = self.drenaje_presupuesto(plan) if plan is not None and parada_archivo else False
+        self.registrar_archivo("parada-presupuesto.jsonl", motivo=motivo, archivo_finalizado=archivo_finalizado,
                                archivo_solicitado=parada_archivo,
-                               generacion_confirmada=False,
+                               generacion_confirmada=generacion_confirmada,
                                nota="Solicitud no equivale a confirmacion de parada; conservar manifiestos y comprobar procesos")
         return False
 
@@ -373,6 +417,7 @@ class Vigia:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--presupuesto-sha256")
     p.add_argument("--presupuesto-plan", help="plan inmutable por montaje, obligatorio para captura definitiva")
     p.add_argument("--ejecucion", required=True)
     p.add_argument("--estado-remoto")
