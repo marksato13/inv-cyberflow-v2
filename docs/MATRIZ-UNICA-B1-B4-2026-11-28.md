@@ -109,3 +109,15 @@ R1.4/R1.6/R2.5 siguen parciales. [OBS-V2-20261204-R1](../evidencias/bloque4/obse
 | B4 parada y fuentes permanentes | V2 parado, pgrep temporal rc=1 sin errores, V1 activo; Clientes encendida sin generadores | parada-final-original.json; exclusión V1 con respaldo conservada | No nuevas mediciones automáticas; C10 y atribución causal no evaluados, 49 h no autorizadas |
 
 No se confunde la aprobación de 600 s con preparación integrada terminada. No se repitió la medición ni se alteraron límites o dictámenes históricos.
+
+
+## Actualizacion preparatoria 12-dic-2026
+
+| Bloque | Estado y alcance | Pendiente |
+|---|---|---|
+| B1 | Observacion pasiva e inspeccion EVE conservadas dentro del intervalo acreditado | Continuidad real solo durante captura autorizada |
+| B2 | Sin nuevas verificaciones; historicos intactos | No se amplia el dictamen con estas fixtures |
+| B3 | Sin nuevas verificaciones; historicos intactos | No se amplian poblacion ni denominadores |
+| B4 | Bloqueado preparatorio: 131072 conexiones agotan la cota SQLite | Vigilancia integrada/parada, drenaje, capacidad completa, cuota medida y despliegue validado |
+
+Fuente: [dictamen unico](../evidencias/bloque4/particionado-cierre-2026-12-11/DECISION.md).

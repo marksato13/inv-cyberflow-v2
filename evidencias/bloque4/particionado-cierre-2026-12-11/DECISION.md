@@ -1,6 +1,10 @@
 # Dictamen único de preparación de las 49 h
 
-## Estado vigente — 12-dic-2026
+## Actualizacion preparatoria — 12-dic-2026
+
+**BLOQUEADO.** El nuevo ensayo de 131072 conexiones agota SQLite con la cota instalada: no se propone otra cuota arbitraria. Vigilancia integrada, drenaje y capacidad representativa siguen como pendientes preparatorios. [Informe y muestras](preparacion-20261212/README.md). Los alcances antes satisfechos se conservan.
+
+## Corte anterior — 12-dic-2026
 
 **Preparación técnica parcialmente comprobada; 49 h NO aprobadas.** Se cerró satisfactoriamente la observación pasiva existente, se completó la inspección privilegiada de EVE y se instaló un cierre particionado con recursos acotados. Persisten las condiciones operativas descritas abajo: esta entrega no convierte una fixture ni una inspección puntual en garantía de continuidad de 49 h.
 

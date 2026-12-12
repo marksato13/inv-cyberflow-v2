@@ -1,0 +1,38 @@
+[
+  {
+    "conexiones": 32768,
+    "paso": "calidad_copias",
+    "rc": 0,
+    "duracion_s": 32.15704898399417,
+    "stderr": "",
+    "pico_temporal_bytes": 158926352,
+    "rss_muestreado_KiB": 72332
+  },
+  {
+    "conexiones": 32768,
+    "paso": "calidad_extremo",
+    "rc": 0,
+    "duracion_s": 54.34388754598331,
+    "stderr": "",
+    "pico_temporal_bytes": 115066384,
+    "rss_muestreado_KiB": 52396
+  },
+  {
+    "conexiones": 131072,
+    "paso": "calidad_copias",
+    "rc": 1,
+    "duracion_s": 40.61204982700292,
+    "stderr": "jo.py\", line 542, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/home/uziel/trabajo-cyberflow/cierre-stage-20261212/captura/copias_espejo.py\", line 525, in main\n    resultado = analizar(a.carpeta, ips, a.desde, a.hasta, a.ventana_copia_s,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/uziel/trabajo-cyberflow/cierre-stage-20261212/captura/copias_espejo.py\", line 202, in analizar\n    return _analizar(*argumentos, disco=CopiasDisco(almacen.db))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/uziel/trabajo-cyberflow/cierre-stage-20261212/captura/copias_espejo.py\", line 256, in _analizar\n    disco.agregar(dato[1], copia)\n  File \"/home/uziel/trabajo-cyberflow/cierre-stage-20261212/captura/particiones_espejo.py\", line 25, in agregar\n    self.db.execute('INSERT INTO copias VALUES (?, ?)', (clave_binaria(identidad), marshal.dumps(copia)))\nsqlite3.OperationalError: database or disk is full\n",
+    "pico_temporal_bytes": 356845056,
+    "rss_muestreado_KiB": 70380
+  },
+  {
+    "conexiones": 131072,
+    "paso": "calidad_extremo",
+    "rc": 3,
+    "duracion_s": 104.69553346099565,
+    "stderr": "entrada da\u00f1ada: database or disk is full\n",
+    "pico_temporal_bytes": 350668296,
+    "rss_muestreado_KiB": 38196
+  }
+]
