@@ -1,6 +1,6 @@
 # Preparación consolidada B1–B4 (28-nov-2026)
 
-**Matriz histórica.** Consultar la [matriz vigente](MATRIZ-B1-B4-V4A-2026-11-30.md) y el [informe de capacidad por fases](../evidencias/bloque4/particionado-cierre-2026-12-11/fases-20261213/README.md).
+**Matriz histórica.** Consultar la [matriz vigente](MATRIZ-B1-B4-V4A-2026-11-30.md) y el [informe de admisión V10](../evidencias/bloque4/particionado-cierre-2026-12-11/admision-v10-20261213/README.md).
 
 ## Antecedentes conservados
 

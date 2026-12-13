@@ -1,0 +1,142 @@
+{
+  "fuente": "origen_v1/scripts/features/extract_multilayer_v2.py",
+  "intervalos": [
+    {
+      "fin_s": 12600,
+      "id": "J1-B1",
+      "inicio_s": 0,
+      "jornada": "J1",
+      "particion": "entrenamiento"
+    },
+    {
+      "fin_s": 25200,
+      "id": "J1-B2",
+      "inicio_s": 12600,
+      "jornada": "J1",
+      "particion": "entrenamiento"
+    },
+    {
+      "fin_s": 37800,
+      "id": "J2-B1",
+      "inicio_s": 25200,
+      "jornada": "J2",
+      "particion": "entrenamiento"
+    },
+    {
+      "fin_s": 50400,
+      "id": "J2-B2",
+      "inicio_s": 37800,
+      "jornada": "J2",
+      "particion": "calibracion"
+    },
+    {
+      "fin_s": 63000,
+      "id": "J3-B1",
+      "inicio_s": 50400,
+      "jornada": "J3",
+      "particion": "entrenamiento"
+    },
+    {
+      "fin_s": 75600,
+      "id": "J3-B2",
+      "inicio_s": 63000,
+      "jornada": "J3",
+      "particion": "desarrollo"
+    },
+    {
+      "fin_s": 88200,
+      "id": "J4-B1",
+      "inicio_s": 75600,
+      "jornada": "J4",
+      "particion": "entrenamiento"
+    },
+    {
+      "fin_s": 100800,
+      "id": "J4-B2",
+      "inicio_s": 88200,
+      "jornada": "J4",
+      "particion": "calibracion"
+    },
+    {
+      "fin_s": 113400,
+      "id": "J5-B1",
+      "inicio_s": 100800,
+      "jornada": "J5",
+      "particion": "entrenamiento"
+    },
+    {
+      "fin_s": 126000,
+      "id": "J5-B2",
+      "inicio_s": 113400,
+      "jornada": "J5",
+      "particion": "desarrollo"
+    },
+    {
+      "fin_s": 138600,
+      "id": "J6-B1",
+      "inicio_s": 126000,
+      "jornada": "J6",
+      "particion": "entrenamiento"
+    },
+    {
+      "fin_s": 151200,
+      "id": "J6-B2",
+      "inicio_s": 138600,
+      "jornada": "J6",
+      "particion": "calibracion"
+    },
+    {
+      "fin_s": 163800,
+      "id": "J7-B1",
+      "inicio_s": 151200,
+      "jornada": "J7",
+      "particion": "entrenamiento"
+    },
+    {
+      "fin_s": 176400,
+      "id": "J7-B2",
+      "inicio_s": 163800,
+      "jornada": "J7",
+      "particion": "desarrollo"
+    }
+  ],
+  "orden": [
+    "packet_rate_10s",
+    "byte_rate_10s",
+    "mean_ip_len_10s",
+    "large_ip_ratio_10s",
+    "unique_dst_ip_ratio_30s",
+    "icmp_ratio_10s",
+    "flow_attempt_rate_10s",
+    "syn_rate_10s",
+    "syn_completion_ratio_10s",
+    "rst_ratio_10s",
+    "unique_dst_port_ratio_30s",
+    "http_error_ratio_60s",
+    "dns_nxdomain_ratio_60s",
+    "tls_session_rate_60s",
+    "ttl_mean_10s",
+    "fragment_ratio_10s",
+    "protocol_diversity_30s",
+    "tcp_retransmission_ratio_10s",
+    "flow_duration_mean_30s",
+    "tx_rx_byte_ratio_30s",
+    "http_request_rate_60s",
+    "http_method_entropy_60s",
+    "http_auth_failure_ratio_60s",
+    "dns_query_rate_60s",
+    "unique_dns_name_ratio_60s",
+    "tls_handshake_failure_ratio_60s",
+    "tls_version_ratio_60s",
+    "http_status_5xx_ratio_60s"
+  ],
+  "perfiles": {
+    "P1": "10.10.20.21",
+    "P2": "10.10.20.22",
+    "P3": "10.10.20.23",
+    "P4": "10.10.20.24",
+    "P5": "10.10.20.25",
+    "P6": "10.10.20.26"
+  },
+  "sha256": "7130edae65afefa2fd82a9314e20194adec684f4b2c3c35c2337880d8e636ccb"
+}

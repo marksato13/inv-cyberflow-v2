@@ -1,0 +1,106 @@
+{
+  "12599": {
+    "alerta": false,
+    "detener": false,
+    "motivos": [],
+    "segundos": 12599
+  },
+  "12600": {
+    "alerta": true,
+    "detener": false,
+    "motivos": [],
+    "segundos": 12600
+  },
+  "14400": {
+    "alerta": true,
+    "detener": true,
+    "motivos": [
+      "cuatro_horas_agotadas"
+    ],
+    "segundos": 14400
+  },
+  "bastion-datos": {
+    "ausente": [
+      "bastion-datos:medicion_ausente"
+    ],
+    "crecimiento": [
+      "bastion-datos:crecimiento_no_atribuido"
+    ],
+    "dispositivo": [
+      "bastion-datos:montaje_cambio"
+    ],
+    "hueco": [
+      "bastion-datos:medicion_vencida"
+    ]
+  },
+  "bastion-raiz": {
+    "ausente": [
+      "bastion-raiz:medicion_ausente"
+    ],
+    "crecimiento": [
+      "bastion-raiz:crecimiento_no_atribuido"
+    ],
+    "dispositivo": [
+      "bastion-raiz:montaje_cambio"
+    ],
+    "hueco": [
+      "bastion-raiz:medicion_vencida"
+    ]
+  },
+  "clientes": {
+    "ausente": [
+      "clientes:medicion_ausente"
+    ],
+    "crecimiento": [
+      "clientes:crecimiento_no_atribuido"
+    ],
+    "dispositivo": [
+      "clientes:montaje_cambio"
+    ],
+    "hueco": [
+      "clientes:medicion_vencida"
+    ]
+  },
+  "dc1": {
+    "ausente": [
+      "dc1:medicion_ausente"
+    ],
+    "crecimiento": [
+      "dc1:crecimiento_no_atribuido"
+    ],
+    "dispositivo": [
+      "dc1:montaje_cambio"
+    ],
+    "hueco": [
+      "dc1:medicion_vencida"
+    ]
+  },
+  "sensor1": {
+    "ausente": [
+      "sensor1:medicion_ausente"
+    ],
+    "crecimiento": [
+      "sensor1:crecimiento_no_atribuido"
+    ],
+    "dispositivo": [
+      "sensor1:montaje_cambio"
+    ],
+    "hueco": [
+      "sensor1:medicion_vencida"
+    ]
+  },
+  "srvdmz": {
+    "ausente": [
+      "srvdmz:medicion_ausente"
+    ],
+    "crecimiento": [
+      "srvdmz:crecimiento_no_atribuido"
+    ],
+    "dispositivo": [
+      "srvdmz:montaje_cambio"
+    ],
+    "hueco": [
+      "srvdmz:medicion_vencida"
+    ]
+  }
+}

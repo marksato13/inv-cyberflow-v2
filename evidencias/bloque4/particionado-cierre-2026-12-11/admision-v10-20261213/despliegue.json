@@ -1,0 +1,413 @@
+{
+  "bastion": {
+    "ajuste": {
+      "archivos": {
+        "operacion/lanzar_v2.sh": {
+          "antes": {
+            "gid": 1000,
+            "modo": "0o644",
+            "sha256": "ec6de60c2241aebf10f7f237a34a8e297ce207d5b82f940679d6167942c0edc3",
+            "uid": 1000
+          },
+          "destino": {
+            "gid": 1000,
+            "modo": "0o644",
+            "sha256": "65eff30a4aee6e787827408b8920b4394392614360ab24f10d81f760299c252b",
+            "uid": 1000
+          }
+        },
+        "operacion/recibo_unidad_v10.py": {
+          "antes": {
+            "gid": 1000,
+            "modo": "0o644",
+            "sha256": "6850a8099b1b7d9f293530c32981f0f336b581b353be4bfa9b3ca86395fa3765",
+            "uid": 1000
+          },
+          "destino": {
+            "gid": 1000,
+            "modo": "0o644",
+            "sha256": "c98ce2e1b4023e92e41f0c989c319f7897689e117dae62bd869e71f19a3ac8f3",
+            "uid": 1000
+          }
+        }
+      },
+      "commit": "173e2bbf0e83fc155a672fe0fae37cb53e66efda",
+      "dependencias_intactas": true,
+      "epoca": 1797148490.0704474,
+      "equipo": "bastion",
+      "ok": true,
+      "respaldo": "V10-173e2bbf0e83"
+    },
+    "antes": {
+      "operacion/cerrar_v2.sh": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "06127fd0eb4603a75430de19f3a94a6c742414193558a1398d8a528de3e0ad5d",
+        "uid": 1000
+      },
+      "operacion/fases_v2.py": null,
+      "operacion/guardia_cierre.py": null,
+      "operacion/lanzar_v2.sh": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "83a4fd76dc9546404847d3319174c07d83ade3b7852efa224d41d0686cca2452",
+        "uid": 1000
+      },
+      "operacion/plan_cierre.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "cec4570443b5b22ae90e3dd4790816b5735281bd6d667872f1103a8a5d732c0c",
+        "uid": 1000
+      },
+      "operacion/presupuesto_vivo.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "77ff129de7b632d983d0ad552b44a96ce955937b0cfc7dfdee5eecf37c8c01f3",
+        "uid": 1000
+      },
+      "operacion/recibo_unidad_v10.py": null,
+      "operacion/vigia_v2.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "6f1dea0ce6bba4bff8e3a8bf9587f2438a9cb1735b615a609acf3d8f7c023bf8",
+        "uid": 1000
+      },
+      "operacion/vigilar_cierre_v10.py": null,
+      "operacion/vigilar_referencias.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "76f87c62516470a66296cf12d9c07a40b49873bab13f7a87a583538500eed4da",
+        "uid": 1000
+      }
+    },
+    "candidato_inicial": "c1c0e66ecb235834bb5ed88421e62b1bb753df84",
+    "dependencias": {
+      "operacion/analizar_sondeo.py": "77d745b085f6302bbbafd4da0138ed340c61188f0a83a8bffe15987fc9095746",
+      "operacion/comprimir_cierre.py": "103b9eb02682d8c2fc392edfc5578ec15bc98db4c9a0a8160967a2af54af52ee",
+      "operacion/contadores_lab.sh": "71e8cf5d80615a8b938b6c684d20fbc49d42e02df84c36272a4e928958648993",
+      "operacion/control_temporal_c10.py": "a438b4198a8873babe0d8aff528ce6c880f687950c98e69658afb3a3186aefdc",
+      "operacion/preflight_lab.sh": "05752f7d300b1bbbf5e15f86164e6727c253a83998f0fb4853cf540b54517fc5",
+      "operacion/sondeo_span.py": "7da91fe00d19c87a7f91418faa215ed01a306e6165f55c3d1396f4a517ba5b53",
+      "operacion/suricata_stats.py": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a",
+      "operacion/transferir.py": "9996eafb31183fe7f4b774163fe8139ad39c588f66cfc185ec83451d3cdf8028",
+      "operacion/volumen_datos.py": "85d6bdfe5ce0e370287d342ed3b49aea995a01daf186c50f8640acb15a5d52b8",
+      "programas/captura-49h.json": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c"
+    },
+    "destino": {
+      "operacion/cerrar_v2.sh": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "4478550929774039066f81fb7ac3f33a00e4f2054ee8bc15676989d44610044f",
+        "uid": 1000
+      },
+      "operacion/fases_v2.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "09e7cd9e058eb2df3e74242e716b4428fee782a292d2916044013f74b7123895",
+        "uid": 1000
+      },
+      "operacion/guardia_cierre.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "4e46e83c5a353b077c66f5280a16e111caa1412325fc068da549dbd8eb8c1679",
+        "uid": 1000
+      },
+      "operacion/lanzar_v2.sh": {
+        "gid": 1000,
+        "modo": "0o644",
+        "sha256": "65eff30a4aee6e787827408b8920b4394392614360ab24f10d81f760299c252b",
+        "uid": 1000
+      },
+      "operacion/plan_cierre.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "f0c9349cfca4cd7363dacaa983dc7c51fa007ebeed21d34b6362343570ea28e3",
+        "uid": 1000
+      },
+      "operacion/presupuesto_vivo.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "251b3f0463fc8afb9b86d71c479c57ddaeec9910fb6a27ff46897f722f86ff52",
+        "uid": 1000
+      },
+      "operacion/recibo_unidad_v10.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "sha256": "c98ce2e1b4023e92e41f0c989c319f7897689e117dae62bd869e71f19a3ac8f3",
+        "uid": 1000
+      },
+      "operacion/vigia_v2.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "c60ddd47a04d46e3be03a4075e3ed189179b9571b8aff989263dfaefce28cf6e",
+        "uid": 1000
+      },
+      "operacion/vigilar_cierre_v10.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "252b6cca11296a9ffb7747cccfd6588c88d9afdb02eabf4cebf2b06a50be3d7b",
+        "uid": 1000
+      },
+      "operacion/vigilar_referencias.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "d6d45bbd846b8937a990b002e77a8907fa85a12fe2368f0f65c165823f36cf83",
+        "uid": 1000
+      }
+    },
+    "importaciones": true,
+    "python": "3.13.5",
+    "respaldo": {
+      "accion": "respaldo",
+      "archivos": 10,
+      "epoch": 1797147976.520055,
+      "hash_plan": "8f69264d06012077bfbd1021ef10bd6085fe93a8bf6b0f2b1d2237861232a1ff",
+      "python": "3.13.5",
+      "rc": 0,
+      "respaldo": "V10-c1c0e66ecb23",
+      "rol": "bastion",
+      "sha": "c1c0e66ecb235834bb5ed88421e62b1bb753df84"
+    },
+    "version_efectiva": "173e2bbf0e83fc155a672fe0fae37cb53e66efda"
+  },
+  "clientes": {
+    "antes": {
+      "operacion/contencion_v2.py": null,
+      "operacion/v2ctl.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "472abaee5f04d722cffd4509a2ea40d4ceeaf671b62be4fffc1a91125236d836",
+        "uid": 1000
+      }
+    },
+    "candidato_inicial": "c1c0e66ecb235834bb5ed88421e62b1bb753df84",
+    "dependencias": {
+      "generador/clientes_lab_v2.py": "4e54513d195f4289854b2d2cdba591a9db6a1ae596d2d7f8e31154638ae4448d",
+      "generador/programa.py": "4c86bdda6203d181d83b052a755f37b781e14ac7ffdb53b98e84b65cea013b2e",
+      "generador/transacciones.py": "7eef88868e5e407bd1e65e4ceba319324253888eeb90013edae90708ba8e36a1",
+      "programas/captura-49h.json": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c"
+    },
+    "destino": {
+      "operacion/contencion_v2.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "dfb1fd95c560ec73283473bde403838e5852c2454edef3a6007ce52cd4feb192",
+        "uid": 1000
+      },
+      "operacion/v2ctl.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "c1e3adccdf76da026de6add0b2f56b60d83c40182874fb2c404decb064c4a64f",
+        "uid": 1000
+      }
+    },
+    "importaciones": true,
+    "python": "3.12.3",
+    "respaldo": {
+      "accion": "respaldo",
+      "archivos": 2,
+      "epoch": 1797147976.9346848,
+      "hash_plan": "3910501d496f003540e23eda07c7916b45c39d6dac3c32dda6bc7a14c7d11d6b",
+      "python": "3.12.3",
+      "rc": 0,
+      "respaldo": "V10-c1c0e66ecb23",
+      "rol": "clientes",
+      "sha": "c1c0e66ecb235834bb5ed88421e62b1bb753df84"
+    },
+    "version_efectiva": "c1c0e66ecb235834bb5ed88421e62b1bb753df84"
+  },
+  "dc1": {
+    "dependencias": {
+      "programas/captura-49h.json": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c",
+        "uid": 1000
+      },
+      "servidor/registro_dns_v2.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "f4d17e4d01b5d81344785192c3c5632184a77d9b56a1a37d742a21f450c4c116",
+        "uid": 1000
+      }
+    },
+    "python": "3.13.5",
+    "sin_instalacion": true,
+    "systemd": "257"
+  },
+  "sensor1": {
+    "antes": {
+      "captura/archivar_v2.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "e0d77b43f852a4e6653fa546090114ecb9ca1de0e38e1ec7dbba9e00b0cead0e",
+        "uid": 1000
+      },
+      "captura/comparar_extremo.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "5c8e07119162a9276c56a24f77bdb8256dc9d800e731e8113b3c1570159bcdaa",
+        "uid": 1000
+      },
+      "extraccion/extraer_v2.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "73e8705e2e7c38524f588ba737ff195f3c71fa32a3527a22a6593a9f7510ed33",
+        "uid": 1000
+      },
+      "extraccion/verificar_v2.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "ef5933ebe25d2f02f324c6d599696bde26d7f61ac2ae7c974e32b53354ca7248",
+        "uid": 1000
+      },
+      "operacion/contencion_v2.py": null,
+      "operacion/estado_global.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "4ffd38911ede32b5ff24e6d63bcdf82a4846a76168df86f90e71936eb871ab3f",
+        "uid": 1000
+      },
+      "operacion/fases_v2.py": null,
+      "operacion/guardia_cierre.py": null,
+      "operacion/plan_cierre.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "cec4570443b5b22ae90e3dd4790816b5735281bd6d667872f1103a8a5d732c0c",
+        "uid": 1000
+      }
+    },
+    "candidato_inicial": "c1c0e66ecb235834bb5ed88421e62b1bb753df84",
+    "dependencias": {
+      "captura/cobertura_v2.py": "31578fa5b6f36b3e403b72db96b1cecf133928cdb5e1a65a91bfa840169fe3bb",
+      "captura/contraste_dns.py": "91b3d26d34e45e6fa10af6d37f55d6eba54f792c49e35b3fe29f67d00e31fa4b",
+      "captura/copias_espejo.py": "8536d55720291f1d97e163c6f444b1ead8bee83bf3025a46e43b2a95488a9581",
+      "captura/lector_pcap.py": "af7db908b645608598d11a621d8235493caf785d30c528471f80eb6d6b2eab17",
+      "captura/particiones_espejo.py": "a67bb24c7625e25f84798ee4cca399926919bdbdc2d8ce499cf0b2198a824990",
+      "captura/particiones_extremo.py": "8b6391d3bd35448822acfdf8b46929448844bc164455746650c4410d7fa320e0",
+      "extraccion/deduplicar_v2.py": "6ec71ab60e8604605436d5ea73ffcd0e41f1246dcd93b4adf72f523168d04b2d",
+      "extraccion/metadatos_v2.py": "8d246606ee5dbab97bda971d63a01015d41c08eec17433173e6ee00eb8922ec3",
+      "operacion/cierre-analisis.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+      "operacion/cierre-temporales.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+      "operacion/conciliar_v2.py": "c5aa7822294e6956fc54590f4df110fa801a14a8662f4d92423da5dd866d9e74",
+      "operacion/cotejo_acotado.py": "0e7b01f3772ec479574ef16db881ac99e6de45ff49f53897de61841973886e30",
+      "operacion/evaluar_piloto.py": "6faafb74f6bbaae643f9f1f29d82f058b0f5e744ff24f59578ecc03fd6d6b9ab",
+      "operacion/exclusion_v1.py": "eb3802a266ad1919eaf3f4269e65db62a10523f06bdbfb4587b13bed8baa8ec1",
+      "operacion/revisar_criterios.py": "f7caf1d899f0e2cb727fe03137492b940bdc21193b0732ddd70f9a9e39ebeb70",
+      "operacion/ventanas_sonda.py": "3589d7e95f635896502ca1145a18017908695ef952a1fef61bf00b9277cc03b1",
+      "origen_v1/scripts/features/extract_multilayer_v2.py": "7130edae65afefa2fd82a9314e20194adec684f4b2c3c35c2337880d8e636ccb",
+      "origen_v1/scripts/features/extract_multilayer_v3.py": "5adbfbf4845554430a3e8b5a4c00eb1e45c2216cae73532da73d9d3f4898fa7f",
+      "programas/captura-49h.json": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c"
+    },
+    "destino": {
+      "captura/archivar_v2.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "acb0792945e851bf21e8d085e07f1511e992b71be76180739e4e7033aa5bf4fc",
+        "uid": 1000
+      },
+      "captura/comparar_extremo.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "75a0974f0d389e0a72385064e419edd4484fb7e7522b1a466bd6292ea80d3b4d",
+        "uid": 1000
+      },
+      "extraccion/extraer_v2.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "19bddbfde0cfb840cf79930781add8c3ebf25acc7bcf759230da86383dc07ed6",
+        "uid": 1000
+      },
+      "extraccion/verificar_v2.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "942548bebf5c29a99e5662eeb5edaeb90f694d572cad657bfae50950d24dd2be",
+        "uid": 1000
+      },
+      "operacion/contencion_v2.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "dfb1fd95c560ec73283473bde403838e5852c2454edef3a6007ce52cd4feb192",
+        "uid": 1000
+      },
+      "operacion/estado_global.py": {
+        "gid": 1000,
+        "modo": "0o664",
+        "propio": true,
+        "sha256": "4555f76bd14025584afa7738990be4f557412bcb5dff4a1f7e0a62ea2eb2aae3",
+        "uid": 1000
+      },
+      "operacion/fases_v2.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "09e7cd9e058eb2df3e74242e716b4428fee782a292d2916044013f74b7123895",
+        "uid": 1000
+      },
+      "operacion/guardia_cierre.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "4e46e83c5a353b077c66f5280a16e111caa1412325fc068da549dbd8eb8c1679",
+        "uid": 1000
+      },
+      "operacion/plan_cierre.py": {
+        "gid": 1000,
+        "modo": "0o644",
+        "propio": true,
+        "sha256": "f0c9349cfca4cd7363dacaa983dc7c51fa007ebeed21d34b6362343570ea28e3",
+        "uid": 1000
+      }
+    },
+    "importaciones": true,
+    "python": "3.12.3",
+    "respaldo": {
+      "accion": "respaldo",
+      "archivos": 9,
+      "epoch": 1797147976.5665362,
+      "hash_plan": "871fe0a3c159fb4037e7a6e51b1f174b98928d306c5adaefe2b535853360ad2b",
+      "python": "3.12.3",
+      "rc": 0,
+      "respaldo": "V10-c1c0e66ecb23",
+      "rol": "sensor1",
+      "sha": "c1c0e66ecb235834bb5ed88421e62b1bb753df84"
+    },
+    "version_efectiva": "c1c0e66ecb235834bb5ed88421e62b1bb753df84"
+  },
+  "srvdmz": {
+    "dependencias": {},
+    "python": "3.12.3",
+    "sin_instalacion": true,
+    "systemd": "255"
+  }
+}

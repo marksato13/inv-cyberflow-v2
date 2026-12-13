@@ -1,0 +1,172 @@
+{
+  "canal_perdido": {
+    "archivo_finalizado": false,
+    "archivo_solicitado": false,
+    "generacion_confirmada": false,
+    "motivo": "presupuesto:medicion_o_plan_ausente:RuntimeError",
+    "nota": "Solicitud no equivale a confirmacion de parada; conservar manifiestos y comprobar procesos",
+    "utc": "2026-12-13T07:52:13.596631+00:00"
+  },
+  "duracion_s": 3.5048369700089097,
+  "fallos_medicion": {
+    "bastion-datos": [
+      "bastion-datos:medicion_ausente",
+      "bastion-datos:montaje_cambio",
+      "bastion-datos:crecimiento_no_atribuido"
+    ],
+    "bastion-raiz": [
+      "bastion-raiz:medicion_ausente",
+      "bastion-raiz:montaje_cambio",
+      "bastion-raiz:crecimiento_no_atribuido"
+    ],
+    "clientes": [
+      "clientes:medicion_ausente",
+      "clientes:montaje_cambio",
+      "clientes:crecimiento_no_atribuido"
+    ],
+    "dc1": [
+      "dc1:medicion_ausente",
+      "dc1:montaje_cambio",
+      "dc1:crecimiento_no_atribuido"
+    ],
+    "sensor1": [
+      "sensor1:medicion_ausente",
+      "sensor1:montaje_cambio",
+      "sensor1:crecimiento_no_atribuido"
+    ],
+    "srvdmz": [
+      "srvdmz:medicion_ausente",
+      "srvdmz:montaje_cambio",
+      "srvdmz:crecimiento_no_atribuido"
+    ]
+  },
+  "monotono_inicio": 206039.635253352,
+  "muestras_reales": {
+    "bastion-datos": {
+      "consumos": {
+        "ejecucion": 0
+      },
+      "dispositivo": 2051,
+      "epoch": 1797148334.044445,
+      "libre": 62698926080
+    },
+    "bastion-raiz": {
+      "consumos": {
+        "transferencias": 0
+      },
+      "dispositivo": 2049,
+      "epoch": 1797148334.0927553,
+      "libre": 2481491968
+    },
+    "clientes": {
+      "consumos": {
+        "generador": 0
+      },
+      "dispositivo": 64512,
+      "epoch": 1797148336.8836627,
+      "libre": 4582313984
+    },
+    "dc1": {
+      "consumos": {
+        "jsonl": 0,
+        "pcap": 0
+      },
+      "dispositivo": 2049,
+      "epoch": 1797148335.721783,
+      "libre": 35099893760
+    },
+    "sensor1": {
+      "consumos": {
+        "archivo": 0,
+        "cierre": 0,
+        "eve": 196608
+      },
+      "dispositivo": 64512,
+      "epoch": 1797148333.9954236,
+      "libre": 109007663104
+    },
+    "srvdmz": {
+      "consumos": {
+        "extremo": 0
+      },
+      "dispositivo": 64512,
+      "epoch": 1797148335.233115,
+      "libre": 26136539136
+    }
+  },
+  "ok": true,
+  "reloj": [
+    {
+      "alerta": false,
+      "detener": false,
+      "motivos": [],
+      "segundos": 12599
+    },
+    {
+      "alerta": true,
+      "detener": false,
+      "motivos": [],
+      "segundos": 12600
+    },
+    {
+      "alerta": true,
+      "detener": true,
+      "motivos": [
+        "cuatro_horas_agotadas"
+      ],
+      "segundos": 14400
+    }
+  ],
+  "reserva_unica": true,
+  "rol": "bastion",
+  "seis_sin_admitir_cuota": {
+    "montajes": {
+      "bastion-datos": {
+        "fondo": 1084741824,
+        "libre": 62698926080,
+        "no_atribuido": 45056,
+        "reserva": 15917200000,
+        "umbral": 23382682436
+      },
+      "bastion-raiz": {
+        "fondo": 1073741824,
+        "libre": 2481491968,
+        "no_atribuido": 8192,
+        "reserva": 663673242,
+        "umbral": 2010059268
+      },
+      "clientes": {
+        "fondo": 1073741824,
+        "libre": 4582313984,
+        "no_atribuido": 16384,
+        "reserva": 916466074,
+        "umbral": 3151585732
+      },
+      "dc1": {
+        "fondo": 2147483204,
+        "libre": 35099893760,
+        "no_atribuido": 40960,
+        "reserva": 7019986944,
+        "umbral": 9489731224
+      },
+      "sensor1": {
+        "fondo": 12386964465,
+        "libre": 109007663104,
+        "no_atribuido": 0,
+        "reserva": 25623970612,
+        "umbral": 94284954927
+      },
+      "srvdmz": {
+        "fondo": 268434297,
+        "libre": 26136539136,
+        "no_atribuido": 16384,
+        "reserva": 5227311104,
+        "umbral": 25776134532
+      }
+    },
+    "ok": true,
+    "razones": []
+  },
+  "sha256": "9bc07557d7d5883ae4edc01f28b6818bef99c0dd2e2771bd0f640dea9f15b332",
+  "sha_incorrecto_rechazado": true
+}

@@ -1,6 +1,12 @@
 # Dictamen único de preparación de las 49 h
 
-## Vigente · 13 de diciembre de 2026, 01:49:59 de Lima
+## Vigente · 13 de diciembre de 2026, 07:32 de Lima
+
+**BLOQUEADO para solicitar autorización de las 49 h.** [Admisión V10](admision-v10-20261213/README.md) · [Presupuesto vigente](admision-v10-20261213/saldo.json) · [Verificación](admision-v10-20261213/REPRODUCCION.md) · [Conservación](admision-v10-20261213/CUSTODIA.md).
+
+Despliegue cotejado, seis montajes con saldo positivo y sin ampliación. Faltan la preasignación y la validación física de 4 GiB en Sensor1 con el contrato actualizado, el recibo final de Clientes con el observador corregido y la retención del estado de salida de las unidades técnicas de DC1 y srv-dmz. Conservar los parciales. Sin reintento automático ni tráfico. La continuidad longitudinal queda para una captura autorizada.
+
+## Histórico V10 previo al despliegue · 13 de diciembre de 2026, 01:49:59 de Lima
 
 **BLOQUEADO para solicitar autorización de las 49 h.** [Informe v10](fases-20261213/README.md) · [Presupuesto](fases-20261213/presupuesto.json) · [Contención](fases-20261213/ESCRITORES.md) · [Admisión](fases-20261213/ADMISION.md) · [Reproducción](fases-20261213/REPRODUCCION.md).
 

@@ -1,0 +1,176 @@
+{
+  "bastion": {
+    "captura_marcada": false,
+    "epoca": 1797165046.4153364,
+    "fd_propios": 0,
+    "hashes_iguales": 20,
+    "inaccesibles": 4,
+    "montajes": {
+      "bastion-datos": {
+        "dispositivo": 2051,
+        "libre": 62698885120
+      },
+      "bastion-raiz": {
+        "dispositivo": 2049,
+        "libre": 2480750592
+      }
+    },
+    "previo": {
+      "epoca": 1797147235.6927042,
+      "montajes": {
+        "bastion-datos": {
+          "dispositivo": 2051,
+          "libre": 65152778240,
+          "total": 83953082368
+        },
+        "bastion-raiz": {
+          "dispositivo": 2049,
+          "libre": 2481577984,
+          "total": 19817906176
+        }
+      }
+    },
+    "procesos": [],
+    "transferencia_rc": 0
+  },
+  "clientes": {
+    "arnes": "9f9f1b57737369affaaeba5cad16e36dc988ccc797bd65f027e4c10fd3350eb7",
+    "captura_marcada": false,
+    "epoca": 1797165047.4636068,
+    "fd_propios": 0,
+    "hashes_iguales": 6,
+    "inaccesibles": 3,
+    "montajes": {
+      "clientes": {
+        "dispositivo": 64512,
+        "libre": 4582227968
+      }
+    },
+    "previo": {
+      "epoca": 1797147236.5252068,
+      "montajes": {
+        "clientes": {
+          "dispositivo": 64512,
+          "libre": 4582977536,
+          "total": 14130044928
+        }
+      }
+    },
+    "previsto": {
+      "commit": "c1c0e66ecb235834bb5ed88421e62b1bb753df84",
+      "esperado": "incompleta_-9",
+      "inicio": 1797148000.6367116,
+      "limite_s": 240,
+      "rol": "clientes"
+    },
+    "procesos": []
+  },
+  "dc1": {
+    "arnes": "b536e7ffb1a3000af9d73dcdf60c37adcd894e3452753ee2287374644a86ed2a",
+    "captura_marcada": false,
+    "epoca": 1797165050.0416105,
+    "fd_propios": 0,
+    "hashes_iguales": 2,
+    "inaccesibles": 3,
+    "libsystemd": true,
+    "montajes": {
+      "dc1": {
+        "dispositivo": 2049,
+        "libre": 35091124224
+      }
+    },
+    "previo": {
+      "epoca": 1797147239.5122917,
+      "montajes": {
+        "dc1": {
+          "dispositivo": 2049,
+          "libre": 35100508160,
+          "total": 39749976064
+        }
+      }
+    },
+    "previsto": {
+      "commit": "c1c0e66ecb235834bb5ed88421e62b1bb753df84",
+      "esperado": "inactiva_rc0",
+      "inicio": 1797148005.947528,
+      "limite_s": 240,
+      "rol": "dc1"
+    },
+    "procesos": [],
+    "refunit_disponible": true
+  },
+  "sensor1": {
+    "anillo": {
+      "ficheros": 189,
+      "fisico": 22319104,
+      "logico": 21935503,
+      "mayor": 224697
+    },
+    "arnes": "9f9f1b57737369affaaeba5cad16e36dc988ccc797bd65f027e4c10fd3350eb7",
+    "captura_marcada": false,
+    "cuota_directorio": false,
+    "cuota_montada": false,
+    "epoca": 1797165046.6229365,
+    "fd_propios": 0,
+    "hashes_iguales": 28,
+    "inaccesibles": 7,
+    "montajes": {
+      "sensor1": {
+        "dispositivo": 64512,
+        "libre": 111544160256
+      }
+    },
+    "previo": {
+      "epoca": 1797147236.1467636,
+      "montajes": {
+        "sensor1": {
+          "dispositivo": 64512,
+          "libre": 111482671104,
+          "total": 207953018880
+        }
+      }
+    },
+    "previsto": {
+      "commit": "c1c0e66ecb235834bb5ed88421e62b1bb753df84",
+      "esperado": "incompleta_-9",
+      "inicio": 1797148000.35145,
+      "limite_s": 240,
+      "rol": "sensor1"
+    },
+    "procesos": []
+  },
+  "srvdmz": {
+    "arnes": "b536e7ffb1a3000af9d73dcdf60c37adcd894e3452753ee2287374644a86ed2a",
+    "captura_marcada": false,
+    "epoca": 1797165049.0762875,
+    "fd_propios": 0,
+    "hashes_iguales": 0,
+    "inaccesibles": 5,
+    "libsystemd": true,
+    "montajes": {
+      "srvdmz": {
+        "dispositivo": 64512,
+        "libre": 26127552512
+      }
+    },
+    "previo": {
+      "epoca": 1797147239.4260604,
+      "montajes": {
+        "srvdmz": {
+          "dispositivo": 64512,
+          "libre": 26136715264,
+          "total": 35093504000
+        }
+      }
+    },
+    "previsto": {
+      "commit": "c1c0e66ecb235834bb5ed88421e62b1bb753df84",
+      "esperado": "inactiva_rc0",
+      "inicio": 1797148005.992902,
+      "limite_s": 240,
+      "rol": "srvdmz"
+    },
+    "procesos": [],
+    "refunit_disponible": true
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "journal": {
+    "estado": {
+      "ActiveState": "inactive",
+      "ExecMainPID": "0",
+      "LoadState": "not-found",
+      "MainPID": "0"
+    },
+    "grupo_ausente": true,
+    "instancia": "726d054185674339822c21f4a710965e",
+    "pid": 61718,
+    "pid_ausente": true,
+    "registro": [
+      {
+        "mensaje": "39f53479d3a045ac8e11786248231fbf",
+        "monotono_us": 193975852052,
+        "rc": null,
+        "resultado": "done",
+        "t_us": 1797148006070854
+      },
+      {
+        "mensaje": "READY 61718 73498402",
+        "monotono_us": 193975901563,
+        "rc": null,
+        "resultado": null,
+        "t_us": 1797148006120366
+      },
+      {
+        "mensaje": "SIGNAL 15 61718",
+        "monotono_us": 193978925642,
+        "rc": null,
+        "resultado": null,
+        "t_us": 1797148009144444
+      },
+      {
+        "mensaje": "de5b426a63be47a7b6ac3eaac82e2f6f",
+        "monotono_us": 193978926202,
+        "rc": null,
+        "resultado": null,
+        "t_us": 1797148009145004
+      },
+      {
+        "mensaje": "7ad2d189f7e94e70a38c781354912448",
+        "monotono_us": 193978933841,
+        "rc": null,
+        "resultado": null,
+        "t_us": 1797148009152644
+      },
+      {
+        "mensaje": "9d1aaa27d60140bd96365438aad20286",
+        "monotono_us": 193978934252,
+        "rc": null,
+        "resultado": "done",
+        "t_us": 1797148009153055
+      }
+    ],
+    "unidad": "cf-v2-dns-tecnica-20261213-a1.service"
+  },
+  "tecnica": {
+    "creada": true,
+    "grupo_vacio": true,
+    "incidencia": "PermissionError",
+    "inicio": {
+      "ActiveState": "active",
+      "ControlGroup": "/system.slice/cf-v2-dns-tecnica-20261213-a1.service",
+      "InvocationID": "726d054185674339822c21f4a710965e",
+      "KillMode": "control-group",
+      "KillSignal": "15",
+      "LimitFSIZE": "73498402",
+      "MainPID": "61718",
+      "RuntimeMaxUSec": "2d 2h",
+      "TimeoutStopUSec": "15s",
+      "User": "1000"
+    },
+    "monotono_inicio": 193975.809311893,
+    "muestras": [
+      {
+        "bloques": 634200,
+        "fd": 0,
+        "libre": 35100127232,
+        "s": 0.05830623197834939
+      },
+      {
+        "bloques": 634200,
+        "fd": 3,
+        "libre": 35100127232,
+        "s": 1.0587929879839066
+      },
+      {
+        "bloques": 634200,
+        "fd": 3,
+        "libre": 35100127232,
+        "s": 2.0592351219966076
+      },
+      {
+        "bloques": 634200,
+        "fd": 0,
+        "libre": 35100127232,
+        "s": 3.1302635119936895
+      }
+    ],
+    "ok": false,
+    "pid_ausente": true,
+    "pid_inicial": 61718,
+    "rol": "dc1",
+    "segundos": 3.1304006059945095,
+    "unidad": "cf-v2-dns-tecnica-20261213-a1.service",
+    "version": "257"
+  }
+}

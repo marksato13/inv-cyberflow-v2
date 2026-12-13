@@ -1,0 +1,110 @@
+{
+  "journal": {
+    "estado": {
+      "ActiveState": "inactive",
+      "ExecMainPID": "0",
+      "LoadState": "not-found",
+      "MainPID": "0"
+    },
+    "grupo_ausente": true,
+    "instancia": "c28877d3510d47668171c9d896f8c43e",
+    "pid": 119573,
+    "pid_ausente": true,
+    "registro": [
+      {
+        "mensaje": "39f53479d3a045ac8e11786248231fbf",
+        "monotono_us": 202531407822,
+        "rc": null,
+        "resultado": "done",
+        "t_us": 1797148006096297
+      },
+      {
+        "mensaje": "READY 119573 20258491257",
+        "monotono_us": 202531462948,
+        "rc": null,
+        "resultado": null,
+        "t_us": 1797148006151423
+      },
+      {
+        "mensaje": "de5b426a63be47a7b6ac3eaac82e2f6f",
+        "monotono_us": 202534489338,
+        "rc": null,
+        "resultado": null,
+        "t_us": 1797148009177813
+      },
+      {
+        "mensaje": "SIGNAL 2 119573",
+        "monotono_us": 202534491834,
+        "rc": null,
+        "resultado": null,
+        "t_us": 1797148009180308
+      },
+      {
+        "mensaje": "7ad2d189f7e94e70a38c781354912448",
+        "monotono_us": 202534499630,
+        "rc": null,
+        "resultado": null,
+        "t_us": 1797148009188105
+      },
+      {
+        "mensaje": "9d1aaa27d60140bd96365438aad20286",
+        "monotono_us": 202534499837,
+        "rc": null,
+        "resultado": "done",
+        "t_us": 1797148009188312
+      }
+    ],
+    "unidad": "cf-v2-ext-tecnica-20261213-a1.service"
+  },
+  "tecnica": {
+    "creada": true,
+    "grupo_vacio": true,
+    "incidencia": "PermissionError",
+    "inicio": {
+      "ActiveState": "active",
+      "ControlGroup": "/system.slice/cf-v2-ext-tecnica-20261213-a1.service",
+      "InvocationID": "c28877d3510d47668171c9d896f8c43e",
+      "KillMode": "control-group",
+      "KillSignal": "2",
+      "LimitFSIZE": "20258491257",
+      "MainPID": "119573",
+      "RuntimeMaxUSec": "2d 2h",
+      "TimeoutStopUSec": "15s",
+      "User": "1000"
+    },
+    "monotono_inicio": 202531.377333322,
+    "muestras": [
+      {
+        "bloques": 1802461,
+        "fd": 0,
+        "libre": 26136612864,
+        "s": 0.05400438801734708
+      },
+      {
+        "bloques": 1802461,
+        "fd": 3,
+        "libre": 26136612864,
+        "s": 1.0544730580004398
+      },
+      {
+        "bloques": 1802461,
+        "fd": 3,
+        "libre": 26136612864,
+        "s": 2.055013224016875
+      },
+      {
+        "bloques": 1802461,
+        "fd": 0,
+        "libre": 26136612864,
+        "s": 3.1300702090084087
+      }
+    ],
+    "ok": false,
+    "pid_ausente": true,
+    "pid_inicial": 119573,
+    "rol": "srvdmz",
+    "segundos": 3.1302159760089125,
+    "unidad": "cf-v2-ext-tecnica-20261213-a1.service",
+    "version": "255"
+  }
+}
