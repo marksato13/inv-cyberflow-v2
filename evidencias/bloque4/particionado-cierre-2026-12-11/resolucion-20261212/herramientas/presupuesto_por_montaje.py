@@ -10,12 +10,12 @@ def calcular(v5,libres,sql=None,drenaje=None):
  datos=sum(v for k,v in bastion.items() if k!='otros')
  root=bastion['otros']
  out={}
- for name,base,reserva in [('sensor1',sensor_base,reserva_sensor),('bastion-datos',datos,math.ceil(libres['bastion-datos']/5)),('bastion-raiz',root,math.ceil(libres['bastion-raiz']/5))]:
+ for name,base,reserva in [('sensor1',sensor_base,reserva_sensor),('bastion-datos',datos,max(v5['equipos']['bastion']['reserva_bytes'],(libres['bastion-datos']+4)//5)),('bastion-raiz',root,max((3318366208+4)//5,(libres['bastion-raiz']+4)//5))]:
   extra=(sql or 0)+(drenaje or 0) if name=='sensor1' else 0
   requerido=base+extra+reserva;deficit=max(0,requerido-libres[name])
   # Si la reserva vuelve a calcularse al ampliar, res=max(historica,.2*(libre+X)).
-  piso_historico=reserva if name=='sensor1' else 0
-  ampliacion=max(0,base+extra+piso_historico-libres[name],math.ceil((base+extra)/.8)-libres[name])
+  piso_historico=reserva
+  ampliacion=max(0,base+extra+piso_historico-libres[name],((base+extra)*5+3)//4-libres[name])
   out[name]=dict(libre=libres[name],reserva=reserva,base=base,sql=sql if name=='sensor1' else 0,drenaje=drenaje if name=='sensor1' else 0,deficit_minimo_sin_provisiones_pendientes=deficit,ampliacion_libre_minima_bytes=ampliacion)
  return dict(version=8,decision='bloqueado',montajes=out,partidas_sensor_v5=partes,partidas_bastion_v5=bastion,sql_pendiente=sql is None,drenaje_pendiente=drenaje is None,nota='No sumar suplemento provisional v6 de134200352 ni antigua cota1GiB ademas de la nueva cuota. La imagen preasignada se paga una vez al montaje anfitrion; sus bloques internos no se cuentan otra vez. Se conservan todos los artefactos previos ya reflejados en libre.')
 if __name__=='__main__':

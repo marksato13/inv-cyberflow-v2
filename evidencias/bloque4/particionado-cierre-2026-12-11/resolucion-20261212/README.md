@@ -1,5 +1,39 @@
 # Resolución preparatoria — 12-dic-2026
 
+## Resultado vigente — 12-dic-2026
+
+**BLOQUEADO para solicitar autorización de las 49 h.** Se resolvieron la representación SQLite, su medición sobre el escenario técnico del programa, la vigilancia y el despliegue preparatorio. Falta financiar el montaje de Sensor1 y cerrar una provisión operativa de servicios/parada/drenaje; no se trata de continuidad longitudinal que pueda posponerse sin más.
+
+| Cotejo completo r2 | RC | Tiempo s | SQLite final exacto B | Journal máximo B | Pico lógico muestreado B | RSS máximo KiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Copias | 0 | 1208,909 | 2701557760 | 22032 | 2695386640 | 493268 |
+| Extremo | 0 | 1150,770 | 1866788864 | 17936 | 1859552784 | 318556 |
+
+Muestras cada0,2s incluyen ficheros y FD SQLite/etilqs, incluso borrados, con inode deduplicado, bytes lógicos y bloques físicos. El final exacto dbstat es mayor que el máximo muestreado: se dimensiona con el mayor, nunca con la foto menor. RSS/espacio virtual son del proceso, no del caché global del host. Los dos cotejos son secuenciales; no sumar sus picos como si fueran simultáneos. [Recursos completos](resultados/volumen49h-r2/resultados.json.gz), [resumen](resultados/volumen49h-r2/resumen-recursos.json).
+
+Entradas:36181conexiones modeladas,4097362paquetes extremo,8194724tramas sensor y2356366317B de carga técnica; todas se recorren para capacidad. Copias registra8194724tramas/4097362eventos completos. Extremo conserva la guarda histórica2s:36178conexiones/4097286eventos en contraste,76eventos y3conexiones fuera del periodo común conservados en la salida; discrepancias0. No se cambió ninguna guarda o denominador para aprobar. [Brutos y contraste](denominadores-brutos-y-contraste.json).
+
+**Cuota propuesta:4GiB de disco agregado**, memoria virtual4000000KiB intacta, un cotejo cada vez,1800s por cotejo. La base de dimensionado es2701579792B (finalSQLite+journal);25% de provisión prospectiva explícita exige3376974740B. La imagen4GiB medida deja4125827072B útiles:748852332B más después de esa provisión. Su coste físico anfitrión es4294971392B y se paga una vez; la cota por fichero es independiente y no equivale a la agregada.25% es una hipótesis de holgura para distribución/páginas y crecimiento entre tomas, no un máximo medido ni una licencia para entradas ilimitadas. [Cálculo y límites](cuota-propuesta-medida.json), [filesystem medido](resultados/filesystem-propuesto-4GiB.json). La imagen instrumental se financió en el volumen de datos del bastión y quedó desmontada; **no está financiada ni montada operativamente en Sensor1**.
+
+El escenario técnico TCP no certifica automáticamente los22,837GBgz del pico sostenidoV5 ni fondo,DNS,TLS y retransmisiones no representados. La cuota exige mantener el límite de entrada declarado y conservar un resultado insuficiente si se excede. No reduce datos de investigación.
+
+**Presupuesto:** Sensor1 libre111692042240B, provisiones heredadas96646813550B,reserva histórica25623970612B, imagen propuesta4294971392B: déficit mínimo14873713314B útiles ANTES de drenaje. [Foto fechada](montajes-finales.json), [cálculo](presupuesto-v8-con-cuota-propuesta.json). El grupo LVM no tiene extents libres y el disco200GiB está casi completamente asignado. La intervención mínima es aportar esa capacidad útil adicional al filesystem, más el drenaje que aún debe financiarse; el tamaño nominal del disco debe cubrir además los metadatos. No se presenta esa cota inferior como ampliación final suficiente ni se modifica disco/LVM por este encargo.
+
+V5 mantiene provisiones journal300MB, registrosV1800MB, CSV571813550B, EVE fuente2197MB y copia2469MB: son hipótesis, no máximos medidos. La cota56087000000B proviene de49*bruto_h si se descomprimieran TODOS los PCAP, según calcular_presupuesto_49h.py del08-dic; no es medición de SQLite ni puede renombrarse como tal. Se conserva esa contingencia PCAP y se distingue de DB/index/journal; una sustitución o no simultaneidad debe demostrarse antes de descontarla. No se añade además el suplemento provisionalV6 ni la antigua cota1GiB. Las reservas históricas de ambos montajes del bastión también se conservan; tienen margen positivo.
+
+**Vigilancia y despliegue:** candidato b86e206 instalado en bastión,Sensor1,Clientes yDC1,12archivos por equipo, respaldo de todos antes del primero, hashes/sintaxis/CLI conformes, VERSION43c2745 y candados conservados. Sobre código instalado:12pruebas de guardia/retirada de permiso y10pasos del bloque literal con2cuotasFS conformes. [Despliegue](despliegue-candidato.json), [pruebas instaladas](guardia-instalada-pruebas.txt). El marcador declara capacidad49h pendiente; una definitiva exige contrato congelado y cuota física financiada. No se ha abierto esa puerta.
+
+[Órdenes de reproducción desde clon limpio](REPRODUCCION.md).
+
+**Reproducción:** clon limpio b86e206,8suites/71pruebas y108hashes conformes, plan virtual idéntico. Entradas regeneradas con orden explícito y SHA256 de TODOS sus bytes descomprimidos idénticos. [Prueba](resultados/reproduccion-entradas-byte-a-byte.json). La primera regeneración con orden de glob distinto y todos los fallos anteriores se conservan; el arnés portable fija orden explícito y documenta el original. La partición60MB conserva equivalencia exacta entre memoria/disco. Drenaje técnico:106680072B/84000paquetes,9,331s,pico244875264B,RSS28980KiB,originales/hashgzip conservados; RC1/manifiesto incompleto/huecos esperados no se convierten en aprobados. Esa medición NO acredita máximo de drenaje con escritores vivos.
+
+**Pendientes preparatorios concretos:** financiar Sensor1; completar la envolvente prospectiva de servicios y el espacio durante detección, confirmación y drenaje (el plazo1800s del monitor no es un máximo demostrado de un compresor); aceptar solo el volumen explícitamente respaldado por los ensayos o ampliar su evidencia offline; montar/preasignar una cuota operativa acorde al plan financiado y verificarlo antes de solicitar autorización. No hace falta generar tráfico experimental para resolver estos pendientes.
+
+**Longitudinales:** continuidad, pérdidas, tasas sostenidas, rotaciones reales, comportamiento de servicios, cadencia y cierre de las49h solo podrán acreditarse en esa captura expresamente autorizada. Pasiva,EVE e instalación histórica permanecen satisfechas en su alcance; no se repitieron. No se inició otra hora integrada ni49h. Los resultados científicos completos siguen dependiendo de originales privados conservados; los ensayos técnicos son regenerables sin ellos.
+
+Los apartados siguientes conservan el historial de elaboración; el estado vigente es este corte.
+
+
 **Estado de trabajo: bloqueado para solicitar las 49 h.** No se ha iniciado tráfico, otra hora integrada ni las 49 h. Observación pasiva, inspección privilegiada EVE e instalación anterior permanecen satisfechas dentro de su alcance. No se reinterpretan históricos.
 
 ## Cambios comprobados
@@ -51,3 +85,21 @@ Las entradas del plan se publican comprimidas con hashes de bytes descomprimidos
 
 ## Pendientes concretos
 Recoger los dos cotejos completos r2 y sus recursos, cerrar propuesta de cuota con margen medido y encaje, fijar financiación/envolvente/drenaje, validar el candidato final y desplegar con respaldo y hashes. Solo después puede cambiar el dictamen preparatorio. La continuidad, pérdidas, rotaciones, crecimiento y cadencia de las 49 h seguirán pendientes longitudinales de una ejecución expresamente autorizada.
+
+## Ensayo técnico adicional de drenaje
+
+Cola cerrada de106.680.072 B/84.000 paquetes: 9.331 s, pico físico244875264 B, RSS28980 KiB. Originales conservados y hashes descomprimidos coincidentes. RC1 y manifiesto incompleto por parada y huecos esperados en la entrada; no se cambia a aprobado. No hay escritores vivos ni se mantiene el margen operativo120s en esta fixture: no es un máximo de drenaje de producción. [Muestras](resultados/drenaje-tecnico/resultados.json.gz).
+
+## Llamada operativa nueva comprobada offline
+
+Se ejecutó el bloque analítico literal de cerrar_v2.sh, con expansión real del heredoc y SSH reemplazado exclusivamente por bash local sobre fixture técnica. Diez pasos RC0 y dos cotejos con cuota_agregada_fs=true. El contrato congelado pasó SHA, imagen física preasignada, identidad del loop, reserva y concurrencia. La cuota de64MiB es solo un instrumento del ensayo pequeño, no una propuesta para49h. Fixture y resultados conservados; filesystem desmontado y sin loop restante. [Prueba](resultados/llamada-cierre-fs/resultado-bloque.json).
+
+## Cotejo copias completo r2 recogido
+
+RC0, 1.208,90853 s, pico lógico2.695.386.640 B y RSS493.268 KiB. Entrada completa, 8.194.724 tramas leídas/en ventana/en población, 4.097.362 eventos completos. No se reducen denominadores. dbstat: copias1.235.611.648 B, índice686.084.096 B, eventos701.149.184 B, índice temporal78.675.968 B. El cotejo extremo sigue pendiente; no se propone aún una cuota común definitiva. [Resultado](resultados/volumen49h-r2/binario-copias/salida.json).
+
+## Candidato preparatorio instalado
+
+Despliegue de12archivos en bastión, Sensor1, Clientes y DC1: respaldo de todos antes del primero, SHA/sintaxis/CLI conformes, VERSION43c2745 conservada y candados sin reemplazar. Respaldo por equipo /var/lib/cyberflow-respaldos/preparacion-b86e206-20261212. [Recibos](despliegue-candidato.json), [plan](plan-despliegue-candidato.json). El marcador declara capacidad49h pendiente y no autoriza ejecución. La captura definitiva exige contrato congelado, cuota montada/preasignada e identidad/reserva financiadas; no se ha asignado una cuota operativa.
+
+Sobre módulos instalados de Sensor1:12pruebas de guardia conformes y10pasosRC0 del bloque literal con2cotejosFS conformes. Primera comprobación instalada falló al bajar el arnés a uziel porque /home/m4rk es protegido; se conserva. La segunda usa el sudo propio ya autorizado, no cambia permisos; fixture aislada desmontada. No se repiten pasiva ni inspecciónEVE. Publicar/instalar código no cierra capacidad o financiación.

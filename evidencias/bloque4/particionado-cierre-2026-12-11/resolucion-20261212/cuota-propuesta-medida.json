@@ -1,0 +1,25 @@
+{
+  "cuota_propuesta_bytes": 4294967296,
+  "base_medida_para_dimensionar": 2701579792,
+  "holgura_prospectiva_porcentaje": 25,
+  "necesidad_con_holgura": 3376974740,
+  "fs": {
+    "imagen_logicos": 4294967296,
+    "imagen_fisicos": 4294971392,
+    "fs_capacidad": 4143677440,
+    "fs_libre_usable": 4125827072,
+    "reservados_fs": 16777216,
+    "fuente": "ext4 nuevo -m0, preasignacion tras mkfs; instrumento en bastion, no cuota operativa deSensor",
+    "desmontado": true,
+    "loops_restantes": ""
+  },
+  "margen_util_sobre_necesidad": 748852332,
+  "limite_por_archivo_inicial": 4125827072,
+  "ram_virtual_kib": 4000000,
+  "concurrencia": 1,
+  "plazo_por_cotejo_s": 1800,
+  "justificacion": "Siguiente imagen entera enGiB que cubre finalSQLite exacto+journal y25% de provision explicita despues del costeFS medido.25% es hipotesis conservadora para distribucion de claves/paginas y tomas, no maximo empirico ni garantia de paquetes futuros. Se ensaya payload pseudoaleatorio; el FS impone la cota agregada y conserva fallo, no descarta filas.",
+  "limites": "Valida el escenarioTCP generado36181conexiones/4097362paquetes extremo/8194724sensor y excepcion60MB; no establece cota universal para fondo,DNS,TLS,retransmisiones o los22.837GBgz de la hipotesis picoV5.",
+  "financiada_en_sensor": false,
+  "aprobacion49h": false
+}

@@ -1,5 +1,14 @@
 # Dictamen único de preparación de las 49 h
 
+## Dictamen vigente — 12-dic-2026
+
+**BLOQUEADO.** Candidato preparatorio b86e206 desplegado y verificado en cuatro equipos. Guardia instalada12pruebas y bloque literal10pasosRC0 conformes. Los cotejos del escenario técnico completo finalizaronRC0: copias1208,91s/SQLite2701557760B y extremo1150,77s/SQLite1866788864B, con todas las entradas conservadas y reproducción byte a byte. Cuota propuesta4GiB basada en esos datos y filesystem medido; **no cuota operativa financiada**.
+
+Sensor1 tiene déficit mínimo14873713314B de capacidad libre útil para provisiones heredadas,reserva y cuota propuesta, ANTES de financiar drenaje. VG sin espacio libre. Falta cerrar la envolvente/provisión de servicios y parada/drenaje y el encaje operativo. El escenarioTCP no equivale a una cota universal del picoV5/fondo/DNS/TLS/retransmisiones. No se rebajan criterios ni se aprueba una insuficiencia.
+
+[Informe y pendientes concretos](resolucion-20261212/README.md), [cuota medida](resolucion-20261212/cuota-propuesta-medida.json), [presupuesto por montaje](resolucion-20261212/presupuesto-v8-con-cuota-propuesta.json), [instalación](resolucion-20261212/despliegue-candidato.json), [reproducción íntegra](resolucion-20261212/resultados/reproduccion-entradas-byte-a-byte.json). Pasiva e inspecciónEVE y despliegues históricos se mantienen satisfechos; continuidad49h es longitudinal futura. No se inició tráfico, otra hora integrada ni49h. Los cortes siguientes se conservan como historia, no como estado vigente.
+
+
 ## Resolución en curso — 12-dic-2026
 
 **BLOQUEADO para solicitar autorización de las 49 h.** Guardia presupuestaria conectada al lanzador, vigía y contrato de cierre, con ensayos offline de parada/conservación. Partición excepcional de60MB: equivalencia exacta, ambos RC0. Código candidato publicado; no equivale a despliegue final ni a capacidad completa acreditada. Los cotejos de volumen r2 siguen pendientes de recogida. Sensor1 ya tiene déficit mínimo11.686.787.746 B antes de la cuota SQL y drenaje, con reserva y provisiones heredadas conservadas. Ver [informe único de esta resolución](resolucion-20261212/README.md), [presupuesto por montaje](resolucion-20261212/presupuesto-v8-incompleto.json) y [entradas técnicas](resolucion-20261212/resultados/sensor/cierre-bin-20261212/fixture-49h-r2/ENTRADAS.json).

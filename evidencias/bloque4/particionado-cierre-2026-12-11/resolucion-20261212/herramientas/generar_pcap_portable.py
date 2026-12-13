@@ -1,12 +1,15 @@
 from pathlib import Path
 import json,gzip,struct,sys,random,time
 import argparse
-ap=argparse.ArgumentParser();ap.add_argument("--codigo",type=Path,required=True);ap.add_argument("--plan",type=Path,required=True);ap.add_argument("--salida",type=Path,required=True);a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument("--codigo",type=Path,required=True);ap.add_argument("--plan",type=Path,required=True);ap.add_argument("--salida",type=Path,required=True);ap.add_argument("--orden",type=Path);a=ap.parse_args()
 root=a.codigo.resolve();sys.path.insert(0,str(root/"tests"))
 from test_comparar_extremo import trama,sensor_de,SERVIDOR
 src=a.plan.resolve();dest=a.salida.resolve();dest.mkdir();(dest/"sensor").mkdir()
 conns={}
-for f in src.glob("transacciones-*.jsonl"):
+files={f.name:f for f in src.rglob("transacciones-*.jsonl")}
+orden=json.loads(a.orden.read_text())["orden"] if a.orden else sorted(files)
+assert set(orden)==set(files) and len(orden)==len(files)
+for f in [files[n] for n in orden]:
  for line in f.open():
   r=json.loads(line)
   if r["accion"]=="dns":continue
@@ -35,5 +38,5 @@ with gzip.open(dest/"extremo.pcap.gz","wb",compresslevel=1) as e,gzip.open(dest/
    seq+=size;frame(dt+.00004,seq=isn+1,ack=seq,ipid=int(dt*1e6)+1)
    dt+=.0001;remaining-=size
   frame(dt,seq=isn+1,ack=seq,flags=17)
-manifest=dict(conexiones=len(conns),paquetes_extremo=ext,paquetes_sensor=sen,bytes_carga_tecnica=body,ficheros={str(f.relative_to(dest)):f.stat().st_size for f in dest.rglob("*") if f.is_file()},modelo="Plan real con latencia cero/exito inyectado; segmentacion tecnica1200 B, un ACK por segmento, sobrecoste conservador fijo. Entropia pseudorandom. No equivale al trafico real ni garantiza una cota de retransmisiones.",concurrentes=1)
+manifest=dict(orden_entradas=orden,conexiones=len(conns),paquetes_extremo=ext,paquetes_sensor=sen,bytes_carga_tecnica=body,ficheros={str(f.relative_to(dest)):f.stat().st_size for f in dest.rglob("*") if f.is_file()},modelo="Plan real con latencia cero/exito inyectado; segmentacion tecnica1200 B, un ACK por segmento, sobrecoste conservador fijo. Entropia pseudorandom. No equivale al trafico real ni garantiza una cota de retransmisiones.",concurrentes=1)
 (dest/"ENTRADAS.json").write_text(json.dumps(manifest,indent=2));print(json.dumps(manifest))
