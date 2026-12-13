@@ -233,6 +233,7 @@ def supervisar(a) -> int:
             [sys.executable, str(GEN / "clientes_lab_v2.py"), "--programa", str(d / "programa.json"),
              "--perfil", perfil, "--origen", p["origen"], "--ejecucion", a.ejecucion, "--salida", str(d)],
             stdout=out, stderr=subprocess.STDOUT)
+        out.close()
         ev("perfil_lanzado", perfil=perfil, pid=hijos[perfil].pid)
     (d / "pids.json").write_text(json.dumps({"supervisor": os.getpid(), **{k: v.pid for k, v in hijos.items()}}))
 
@@ -271,6 +272,7 @@ def supervisar(a) -> int:
            "ficheros": {p.name: sha(p) for p in sorted(d.glob("*.jsonl")) if p.name != "supervisor.jsonl"}}
     (d / "manifiesto-fin.json").write_text(json.dumps(fin, indent=1, sort_keys=True))
     ev("fin", codigos=fin["codigos"])
+    log.close()
     return 0
 
 

@@ -128,3 +128,30 @@ class CanalInaccesible(unittest.TestCase):
    self.assertFalse(any("touch " in cmd[-1] for cmd in calls))
    x=json.loads((p/'parada-presupuesto.jsonl').read_text())
    self.assertFalse(x["generacion_confirmada"]);self.assertFalse(x["archivo_solicitado"])
+
+
+class SupervisorSinCanal(unittest.TestCase):
+ def caso(self,con_permiso):
+  import tempfile,signal,os
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);eid="V2-TECNICA-20261212T000000Z";d=root/eid;d.mkdir()
+   dummy=root/'dummy';dummy.mkdir();(dummy/'clientes_lab_v2.py').write_text("import time;time.sleep(30)\n")
+   (d/'programa.json').write_text('{}')
+   if con_permiso:(d/'PERMISO_CAPTURA').touch()
+   original=ctl.detener_sin_permiso
+   def vencido(d,h,inicio,**kwargs):
+    return original(d,h,inicio,ahora=lambda:inicio+(91 if con_permiso else 121),**kwargs)
+   a=SimpleNamespace(ejecucion=eid,programa=d/'programa.json',requiere_permiso=True,permiso_max_s=90,permiso_gracia_s=120)
+   anteriores={s:signal.getsignal(s) for s in (signal.SIGTERM,signal.SIGINT)}
+   try:
+    with patch.object(ctl,'RAIZ',root),patch.object(ctl,'GEN',dummy),patch.object(ctl.prg,'cargar',return_value={'perfiles':{'P1':{'origen':'127.0.0.1'}}}),patch.object(ctl,'relojes',return_value={}),patch.object(ctl,'entorno',return_value={}),patch.object(ctl,'detener_sin_permiso',side_effect=vencido):
+     self.assertEqual(ctl.supervisar(a),0)
+   finally:
+    for s,h in anteriores.items():signal.signal(s,h)
+   m=json.loads((d/'manifiesto-fin.json').read_text());self.assertEqual(m['estado'],'incompleta')
+   self.assertEqual(m['motivo'],'sin_permiso_captura')
+   self.assertTrue(all(c!=0 for c in m['codigos'].values()))
+   pid=json.loads((d/'pids.json').read_text())['P1']
+   self.assertFalse(ctl.vivo(pid))
+ def test_permiso_caducado90s_detiene_hijo_real(self):self.caso(True)
+ def test_permiso_ausente120s_detiene_hijo_real(self):self.caso(False)
