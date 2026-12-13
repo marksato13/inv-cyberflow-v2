@@ -1,10 +1,11 @@
 """Almacén exclusivo de trabajo para cotejo por identidad y orden temporal."""
 import marshal
+import zlib
 
 
 def clave_binaria(identidad):
     # Versión sin referencias compartidas: iguales claves tienen iguales bytes.
-    return marshal.dumps(identidad, 2)
+    return zlib.compress(marshal.dumps(identidad, 2), 1)
 
 
 class CopiasDisco:
@@ -22,21 +23,21 @@ class CopiasDisco:
         ''')
 
     def agregar(self, identidad, copia):
-        self.db.execute('INSERT INTO copias VALUES (?, ?)', (clave_binaria(identidad), marshal.dumps(copia)))
+        self.db.execute('INSERT INTO copias VALUES (?, ?)', (clave_binaria(identidad), zlib.compress(marshal.dumps(copia), 1)))
 
     def grupos(self):
         # El dict histórico recorría identidades por orden de primera aparición.
         for (clave,) in self.db.execute('SELECT identidad FROM copias GROUP BY identidad ORDER BY min(rowid)'):
             filas = self.db.execute('SELECT valor FROM copias WHERE identidad=? ORDER BY rowid', (clave,))
-            yield marshal.loads(clave), [marshal.loads(fila) for (fila,) in filas]
+            yield marshal.loads(zlib.decompress(clave)), [marshal.loads(zlib.decompress(fila)) for (fila,) in filas]
 
     def evento(self, clave, grupo, ambiguo):
         self.db.execute('INSERT INTO eventos_espejo VALUES (?, ?)',
-                        (grupo[0][0], marshal.dumps((clave, grupo, ambiguo))))
+                        (grupo[0][0], zlib.compress(marshal.dumps((clave, grupo, ambiguo)), 1)))
 
     def eventos(self):
         for (valor,) in self.db.execute('SELECT valor FROM eventos_espejo ORDER BY ts, rowid'):
-            yield marshal.loads(valor)
+            yield marshal.loads(zlib.decompress(valor))
 
     def marca(self, clave, ts):
         self.db.execute('INSERT INTO marcas_espejo VALUES (?, ?)', (clave_binaria(clave), ts))
@@ -46,7 +47,7 @@ class CopiasDisco:
 
     def referencias(self):
         for (clave,) in self.db.execute('SELECT identidad FROM ref_espejo GROUP BY identidad ORDER BY min(rowid)'):
-            yield marshal.loads(clave), [ts for (ts,) in self.db.execute(
+            yield marshal.loads(zlib.decompress(clave)), [ts for (ts,) in self.db.execute(
                 'SELECT ts FROM ref_espejo WHERE identidad=? ORDER BY ts, rowid', (clave,))]
 
     def marcas(self, clave):

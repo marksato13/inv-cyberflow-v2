@@ -1,0 +1,250 @@
+{
+  "conexiones_solo_extremo": {
+    "total": 0,
+    "detalles": []
+  },
+  "conexiones_solo_sensor": {
+    "total": 0,
+    "detalles": []
+  },
+  "por_clase": {
+    "syn": {
+      "extremo": 1,
+      "sensor": 1,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "syn_ack": {
+      "extremo": 1,
+      "sensor": 1,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "fin": {
+      "extremo": 1,
+      "sensor": 1,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "rst": {
+      "extremo": 0,
+      "sensor": 0,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "ack_puro": {
+      "extremo": 50001,
+      "sensor": 50001,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "datos": {
+      "extremo": 50000,
+      "sensor": 50000,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    }
+  },
+  "rangos": {
+    "total": 2,
+    "detalles": [
+      {
+        "conexion": [
+          "10.10.20.21",
+          50000,
+          80,
+          100
+        ],
+        "sentido": "c2s",
+        "bytes_extremo": 0,
+        "bytes_sensor": 0,
+        "bytes_sin_sensor": 0,
+        "bytes_sin_extremo": 0,
+        "rangos_sin_sensor": {
+          "total": 0,
+          "detalles": []
+        },
+        "rangos_sin_extremo": {
+          "total": 0,
+          "detalles": []
+        }
+      },
+      {
+        "conexion": [
+          "10.10.20.21",
+          50000,
+          80,
+          100
+        ],
+        "sentido": "s2c",
+        "bytes_extremo": 60000000,
+        "bytes_sensor": 60000000,
+        "bytes_sin_sensor": 0,
+        "bytes_sin_extremo": 0,
+        "rangos_sin_sensor": {
+          "total": 0,
+          "detalles": []
+        },
+        "rangos_sin_extremo": {
+          "total": 0,
+          "detalles": []
+        }
+      }
+    ]
+  },
+  "transmisiones_verificadas_en_rangos": 0,
+  "tamaños": {
+    "pares": 100004,
+    "diferencias": 0
+  },
+  "desfases": {
+    "pares": 100004,
+    "estimado_s": 0.0,
+    "medio_s": 0.0,
+    "p50_s": 0.0,
+    "p99_s": 0.0,
+    "max_abs_s": 0.0,
+    "residual_p99_s": 0.0,
+    "deriva_s": 0.0,
+    "orden_conservado": true
+  },
+  "retransmisiones": {
+    "extremo": 0,
+    "sensor": 0,
+    "coinciden": true,
+    "por_conexion": {
+      "total": 2,
+      "detalles": [
+        {
+          "conexion": [
+            "10.10.20.21",
+            50000,
+            80,
+            100
+          ],
+          "sentido": "c2s",
+          "extremo": 0,
+          "sensor": 0,
+          "coinciden": true
+        },
+        {
+          "conexion": [
+            "10.10.20.21",
+            50000,
+            80,
+            100
+          ],
+          "sentido": "s2c",
+          "extremo": 0,
+          "sensor": 0,
+          "coinciden": true
+        }
+      ]
+    }
+  },
+  "discrepancias": 0,
+  "version": 2,
+  "parametros": {
+    "servidor": "10.10.30.10",
+    "margen_s": 0.0,
+    "ventana_copia_s": 0.02,
+    "margen_par_s": 0.05
+  },
+  "captura_extremo": {
+    "fichero": "/home/uziel/trabajo-cyberflow/particion-excepcional-20261212-r2/extremo.pcap.gz",
+    "paquetes": 100004,
+    "primer_instante": 1000.0,
+    "ultimo_instante": 1006.0,
+    "offload_detectado": false,
+    "tamaño_maximo_ip": 1240
+  },
+  "sensor": {
+    "ficheros": [
+      "/home/uziel/trabajo-cyberflow/particion-excepcional-20261212-r2/sensor/live-19700101000000.pcap.gz"
+    ],
+    "paquetes": 200008,
+    "eventos": 100004,
+    "copias": 200008
+  },
+  "periodo_comun": {
+    "inicio": 1000.0,
+    "fin": 1006.0
+  },
+  "modo": "paquetes",
+  "sin_periodo_comun": false,
+  "denominadores": {
+    "conexiones_extremo": 1,
+    "conexiones_sensor": 1,
+    "eventos_extremo": 100004,
+    "eventos_sensor": 100004
+  },
+  "parciales_extremo": {
+    "total": 0,
+    "detalles": []
+  },
+  "parciales_sensor": {
+    "total": 0,
+    "detalles": []
+  },
+  "fuera_de_periodo_comun": {
+    "extremo": {
+      "total": 0,
+      "detalles": []
+    },
+    "sensor": {
+      "total": 0,
+      "detalles": []
+    }
+  },
+  "comprobado": [
+    "conexiones por tupla e ISN",
+    "eventos de control uno a uno",
+    "cobertura de bytes por conexión y sentido",
+    "paquetes de datos uno a uno",
+    "tamaños IP por paquete",
+    "desfases y orden relativos",
+    "retransmisiones por transmisión"
+  ],
+  "no_comprobado": [
+    {
+      "aspecto": "tráfico fuera del periodo común y conexiones parciales",
+      "motivo": "observación incompleta en ambas capturas"
+    }
+  ]
+}

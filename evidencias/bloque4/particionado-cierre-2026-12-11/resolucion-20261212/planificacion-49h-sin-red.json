@@ -1,0 +1,58 @@
+{
+  "supuestos": [
+    "Reloj virtual, latencia de servicio cero y todas las acciones exitosas; no predice retransmisiones ni errores.",
+    "Se usa el generador real, semillas, pausas, jornadas, niveles y distribuciones; clasificacion de respuestas inyectada.",
+    "bytes solicitados no son bytes PCAP. Paquetes requieren segmentacion, ACK, DNS, TLS y copias de SPAN; no equiparar conexiones con paquetes."
+  ],
+  "perfiles": {
+    "P1": {
+      "dns": 5695,
+      "acciones": 5695,
+      "bytes_solicitados": 59498321,
+      "max_bytes_solicitados": 417249,
+      "conexiones": 5695,
+      "estado": "completa"
+    },
+    "P2": {
+      "dns": 5735,
+      "acciones": 28375,
+      "bytes_solicitados": 255658319,
+      "max_bytes_solicitados": 1785291,
+      "conexiones": 5735,
+      "estado": "completa"
+    },
+    "P3": {
+      "dns": 963,
+      "acciones": 963,
+      "bytes_solicitados": 1913251972,
+      "max_bytes_solicitados": 4667870,
+      "conexiones": 963,
+      "estado": "completa"
+    },
+    "P4": {
+      "dns": 5748,
+      "acciones": 17244,
+      "bytes_solicitados": 29529311,
+      "max_bytes_solicitados": 7998,
+      "conexiones": 17244,
+      "estado": "completa"
+    },
+    "P5": {
+      "dns": 1589,
+      "acciones": 1589,
+      "bytes_solicitados": 16959395,
+      "max_bytes_solicitados": 500670,
+      "conexiones": 1589,
+      "estado": "completa"
+    },
+    "P6": {
+      "dns": 4955,
+      "acciones": 4955,
+      "bytes_solicitados": 55415239,
+      "max_bytes_solicitados": 1053687,
+      "conexiones": 4955,
+      "estado": "completa"
+    }
+  },
+  "duracion_virtual_s": 176400
+}

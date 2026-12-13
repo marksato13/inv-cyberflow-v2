@@ -1,6 +1,10 @@
 """Almacén temporal del contraste, particionado por tupla TCP completa."""
 from collections.abc import Mapping
 import json
+import marshal
+from functools import lru_cache
+import zlib
+import os
 from pathlib import Path
 import sqlite3
 import statistics
@@ -12,6 +16,11 @@ else:
     from lector_pcap import Paquete
 
 ParticionesError = sqlite3.Error
+
+@lru_cache(maxsize=8192)
+def base_texto(base):
+    return json.dumps(base)
+
 
 
 class Conexiones(Mapping):
@@ -25,13 +34,12 @@ class Conexiones(Mapping):
         (serie,) = self.db.execute('SELECT serie FROM conexiones WHERE lado=? AND clave=?',
                                    (self.lado, json.dumps(clave))).fetchone()
         return [(self.tipo_evento(Paquete(*p), copias, set(vlans)), sentido)
-                for p, copias, vlans, sentido in json.loads(serie)]
+                for p, copias, vlans, sentido in marshal.loads(zlib.decompress(serie))]
 
     def guardar(self, clave, filas):
         self.cantidades[clave] = len(filas)
-        serie = json.dumps([(tuple(vars(e.p).values()), e.copias, list(e.vlan), sentido)
-                            for e, sentido in filas], separators=(',', ':'))
-        self.db.execute('INSERT INTO conexiones VALUES (?, ?, ?)', (self.lado, json.dumps(clave), serie))
+        serie = marshal.dumps([(tuple(vars(e.p).values()), e.copias, list(e.vlan), sentido) for e, sentido in filas])
+        self.db.execute('INSERT INTO conexiones VALUES (?, ?, ?)', (self.lado, json.dumps(clave), zlib.compress(serie, 1)))
 
     def __len__(self):
         return len(self.cantidades)
@@ -51,6 +59,17 @@ class Particiones:
         self.temporal = Path(mkdtemp(prefix='extremo-', dir=self.directorio))
         try:
             self.db = sqlite3.connect(self.temporal / 'particiones.sqlite')
+            # El runner fija cuota de DB/fichero y la raiz exclusiva; sin runner se
+            # conserva la interfaz tecnica previa, no una garantia de cuota.
+            limite = os.environ.get('CF_SQLITE_MAX_BYTES')
+            if limite is not None:
+                limite = int(limite)
+                pagina = self.db.execute('PRAGMA page_size').fetchone()[0]
+                if limite < 16 * pagina:
+                    raise ValueError('cuota SQLite insuficiente')
+                self.db.execute('PRAGMA max_page_count=' + str(limite // pagina))
+                self.db.execute('PRAGMA temp_store=MEMORY')
+                self.db.execute('PRAGMA journal_mode=DELETE')
             self.db.executescript('''
                 PRAGMA cache_size=-8192;
                 CREATE TABLE paquetes (lado INTEGER, base TEXT, orden INTEGER, ts REAL, trama TEXT,
@@ -75,8 +94,8 @@ class Particiones:
 
     def registrar(self, lado, base, orden, paquete):
         self.db.execute('INSERT INTO paquetes VALUES (?, ?, ?, ?, ?)',
-                        (lado, json.dumps(base), orden, paquete.ts,
-                         json.dumps(tuple(vars(paquete).values()), separators=(',', ':'))))
+                        (lado, base_texto(tuple(base)), orden, paquete.ts,
+                         zlib.compress(marshal.dumps(tuple(vars(paquete).values())), 1)))
 
     def grupos(self, lado):
         # Extremo: orden de lectura. Sensor: primer timestamp, con desempate por
@@ -89,7 +108,7 @@ class Particiones:
             ) WHERE n=1 ORDER BY {criterio}
         ''', (lado,))
         for (base,) in bases:
-            yield (Paquete(*json.loads(trama)) for (trama,) in self.db.execute(
+            yield (Paquete(*marshal.loads(zlib.decompress(trama))) for (trama,) in self.db.execute(
                 'SELECT trama FROM paquetes WHERE lado=? AND base=? ORDER BY orden', (lado, base)))
 
     def conexiones(self, lado, tipo_evento):

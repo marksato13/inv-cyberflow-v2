@@ -1,0 +1,34 @@
+test_candado_rechaza_segundo_proceso (test_cotejo_acotado.Cotas.test_candado_rechaza_segundo_proceso) ... FAIL
+test_sqlite_agota_cota_y_conserva_parcial (test_cotejo_acotado.Cotas.test_sqlite_agota_cota_y_conserva_parcial) ... ok
+test_timeout_se_conserva_como_124 (test_cotejo_acotado.Cotas.test_timeout_se_conserva_como_124) ... ok
+test_umbral_de_espacio_antes_y_despues (test_cotejo_acotado.Cotas.test_umbral_de_espacio_antes_y_despues) ... FAIL
+
+======================================================================
+FAIL: test_candado_rechaza_segundo_proceso (test_cotejo_acotado.Cotas.test_candado_rechaza_segundo_proceso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_cotejo_acotado.py", line 37, in test_candado_rechaza_segundo_proceso
+    self.assertEqual(list(Path(d).iterdir()), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/tmpx7_gk8q1/log')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/tmpx7_gk8q1/log')
+
+- [PosixPath('/tmp/tmpx7_gk8q1/log')]
++ []
+
+======================================================================
+FAIL: test_umbral_de_espacio_antes_y_despues (test_cotejo_acotado.Cotas.test_umbral_de_espacio_antes_y_despues)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_cotejo_acotado.py", line 46, in test_umbral_de_espacio_antes_y_despues
+    self.assertEqual(lim.ejecutar(d,196608,10,Path(d)/"log",[sys.executable,"nunca"]),esperado)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 74 != 0
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+FAILED (failures=2)

@@ -1,0 +1,45 @@
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 1}
+{"modo": "paquetes", "discrepancias": 1}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "paquetes", "discrepancias": 2}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "rangos", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+{"modo": "paquetes", "discrepancias": 0}
+test_cabecera_invalida_y_dos_vlan (test_comparar_extremo.CompararExtremo.test_cabecera_invalida_y_dos_vlan) ... ok
+test_conexion_parcial (test_comparar_extremo.CompararExtremo.test_conexion_parcial) ... ok
+test_copias_no_compensan_syn_distinto (test_comparar_extremo.CompararExtremo.test_copias_no_compensan_syn_distinto) ... ok
+test_dato_sin_evento_sensor (test_comparar_extremo.CompararExtremo.test_dato_sin_evento_sensor) ... ok
+test_desfase_constante (test_comparar_extremo.CompararExtremo.test_desfase_constante) ... ok
+test_entradas_truncadas_codigo_3 (test_comparar_extremo.CompararExtremo.test_entradas_truncadas_codigo_3) ... entrada dañada: /tmp/tmpqrfemt8x/sensor.pcap.gz:950: lectura o gzip roto: Compressed file ended before the end-of-stream marker was reached
+entrada dañada: /tmp/tmpqrfemt8x/extremo.pcap:393: registro final truncado
+ok
+test_offload_detectado (test_comparar_extremo.CompararExtremo.test_offload_detectado) ... ok
+test_particiones_cruzan_archivos_y_guardas (test_comparar_extremo.CompararExtremo.test_particiones_cruzan_archivos_y_guardas) ... ok
+test_retransmision_ausente_en_modo_paquetes (test_comparar_extremo.CompararExtremo.test_retransmision_ausente_en_modo_paquetes) ... ok
+test_retransmision_no_comprobable_con_offload (test_comparar_extremo.CompararExtremo.test_retransmision_no_comprobable_con_offload) ... ok
+test_reutilizacion_de_puerto (test_comparar_extremo.CompararExtremo.test_reutilizacion_de_puerto) ... ok
+test_rst_identicos_y_copias_a_5_ms (test_comparar_extremo.CompararExtremo.test_rst_identicos_y_copias_a_5_ms) ... ok
+test_syn_reordenado_tras_syn_ack (test_comparar_extremo.CompararExtremo.test_syn_reordenado_tras_syn_ack) ... ok
+test_todo_coincide_por_paquete (test_comparar_extremo.CompararExtremo.test_todo_coincide_por_paquete) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.092s
+
+OK

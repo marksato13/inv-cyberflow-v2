@@ -1,0 +1,33 @@
+{
+  "conexiones": 36181,
+  "paquetes_extremo": 4097362,
+  "paquetes_sensor": 8194724,
+  "bytes_carga_tecnica": 2356366317,
+  "ficheros": {
+    "extremo.pcap.gz": 2439030938,
+    "sensor/live-tecnico.pcap.gz": 2505295284
+  },
+  "modelo": "Plan real con latencia cero/exito inyectado; segmentacion tecnica1200 B, un ACK por segmento, sobrecoste conservador fijo. Entropia pseudorandom. No equivale al trafico real ni garantiza una cota de retransmisiones.",
+  "concurrentes": 1,
+  "correccion": "Solo cabecera PCAP nano->micro; registros y cuerpos identicos, fracciones escritas originalmente en microsegundos. Se conserva r1.",
+  "archivos_verificados": [
+    {
+      "origen": "/home/uziel/trabajo-cyberflow/cierre-opt-20261212/fixture-49h/extremo.pcap.gz",
+      "sha_origen": "b07eef133b2c96ef1e2aaf336dfb28a9e6388408a2472ba72a15cc872ab2dc6f",
+      "destino": "extremo.pcap.gz",
+      "sha_destino": "48de85ea76be280d772002eecf0242dff5109977c35ab6b379a94799544f1758",
+      "bytes": 2439030938,
+      "paquetes": 4097362,
+      "segundos": 182.31852695799898
+    },
+    {
+      "origen": "/home/uziel/trabajo-cyberflow/cierre-opt-20261212/fixture-49h/sensor/live-tecnico.pcap.gz",
+      "sha_origen": "d9ddf6b567417f45703c61f2e23d32ddfbbe82265bf1fa805b0a75c99466e0a4",
+      "destino": "sensor-valid/live-19700101000000.pcap.gz",
+      "sha_destino": "84ea44b7a22bd89eea75a4eccb696817124356f1c39de37f8adc972d5a7562ed",
+      "bytes": 2505295292,
+      "paquetes": 8194724,
+      "segundos": 211.8669470490131
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "rc": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/uziel/trabajo-cyberflow/backend-cuota-20261212-r2/escribir.py\", line 6, in <module>\n    for _ in range(40):f.write(b'x'*1024**2)\n                       ~~~~~~~^^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device\n",
+  "contrato": {
+    "raiz": "/home/uziel/trabajo-cyberflow/backend-cuota-20261212-r2/montaje",
+    "imagen": "/home/uziel/trabajo-cyberflow/backend-cuota-20261212-r2/cuota.img",
+    "montaje_reserva": "/home/uziel/trabajo-cyberflow/backend-cuota-20261212-r2",
+    "cuota_agregada_fs": true,
+    "cuota_bytes": 67108864,
+    "imagen_bytes": 67108864,
+    "reserva_bytes": 1,
+    "concurrencia": 1,
+    "plazo_s": 1800,
+    "ram_kib": 4000000
+  },
+  "recibos": [
+    {
+      "inicio": 1797120548.8929157,
+      "fin": 1797120549.1098704,
+      "rc": 1,
+      "cuota_bytes": 67108864,
+      "retenido_antes_bytes": 0,
+      "limite_por_fichero_bytes": 55992320,
+      "retenido_despues_bytes": 55988224,
+      "concurrencia_maxima": 1,
+      "raiz": "/home/uziel/trabajo-cyberflow/backend-cuota-20261212-r2/montaje",
+      "cuota_agregada_fs": true
+    }
+  ],
+  "ficheros": {
+    "a": {
+      "logicos": 41943040,
+      "bloques": 41944064
+    },
+    "b": {
+      "logicos": 14045184,
+      "bloques": 14046208
+    }
+  },
+  "imagen_bloques": 67112960,
+  "prueba": "64MiB solo ensayo backend; no cuota operativa",
+  "desmontado": true,
+  "loops_restantes": ""
+}

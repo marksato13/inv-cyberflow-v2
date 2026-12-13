@@ -1,0 +1,216 @@
+{
+  "recogido_utc": "2026-12-12T21:14:38.018512+00:00",
+  "plan": {
+    "id": "auditor-pasivo-cobertura-20261211-r1",
+    "inicio_previsto": 1797019185,
+    "desde": 1797019365,
+    "hasta": 1797033765,
+    "plazo_externo": 1797034305,
+    "hueco_max_s": 90,
+    "calendario_utc": {
+      "inicio": "2026-12-11T19:59:45+00:00",
+      "desde": "2026-12-11T20:02:45+00:00",
+      "hasta": "2026-12-12T00:02:45+00:00",
+      "plazo_externo": "2026-12-12T00:11:45+00:00"
+    },
+    "fuentes": [
+      "a:system.log",
+      "a:ntpd.log",
+      "b:system.log",
+      "b:ntpd.log"
+    ],
+    "periodo_s": 60,
+    "rotaciones_system_minimas_por_equipo": 2,
+    "orden": [
+      "python3",
+      "-B",
+      "/srv/cf-datos/auditor-pasivo-cobertura-20261211-r1/operacion/auditoria_eventos_pf.py",
+      "--dir",
+      "/srv/cf-datos/auditor-pasivo-cobertura-20261211-r1",
+      "--hasta-epoch",
+      "1797033765",
+      "--periodo",
+      "60"
+    ],
+    "trafico_de_prueba": false,
+    "solo_ssh_lectura": true,
+    "codigo_sha256": {
+      "operacion/auditoria_eventos_pf.py": "69bd0c538a5a3aa77aa4cb86501b7ccc7f9147b94cb17d15252e9c7493ed112c",
+      "evidencias/bloque4/cierre-prolongado-2026-12-11/evaluar_auditor.py": "0c46c51c4dc49a2b409463b6da1915cc0c261ed94cf9ed9689140cf2ac77933f"
+    }
+  },
+  "fin": {
+    "inicio": 1797019185.000218,
+    "fin": 1797033768.1908302,
+    "rc": 0,
+    "error": null,
+    "plan_sha256": "498e97845708125815a86028534bf1df1b6dcc339a572eb6fd0be4ab58a4a212"
+  },
+  "dictamen": {
+    "estado": "conforme_cobertura_y_rotaciones",
+    "desde": 1797019365,
+    "hasta": 1797033765,
+    "rc": 0,
+    "motivos": [],
+    "fuentes": {
+      "a:system.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 6,
+        "tramos": 251,
+        "eventos": 0
+      },
+      "a:ntpd.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 0,
+        "tramos": 0,
+        "eventos": 0
+      },
+      "b:system.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 5,
+        "tramos": 250,
+        "eventos": 0
+      },
+      "b:ntpd.log": {
+        "cobertura": true,
+        "rotaciones_suficientes": true,
+        "rotaciones": 0,
+        "tramos": 0,
+        "eventos": 0
+      }
+    }
+  },
+  "evaluador_rc": 0,
+  "fuentes": {
+    "a:system.log": {
+      "estado": {
+        "continuidad": true,
+        "inicio_epoch": 1797019185.1707551,
+        "primer_poll_epoch": 1797019185.1707551,
+        "ultimo_poll_epoch": 1797033767.6057303,
+        "limite_inicial_ts": 1797019185.0,
+        "hueco_max_poll_s": 60.047966957092285,
+        "polls": 245,
+        "polls_fallidos": 0,
+        "ilegibles": 0,
+        "fatales": 0,
+        "reintentos": 0,
+        "rotaciones": 6,
+        "tramos": 251,
+        "bytes": 2924143,
+        "lineas": 49284,
+        "incidencias": []
+      },
+      "almacen": {
+        "tramos": 251,
+        "problemas": [],
+        "lineas": 49284,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 124442
+      }
+    },
+    "a:ntpd.log": {
+      "estado": {
+        "continuidad": true,
+        "inicio_epoch": 1797019185.3759797,
+        "primer_poll_epoch": 1797019185.3759797,
+        "ultimo_poll_epoch": 1797033767.7144208,
+        "limite_inicial_ts": 1796942443.0,
+        "hueco_max_poll_s": 60.131998777389526,
+        "polls": 245,
+        "polls_fallidos": 0,
+        "ilegibles": 0,
+        "fatales": 0,
+        "reintentos": 0,
+        "rotaciones": 0,
+        "tramos": 0,
+        "bytes": 0,
+        "lineas": 0,
+        "incidencias": []
+      },
+      "almacen": {
+        "tramos": 0,
+        "problemas": [],
+        "lineas": 0,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 0
+      }
+    },
+    "b:system.log": {
+      "estado": {
+        "continuidad": true,
+        "inicio_epoch": 1797019185.684405,
+        "primer_poll_epoch": 1797019185.684405,
+        "ultimo_poll_epoch": 1797033767.929674,
+        "limite_inicial_ts": 1797019185.0,
+        "hueco_max_poll_s": 60.14143180847168,
+        "polls": 245,
+        "polls_fallidos": 0,
+        "ilegibles": 0,
+        "fatales": 0,
+        "reintentos": 0,
+        "rotaciones": 5,
+        "tramos": 250,
+        "bytes": 2661221,
+        "lineas": 44592,
+        "incidencias": []
+      },
+      "almacen": {
+        "tramos": 250,
+        "problemas": [],
+        "lineas": 44592,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 121229
+      }
+    },
+    "b:ntpd.log": {
+      "estado": {
+        "continuidad": true,
+        "inicio_epoch": 1797019185.8975303,
+        "primer_poll_epoch": 1797019185.8975303,
+        "ultimo_poll_epoch": 1797033768.04319,
+        "limite_inicial_ts": 1796942426.0,
+        "hueco_max_poll_s": 60.179625034332275,
+        "polls": 245,
+        "polls_fallidos": 0,
+        "ilegibles": 0,
+        "fatales": 0,
+        "reintentos": 0,
+        "rotaciones": 0,
+        "tramos": 0,
+        "bytes": 0,
+        "lineas": 0,
+        "incidencias": []
+      },
+      "almacen": {
+        "tramos": 0,
+        "problemas": [],
+        "lineas": 0,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 0
+      }
+    }
+  },
+  "hashes": {
+    "a/system.log/estado.json": "64985f9624613c4e16232ad7267ab50d510a1ebab04bb9d9ff72376f58bf1231",
+    "a/system.log/tramos.jsonl": "3a238a25cb7f139e7333224e6f948007652b3c3d5a036160f1a16cacc8b82111",
+    "a/system.log/tramos.gz": "b6a6918ab6071cd847697d4caca84a3fd4ecc8defd48b1f0d8a60ae59f3f0546",
+    "a/ntpd.log/estado.json": "dc8d5281764a75c0516a231d4c5efca826f7629842e8520da58806690939a708",
+    "b/system.log/estado.json": "3c1fec9794ee719246b74f70e376f9eef591e5d88062ceee7b88da0f81708a68",
+    "b/system.log/tramos.jsonl": "053965deb21a2c0fac37dbd2b61ebcd58d87598b468200c5655077f38f1118c8",
+    "b/system.log/tramos.gz": "feccc9bbe039cd1c28184216807fcf336c567c9f8ead990bf320acf2eb2896b2",
+    "b/ntpd.log/estado.json": "6d42738cefe6000f72b8b544913592c6ba0819a3b74c5ff64dd5f1d99c0f81fa",
+    "plan.json": "498e97845708125815a86028534bf1df1b6dcc339a572eb6fd0be4ab58a4a212",
+    "fin.json": "288002d9aad5e0e77cb4a46955b1417e135806003d68fa96841db0b4ea278cec",
+    "dictamen.json": "25e4e8c3958fa109a4c029d3a8fb56bfcbf1394e6d068a95cb7cf9b075f3745f",
+    "stdout.jsonl": "c0baaceef5cd1ea09028b677a1aedc4f840d12712b880ba1c252ff5cfee9fbf8",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dictamen.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "operacion/auditoria_eventos_pf.py": "69bd0c538a5a3aa77aa4cb86501b7ccc7f9147b94cb17d15252e9c7493ed112c",
+    "evidencias/bloque4/cierre-prolongado-2026-12-11/evaluar_auditor.py": "0c46c51c4dc49a2b409463b6da1915cc0c261ed94cf9ed9689140cf2ac77933f"
+  },
+  "pid_original_presente": false
+}

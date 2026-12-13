@@ -1,5 +1,9 @@
 # Preparación consolidada B1–B4 (28-nov-2026)
 
+> Corte vigente12-dic-2026: [dictamen único](../evidencias/bloque4/particionado-cierre-2026-12-11/DECISION.md) y [resultados finales preparatorios](../evidencias/bloque4/particionado-cierre-2026-12-11/resolucion-20261212/README.md). **BLOQUEADO** por financiaciónSensor1 (déficit mínimo14873713314B antesdrenaje), envolvente/provisión operativa de servicios/drenaje y alcance limitado del modeloTCP. B1/B3: ambos cotejos completosRC0 y partición60MB equivalente, sin modificar guardas/denominadores. B2: plan real sin sockets/latencia0, no tasas reales. B4/C12: guardia instalada12pruebas y cierre instalado10pasosRC0; propuesta4GiB de disco agregado con costeFS medido, no RAM ni cuota financiada. Cuatro instalaciones con respaldos/hashes. Clon limpio71pruebas/108hashes y entradas regeneradas idénticas. Pasiva/EVE/históricos conservados; continuidad49h pendiente longitudinal, sin nueva captura.
+
+> Preparación 12-dic-2026: [dictamen único](../evidencias/bloque4/particionado-cierre-2026-12-11/DECISION.md), [resolución y límites](../evidencias/bloque4/particionado-cierre-2026-12-11/resolucion-20261212/README.md). **Bloqueado**: capacidad de volumen, financiación de cuota/drenaje y despliegue final pendientes. B1/B3: representación temporal reversible y partición excepcional comprobadas offline, sin certificar captura real. B2: plan real recorrido sin sockets, latencia cero y éxito inyectado; no prueba frecuencias reales. B4/C12: guardia integrada y parada/conservación comprobadas, déficit físico mínimo cuantificado. Pasiva/EVE/instalación histórica conservadas; requisitos longitudinales intactos.
+
 > **Estado posterior al piloto:** esta es la matriz histórica preparatoria. La
 > [matriz única vigente tras V4-a](MATRIZ-B1-B4-V4A-2026-11-30.md) conserva
 > su correspondencia R1.x/R2.x y distingue resultado real de los pendientes de 49 h.
@@ -109,3 +113,15 @@ R1.4/R1.6/R2.5 siguen parciales. [OBS-V2-20261204-R1](../evidencias/bloque4/obse
 | B4 parada y fuentes permanentes | V2 parado, pgrep temporal rc=1 sin errores, V1 activo; Clientes encendida sin generadores | parada-final-original.json; exclusión V1 con respaldo conservada | No nuevas mediciones automáticas; C10 y atribución causal no evaluados, 49 h no autorizadas |
 
 No se confunde la aprobación de 600 s con preparación integrada terminada. No se repitió la medición ni se alteraron límites o dictámenes históricos.
+
+
+## Actualizacion preparatoria 12-dic-2026
+
+| Bloque | Estado y alcance | Pendiente |
+|---|---|---|
+| B1 | Observacion pasiva e inspeccion EVE conservadas dentro del intervalo acreditado | Continuidad real solo durante captura autorizada |
+| B2 | Sin nuevas verificaciones; historicos intactos | No se amplia el dictamen con estas fixtures |
+| B3 | Sin nuevas verificaciones; historicos intactos | No se amplian poblacion ni denominadores |
+| B4 | Bloqueado preparatorio: 131072 conexiones agotan la cota SQLite | Vigilancia integrada/parada, drenaje, capacidad completa, cuota medida y despliegue validado |
+
+Fuente: [dictamen unico](../evidencias/bloque4/particionado-cierre-2026-12-11/DECISION.md).

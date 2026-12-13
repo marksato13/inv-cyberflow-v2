@@ -1,0 +1,53 @@
+{
+  "version": 8,
+  "decision": "bloqueado",
+  "montajes": {
+    "sensor1": {
+      "libre": 111692042240,
+      "reserva": 25623970612,
+      "base": 96646813550,
+      "sql": 4294971392,
+      "drenaje": null,
+      "deficit_minimo_sin_provisiones_pendientes": 14873713314,
+      "ampliacion_libre_minima_bytes": 14873713314
+    },
+    "bastion-datos": {
+      "libre": 65331179520,
+      "reserva": 15917200000,
+      "base": 6244788864,
+      "sql": 0,
+      "drenaje": 0,
+      "deficit_minimo_sin_provisiones_pendientes": 0,
+      "ampliacion_libre_minima_bytes": 0
+    },
+    "bastion-raiz": {
+      "libre": 2485178368,
+      "reserva": 663673242,
+      "base": 185000000,
+      "sql": 0,
+      "drenaje": 0,
+      "deficit_minimo_sin_provisiones_pendientes": 0,
+      "ampliacion_libre_minima_bytes": 0
+    }
+  },
+  "partidas_sensor_v5": {
+    "capturas_pcap_gz": 22837000000,
+    "csv_v1": 571813550,
+    "eve_copia_en_capturas": 2469000000,
+    "eve_v2_crecimiento": 2197000000,
+    "journal_provision_heredada": 300000000,
+    "pruebas_registros": 9162000000,
+    "pruebas_resto": 2223000000,
+    "registros_v1_provision_heredada": 800000000,
+    "temporales_cierre_cota": 56087000000
+  },
+  "partidas_bastion_v5": {
+    "auditor_eventos": 11000000,
+    "gzip_coexistente_incompresible_provision": 3165788864,
+    "otros": 185000000,
+    "vigilantes_sin_comprimir": 3068000000
+  },
+  "sql_pendiente": false,
+  "drenaje_pendiente": true,
+  "nota": "No sumar suplemento provisional v6 de134200352 ni antigua cota1GiB ademas de la nueva cuota. La imagen preasignada se paga una vez al montaje anfitrion; sus bloques internos no se cuentan otra vez. Se conservan todos los artefactos previos ya reflejados en libre."
+}

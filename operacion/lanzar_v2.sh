@@ -24,6 +24,13 @@ FILTRO_EXT="host 10.10.30.10 and tcp and (port 80 or port 443) and (host 10.10.2
 TIPO=${CF_TIPO_EJECUCION:-}
 case "$TIPO" in verificacion_dirigida|piloto_final|captura_definitiva) ;;
   *) echo "CF_TIPO_EJECUCION debe ser verificacion_dirigida, piloto_final o captura_definitiva" >&2; exit 2;; esac
+# Antes de identificador, DNS, capturas o generacion: puerta presupuestaria.
+PRESUPUESTO_ARG=()
+if [ "$TIPO" = captura_definitiva ]; then
+  : "${CF_PRESUPUESTO_PLAN:?plan presupuestario validado obligatorio}"
+  python3 "$B/operacion/presupuesto_vivo.py" "$CF_PRESUPUESTO_PLAN" || exit 4
+  PRESUPUESTO_ARG=(--presupuesto-plan "$CF_PRESUPUESTO_PLAN")
+fi
 RETRASO_PRUEBA_S=${RETRASO_PRUEBA_S:-0}
 [[ $RETRASO_PRUEBA_S =~ ^[0-9]+$ ]] || { echo "RETRASO_PRUEBA_S debe ser entero no negativo" >&2; exit 2; }
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
@@ -35,6 +42,23 @@ EJ=$(python3 "$B/operacion/volumen_datos.py" ruta ejecuciones) || { echo "volume
 TMPV=$(python3 "$B/operacion/volumen_datos.py" ruta tmp) || { echo "volumen /srv/cf-datos no conforme: no se lanza" >&2; exit 4; }
 export TMPDIR=$TMPV
 E=$EJ/$ID; mkdir "$E"  # nunca reutilizar un ID anterior
+# Congelar plantilla y resolver ID antes de cualquier captura o generador.
+if [ "$TIPO" = captura_definitiva ]; then
+  python3 - "$CF_PRESUPUESTO_PLAN" "$E/presupuesto-plan.json" "$ID" <<'PRESUPUESTO'
+import json,sys,hashlib
+from pathlib import Path
+raw=Path(sys.argv[1]).read_bytes()
+plan=json.loads(raw.decode().replace("{ID}",sys.argv[3]))
+plan["fuente_sha256"]=hashlib.sha256(raw).hexdigest()
+Path(sys.argv[2]).write_text(json.dumps(plan,sort_keys=True))
+PRESUPUESTO
+  python3 "$B/operacion/presupuesto_vivo.py" "$E/presupuesto-plan.json" || exit 4
+  PRESUPUESTO_SHA=$(sha256sum "$E/presupuesto-plan.json" | cut -c1-64)
+  printf '%s\n' "$PRESUPUESTO_SHA" > "$E/presupuesto-plan.sha256"
+  python3 "$B/operacion/plan_cierre.py" "$E/presupuesto-plan.json" --sha256 "$PRESUPUESTO_SHA" >/dev/null
+  PRESUPUESTO_ARG=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA")
+fi
+
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/lanzamiento.jsonl"; }
 DUR=$(python3 -c "import json,sys;print(int(json.load(open(sys.argv[1]))['duracion_s']))" "$B/programas/$PROG")
 SHA=$(sha256sum "$B/programas/$PROG" | cut -c1-64)
@@ -204,6 +228,10 @@ if [ -n "$CONTROL_TIEMPO_DIR" ]; then
   python3 "$B/operacion/control_temporal_c10.py" comprobar "$CONTROL_TIEMPO_DIR" \
     > "$E/control-temporal-inicio.json" || deshacer "control temporal falló al inicio"
 fi
+# La preparacion puede haber consumido espacio: revalidar inmediatamente antes de generar.
+if [ "$TIPO" = captura_definitiva ]; then
+  python3 "$B/operacion/presupuesto_vivo.py" "$E/presupuesto-plan.json" || deshacer "presupuesto insuficiente antes de generacion"
+fi
 r=$($SSH clientes "python3 $CL/codigo/operacion/v2ctl.py iniciar --programa $CL/codigo/programas/$PROG --ejecucion $ID --requiere-permiso --sondas-previas $SONDAS --margen-sonda-s $MARGEN_SONDA_S") \
   || deshacer "v2ctl iniciar: $r"
 log generador "$r"
@@ -216,7 +244,7 @@ setsid nohup python3 "$B/operacion/vigia_v2.py" --ejecucion "$ID" \
   --margen-fin-s "$MARGEN_FIN_S" \
   --permiso-remoto "$CL/ejecuciones/$ID/PERMISO_CAPTURA" \
   --v2ctl-remoto "$CL/codigo/operacion/v2ctl.py" \
-  --registro "$E/vigia.jsonl" "${CONTROL_ARG[@]}" > "$E/vigia-salida.txt" 2>&1 < /dev/null &
+  --registro "$E/vigia.jsonl" "${CONTROL_ARG[@]}" "${PRESUPUESTO_ARG[@]}" > "$E/vigia-salida.txt" 2>&1 < /dev/null &
 log vigia "pid $!"
 VER_CODIGO=$(cat "$B/VERSION" 2>/dev/null || echo no_registrada)
 python3 - "$E" "$ID" "$PROG" "$SHA" "$T_ARCH" "$T_CONF" "$INI" "$FIN_GEN" "$FIN" "$TOPE" "$DUR" "$RETRASO_PRUEBA_S" "$VER_CODIGO" "$MARGEN_SONDA_S" "$NO_ANTES" "$EXT/$ID.pcap" "$TIPO" "$CONTROL_TIEMPO_DIR" <<'PY'

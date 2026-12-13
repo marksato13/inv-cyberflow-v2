@@ -1,0 +1,47 @@
+{
+  "montajes": {
+    "sensor1": {
+      "dispositivo": 64512,
+      "libre_bytes": 126594252800,
+      "reserva_bytes": 25318850560,
+      "partidas_restantes_hipotesis_bytes": {
+        "capturas_pcap_gz": 22837000000,
+        "csv_v1": 571813550,
+        "eve_copia_en_capturas": 2469000000,
+        "eve_v2_crecimiento": 2197000000,
+        "journal_provision_heredada": 300000000,
+        "pruebas_registros": 9162000000,
+        "pruebas_resto": 2223000000,
+        "registros_v1_provision_heredada": 800000000,
+        "temporales_cierre_cota": 56087000000
+      },
+      "provision_total_heredada_bytes": 96646813550,
+      "clasificacion": "provisiones conservadoras heredadas, no techos medidos de servicios ni drenaje"
+    },
+    "bastion": {
+      "dispositivo": 2051,
+      "libre_bytes": 79514804224,
+      "reserva_bytes": 15902960845,
+      "partidas_restantes_hipotesis_bytes": {
+        "auditor_eventos": 11000000,
+        "gzip_coexistente_incompresible_provision": 3165788864,
+        "otros": 185000000,
+        "vigilantes_sin_comprimir": 3068000000
+      },
+      "provision_total_heredada_bytes": 6429788864,
+      "clasificacion": "provisiones conservadoras heredadas, no techos medidos de servicios ni drenaje"
+    },
+    "bastion_raiz": {
+      "dispositivo": 2049,
+      "libre_bytes": 3318366208,
+      "reserva_bytes": 663673242,
+      "restante_logs_servicios_drenaje": "no acotado; la capacidad de /srv/cf-datos no financia este montaje"
+    }
+  },
+  "decision": "bloqueado",
+  "mediciones": "Libres y dispositivos fechados en montajes-vigentes.json; consumo de fixtures en mediciones.json",
+  "hipotesis": "Se conserva pico_sostenido de V5 completo como restante conservador; no es una medicion de crecimiento futuro.",
+  "drenaje": "Sin cota acreditada: no sustituir por cero ni duplicar la provision de originales/comprimidos.",
+  "cuota_operativa_nueva_propuesta": null,
+  "causa": "Falta medir hasta terminar el volumen tecnico representativo; 1 GiB no acredita capacidad."
+}
