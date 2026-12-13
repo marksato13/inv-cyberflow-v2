@@ -8,6 +8,7 @@
 # Se puede repetir sobre el mismo ID (rehace el análisis). No borra nada. La copia al portátil se hace después, con verificación de hashes (COMANDOS.md).
 set -euo pipefail
 ID=${1:?ID}
+[[ "$ID" =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
 CL=/home/adminclientes/cyberflow-v2; S1=/home/m4rk/cyberflow-v2
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
 # Ejecuciones anteriores al 10-dic se cierran donde están (~/cyberflow-v2/ejecuciones). Las nuevas viven en
@@ -23,6 +24,19 @@ else
   [ -d "$E" ] || { echo "ejecución $ID no encontrada en $EJ" >&2; exit 2; }
 fi
 P=$S1/pruebas/$ID
+V10=0
+if [ -s "$E/lanzamiento.json" ]; then
+  V10=$(python3 -c 'import json,sys;print(int(json.load(open(sys.argv[1])).get("contencion_v10") is True))' "$E/lanzamiento.json")
+fi
+if [ -s "$E/presupuesto-plan.json" ]; then
+  POLITICA=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("politica_fases"))' "$E/presupuesto-plan.json")
+  if [ "$POLITICA" = 10 ]; then V10=1; fi
+fi
+rechazar_v10() {
+  log intervencion "$1. Se conserva el candado y cada parcial"
+  printf '{"global":"no_aprobada","motivos":["%s"]}\n' "$1" > "$E/cierre-rechazado.json"
+  exit 4
+}
 if [ -f "$E/lanzamiento.json" ]; then
   CONTROL_TIEMPO_DIR=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("control_temporal_c10") or "")' "$E/lanzamiento.json")
   if [ -n "$CONTROL_TIEMPO_DIR" ] && [ -d "$CONTROL_TIEMPO_DIR" ]; then
@@ -34,11 +48,18 @@ log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3N
 # 1. Manifiestos (máx. 30 min de espera)
 for i in $(seq 1 180); do
   g=$($SSH clientes "test -f $CL/ejecuciones/$ID/manifiesto-fin.json && echo si" || true)
-  a=$($SSH sensor1 "test -f $S1/capturas/$ID/manifiesto.json && echo si" || true)
+  EXTRA=""
+  if [ "$V10" = 1 ]; then EXTRA="test -s $S1/capturas/$ID/contencion.json &&"; fi
+  a=$($SSH sensor1 "$EXTRA test -f $S1/capturas/$ID/manifiesto.json && echo si" || true)
   [ "$g$a" = sisi ] && break; sleep 10
 done
 if [ "$g$a" != sisi ]; then
   log manifiestos "faltan generador=$g archivador=$a"
+  if [ "$V10" = 1 ]; then
+    $SSH srvdmz "sudo -n systemctl stop cf-v2-ext-${ID,,}" || log intervencion "extremo sin confirmar"
+    $SSH dcadmin@10.10.10.20 "sudo -n systemctl stop cf-v2-dns-${ID,,}" || log intervencion "dc1 sin confirmar"
+    rechazar_v10 manifiestos_o_parada_ausentes
+  fi
   $SSH sensor1 "mkdir -p $P/registros $P/generador"
   tar -C "$E" -cf - . | ssh -o BatchMode=yes sensor1 "tar -C $P/registros -xf -"
   if [ "$g" = si ]; then
@@ -50,10 +71,14 @@ fi
 log manifiestos ok
 # Sondeo del espejo: se para ahora (la captura ya terminó) y se analiza sobre el periodo real de
 # captura. La falta de sondeo NO equivale a «sin descartes»: analizar_sondeo da 3 sin registro.
-if [ -f "$E/sondeo-span.pid" ]; then kill -TERM "$(cat "$E/sondeo-span.pid")" 2>/dev/null || true; sleep 3; fi
+if [ "$V10" = 1 ]; then
+  for obs in sondeo-span referencias; do
+    python3 "$(dirname "$0")/guardia_cierre.py" "$E" "$obs" || touch "$E/referencia-fallida"
+  done
+elif [ -f "$E/sondeo-span.pid" ]; then kill -TERM "$(cat "$E/sondeo-span.pid")" 2>/dev/null || true; sleep 3; fi
 # Vigilancia de las referencias: se para ANTES de parar las referencias (esa parada es la
 # prevista, no un incidente) y se analiza. Sin registro no se da por completa.
-if [ -f "$E/referencias.pid" ]; then
+if [ "$V10" = 0 ] && [ -f "$E/referencias.pid" ]; then
   kill -TERM "$(cat "$E/referencias.pid")" 2>/dev/null || true
   for i in $(seq 1 20); do grep -q '"tipo": "fin"' "$E/referencias.jsonl" 2>/dev/null && break; sleep 1; done
 fi
@@ -120,9 +145,28 @@ bash "$(dirname "$0")/contadores_lab.sh" "$E/contadores-lab-fin.txt" >/dev/null
 log contadores_fin "antes de las copias del cierre"
 
 # 2. Registro DNS
-$SSH dcadmin@10.10.10.20 "sudo -n systemctl stop cf-v2-dns-${ID,,} 2>/dev/null; sudo -n systemctl reset-failed cf-v2-dns-${ID,,} 2>/dev/null; sudo -n cat /var/log/cyberflow-v2/dns-$ID.jsonl" > "$E/dns-$ID.jsonl"
+if [ "$V10" = 1 ]; then
+  for par in "srvdmz cf-v2-ext" "dcadmin@10.10.10.20 cf-v2-dns"; do
+    read -r host unidad <<< "$par"
+    unidad="$unidad-${ID,,}"
+    $SSH "$host" "systemctl is-active --quiet $unidad && systemctl show $unidad -p MainPID --value" > "$E/$unidad.pid-inicial" || touch "$E/referencia-fallida"
+    if ! $SSH "$host" "sudo -n systemctl stop $unidad && systemctl show $unidad -p LoadState -p ActiveState -p Result -p MainPID -p ExecMainPID -p ExecMainCode -p ExecMainStatus" > "$E/$unidad.fin"; then
+      touch "$E/referencia-fallida"
+    fi
+  done
+  $SSH sensor1 "cat $S1/capturas/$ID/contencion.json" > "$E/contencion.json" || touch "$E/referencia-fallida"
+  python3 "$(dirname "$0")/guardia_cierre.py" "$E" confirmar "$ID" || rechazar_v10 fin_no_acreditado
+fi
+if [ "$V10" = 1 ]; then
+  $SSH dcadmin@10.10.10.20 "sudo -n cat /var/log/cyberflow-v2/dns-$ID.jsonl" > "$E/dns-$ID.jsonl" || touch "$E/referencia-fallida"
+else
+  $SSH dcadmin@10.10.10.20 "sudo -n systemctl stop cf-v2-dns-${ID,,} 2>/dev/null; sudo -n systemctl reset-failed cf-v2-dns-${ID,,} 2>/dev/null; sudo -n cat /var/log/cyberflow-v2/dns-$ID.jsonl" > "$E/dns-$ID.jsonl"
+fi
 log registro_dns "$(wc -l < "$E/dns-$ID.jsonl") lineas"
-$SSH dcadmin@10.10.10.20 "sudo -n cat /var/log/cyberflow-v2/dns-$ID.pcap 2>/dev/null" > "$E/dns-$ID.pcap" || true
+$SSH dcadmin@10.10.10.20 "sudo -n cat /var/log/cyberflow-v2/dns-$ID.pcap 2>/dev/null" > "$E/dns-$ID.pcap" || { [ "$V10" = 0 ] || rechazar_v10 copia_dns_incompleta; }
+if [ "$V10" = 1 ]; then
+  [ ! -e "$E/referencia-fallida" ] && [ -s "$E/dns-$ID.jsonl" ] && [ "$(wc -c < "$E/dns-$ID.pcap")" -gt 24 ] || rechazar_v10 dns_incompleto
+fi
 log registro_dns_pcap "$(wc -c < "$E/dns-$ID.pcap") bytes"
 
 # 2b. Referencia del extremo (srv-dmz): se para tcpdump (SIGINT: imprime capturados/recibidos/
@@ -130,7 +174,11 @@ log registro_dns_pcap "$(wc -c < "$E/dns-$ID.pcap") bytes"
 # el hash. Si no hubo captura del extremo (ejecuciones antiguas), queda constancia y el dictamen lo
 # trata como evidencia ausente.
 EXT=/home/adminsrvdmz/cyberflow-v2/extremo
-$SSH srvdmz "sudo -n pkill -INT -f '[t]cpdump .* -w $EXT/$ID.pcap'; sleep 3; pgrep -f '[t]cpdump .* -w $EXT/$ID.pcap' >/dev/null && echo SIGUE_VIVO; cat $EXT/$ID.log 2>/dev/null; echo '== sha256'; sha256sum $EXT/$ID.pcap 2>/dev/null; stat -c '%s' $EXT/$ID.pcap 2>/dev/null" > "$E/extremo-captura.txt" 2>&1 || true
+if [ "$V10" = 1 ]; then
+  $SSH srvdmz "journalctl -u cf-v2-ext-${ID,,} -o cat --no-pager && echo '== sha256' && sha256sum $EXT/$ID.pcap && stat -c '%s' $EXT/$ID.pcap" > "$E/extremo-captura.txt" 2>&1 || rechazar_v10 extremo_sin_recibo
+else
+  $SSH srvdmz "sudo -n pkill -INT -f '[t]cpdump .* -w $EXT/$ID.pcap'; sleep 3; pgrep -f '[t]cpdump .* -w $EXT/$ID.pcap' >/dev/null && echo SIGUE_VIVO; cat $EXT/$ID.log 2>/dev/null; echo '== sha256'; sha256sum $EXT/$ID.pcap 2>/dev/null; stat -c '%s' $EXT/$ID.pcap 2>/dev/null" > "$E/extremo-captura.txt" 2>&1 || true
+fi
 python3 - "$E/extremo-captura.txt" "$E/extremo-captura.json" "$EXT/$ID.pcap" <<'PY'
 import json, re, sys
 t = open(sys.argv[1], encoding="utf-8", errors="replace").read()
@@ -147,12 +195,15 @@ r["estado"] = ("sin_captura" if r["sha256_origen"] is None else
 json.dump(r, open(sys.argv[2], "w"), indent=1)
 PY
 log extremo "$(cat "$E/extremo-captura.json" | tr -d '\n ')"
+if [ "$V10" = 1 ]; then
+  python3 -c 'import sys,json;x=json.load(open(sys.argv[1])); sys.exit(0 if x["estado"]=="ok" and x["bytes"]>24 else 4)' "$E/extremo-captura.json" || rechazar_v10 extremo_incompleto
+fi
 if grep -q '"sha256_origen": "[0-9a-f]' "$E/extremo-captura.json"; then
   $SSH sensor1 "mkdir -p $P/registros"
   ssh -n -o BatchMode=yes srvdmz "cat $EXT/$ID.pcap" | ssh -o BatchMode=yes sensor1 "cat > $P/registros/extremo-$ID.pcap"
   SHA_DEST=$($SSH sensor1 "sha256sum $P/registros/extremo-$ID.pcap | cut -c1-64")
   grep -q "\"sha256_origen\": \"$SHA_DEST\"" "$E/extremo-captura.json" && log extremo_copia "sha256 coincide $SHA_DEST" \
-    || { log extremo_copia "sha256 NO coincide ($SHA_DEST)"; $SSH sensor1 "mv $P/registros/extremo-$ID.pcap $P/registros/extremo-$ID.pcap.danado"; }
+    || { log extremo_copia "sha256 NO coincide ($SHA_DEST)"; $SSH sensor1 "mv $P/registros/extremo-$ID.pcap $P/registros/extremo-$ID.pcap.danado"; [ "$V10" = 0 ] || rechazar_v10 sha_extremo_distinto; }
 fi
 
 # 2c. Coordinación de copias: con el archivador y las dos referencias ya parados termina el
@@ -202,11 +253,13 @@ if [ "$TIPO_CIERRE" = captura_definitiva ] && [ ! -f "$E/presupuesto-plan.json" 
 fi
 if [ -f "$E/presupuesto-plan.json" ]; then
   test -s "$E/presupuesto-plan.sha256"
+  test "$(sha256sum "$E/presupuesto-plan.json" | cut -d' ' -f1)" = "$(cat "$E/presupuesto-plan.sha256")" || exit 4
   python3 "$(dirname "$0")/presupuesto_vivo.py" "$E/presupuesto-plan.json" > "$E/presupuesto-precierre.json" || exit 4
 fi
 
 # 5. Análisis en Sensor1, con memoria acotada y sin cargar ficheros enteros
-ssh -o BatchMode=yes sensor1 "CF_FALLO_PASO='${CF_FALLO_PASO:-}' bash -s" <<EOF > "$E/analisis-salida.txt" 2>&1 || true
+RC_ANALISIS=0
+ssh -o BatchMode=yes sensor1 "CF_FALLO_PASO='${CF_FALLO_PASO:-}' bash -s" <<EOF > "$E/analisis-salida.txt" 2>&1 || RC_ANALISIS=$?
 set -u; ulimit -v 4000000
 # stderr (time -v) por el mismo flujo que stdout: si van separados por ssh se entremezclan y una
 # línea «verificar rc=0» llegó partida («Si…verificar rc=0»), y estado_global dio analisis incompleto (E2, 25-nov).
@@ -214,11 +267,11 @@ exec 2>&1
 C=$S1/codigo; cd $P; mkdir -p cobertura registros
 [ -f registros/pasos-analisis.jsonl ] && mv registros/pasos-analisis.jsonl registros/pasos-analisis.\$(date -u +%Y%m%dT%H%M%SZ).jsonl
 # Un cierre analitico instalado a la vez. Candados solo de lectura, inodo comun.
-exec 9<\$C/operacion/cierre-analisis.lock
+exec 9<\$C/operacion/cierre-analisis.lock || exit 74
 flock -n 9 || exit 75
 TEMP_CIERRE=$S1/temporales-cierre
 mkdir -p \$TEMP_CIERRE
-# Spill adicional independiente de 1 GiB: no reduce la provision heredada de 56,087 GB.
+# Compatibilidad de cierres históricos sin plan. Las definitivas usan el montaje del contrato.
 # Exceder la cota conserva parciales y rechaza el cotejo; no se extrapola a 49 h.
 CUOTA_CIERRE=1073741824
 RESERVA_CIERRE=25592150426
@@ -227,6 +280,8 @@ if [ -f registros/presupuesto-plan.json ]; then
   CONTRATO=\$(python3 \$C/operacion/plan_cierre.py registros/presupuesto-plan.json --sha256 \$(cat registros/presupuesto-plan.sha256) --comprobar-montaje --shell) || exit 74
   eval "\$CONTRATO"
   CUOTA_ARGS="--cuota-fs --montaje-reserva \$MONTAJE_RESERVA"
+elif [ "$V10" = 1 ]; then
+  exit 74
 fi
 export TMPDIR=\$TEMP_CIERRE SQLITE_TMPDIR=\$TEMP_CIERRE
 
@@ -238,7 +293,8 @@ paso() { local n=\$1; shift; local t0=\$(date +%s.%N) rc
   if [ "\$CF_FALLO_PASO" = "\$n" ]; then echo "FALLO DELIBERADO de \$n (CF_FALLO_PASO)"; rc=97; else "\$@"; rc=\$?; fi
   printf '{"paso":"%s","rc":%d,"inicio_epoch":%s,"fin_epoch":%s,"obligatorio":%s,"fallo_deliberado":%s}\n' \
     "\$n" "\$rc" "\$t0" "\$(date +%s.%N)" "\$(case \$n in calidad_*) echo false;; *) echo true;; esac)" "\$([ "\$CF_FALLO_PASO" = "\$n" ] && echo true || echo false)" >> registros/pasos-analisis.jsonl
-  echo "\$n rc=\$rc"; }
+  echo "\$n rc=\$rc"
+  if [ "$V10" = 1 ] && [ "\$rc" -ne 0 ]; then exit "\$rc"; fi; }
 /usr/bin/time -v true >/dev/null 2>&1 && T="/usr/bin/time -v" || T=""
 paso conciliar \$T python3 \$C/operacion/conciliar_v2.py --transacciones generador/$ID/transacciones-*.jsonl \
   --servidor registros/servidor-http-80.jsonl registros/servidor-https-443.jsonl \
@@ -246,8 +302,17 @@ paso conciliar \$T python3 \$C/operacion/conciliar_v2.py --transacciones generad
 paso cobertura \$T python3 \$C/captura/cobertura_v2.py --capturas $S1/capturas/$ID --transacciones generador/$ID/transacciones-*.jsonl \
   --salida cobertura/cobertura.json --csv cobertura/cobertura.csv
 paso fronteras python3 \$C/extraccion/metadatos_v2.py fronteras --generador generador/$ID --salida fronteras.json
+if [ "$V10" = 1 ]; then
+  exec 8<\$C/operacion/cierre-temporales.lock || exit 74
+  flock -n 8 || exit 75
+  export CF_AUXILIAR_V10="\$TEMP_CIERRE"
+fi
 paso extraer \$T python3 \$C/extraccion/extraer_v2.py $S1/capturas/$ID --salida extraccion --fronteras fronteras.json
 paso verificar \$T python3 \$C/extraccion/verificar_v2.py $S1/capturas/$ID --salida extraccion --fronteras fronteras.json --max-filas 40 --historia-s 230
+if [ "$V10" = 1 ]; then
+  unset CF_AUXILIAR_V10
+  exec 8<&-
+fi
 # Calidad de captura (bloque 1): no son pasos obligatorios (su rc no decide), pero desde la revisión
 # del 26-nov estado_global.py LEE su resultado y lo integra en el dictamen
 # (docs/BLOQUE1-POLITICA-CALIDAD.md): pérdida o entrada dañada = fallo; ausencia = indeterminado.
@@ -258,8 +323,10 @@ SONDASP=""; [ -s generador/$ID/preflight.jsonl ] && SONDASP="--sondas generador/
 paso calidad_dns nice python3 \$C/captura/contraste_dns.py --transacciones generador/$ID/transacciones-*.jsonl --dc1 registros/dns-$ID.jsonl \
   --capturas $S1/capturas/$ID \$DNSP \$SONDASP --salida calidad-contraste-dns.json --csv calidad-contraste-dns.csv
 if [ -s registros/extremo-$ID.pcap ]; then
+  ALCANCE=""
+  if [ "$V10" = 1 ]; then ALCANCE=--alcance-v10; fi
   paso calidad_extremo python3 \$C/operacion/cotejo_acotado.py \$CUOTA_ARGS --raiz \$TEMP_CIERRE --cuota-bytes \$CUOTA_CIERRE --reserva-bytes \$RESERVA_CIERRE --registro registros/temporales-cierre.jsonl -- nice python3 \$C/captura/comparar_extremo.py --extremo registros/extremo-$ID.pcap --sensor $S1/capturas/$ID/pcap \
-    --salida calidad-extremo.json
+    --salida calidad-extremo.json \$ALCANCE
 fi
 paso metadatos python3 \$C/extraccion/metadatos_v2.py metadatos --capturas $S1/capturas/$ID --extraccion extraccion --generador generador/$ID \
   --cobertura cobertura/cobertura.csv --conciliacion conciliacion/conciliacion.jsonl
@@ -267,6 +334,11 @@ PREF=""; [ -s generador/$ID/preflight.jsonl ] && PREF="--preflight generador/$ID
 paso calidad_sonda python3 \$C/operacion/ventanas_sonda.py --ventanas extraccion/ventanas_meta.csv \$PREF \
   --dns calidad-contraste-dns.json --salida calidad-sonda.json
 EOF
+if [ "$V10" = 1 ] && [ "$RC_ANALISIS" != 0 ]; then
+  log analisis "rc=$RC_ANALISIS. Parciales conservados, sin continuar el análisis"
+  printf '{"global":"no_aprobada","motivos":["analisis_fallido"],"rc":%s}\n' "$RC_ANALISIS" > "$E/cierre-rechazado.json"
+  exit 4
+fi
 log analisis "$(grep -o '^[a-z]* rc=[0-9]*' "$E/analisis-salida.txt" | tr '\n' ' ')"
 $SSH sensor1 "cat $P/registros/pasos-analisis.jsonl" > "$E/pasos-analisis.jsonl" || true
 scp -q -o BatchMode=yes "$E/analisis-salida.txt" "$E/cierre.jsonl" sensor1:"$P/registros/" || true

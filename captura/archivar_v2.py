@@ -54,6 +54,50 @@ def comprimir_verificado(ruta: Path, sha_original: str) -> dict:
     return {"comprimido": True, "fichero_archivado": gz.name, "bytes_gz": gz.stat().st_size, "sha256_gz": sha256(gz)}
 
 
+LIMITE_COLA = 1 << 30
+LIMITE_GZIP = 22837000000
+LIMITE_EVE = 2469000000
+
+
+class SalidaAcotada:
+    """Rechaza también la cabecera y el pie si no caben. Conserva el prefijo."""
+    def __init__(self, f, disponible):
+        self.f = f
+        self.disponible = disponible
+
+    def write(self, b):
+        if len(b) > self.disponible:
+            raise OSError("presupuesto_gzip_agotado")
+        n = self.f.write(b)
+        self.disponible -= n
+        return n
+
+    def flush(self):
+        self.f.flush()
+
+
+def comprimir_acotado(ruta, esperado, disponible):
+    gz = ruta.with_name(ruta.name + ".gz")
+    tmp = gz.with_name(gz.name + ".parcial")
+    with tmp.open("xb") as f, ruta.open("rb") as src:
+        with gzip.GzipFile(filename=ruta.name, fileobj=SalidaAcotada(f, disponible),
+                           mode="wb", compresslevel=1, mtime=0) as dst:
+            shutil.copyfileobj(src, dst, 1 << 20)
+        f.flush()
+        os.fsync(f.fileno())
+    h = hashlib.sha256()
+    with gzip.open(tmp, "rb") as entrada:
+        for bloque in iter(lambda: entrada.read(1 << 20), b""):
+            h.update(bloque)
+    if h.hexdigest() != esperado or sha256(ruta) != esperado:
+        raise OSError("verificacion_gzip_fallida")
+    # Publicación sin sobrescribir. El original del anillo nunca se modifica.
+    os.link(tmp, gz)
+    tmp.unlink()
+    return dict(comprimido=True, fichero_archivado=gz.name,
+                bytes_gz=gz.stat().st_size, sha256_gz=sha256(gz))
+
+
 def nombre_a_epoch(nombre: str) -> float | None:
     m = PATRON.match(nombre)
     if not m:
@@ -284,6 +328,8 @@ class Archivador:
         self.ultimo_pcap = None
         self.parar = False
         self.bytes_pcap = self.eve_bytes = 0
+        self.limites = getattr(a, "limites_v10", False)
+        self.bytes_gz = 0
         self.eve_huecos = self.pcap_huecos = self.eve_corruptas = 0
         self.vol_pcap = self.vol_eve = 0
         self.vol_minuto = int(time.time() // 60)
@@ -345,10 +391,14 @@ class Archivador:
         self.jsonl(self.dir / "huecos-pcap.jsonl", dict(k, tipo=tipo, utc=ahora_utc()))
 
     def linea_eve(self, ruta: Path, linea: bytes) -> None:
+        if self.limites and self.eve_out.tell() + len(linea) > LIMITE_EVE:
+            raise OSError("presupuesto_eve_agotado")
         try:
             json.loads(linea)
         except (ValueError, UnicodeDecodeError) as e:
             self.eve_corruptas += 1
+            if self.limites:
+                raise ValueError("eve_corrupta_fuente_conservada") from e
             self.jsonl(self.dir / "eve" / "corruptas.jsonl",
                        {"ruta": str(ruta), "utc": ahora_utc(), "error": str(e), "linea_hex": linea.hex()})
             return
@@ -371,6 +421,11 @@ class Archivador:
                 self.hueco_pcap("borrado_antes_de_copiar", fichero=n)
             self.procesados.add(n)
         self.vistos |= presentes
+        if self.limites:
+            pendientes = [n for n in nombres if n not in self.procesados
+                          and nombre_a_epoch(n) >= self.desde - ROTACION_S]
+            if sum((Path(self.a.anillo)/n).stat().st_size for n in pendientes) > LIMITE_COLA:
+                raise OSError("cola_anillo_excedida")
         for n in nombres[:-1]:  # cerrado solo si hay uno posterior
             if n in self.procesados:
                 continue
@@ -379,7 +434,23 @@ class Archivador:
                 continue
             src, dst = Path(self.a.anillo) / n, self.dir / "pcap" / n
             try:
-                shutil.copy2(src, dst)
+                if self.limites:
+                    with src.open("rb") as entrada, dst.open("xb") as salida:
+                        restante = os.fstat(entrada.fileno()).st_size
+                        if restante > LIMITE_COLA:
+                            raise OSError("rotacion_excedida")
+                        while restante:
+                            bloque = entrada.read(min(restante, 1 << 20))
+                            if not bloque:
+                                raise OSError("rotacion_truncada")
+                            salida.write(bloque)
+                            restante -= len(bloque)
+                        if entrada.read(1):
+                            raise OSError("rotacion_aun_activa")
+                        salida.flush()
+                        os.fsync(salida.fileno())
+                else:
+                    shutil.copy2(src, dst)
             except FileNotFoundError:
                 self.hueco_pcap("borrado_antes_de_copiar", fichero=n)
                 self.procesados.add(n)
@@ -401,9 +472,22 @@ class Archivador:
             reg = {"fichero": n, "inicio_nombre_epoch": ep, "primer_paquete_epoch": primero,
                    "ultimo_paquete_epoch": ultimo, "bytes": dst.stat().st_size,
                    "sha256": sha256(dst), "copiado_utc": ahora_utc()}
-            if getattr(self.a, "comprimir", False):
+            if self.limites:
+                reg.update(comprimir_acotado(dst, reg["sha256"], LIMITE_GZIP-self.bytes_gz))
+                self.bytes_gz += reg["bytes_gz"]
+            elif getattr(self.a, "comprimir", False):
                 reg.update(comprimir_verificado(dst, reg["sha256"]))
             self.jsonl(self.dir / "inventario.jsonl", reg)
+            if self.limites:
+                # Solo la copia intermedia ya verificada e inventariada.
+                with (self.dir / "inventario.jsonl").open("rb") as inventario:
+                    os.fsync(inventario.fileno())
+                fd = os.open(dst.parent, os.O_DIRECTORY)
+                try:
+                    os.fsync(fd)
+                finally:
+                    os.close(fd)
+                dst.unlink()
             self.copiados.add(n)
             self.procesados.add(n)
             self.ultimo_epoch = ep
@@ -562,6 +646,7 @@ class Archivador:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--ejecucion", required=True)
+    p.add_argument("--limites-v10", action="store_true")
     p.add_argument("--raiz", default="/home/m4rk/cyberflow-v2/capturas")
     p.add_argument("--anillo", default=str(ANILLO))
     p.add_argument("--eve", action="append", default=None, help="ruta EVE (repetible)")
@@ -576,6 +661,8 @@ def main() -> int:
     p.add_argument("--comprimir", action=argparse.BooleanOptionalAction, default=True,
                    help="gzip-1 sin pérdida de cada PCAP, verificado por sha256 antes de borrar la copia sin comprimir")
     a = p.parse_args()
+    if a.limites_v10 and not a.comprimir:
+        p.error("la provisión v10 exige compresión")
     a.eve = a.eve or [str(EVE)]
     arch = Archivador(a)
     signal.signal(signal.SIGTERM, arch.senal)

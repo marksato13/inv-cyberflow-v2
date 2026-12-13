@@ -31,12 +31,16 @@ def validar(plan):
         for x in partes:
             if type(x["provision"]) is not int or x["provision"]<0 or type(x["inicial"]) is not int or x["inicial"]<0:
                 raise ValueError("partida_invalida")
-        if m["host"] not in (None,"sensor1"): raise ValueError("host_no_permitido")
+        hosts = (None,"sensor1","clientes","dcadmin@10.10.10.20","srvdmz") if plan.get("politica_fases")==10 else (None,"sensor1")
+        if m["host"] not in hosts: raise ValueError("host_no_permitido")
         for n in ("libre_inicial","restante","temporales","drenaje","max_consumo_bytes_s"):
             if type(m[n]) is not int or m[n]<0: raise ValueError("provision_invalida:"+n)
         if type(m.get("reserva_minima",0)) is not int or m.get("reserva_minima",0)<0:raise ValueError("reserva_invalida")
         if m["max_consumo_bytes_s"]==0: raise ValueError("envolvente_sin_definir")
     if not 0 < plan["max_hueco_s"] <= 60: raise ValueError("cadencia_invalida")
+    if plan.get("politica_fases")==10:
+        import fases_v2
+        fases_v2.contrato(plan,plan.get("programa_sha256"))
     return plan
 
 def medir(plan,ejecutor):

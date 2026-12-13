@@ -407,6 +407,11 @@ def _ejecutar(a, almacen=None):
     modo = "rangos" if offload else "paquetes"
     desfase = estimar(ext, sen)
     r = comparar(ext, sen, modo, desfase, a.margen_par_s, almacen)
+    if getattr(a,"alcance_v10",False):
+        def mayor(conexiones):
+            tamanos = (map(len,conexiones.values()) if almacen is None else conexiones.cantidades.values())
+            return max(tamanos, default=0)
+        r["max_eventos_conexion"] = max(mayor(ext), mayor(sen))
     if sin_periodo:
         r["discrepancias"] += 1
     comprobado = ["conexiones por tupla e ISN", "eventos de control uno a uno",
@@ -450,6 +455,7 @@ def _ejecutar(a, almacen=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--extremo", type=Path, required=True)
+    ap.add_argument("--alcance-v10", action="store_true")
     ap.add_argument("--sensor", type=Path, required=True)
     ap.add_argument("--servidor", default="10.10.30.10")
     ap.add_argument("--salida", type=Path, required=True)

@@ -1,0 +1,89 @@
+{
+  "bloqueos": [],
+  "ficheros": [
+    {
+      "bruto": 10436632,
+      "gz": 5118744,
+      "nombre": "live-19700101000000.pcap.gz",
+      "sha256": "66e05e8ea22c70dad94ea2f2939e9797bbec98390e76cd8bd42c8fa64635d116"
+    },
+    {
+      "bruto": 10436632,
+      "gz": 5118710,
+      "nombre": "live-19700101000005.pcap.gz",
+      "sha256": "8a27258d11e6a6168ceb9004e742bdea247cffb01ecfa359d3ca57e2e1a01a2f"
+    },
+    {
+      "bruto": 10436632,
+      "gz": 5118656,
+      "nombre": "live-19700101000010.pcap.gz",
+      "sha256": "99da1eb82a20e58c9a70a4e1bee5cd070f55eafb14920af60e520d69a834b745"
+    },
+    {
+      "bruto": 10436632,
+      "gz": 5119001,
+      "nombre": "live-19700101000015.pcap.gz",
+      "sha256": "ec50422e2a8d59f68821cfd3e3fced656ce2842c4bb182d68953df498f0062fa"
+    }
+  ],
+  "filas": 33,
+  "lectores": {
+    "cobertura": {
+      "registros_o_ficheros": 32768,
+      "segundos": 0.2713538370153401,
+      "syscw": 0,
+      "wchar": 0,
+      "write_bytes": 0
+    },
+    "copias": {
+      "registros_o_ficheros": 32768,
+      "segundos": 0.2775610329990741,
+      "syscw": 0,
+      "wchar": 0,
+      "write_bytes": 0
+    },
+    "dns": {
+      "registros_o_ficheros": 32768,
+      "segundos": 0.2738849800080061,
+      "syscw": 0,
+      "wchar": 0,
+      "write_bytes": 0
+    },
+    "extraccion": {
+      "registros_o_ficheros": 32768,
+      "segundos": 0.2653109169914387,
+      "syscw": 0,
+      "wchar": 0,
+      "write_bytes": 0
+    },
+    "extremo": {
+      "registros_o_ficheros": 32768,
+      "segundos": 0.2806444630259648,
+      "syscw": 0,
+      "wchar": 0,
+      "write_bytes": 0
+    },
+    "indice_verificacion": {
+      "registros_o_ficheros": 4,
+      "segundos": 0.27383684998494573,
+      "syscw": 0,
+      "wchar": 0,
+      "write_bytes": 0
+    }
+  },
+  "max_lectura": 1258,
+  "pico_auxiliares": {
+    ".estado-v2.sqlite": 11223040,
+    ".estado-v2.sqlite-journal": 32768,
+    ".filas-v2.jsonl": 40960,
+    "eve_ventana": 0,
+    "filas.csv": 12288,
+    "inventario_ips.json": 4096,
+    "resumen.json": 4096
+  },
+  "python": "3.13.5",
+  "rss_kib": 57544,
+  "segundos_extraccion_y_prefijo": 9.744546111993259,
+  "sqlite": "3.46.1",
+  "sqlite_por_paginas": 11321344
+}

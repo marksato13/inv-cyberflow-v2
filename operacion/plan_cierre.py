@@ -19,6 +19,8 @@ def comprobar(c):
  if not os.path.ismount(root):raise ValueError('cuota_fs_no_montada')
  st=os.statvfs(root)
  if st.f_blocks*st.f_frsize>c['cuota_bytes']:raise ValueError('fs_excede_cuota')
+ if c.get("minimo_util_bytes") is not None and st.f_bavail*st.f_frsize < c["minimo_util_bytes"]:
+  raise ValueError('cuota_util_insuficiente')
  if root.stat().st_dev==back.stat().st_dev:raise ValueError('cuota_no_aislada')
  dev=root.stat().st_dev
  fuente=Path('/sys/dev/block')/(str(os.major(dev))+':'+str(os.minor(dev)))/'loop/backing_file'

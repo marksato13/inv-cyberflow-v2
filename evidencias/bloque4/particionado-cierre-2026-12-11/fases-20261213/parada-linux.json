@@ -1,0 +1,164 @@
+{
+  "clientes": {
+    "codigos": {
+      "P1": -9
+    },
+    "ejecucion": "clientes",
+    "entorno_fin": {},
+    "estado": "incompleta",
+    "ficheros": {},
+    "motivo": "sin_permiso_captura",
+    "segundos_hasta_fin": 16.004917601996567,
+    "terminacion_forzada": [
+      "P1"
+    ]
+  },
+  "lento": {
+    "bytes_parcial": 1371,
+    "confirmado": true,
+    "ejecucion": "lento",
+    "estable_tras_wait": true,
+    "estado": "incompleta",
+    "fases": [
+      {
+        "fase": "vigilando",
+        "s": 2.759997732937336e-05
+      },
+      {
+        "fase": "term",
+        "s": 8.624698966741562e-05
+      },
+      {
+        "fase": "kill",
+        "s": 0.25030117397545837
+      },
+      {
+        "fase": "recolectado",
+        "s": 0.2576922759762965
+      }
+    ],
+    "inventario_conservado": true,
+    "motivo": "parada_solicitada",
+    "rc": -9,
+    "sha256_fuente": "33bc8aab40703678c3ebe94d2dd8f2afff285dd901f9234e841e4679f8204fd5",
+    "sha256_parcial": "49779cadfcefef7def53546194fd4697b63904ebcdb60e0add58f52fd3136ab0"
+  },
+  "limite": {
+    "bytes_gz": 774,
+    "bytes_parcial": 21,
+    "comprimido": true,
+    "exceso_rechazado": true,
+    "fichero_archivado": "tecnica.pcap.gz",
+    "sha256_fuente": "747ffb66d9569fce70d8e9910230ed6cca8d52100286d9e86aa03ebdbb4f69d1",
+    "sha256_gz": "ecc5fa7ea897c3c19ff3c56c69ba4c7991b18efabebd76a0c76e9ddb9f74c22b"
+  },
+  "normal": {
+    "confirmado": true,
+    "ejecucion": "normal",
+    "estado": "completa",
+    "fases": [
+      {
+        "fase": "vigilando",
+        "s": 3.5017001209780574e-05
+      },
+      {
+        "fase": "recolectado",
+        "s": 0.020546546002151445
+      }
+    ],
+    "motivo": "normal",
+    "rc": 0
+  },
+  "persistente": {
+    "bytes_parcial": 102400,
+    "confirmado": true,
+    "ejecucion": "persistente",
+    "estable_tras_wait": true,
+    "estado": "incompleta",
+    "fases": [
+      {
+        "fase": "vigilando",
+        "s": 2.5927001843228936e-05
+      },
+      {
+        "fase": "term",
+        "s": 8.017601794563234e-05
+      },
+      {
+        "fase": "kill",
+        "s": 0.25025511099374853
+      },
+      {
+        "fase": "recolectado",
+        "s": 0.25761158100795
+      }
+    ],
+    "inventario_conservado": true,
+    "motivo": "parada_solicitada",
+    "rc": -9,
+    "sha256_fuente": "33bc8aab40703678c3ebe94d2dd8f2afff285dd901f9234e841e4679f8204fd5",
+    "sha256_parcial": "810ee81a81c1a6aa2a3fbb5da0636f4f38adb92682dc3e77aa2312d67bface02"
+  },
+  "python": "3.13.5",
+  "sin_activacion": {
+    "bytes_parcial": 245760,
+    "confirmado": true,
+    "ejecucion": "sin_activacion",
+    "estable_tras_wait": true,
+    "estado": "incompleta",
+    "fases": [
+      {
+        "fase": "vigilando",
+        "s": 2.5829009246081114e-05
+      },
+      {
+        "fase": "term",
+        "s": 0.35067138000158593
+      },
+      {
+        "fase": "kill",
+        "s": 0.6008838590059895
+      },
+      {
+        "fase": "recolectado",
+        "s": 0.6041749819996767
+      }
+    ],
+    "inventario_conservado": true,
+    "motivo": "canal_no_activado",
+    "rc": -9,
+    "sha256_fuente": "33bc8aab40703678c3ebe94d2dd8f2afff285dd901f9234e841e4679f8204fd5",
+    "sha256_parcial": "c28964fdcf03725efb5a6c5e59d320b5210a3ace560959140dd976a65f5c61e6"
+  },
+  "sin_canal": {
+    "bytes_parcial": 204800,
+    "confirmado": true,
+    "ejecucion": "sin_canal",
+    "estable_tras_wait": true,
+    "estado": "incompleta",
+    "fases": [
+      {
+        "fase": "vigilando",
+        "s": 2.732599386945367e-05
+      },
+      {
+        "fase": "term",
+        "s": 0.25010080498759635
+      },
+      {
+        "fase": "kill",
+        "s": 0.5003086880024057
+      },
+      {
+        "fase": "recolectado",
+        "s": 0.5077667569858022
+      }
+    ],
+    "inventario_conservado": true,
+    "motivo": "canal_vencido",
+    "rc": -9,
+    "sha256_fuente": "33bc8aab40703678c3ebe94d2dd8f2afff285dd901f9234e841e4679f8204fd5",
+    "sha256_parcial": "2e01557d7cbf438c62f5db6608bcb8ae174472547feecc97b3c5cf1abba2d756"
+  },
+  "testigo_intacto": true
+}

@@ -215,6 +215,9 @@ def validar_sondas_previas(ruta: Path, ejecucion: str, ahora: float, margen_s: f
 
 
 # -- supervisor ----------------------------------------------------------------
+GRACIA_HIJO_S = 15
+
+
 def supervisar(a) -> int:
     d = RAIZ / a.ejecucion
     prog = prg.cargar(a.programa)
@@ -226,10 +229,20 @@ def supervisar(a) -> int:
         log.write(json.dumps(dict(k, tipo=tipo, utc=utc(), monotonic=time.monotonic()), sort_keys=True) + "\n")
         log.flush()
 
+    acotado = getattr(a, "contencion_v10", False)
     hijos = {}
+    crear = subprocess.Popen
+    if acotado:
+        if __package__:
+            from .contencion_v2 import hijo_local as crear
+        else:
+            from contencion_v2 import hijo_local as crear
+        if not a.requiere_permiso or a.permiso_max_s > 90 or a.permiso_gracia_s > 120:
+            raise ValueError("permiso_v10_invalido")
+        (d / "CONTENCION_V10").touch(exist_ok=False)
     for perfil, p in prog["perfiles"].items():
         out = open(d / ("salida-%s.txt" % perfil), "a")
-        hijos[perfil] = subprocess.Popen(
+        hijos[perfil] = crear(
             [sys.executable, str(GEN / "clientes_lab_v2.py"), "--programa", str(d / "programa.json"),
              "--perfil", perfil, "--origen", p["origen"], "--ejecucion", a.ejecucion, "--salida", str(d)],
             stdout=out, stderr=subprocess.STDOUT)
@@ -250,12 +263,35 @@ def supervisar(a) -> int:
     signal.signal(signal.SIGTERM, reenviar)
     signal.signal(signal.SIGINT, reenviar)
     vivos = dict(hijos)
+    plazo = None
+    forzados = []
     while vivos:
+        if acotado and interrupcion is None and (d/"PARAR_V10").exists():
+            interrupcion = "parada_solicitada"
+            for h in vivos.values():
+                if h.poll() is None:
+                    h.terminate()
+            ev("interrupcion", motivo=interrupcion)
         if getattr(a, "requiere_permiso", False) and interrupcion is None:
             interrupcion = detener_sin_permiso(d, vivos, iniciado_epoch, max_s=a.permiso_max_s,
                                                gracia_s=a.permiso_gracia_s)
             if interrupcion:
                 ev("interrupcion", motivo=interrupcion)
+        if acotado and interrupcion:
+            if plazo is None:
+                plazo = time.monotonic() + GRACIA_HIJO_S
+            if time.monotonic() >= plazo:
+                for perfil,h in vivos.items():
+                    if h.poll() is None and perfil not in forzados:
+                        h.kill()
+                        forzados.append(perfil)
+                        ev("terminacion_forzada", perfil=perfil)
+                if time.monotonic() >= plazo + 5 and any(h.poll() is None for h in vivos.values()):
+                    ev("parada_sin_confirmacion", perfiles=list(vivos))
+                    (d/"contencion-incompleta.json").write_text(json.dumps(
+                        dict(ejecucion=a.ejecucion, estado="incompleta", confirmado=False)))
+                    log.close()
+                    return 3
         for perfil, h in list(vivos.items()):
             rc = h.poll()
             if rc is not None:
@@ -270,6 +306,8 @@ def supervisar(a) -> int:
            "motivo": interrupcion,
            "codigos": {k: v.returncode for k, v in hijos.items()},
            "ficheros": {p.name: sha(p) for p in sorted(d.glob("*.jsonl")) if p.name != "supervisor.jsonl"}}
+    if acotado:
+        fin["terminacion_forzada"] = forzados
     (d / "manifiesto-fin.json").write_text(json.dumps(fin, indent=1, sort_keys=True))
     ev("fin", codigos=fin["codigos"])
     log.close()
@@ -324,7 +362,8 @@ def iniciar(a) -> int:
     sup = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "_supervisar",
                             "--programa", str(d / "programa.json"), "--ejecucion", a.ejecucion,
                             "--permiso-max-s", str(a.permiso_max_s), "--permiso-gracia-s", str(a.permiso_gracia_s),
-                            "--requiere-permiso" if a.requiere_permiso else "--sin-requiere-permiso"],
+                            "--requiere-permiso" if a.requiere_permiso else "--sin-requiere-permiso",
+                            *(["--contencion-v10"] if getattr(a,"contencion_v10",False) else [])],
                            stdout=open(d / "supervisor-salida.txt", "a"), stderr=subprocess.STDOUT,
                            stdin=subprocess.DEVNULL, start_new_session=True)
     print(json.dumps({"ejecucion": a.ejecucion, "directorio": str(d), "supervisor_pid": sup.pid,
@@ -378,7 +417,10 @@ def parar(a) -> int:
         (d / "motivo-parada.txt").write_text(a.motivo, encoding="utf-8")
     pids = json.loads((d / "pids.json").read_text())
     supervisor_vivo = vivo(pids["supervisor"])
-    if supervisor_vivo:
+    if (d/"CONTENCION_V10").exists():
+        # Nada de señales a PID persistidos que puedan haberse reutilizado.
+        (d/"PARAR_V10").touch()
+    elif supervisor_vivo:
         os.kill(pids["supervisor"], signal.SIGTERM)
     else:
         for perfil, pid in pids.items():
@@ -394,9 +436,10 @@ def parar(a) -> int:
             break
         time.sleep(1)
     vivos = {k:pid for k,pid in pids.items() if vivo(pid)}
-    (d / "parada.json").write_text(json.dumps({"motivo":a.motivo,"procesos_vivos":vivos,"confirmada":not vivos},indent=1))
-    print("generacion %s" % ("terminada" if not vivos else "SIGUE VIVA: revisar"))
-    return 3 if vivos else 0
+    confirmada = not vivos and (not (d/"CONTENCION_V10").exists() or (d/"manifiesto-fin.json").is_file())
+    (d / "parada.json").write_text(json.dumps({"motivo":a.motivo,"procesos_vivos":vivos,"confirmada":confirmada},indent=1))
+    print("generacion %s" % ("terminada" if confirmada else "sin confirmar: revisar"))
+    return 0 if confirmada else 3
 
 
 def main() -> int:
@@ -417,6 +460,7 @@ def main() -> int:
                            help="registro de `sondear`: no repite las sondas de red y exige el margen")
             s.add_argument("--margen-sonda-s", type=float, default=MARGEN_SONDA_S)
         if n not in ("preflight", "sondear"):
+            s.add_argument("--contencion-v10", action="store_true")
             s.add_argument("--requiere-permiso", dest="requiere_permiso", action="store_true", default=True)
             s.add_argument("--sin-requiere-permiso", dest="requiere_permiso", action="store_false")
             s.add_argument("--permiso-max-s", type=float, default=90.0)

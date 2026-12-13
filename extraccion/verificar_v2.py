@@ -12,6 +12,7 @@ import hashlib
 import ipaddress
 import json
 import math
+import os
 import tempfile
 from collections import Counter
 from pathlib import Path
@@ -181,7 +182,8 @@ def verificar(archivo: Path, salida: Path, poblacion: set[str], fronteras: list[
             if pos != siguiente:
                 continue
             anchor = v2.parse_eve_timestamp(row["ventana_fin"])
-            esperado = referencia(archivo, row["ip"], anchor, poblacion, fronteras, salida, historia_s, estado,
+            esperado = referencia(archivo, row["ip"], anchor, poblacion, fronteras,
+                                  os.environ.get("CF_AUXILIAR_V10") or salida, historia_s, estado,
                                   indice_pcap)
             diferentes = [n for n in nombres if float(row[n]) != float(esperado[n])]
             verificadas += 1

@@ -1,6 +1,14 @@
 # Dictamen único de preparación de las 49 h
 
-## Vigente · 12 de diciembre de 2026, 23:14:39 de Lima
+## Vigente · 13 de diciembre de 2026, 01:49:59 de Lima
+
+**BLOQUEADO para solicitar autorización de las 49 h.** [Informe v10](fases-20261213/README.md) · [Presupuesto](fases-20261213/presupuesto.json) · [Contención](fases-20261213/ESCRITORES.md) · [Admisión](fases-20261213/ADMISION.md) · [Reproducción](fases-20261213/REPRODUCCION.md).
+
+Mantener los 200 GiB de Sensor1 bajo el escenario acotado de v10. De 111504728064 B disponibles se provisionan 72956152315 B de crecimiento y 25623970612 B de reserva. Quedan 12924605137 B. Ninguno de los seis montajes requiere ampliación en ese escenario. Las recomendaciones de 384 GiB y sus órdenes están retiradas.
+
+La versión instalada anterior y los resultados previos se conservan. Faltan montar y verificar la cuota de 4 GiB en Sensor1, desplegar y cotejar v10, acreditar los permisos y recibos de las referencias, validar las provisiones de servicios y el contrato común con una comprobación instalada sin red experimental. La capacidad se revisa de nuevo antes de admitir. La continuidad longitudinal se evalúa exclusivamente durante una ejecución futura autorizada.
+
+## Histórico v9 · 12 de diciembre de 2026, 23:14:39 de Lima
 
 **BLOQUEADO para solicitar autorización de las 49 h.** [Informe único de capacidad](capacidad-20261212/README.md) · [Presupuesto v9](capacidad-20261212/presupuesto.json) · [Intervención](capacidad-20261212/INTERVENCION.md) · [Reproducción](capacidad-20261212/REPRODUCCION.md).
 

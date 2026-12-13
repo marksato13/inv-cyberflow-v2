@@ -301,6 +301,13 @@ class Vigia:
                     manifiesto = json.loads(self.ejecutor(["ssh", "sensor1", "cat " + shlex.quote(ruta)]))
                     if manifiesto.get("ejecucion") != self.a.ejecucion or manifiesto.get("estado") not in ("completa","incompleta"):
                         raise ValueError("manifiesto_ajeno_o_invalido")
+                    if getattr(self.a,"contencion_v10",False):
+                        ruta = str(Path(self.a.estado_remoto).with_name("contencion.json"))
+                        recibo = json.loads(self.ejecutor(["ssh","sensor1","cat "+shlex.quote(ruta)]))
+                        if (recibo.get("ejecucion")!=self.a.ejecucion or recibo.get("confirmado") is not True
+                                or type(recibo.get("rc")) is not int):
+                            raise ValueError("fin_sin_confirmar")
+                        self.registrar_archivo("drenaje-presupuesto.jsonl",recibo=recibo)
                     self.registrar_archivo("drenaje-presupuesto.jsonl", finalizado=True,
                                            estado=manifiesto.get("estado"), motivo=manifiesto.get("motivo"))
                     return True
@@ -381,6 +388,16 @@ class Vigia:
             return False
         if not self.presupuesto():
             return False
+        if getattr(self.a,"contencion_v10",False):
+            ref = Path(self.a.registro).with_name("referencias.jsonl")
+            try:
+                viable = (not ref.with_name("referencia-fallida").exists()
+                          and 0 <= self.reloj()-ref.stat().st_mtime <= 90)
+            except OSError:
+                viable = False
+            if not viable:
+                self.parar("referencias_fuera_de_alcance")
+                return False
         try:
             estado = json.loads(self.ejecutor(
                 ["ssh", "sensor1", "cat %s" % shlex.quote(self.a.estado_remoto)]))
@@ -411,6 +428,13 @@ class Vigia:
             return False
         if not self.supervision(estado):
             return False
+        if getattr(self.a, "contencion_v10", False):
+            try:
+                permiso = str(Path(self.a.estado_remoto).with_name("PERMISO_ARCHIVO"))
+                self.ejecutor(["ssh", "sensor1", "touch " + shlex.quote(permiso)])
+            except Exception:
+                self.parar("canal_archivo_perdido")
+                return False
         if not self.hasta_escrito:
             try:
                 self.ejecutor(["ssh", "clientes", "touch %s" % shlex.quote(self.a.permiso_remoto)])
@@ -430,6 +454,7 @@ class Vigia:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--presupuesto-sha256")
+    p.add_argument("--contencion-v10", action="store_true")
     p.add_argument("--presupuesto-plan", help="plan inmutable por montaje, obligatorio para captura definitiva")
     p.add_argument("--ejecucion", required=True)
     p.add_argument("--estado-remoto")

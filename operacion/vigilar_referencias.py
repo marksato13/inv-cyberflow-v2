@@ -77,6 +77,7 @@ class Vigilante:
         self.ultima_lectura = {}
         self.parados = set()      # referencias paradas por el vigilante (espacio)
         self.avisado = set()
+        self.fondos = {}
 
     def escribir(self, **d):
         d.setdefault("utc_epoch", self.reloj())
@@ -84,6 +85,8 @@ class Vigilante:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
 
     def incidente(self, equipo, tipo, **d):
+        if getattr(self.a,"contencion_v10",False):
+            Path(self.a.salida).with_name("referencia-fallida").touch()
         clave = (equipo, tipo)
         if clave in self.avisado:
             return
@@ -112,11 +115,25 @@ class Vigilante:
                 continue
             if not m["proceso"]:
                 self.incidente(equipo, "proceso_caido")
-            if m["libre_b"] < minimo * 1e9:
+            urgente = False
+            if getattr(self.a,"contencion_v10",False):
+                techo = 20258491257 if equipo=="srvdmz" else 73498402
+                inicial = self.fondos.setdefault(equipo,m["libre_b"]+sum(max(b,0) for b in m["bytes"]))
+                reserva = max(10**9,(inicial+4)//5)
+                if any(b<0 or b>=techo for b in m["bytes"]):
+                    urgente = True
+                    self.incidente(equipo,"referencia_fuera_de_cota")
+                if m["libre_b"] < reserva + max(0,techo*len(m["bytes"])-sum(m["bytes"])):
+                    urgente = True
+                    self.incidente(equipo,"reserva_en_riesgo",reserva=reserva)
+                if equipo=="srvdmz":
+                    parar=lambda ident,ejec: ejec("srvdmz","sudo -n systemctl stop cf-v2-ext-"+ident.lower())[0]
+                minimo=max(minimo,reserva/1e9)
+            if urgente or m["libre_b"] < minimo * 1e9:
                 rc = parar(self.a.ejecucion, self.ejecutor)
                 self.parados.add(equipo)
                 self.incidente(equipo, "espacio_bajo", libre_b=m["libre_b"], minimo_gb=minimo,
-                               accion="captura de la referencia parada (SIGINT)", rc_parada=rc)
+                               accion="parada solicitada a la referencia", rc_parada=rc)
                 continue
             tam = sum(x for x in m["bytes"] if x > 0)
             previo = self.ultimo.get(equipo)
@@ -207,6 +224,7 @@ def main(argv=None):
     v.add_argument("--generador-hasta", type=float, required=True)
     v.add_argument("--hasta-epoch", type=float, required=True)
     v.add_argument("--cada-s", type=float, default=20)
+    v.add_argument("--contencion-v10", action="store_true")
     v.add_argument("--minimo-gb-srvdmz", type=float, default=1.0)
     v.add_argument("--minimo-gb-dc1", type=float, default=1.0)
     v.add_argument("--sin-progreso-s", type=float, default=180)

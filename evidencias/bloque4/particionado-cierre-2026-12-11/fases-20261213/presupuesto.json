@@ -1,0 +1,550 @@
+{
+  "advertencia": "Saldos sujetos a topes, libre inicial y contenci\u00f3n verificados. No autoriza operaciones.",
+  "autoriza_captura": false,
+  "contencion": {
+    "activacion_s": 3600,
+    "modo": "Topes inclusivos. Continuidad ordinaria durante 4 h. Sin garant\u00eda f\u00edsica anticipada.",
+    "permiso_clientes_s": 90,
+    "primer_permiso_s": 120,
+    "pulso_archivo_s": 150,
+    "recoleccion_s": 5,
+    "referencia_parada_s": 15,
+    "referencia_vida_s": 180000,
+    "retraso_extra_por_espera_controlador_bytes": 0,
+    "term_archivo_s": 30,
+    "term_clientes_s": 15
+  },
+  "cuota": {
+    "coste_incremental_si_ya_pagada": 0,
+    "host": 4294971392,
+    "logico": 4294967296,
+    "minimo_interno": 3376974740
+  },
+  "dictamen": "bloqueado",
+  "entrada_sintetica": {
+    "bruto": 41746528,
+    "gzip": 20475111
+  },
+  "montajes": {
+    "bastion-datos": {
+      "continuidad_4h": 0,
+      "deficit_util": 0,
+      "desglose_continuidad": {},
+      "fases": {
+        "analisis": {
+          "saldo": 44935839612,
+          "simultaneo": 4299738628
+        },
+        "captura": {
+          "saldo": 45082836416,
+          "simultaneo": 4152741824
+        },
+        "compresion": {
+          "saldo": 41770050748,
+          "simultaneo": 7465527492
+        },
+        "parada": {
+          "saldo": 45082836416,
+          "simultaneo": 4152741824
+        },
+        "traslado": {
+          "saldo": 44935839612,
+          "simultaneo": 4299738628
+        }
+      },
+      "intervalo_contrastado": {
+        "consumo_neto": 25493504,
+        "proyeccion_lineal_neto_4h_sin_tecnico": 0,
+        "segundos": 1727,
+        "tecnico_ya_pagado": 25493504
+      },
+      "libre": 65152778240,
+      "libre_necesario": 23382727492,
+      "partidas": {
+        "auditor": {
+          "bytes": 11000000,
+          "desde": "captura"
+        },
+        "dns": {
+          "bytes": 146996804,
+          "desde": "traslado"
+        },
+        "gzip_coexistente": {
+          "bytes": 3165788864,
+          "desde": "compresion"
+        },
+        "otros_y_temporales": {
+          "bytes": 1073741824,
+          "desde": "captura"
+        },
+        "series": {
+          "bytes": 3068000000,
+          "desde": "captura"
+        }
+      },
+      "pico": 7465527492,
+      "reserva": 15917200000,
+      "saldo": 41770050748,
+      "sensibilidad_8h_saldo": 41770050748,
+      "variacion_libre_v9": -25493504
+    },
+    "bastion-raiz": {
+      "alternativa_no_requerida": {
+        "adicional_nominal": 2147483648,
+        "reserva": 882886411,
+        "saldo": 2185151422,
+        "util_supuestamente_adicional": 1932735283
+      },
+      "continuidad_4h": 87652394,
+      "deficit_util": 0,
+      "desglose_continuidad": {
+        "servicios": {
+          "base_49h": 1073741824,
+          "cuatro_horas": 87652394
+        }
+      },
+      "fases": {
+        "analisis": {
+          "saldo": 471629308,
+          "simultaneo": 1346394218
+        },
+        "captura": {
+          "saldo": 559281702,
+          "simultaneo": 1258741824
+        },
+        "compresion": {
+          "saldo": 471629308,
+          "simultaneo": 1346394218
+        },
+        "parada": {
+          "saldo": 471629308,
+          "simultaneo": 1346394218
+        },
+        "traslado": {
+          "saldo": 471629308,
+          "simultaneo": 1346394218
+        }
+      },
+      "intervalo_contrastado": {
+        "consumo_neto": 77824,
+        "proyeccion_lineal_neto_4h_sin_tecnico": 648909,
+        "segundos": 1727,
+        "tecnico_ya_pagado": 0
+      },
+      "libre": 2481696768,
+      "libre_necesario": 2010067460,
+      "partidas": {
+        "continuidad_servicios": {
+          "bytes": 87652394,
+          "desde": "parada"
+        },
+        "otros": {
+          "bytes": 185000000,
+          "desde": "captura"
+        },
+        "servicios": {
+          "bytes": 1073741824,
+          "desde": "captura"
+        }
+      },
+      "pico": 1346394218,
+      "reserva": 663673242,
+      "saldo": 471629308,
+      "sensibilidad_8h_saldo": 383976914,
+      "variacion_libre_v9": 3760128
+    },
+    "clientes": {
+      "continuidad_4h": 87652394,
+      "deficit_util": 0,
+      "desglose_continuidad": {
+        "servicios": {
+          "base_49h": 1073741824,
+          "cuatro_horas": 87652394
+        }
+      },
+      "fases": {
+        "analisis": {
+          "saldo": 1431288585,
+          "simultaneo": 2235136042
+        },
+        "captura": {
+          "saldo": 1518940979,
+          "simultaneo": 2147483648
+        },
+        "compresion": {
+          "saldo": 1431288585,
+          "simultaneo": 2235136042
+        },
+        "parada": {
+          "saldo": 1431288585,
+          "simultaneo": 2235136042
+        },
+        "traslado": {
+          "saldo": 1431288585,
+          "simultaneo": 2235136042
+        }
+      },
+      "intervalo_contrastado": {
+        "consumo_neto": 16384,
+        "proyeccion_lineal_neto_4h_sin_tecnico": 136613,
+        "segundos": 1727,
+        "tecnico_ya_pagado": 0
+      },
+      "libre": 4583030784,
+      "libre_necesario": 2793920053,
+      "partidas": {
+        "continuidad_servicios": {
+          "bytes": 87652394,
+          "desde": "parada"
+        },
+        "generador": {
+          "bytes": 1073741824,
+          "desde": "captura"
+        },
+        "servicios": {
+          "bytes": 1073741824,
+          "desde": "captura"
+        }
+      },
+      "pico": 2235136042,
+      "reserva": 916606157,
+      "saldo": 1431288585,
+      "sensibilidad_8h_saldo": 1343636191,
+      "variacion_libre_v9": -40960
+    },
+    "dc1": {
+      "continuidad_4h": 175304788,
+      "deficit_util": 0,
+      "desglose_continuidad": {
+        "servicios": {
+          "base_49h": 2147483648,
+          "cuatro_horas": 175304788
+        }
+      },
+      "fases": {
+        "analisis": {
+          "saldo": 25611797659,
+          "simultaneo": 2469785240
+        },
+        "captura": {
+          "saldo": 25787102447,
+          "simultaneo": 2294480452
+        },
+        "compresion": {
+          "saldo": 25611797659,
+          "simultaneo": 2469785240
+        },
+        "parada": {
+          "saldo": 25611797659,
+          "simultaneo": 2469785240
+        },
+        "traslado": {
+          "saldo": 25611797659,
+          "simultaneo": 2469785240
+        }
+      },
+      "intervalo_contrastado": {
+        "consumo_neto": 925696,
+        "proyeccion_lineal_neto_4h_sin_tecnico": 7718601,
+        "segundos": 1727,
+        "tecnico_ya_pagado": 0
+      },
+      "libre": 35101978624,
+      "libre_necesario": 3469785240,
+      "partidas": {
+        "continuidad_servicios": {
+          "bytes": 175304788,
+          "desde": "parada"
+        },
+        "dns": {
+          "bytes": 146996804,
+          "desde": "captura"
+        },
+        "servicios": {
+          "bytes": 2147483648,
+          "desde": "captura"
+        }
+      },
+      "pico": 2469785240,
+      "reserva": 7020395725,
+      "saldo": 25611797659,
+      "sensibilidad_8h_saldo": 25436492871,
+      "variacion_libre_v9": -389120
+    },
+    "sensor1": {
+      "continuidad_4h": 927244749,
+      "deficit_util": 0,
+      "desglose_continuidad": {
+        "csv_v1": {
+          "base_49h": 571813550,
+          "cuatro_horas": 46678658
+        },
+        "eve_fuente": {
+          "base_49h": 2197000000,
+          "cuatro_horas": 179346939
+        },
+        "journal": {
+          "base_49h": 4294967296,
+          "cuatro_horas": 350609576
+        },
+        "logs_v1": {
+          "base_49h": 2147483648,
+          "cuatro_horas": 175304788
+        },
+        "servicios": {
+          "base_49h": 2147483648,
+          "cuatro_horas": 175304788
+        }
+      },
+      "fases": {
+        "analisis": {
+          "saldo": 12924605137,
+          "simultaneo": 72956152315
+        },
+        "captura": {
+          "saldo": 40622079771,
+          "simultaneo": 45258677681
+        },
+        "compresion": {
+          "saldo": 12924605137,
+          "simultaneo": 72956152315
+        },
+        "parada": {
+          "saldo": 39694835022,
+          "simultaneo": 46185922430
+        },
+        "traslado": {
+          "saldo": 15147605137,
+          "simultaneo": 70733152315
+        }
+      },
+      "intervalo_contrastado": {
+        "consumo_neto": 22908928,
+        "proyeccion_lineal_neto_4h_sin_tecnico": 191018277,
+        "segundos": 1727,
+        "tecnico_ya_pagado": 0
+      },
+      "libre": 111504728064,
+      "libre_necesario": 98580122927,
+      "partidas": {
+        "anillo": {
+          "bytes": 1073741824,
+          "desde": "captura"
+        },
+        "continuidad_csv_v1": {
+          "bytes": 46678658,
+          "desde": "parada"
+        },
+        "continuidad_eve_fuente": {
+          "bytes": 179346939,
+          "desde": "parada"
+        },
+        "continuidad_journal": {
+          "bytes": 350609576,
+          "desde": "parada"
+        },
+        "continuidad_logs_v1": {
+          "bytes": 175304788,
+          "desde": "parada"
+        },
+        "continuidad_servicios": {
+          "bytes": 175304788,
+          "desde": "parada"
+        },
+        "copia_transitoria": {
+          "bytes": 1073741824,
+          "desde": "captura"
+        },
+        "csv_v1": {
+          "bytes": 571813550,
+          "desde": "captura"
+        },
+        "dns": {
+          "bytes": 146996804,
+          "desde": "traslado"
+        },
+        "eve_archivo": {
+          "bytes": 2469000000,
+          "desde": "captura"
+        },
+        "eve_fuente": {
+          "bytes": 2197000000,
+          "desde": "captura"
+        },
+        "extremo": {
+          "bytes": 20258491257,
+          "desde": "traslado"
+        },
+        "imagen": {
+          "bytes": 4294971392,
+          "desde": "captura"
+        },
+        "journal": {
+          "bytes": 4294967296,
+          "desde": "captura"
+        },
+        "logs_v1": {
+          "bytes": 2147483648,
+          "desde": "captura"
+        },
+        "otros_registros": {
+          "bytes": 1073741824,
+          "desde": "traslado"
+        },
+        "pcap_gz": {
+          "bytes": 22837000000,
+          "desde": "captura"
+        },
+        "resultados_y_generador": {
+          "bytes": 2223000000,
+          "desde": "analisis"
+        },
+        "series": {
+          "bytes": 3068000000,
+          "desde": "traslado"
+        },
+        "servicios": {
+          "bytes": 2147483648,
+          "desde": "captura"
+        },
+        "ventana_y_bloques": {
+          "bytes": 2151474499,
+          "desde": "captura"
+        }
+      },
+      "pico": 72956152315,
+      "reserva": 25623970612,
+      "saldo": 12924605137,
+      "sensibilidad_8h_saldo": 11997360388,
+      "variacion_libre_v9": -87085056
+    },
+    "srvdmz": {
+      "alternativa_no_requerida": {
+        "adicional_nominal": 2147483648,
+        "reserva": 5613916324,
+        "saldo": 1906825483,
+        "util_supuestamente_adicional": 1932735283
+      },
+      "continuidad_4h": 21913099,
+      "deficit_util": 0,
+      "desglose_continuidad": {
+        "servicios": {
+          "base_49h": 268435456,
+          "cuatro_horas": 21913099
+        }
+      },
+      "fases": {
+        "analisis": {
+          "saldo": 360637256,
+          "simultaneo": 20548839812
+        },
+        "captura": {
+          "saldo": 382550355,
+          "simultaneo": 20526926713
+        },
+        "compresion": {
+          "saldo": 360637256,
+          "simultaneo": 20548839812
+        },
+        "parada": {
+          "saldo": 360637256,
+          "simultaneo": 20548839812
+        },
+        "traslado": {
+          "saldo": 360637256,
+          "simultaneo": 20548839812
+        }
+      },
+      "intervalo_contrastado": {
+        "consumo_neto": 81920,
+        "proyeccion_lineal_neto_4h_sin_tecnico": 683062,
+        "segundos": 1727,
+        "tecnico_ya_pagado": 0
+      },
+      "libre": 26136846336,
+      "libre_necesario": 25686049765,
+      "partidas": {
+        "continuidad_servicios": {
+          "bytes": 21913099,
+          "desde": "parada"
+        },
+        "extremo": {
+          "bytes": 20258491257,
+          "desde": "captura"
+        },
+        "servicios": {
+          "bytes": 268435456,
+          "desde": "captura"
+        }
+      },
+      "pico": 20548839812,
+      "reserva": 5227369268,
+      "saldo": 360637256,
+      "sensibilidad_8h_saldo": 338724157,
+      "variacion_libre_v9": -348160
+    }
+  },
+  "orden_fases": [
+    "captura",
+    "parada",
+    "traslado",
+    "analisis",
+    "compresion"
+  ],
+  "programa": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c",
+  "referencias_tasa": {
+    "bruto_por_minuto": 19077227,
+    "bruto_proyectado": 56087047380,
+    "eve_por_minuto": 360527,
+    "maximos_piloto": {
+      "dc1_pcap_jsonl": {
+        "bytes_total": 1520916,
+        "max_b_min": 19969,
+        "minuto_epoch": 1795988340,
+        "minuto_utc": "2026-11-29T21:39:00+00:00",
+        "minutos_con_bytes": 179
+      },
+      "sensor1_eve": {
+        "bytes_total": 39005866,
+        "max_b_min": 326660,
+        "minuto_epoch": 1795988700,
+        "minuto_utc": "2026-11-29T21:45:00+00:00",
+        "minutos_con_bytes": 175
+      },
+      "sensor1_pcap": {
+        "bytes_total": 950747592,
+        "max_b_min": 15433999,
+        "minuto_epoch": 1795989300,
+        "minuto_utc": "2026-11-29T21:55:00+00:00",
+        "minutos_con_bytes": 175
+      },
+      "srvdmz_pcap": {
+        "bytes_total": 133454453,
+        "max_b_min": 5504090,
+        "minuto_epoch": 1795989300,
+        "minuto_utc": "2026-11-29T21:55:00+00:00",
+        "minutos_con_bytes": 170
+      }
+    },
+    "reposo_h": {
+      "csv_v1": 3470569.6017994573,
+      "eve_v2": 8035332.448898184
+    }
+  },
+  "senales_de_revision": {
+    "en_poblacion": 8534676,
+    "extremo": 4217968,
+    "mayor_conexion": 120604
+  },
+  "sensor_puente": {
+    "continuidad": 927244749,
+    "remanente": 71955409164,
+    "retirar_esperas": 83214991360,
+    "retirar_gzip_integral": 56087000000,
+    "segundo_fichero_dns": 73498402,
+    "v10": 72956152315,
+    "v9": 211257400524
+  },
+  "tecnicos_pagados_bastion": 25493504,
+  "version": 10
+}

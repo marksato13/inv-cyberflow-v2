@@ -166,6 +166,22 @@ def evaluar(identificador: str, pruebas: Path, ejecucion: Path | None = None,
     req = REQUISITOS.get(tipo)
     larga = bool(req and req["prolongadas"]) or (lz.get("duracion_s") or 0) >= 86400 or req is None
     motivos = []
+    plan = leer(e/"presupuesto-plan.json") or {}
+    if lz.get("contencion_v10") is True or (isinstance(plan,dict) and plan.get("politica_fases")==10):
+        if __package__:
+            from . import fases_v2, guardia_cierre
+        else:
+            import fases_v2
+            import guardia_cierre
+        if (lz.get("contencion_v10") is not True or not isinstance(plan,dict)
+                or plan.get("politica_fases")!=10 or plan.get("programa_sha256")!=fases_v2.PROGRAMA):
+            motivos.append("contencion:plan_o_marca_ausentes")
+        if lz.get("programa_sha256") != fases_v2.PROGRAMA:
+            motivos.append("fuera_de_alcance:programa")
+        if (e/"referencia-fallida").exists() or not guardia_cierre.referencias(e,identificador):
+            motivos.append("contencion:referencia_no_confirmada")
+        motivos.extend(fases_v2.revisar(leer(pruebas/"calidad-copias-espejo.json"),
+                       leer(pruebas/"calidad-extremo.json"),leer(c/"contencion.json"),identificador))
     fallos = {
         "generador": ("incompleta",),
         "archivador": ("incompleta",),

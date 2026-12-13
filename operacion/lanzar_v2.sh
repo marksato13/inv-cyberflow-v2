@@ -26,7 +26,14 @@ case "$TIPO" in verificacion_dirigida|piloto_final|captura_definitiva) ;;
   *) echo "CF_TIPO_EJECUCION debe ser verificacion_dirigida, piloto_final o captura_definitiva" >&2; exit 2;; esac
 # Antes de identificador, DNS, capturas o generacion: puerta presupuestaria.
 PRESUPUESTO_ARG=()
+CONTENCION=""
+DNS_LIMITES=""
+REF_LIMITES=()
 if [ "$TIPO" = captura_definitiva ]; then
+  [[ "$TAG" =~ ^[A-Z0-9-]+$ ]] || exit 2
+  CONTENCION=--contencion-v10
+  DNS_LIMITES="--property=LimitFSIZE=73498402 --property=TimeoutStopSec=15 --property=KillMode=control-group"
+  REF_LIMITES=(--contencion-v10)
   : "${CF_PRESUPUESTO_PLAN:?plan presupuestario validado obligatorio}"
   python3 "$B/operacion/presupuesto_vivo.py" "$CF_PRESUPUESTO_PLAN" || exit 4
   PRESUPUESTO_ARG=(--presupuesto-plan "$CF_PRESUPUESTO_PLAN")
@@ -56,12 +63,15 @@ PRESUPUESTO
   PRESUPUESTO_SHA=$(sha256sum "$E/presupuesto-plan.json" | cut -c1-64)
   printf '%s\n' "$PRESUPUESTO_SHA" > "$E/presupuesto-plan.sha256"
   python3 "$B/operacion/plan_cierre.py" "$E/presupuesto-plan.json" --sha256 "$PRESUPUESTO_SHA" >/dev/null
-  PRESUPUESTO_ARG=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA")
+  PRESUPUESTO_ARG=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA" --contencion-v10)
 fi
 
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/lanzamiento.jsonl"; }
 DUR=$(python3 -c "import json,sys;print(int(json.load(open(sys.argv[1]))['duracion_s']))" "$B/programas/$PROG")
 SHA=$(sha256sum "$B/programas/$PROG" | cut -c1-64)
+if [ -n "$CONTENCION" ]; then
+  python3 "$B/operacion/fases_v2.py" "$E/presupuesto-plan.json" "$SHA" || exit 4
+fi
 CONTROL_TIEMPO_DIR=""
 if [ "$TIPO" = verificacion_dirigida ] && [ "$PROG" = diagnostico-c10-60m.json ]; then
   CONTROL_TIEMPO_DIR=${CF_CONTROL_TIEMPO_C10_DIR:-}
@@ -96,11 +106,27 @@ deshacer() { log deshacer "$1"
       >> "$E/control-temporal-cancelacion.txt" 2>&1 || true
     cp -a "$CONTROL_TIEMPO_DIR" "$E/control-temporal-c10-$(date -u +%Y%m%dT%H%M%SZ)" 2>/dev/null || true
   fi
-  [ -f "$E/sondeo-span.pid" ] && kill -TERM "$(cat "$E/sondeo-span.pid")" 2>/dev/null || true
-  [ -f "$E/referencias.pid" ] && kill -TERM "$(cat "$E/referencias.pid")" 2>/dev/null || true
+  if [ -n "$CONTENCION" ]; then
+    for obs in sondeo-span referencias; do
+      if [ -f "$E/$obs.pid" ]; then
+        python3 "$B/operacion/guardia_cierre.py" "$E" "$obs" || log intervencion "$obs sin confirmar"
+      fi
+    done
+  else
+    [ -f "$E/sondeo-span.pid" ] && kill -TERM "$(cat "$E/sondeo-span.pid")" 2>/dev/null || true
+    [ -f "$E/referencias.pid" ] && kill -TERM "$(cat "$E/referencias.pid")" 2>/dev/null || true
+  fi
   $SSH dcadmin@10.10.10.20 "sudo -n systemctl stop cf-v2-dns-${ID,,}" 2>/dev/null || true
-  $SSH srvdmz "sudo -n pkill -INT -f '[t]cpdump .* -w $EXT/$ID.pcap'" 2>/dev/null || true
-  $SSH sensor1 "pkill -TERM -f '[a]rchivar_v2.py --ejecucion $ID'" 2>/dev/null || true
+  if [ -n "$CONTENCION" ]; then
+    $SSH srvdmz "sudo -n systemctl stop cf-v2-ext-${ID,,}" || log intervencion "extremo sin confirmar"
+    $SSH sensor1 "touch $S1/capturas/$ID/PARAR" || log intervencion "archivador sin confirmar"
+    touch "$E/referencia-fallida"
+    log candado "retenido por aborto sin recibos de fin"
+    exit 1
+  else
+    $SSH srvdmz "sudo -n pkill -INT -f '[t]cpdump .* -w $EXT/$ID.pcap'" 2>/dev/null || true
+    $SSH sensor1 "pkill -TERM -f '[a]rchivar_v2.py --ejecucion $ID'" 2>/dev/null || true
+  fi
   python3 "$B/operacion/transferir.py" candado quitar "$ID" >/dev/null 2>&1 || true
   exit 1; }
 
@@ -122,15 +148,20 @@ log relojes "srvdmz y dc1"
 bash "$B/operacion/contadores_lab.sh" "$E/contadores-lab-inicio.txt" >/dev/null; log contadores inicio
 
 # 4. Registro DNS independiente en DC1 (unidad transitoria con tope de vida)
-$SSH dcadmin@10.10.10.20 "sudo -n mkdir -p /var/log/cyberflow-v2 && sudo -n systemd-run --unit=cf-v2-dns-${ID,,} --property=RuntimeMaxSec=$((DUR + 3600)) /usr/bin/python3 $DC/servidor/registro_dns_v2.py --interfaz ens224 --salida /var/log/cyberflow-v2/dns-$ID.jsonl --pcap /var/log/cyberflow-v2/dns-$ID.pcap --poblacion $POBL" \
+$SSH dcadmin@10.10.10.20 "sudo -n mkdir -p /var/log/cyberflow-v2 && sudo -n systemd-run --unit=cf-v2-dns-${ID,,} $DNS_LIMITES --property=RuntimeMaxSec=$((DUR + 3600)) /usr/bin/python3 $DC/servidor/registro_dns_v2.py --interfaz ens224 --salida /var/log/cyberflow-v2/dns-$ID.jsonl --pcap /var/log/cyberflow-v2/dns-$ID.pcap --poblacion $POBL" \
   || deshacer "no arrancó el registro DNS"
 log registro_dns "cf-v2-dns-${ID,,}"
 
 # 4a. Referencia independiente en el extremo: tcpdump en srv-dmz (ens35), solo población <-> srv-dmz
 # HTTP/HTTPS, sin recorte (-s 0), escritura sin búfer (-U). Se para en cerrar_v2.sh (SIGINT: escribe
 # sus estadísticas de descartes del núcleo en el .log); cerrar_v2 calcula el sha256 y lo contrasta.
-$SSH srvdmz "mkdir -p $EXT; sudo -n setsid nohup tcpdump -i ens35 -n -s 0 -U -w $EXT/$ID.pcap '$FILTRO_EXT' > $EXT/$ID.log 2>&1 < /dev/null &" \
-  || deshacer "no arrancó la captura del extremo"
+if [ -n "$CONTENCION" ]; then
+  $SSH srvdmz "mkdir -p $EXT && test ! -e $EXT/$ID.pcap && sudo -n systemd-run --unit=cf-v2-ext-${ID,,} --property=RuntimeMaxSec=$((DUR+3600)) --property=LimitFSIZE=20258491257 --property=TimeoutStopSec=15 --property=KillSignal=SIGINT --property=KillMode=control-group /usr/bin/tcpdump -i ens35 -n -s 0 -U -w $EXT/$ID.pcap '$FILTRO_EXT'" \
+    || deshacer "no se pudo limitar la referencia"
+else
+  $SSH srvdmz "mkdir -p $EXT; sudo -n setsid nohup tcpdump -i ens35 -n -s 0 -U -w $EXT/$ID.pcap '$FILTRO_EXT' > $EXT/$ID.log 2>&1 < /dev/null &" \
+    || deshacer "no arrancó la captura del extremo"
+fi
 sleep 2
 $SSH srvdmz "pgrep -f '[t]cpdump .* -w $EXT/$ID.pcap' >/dev/null" || deshacer "la captura del extremo no sigue viva: $($SSH srvdmz "cat $EXT/$ID.log" 2>&1)"
 log extremo "srvdmz $EXT/$ID.pcap filtro=poblacion<->10.10.30.10:80/443"
@@ -152,7 +183,11 @@ while [ "$(date +%s)" -lt $((T_SONDEO + MARGEN_PREVIO_ARCH_S + 5 + 3)) ]; do sle
 
 # 5. Archivador en Sensor1 (EVE + PCAP comprimido, parada por espacio)
 # (el & solo debe afectar al archivador: con «a && b && c &» ssh espera a la subcapa y no regresa)
-$SSH sensor1 "mkdir -p $S1/capturas; cd $S1/codigo/captura; setsid nohup python3 archivar_v2.py --ejecucion $ID --hasta-epoch 0 --hasta-max-epoch $TOPE_INICIAL --margen-final-s 15 --margen-previo $MARGEN_PREVIO_ARCH_S --eve /var/log/suricata/v2/eve.json --libre-minimo-gb 4 > $S1/capturas/archivador-$ID.txt 2>&1 < /dev/null &" \
+ARCH_CMD=archivar_v2.py
+if [ -n "$CONTENCION" ]; then
+  ARCH_CMD="../operacion/contencion_v2.py --activar-antes $((T_ARCH+3600)) --tope $TOPE_INICIAL --"
+fi
+$SSH sensor1 "mkdir -p $S1/capturas; cd $S1/codigo/captura; setsid nohup python3 $ARCH_CMD --ejecucion $ID --hasta-epoch 0 --hasta-max-epoch $TOPE_INICIAL --margen-final-s 15 --margen-previo $MARGEN_PREVIO_ARCH_S --eve /var/log/suricata/v2/eve.json --libre-minimo-gb 4 > $S1/capturas/archivador-$ID.txt 2>&1 < /dev/null &" \
   || deshacer "no arrancó el archivador"
 for i in $(seq 1 30); do
   st=$($SSH sensor1 "cat $S1/capturas/$ID/estado.json 2>/dev/null" || true)
@@ -205,7 +240,7 @@ log archivador "ok confirmado=$T_CONF inicio=$INI tope=$TOPE"
 # generación y espacio libre, cada 20 s. Con poco espacio para la captura de esa referencia
 # (SIGINT) y la declara incompleta; cerrar_v2.sh la para antes de parar las referencias.
 setsid nohup python3 "$B/operacion/vigilar_referencias.py" vigilar --ejecucion "$ID" \
-  --salida "$E/referencias.jsonl" --pid "$E/referencias.pid" \
+  --salida "$E/referencias.jsonl" --pid "$E/referencias.pid" "${REF_LIMITES[@]}" \
   --generador-desde "$INI" --generador-hasta "$FIN_GEN" --hasta-epoch $((TOPE + 900)) \
   > "$E/referencias-salida.txt" 2>&1 < /dev/null &
 for i in $(seq 1 20); do
@@ -231,8 +266,10 @@ fi
 # La preparacion puede haber consumido espacio: revalidar inmediatamente antes de generar.
 if [ "$TIPO" = captura_definitiva ]; then
   python3 "$B/operacion/presupuesto_vivo.py" "$E/presupuesto-plan.json" || deshacer "presupuesto insuficiente antes de generacion"
+  test ! -e "$E/referencia-fallida" || deshacer "referencia insuficiente"
+  $SSH sensor1 "test ! -e $S1/capturas/$ID/contencion.json && touch $S1/capturas/$ID/PERMISO_ARCHIVO" || deshacer "fallo al activar contención"
 fi
-r=$($SSH clientes "python3 $CL/codigo/operacion/v2ctl.py iniciar --programa $CL/codigo/programas/$PROG --ejecucion $ID --requiere-permiso --sondas-previas $SONDAS --margen-sonda-s $MARGEN_SONDA_S") \
+r=$($SSH clientes "python3 $CL/codigo/operacion/v2ctl.py iniciar $CONTENCION --programa $CL/codigo/programas/$PROG --ejecucion $ID --requiere-permiso --sondas-previas $SONDAS --margen-sonda-s $MARGEN_SONDA_S") \
   || deshacer "v2ctl iniciar: $r"
 log generador "$r"
 
@@ -251,6 +288,7 @@ python3 - "$E" "$ID" "$PROG" "$SHA" "$T_ARCH" "$T_CONF" "$INI" "$FIN_GEN" "$FIN"
 import json, sys
 e, i, p, sha, ta, conf, ini, fin_gen, fin, tope, dur, retraso, ver, margen, no_antes, ext, tipo, control = sys.argv[1:]
 json.dump({"ejecucion": i, "tipo_ejecucion": tipo, "programa": p, "programa_sha256": sha, "codigo_version": ver,
+           "contencion_v10": tipo == "captura_definitiva",
            "control_temporal_c10": control or None,
            "planificado": {"archivador_desde_epoch": int(ta), "generador_inicio_epoch": int(ini),
                            "generador_fin_epoch": int(fin_gen), "captura_hasta_epoch": int(fin),

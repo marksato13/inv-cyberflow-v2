@@ -12,6 +12,7 @@ import hashlib
 import ipaddress
 import json
 import math
+import os
 import pickle
 import sqlite3
 import sys
@@ -301,8 +302,10 @@ def procesar(archivo: Path, salida: Path, poblacion: set[str], fronteras: list[f
     eventos = deque()
     vistos = set()
     ultimos = {}
-    filas_temporales = salida / ".filas-v2.jsonl"
-    estado_path = salida / ".estado-v2.sqlite"
+    cuota = os.environ.get("CF_AUXILIAR_V10")
+    aux = Path(tempfile.mkdtemp(dir=cuota,prefix="extraer-")) if cuota else salida
+    filas_temporales = aux / ".filas-v2.jsonl"
+    estado_path = aux / ".estado-v2.sqlite"
     if estado_path.exists():
         estado_path.unlink()
     estado = sqlite3.connect(estado_path)
@@ -358,7 +361,7 @@ def procesar(archivo: Path, salida: Path, poblacion: set[str], fronteras: list[f
                 estado.execute("DELETE FROM %s WHERE ts < ?" % tabla, (anchor - horizonte_s - 1,))
             observaciones = atribuir_con_estado(paquetes, estado, piso, anchor, bloque, horizonte_s, estado_modo)
             observaciones = [o for o in observaciones if o.entity_ip in poblacion]
-            with tempfile.NamedTemporaryFile(mode="w", suffix=".json", encoding="utf-8", dir=salida, delete=False) as ef:
+            with tempfile.NamedTemporaryFile(mode="w", suffix=".json", encoding="utf-8", dir=aux, delete=False) as ef:
                 ef.writelines(line for _, line in eventos)
                 eve_tmp = Path(ef.name)
             try:
@@ -404,6 +407,8 @@ def procesar(archivo: Path, salida: Path, poblacion: set[str], fronteras: list[f
     filas_temporales.unlink()
     estado.close()
     estado_path.unlink()
+    if cuota:
+        aux.rmdir()  # solo si terminó y no queda ningún parcial
     inventario_out = []
     for ip, item in sorted(inventario.items(), key=lambda kv: ipaddress.ip_address(kv[0])):
         if ip in poblacion:

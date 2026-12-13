@@ -1,0 +1,29 @@
+{
+  "alcance": {
+    "eventos": 6,
+    "salida_historica_identica": true
+  },
+  "dictamen_negativo": "no_aprobada",
+  "extraccion": {
+    "parcial_intacto": true,
+    "sha256": "3ce0b8571325313dcd388c791614b030e8586432dccd96ee06fdbc6fde5f2163"
+  },
+  "fronteras": [
+    "sensor1:espacio_insuficiente",
+    "bastion-datos:espacio_insuficiente",
+    "bastion-raiz:espacio_insuficiente",
+    "srvdmz:espacio_insuficiente",
+    "dc1:espacio_insuficiente",
+    "clientes:espacio_insuficiente",
+    "sensor1:reserva_cierre",
+    "faltan_montajes"
+  ],
+  "python": "3.13.5",
+  "rotacion": {
+    "bytes": 950,
+    "exceso_cola_rechazado": true,
+    "gz": 296,
+    "sha256": "de6c4dfdf17f2e0cc6d63918f58c8ed4830dc07f7f9369aa07ba35ac6703a5b4"
+  },
+  "solo_unidad_propia": true
+}
