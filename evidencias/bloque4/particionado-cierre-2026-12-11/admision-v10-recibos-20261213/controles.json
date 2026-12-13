@@ -1,0 +1,200 @@
+{
+  "antes": 1797170599.2994304,
+  "fin": 1797170599.7220812,
+  "h": {
+    "ensayar_instalado.py": "3155e215bc1d53cdeb0c94332739cca31904feb58cab0883381abfa8cd28efb4",
+    "plantilla.json": "b0e8ba8ee59894b781496ba7e4ba9d4bb436429a86ed12ec5657fbc5372965c3",
+    "unidades.json": "4f7a9a3c0895542ed2473cbbba3de99e52fadb25bee9e18304464605e707a100"
+  },
+  "limite": 240,
+  "python": "3.13.5",
+  "rc": 0,
+  "resultado": {
+    "consumidores": {
+      "lanzador": "18ea010422bf1e6eae73d7f6b3fc85de73b0502917097a44ae503fcb3c390e06",
+      "monitor": "18ea010422bf1e6eae73d7f6b3fc85de73b0502917097a44ae503fcb3c390e06",
+      "plan_cierre": "18ea010422bf1e6eae73d7f6b3fc85de73b0502917097a44ae503fcb3c390e06",
+      "referencias": "18ea010422bf1e6eae73d7f6b3fc85de73b0502917097a44ae503fcb3c390e06",
+      "vigia": "18ea010422bf1e6eae73d7f6b3fc85de73b0502917097a44ae503fcb3c390e06"
+    },
+    "crecimiento": {
+      "bastion-datos": {
+        "ausente": [
+          "bastion-datos:medicion_ausente"
+        ],
+        "equipo": [
+          "bastion-datos:montaje_cambio"
+        ],
+        "fondo": [
+          "bastion-datos:crecimiento_no_atribuido",
+          "bastion-datos:crecimiento_excesivo"
+        ],
+        "reserva": [
+          "bastion-datos:crecimiento_no_atribuido",
+          "bastion-datos:espacio_insuficiente",
+          "bastion-datos:crecimiento_excesivo"
+        ],
+        "tasa": [
+          "bastion-datos:crecimiento_excesivo"
+        ]
+      },
+      "bastion-raiz": {
+        "ausente": [
+          "bastion-raiz:medicion_ausente"
+        ],
+        "equipo": [
+          "bastion-raiz:montaje_cambio"
+        ],
+        "fondo": [
+          "bastion-raiz:crecimiento_no_atribuido",
+          "bastion-raiz:crecimiento_excesivo"
+        ],
+        "reserva": [
+          "bastion-raiz:crecimiento_no_atribuido",
+          "bastion-raiz:espacio_insuficiente",
+          "bastion-raiz:crecimiento_excesivo"
+        ],
+        "tasa": [
+          "bastion-raiz:crecimiento_excesivo"
+        ]
+      },
+      "clientes": {
+        "ausente": [
+          "clientes:medicion_ausente"
+        ],
+        "equipo": [
+          "clientes:montaje_cambio"
+        ],
+        "fondo": [
+          "clientes:crecimiento_no_atribuido",
+          "clientes:crecimiento_excesivo"
+        ],
+        "reserva": [
+          "clientes:crecimiento_no_atribuido",
+          "clientes:espacio_insuficiente",
+          "clientes:crecimiento_excesivo"
+        ],
+        "tasa": [
+          "clientes:crecimiento_excesivo"
+        ]
+      },
+      "dc1": {
+        "ausente": [
+          "dc1:medicion_ausente"
+        ],
+        "equipo": [
+          "dc1:montaje_cambio"
+        ],
+        "fondo": [
+          "dc1:crecimiento_no_atribuido",
+          "dc1:crecimiento_excesivo"
+        ],
+        "reserva": [
+          "dc1:crecimiento_no_atribuido",
+          "dc1:espacio_insuficiente",
+          "dc1:crecimiento_excesivo"
+        ],
+        "tasa": [
+          "dc1:crecimiento_excesivo"
+        ]
+      },
+      "sensor1": {
+        "ausente": [
+          "sensor1:medicion_ausente"
+        ],
+        "equipo": [
+          "sensor1:montaje_cambio"
+        ],
+        "fondo": [
+          "sensor1:crecimiento_no_atribuido",
+          "sensor1:crecimiento_excesivo"
+        ],
+        "reserva": [
+          "sensor1:crecimiento_no_atribuido",
+          "sensor1:espacio_insuficiente",
+          "sensor1:crecimiento_excesivo"
+        ],
+        "tasa": [
+          "sensor1:crecimiento_excesivo"
+        ]
+      },
+      "srvdmz": {
+        "ausente": [
+          "srvdmz:medicion_ausente"
+        ],
+        "equipo": [
+          "srvdmz:montaje_cambio"
+        ],
+        "fondo": [
+          "srvdmz:crecimiento_no_atribuido",
+          "srvdmz:crecimiento_excesivo"
+        ],
+        "reserva": [
+          "srvdmz:crecimiento_no_atribuido",
+          "srvdmz:espacio_insuficiente",
+          "srvdmz:crecimiento_excesivo"
+        ],
+        "tasa": [
+          "srvdmz:crecimiento_excesivo"
+        ]
+      }
+    },
+    "guardia_recibos": true,
+    "identificador_tecnico": "V2-TECNICA-20261213T000000Z",
+    "monitor": {
+      "ausente": {
+        "alerta": false,
+        "detener": true,
+        "motivos": [
+          "srvdmz:sin_medicion_o_dispositivo",
+          "dc1:sin_medicion_o_dispositivo",
+          "clientes:sin_medicion_o_dispositivo"
+        ],
+        "rc": 4,
+        "segundos": 24.0
+      },
+      "aviso": {
+        "alerta": true,
+        "detener": false,
+        "motivos": [],
+        "rc": 0,
+        "segundos": 12600.0
+      },
+      "normal": {
+        "alerta": false,
+        "detener": false,
+        "motivos": [],
+        "rc": 0,
+        "segundos": 12599.0
+      },
+      "plazo": {
+        "alerta": true,
+        "detener": true,
+        "motivos": [
+          "cuatro_horas_agotadas"
+        ],
+        "rc": 4,
+        "segundos": 14400.0
+      },
+      "reserva": {
+        "alerta": false,
+        "detener": true,
+        "motivos": [
+          "bastion-raiz:reserva_en_riesgo"
+        ],
+        "rc": 4,
+        "segundos": 24.0
+      }
+    },
+    "plantilla": "b0e8ba8ee59894b781496ba7e4ba9d4bb436429a86ed12ec5657fbc5372965c3",
+    "rechazo_sha": {
+      "monitor": true,
+      "plan_cierre": true,
+      "referencias": true,
+      "vigia_ajena": true,
+      "vigia_ausente": true
+    },
+    "sha256": "18ea010422bf1e6eae73d7f6b3fc85de73b0502917097a44ae503fcb3c390e06",
+    "veto_lanzador": true
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "bastion": {
+    "archivos": {
+      "operacion/cerrar_v2.sh": {
+        "antes": {
+          "gid": 1000,
+          "modo": "0o644",
+          "sha256": "4478550929774039066f81fb7ac3f33a00e4f2054ee8bc15676989d44610044f",
+          "uid": 1000
+        },
+        "destino": {
+          "gid": 1000,
+          "modo": "0o644",
+          "sha256": "aaec568350ccc83bc2f7a22f6cfe3a1b786f7101935c306e49a36a86348a2d8f",
+          "uid": 1000
+        }
+      },
+      "operacion/recibo_unidad_v10.py": {
+        "antes": {
+          "gid": 1000,
+          "modo": "0o644",
+          "sha256": "c98ce2e1b4023e92e41f0c989c319f7897689e117dae62bd869e71f19a3ac8f3",
+          "uid": 1000
+        },
+        "destino": {
+          "gid": 1000,
+          "modo": "0o644",
+          "sha256": "315aaad26264e8f3b2c977b5b9b9f6729fbf16c1c59d50d1bed49d5007685ed7",
+          "uid": 1000
+        }
+      },
+      "operacion/vigia_v2.py": {
+        "antes": {
+          "gid": 1000,
+          "modo": "0o644",
+          "sha256": "c60ddd47a04d46e3be03a4075e3ed189179b9571b8aff989263dfaefce28cf6e",
+          "uid": 1000
+        },
+        "destino": {
+          "gid": 1000,
+          "modo": "0o644",
+          "sha256": "54a09b4ad73d5f801cf8b4470531b7f8f33b96916e2dcb9e4acdd42ab2421ad2",
+          "uid": 1000
+        }
+      }
+    },
+    "commit": "4803be70f9d5d8ac4c735c24ec644dfe8a843c14",
+    "dependencias_intactas": true,
+    "epoca": 1797170310.5446258,
+    "equipo": "bastion",
+    "ok": true,
+    "respaldo": "V10-4803be70f9d5"
+  },
+  "dc1": {
+    "antes": null,
+    "argumentos_ausentes_rechazados": true,
+    "epoca": 1797170284.9821525,
+    "gid": 0,
+    "modo": "0o755",
+    "raiz_modo": "0o700",
+    "revision": "4803be70f9d5d8ac4c735c24ec644dfe8a843c14",
+    "rol": "dc1",
+    "sha256": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713",
+    "uid": 0
+  },
+  "srvdmz": {
+    "antes": null,
+    "argumentos_ausentes_rechazados": true,
+    "epoca": 1797170285.5962627,
+    "gid": 0,
+    "modo": "0o755",
+    "raiz_modo": "0o700",
+    "revision": "4803be70f9d5d8ac4c735c24ec644dfe8a843c14",
+    "rol": "srvdmz",
+    "sha256": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713",
+    "uid": 0
+  }
+}

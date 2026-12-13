@@ -1,0 +1,130 @@
+{
+  "antes": {
+    "auxiliar": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713",
+    "esperado": {
+      "activa_final": "inactive",
+      "grupo_vacio": true,
+      "identidad": true,
+      "pid_ausente": true,
+      "rc": 0,
+      "signal": 15
+    },
+    "hashes": {
+      "recibo_unidad_v10.py": "315aaad26264e8f3b2c977b5b9b9f6729fbf16c1c59d50d1bed49d5007685ed7",
+      "unidad_b1.py": "2ea64f84c348b9b779f77b1601e88bf739b619dffde27d2010f6d0de33714f49"
+    },
+    "inicio": 1797170334.1733718,
+    "limite_s": 240,
+    "revision": "4803be70f9d5d8ac4c735c24ec644dfe8a843c14",
+    "rol": "dc1"
+  },
+  "fin": 1797170338.6133857,
+  "rc_observador": 0,
+  "tecnica": {
+    "copia_fin": "d91a5ef15c02bf0c2fb71cbe4af7686d8c30c2a2ab414611217940061b9bc057",
+    "copia_inicio": "48de2375eb5a094c78aad1eac01beb5dd13d1176a00d2ae07401e73fa617637d",
+    "creada": true,
+    "directo_error": "Call failed: Access denied",
+    "directo_rc": 1,
+    "eventos": [
+      "READY 68931 73498402",
+      "SIGNAL 15 68931"
+    ],
+    "fin": {
+      "ActiveState": "inactive",
+      "ExecMainCode": "1",
+      "ExecMainPID": "68931",
+      "ExecMainStatus": "0",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "Result": "success"
+    },
+    "grupo_vacio": true,
+    "inicio": {
+      "ActiveState": "active",
+      "ControlGroup": "/system.slice/cf-v2-dns-tecnica-20261213-b1.service",
+      "InvocationID": "6c36e284cf064be7a4438d8680f9a3e0",
+      "KillMode": "control-group",
+      "KillSignal": "15",
+      "LimitFSIZE": "73498402",
+      "MainPID": "68931",
+      "RuntimeMaxUSec": "2d 2h",
+      "TimeoutStopUSec": "15s",
+      "User": "1000"
+    },
+    "monotono_inicio": 216304.031974233,
+    "muestras": [
+      {
+        "bloques": 637091,
+        "fd": 0,
+        "libre": 35088285696,
+        "s": 0.06239765899954364
+      },
+      {
+        "bloques": 637091,
+        "fd": 3,
+        "libre": 35088285696,
+        "s": 1.062912668014178
+      },
+      {
+        "bloques": 637091,
+        "fd": 3,
+        "libre": 35088285696,
+        "s": 2.0633552680083085
+      },
+      {
+        "bloques": 637093,
+        "fd": 0,
+        "libre": 35088277504,
+        "s": 4.350701511022635
+      }
+    ],
+    "ok": true,
+    "pid_ausente": true,
+    "pid_inicial": 68931,
+    "recibo": {
+      "antes": 1797170337.4236856,
+      "auxiliar_sha256": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713",
+      "comprobado": 1797170337.4898453,
+      "fin": {
+        "ActiveState": "inactive",
+        "ExecMainCode": "1",
+        "ExecMainPID": "68931",
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "MainPID": "0",
+        "Result": "success"
+      },
+      "fin_sha256": "d91a5ef15c02bf0c2fb71cbe4af7686d8c30c2a2ab414611217940061b9bc057",
+      "grupo_vacio": true,
+      "inicio": {
+        "ActiveState": "active",
+        "ControlGroup": "/system.slice/cf-v2-dns-tecnica-20261213-b1.service",
+        "Id": "cf-v2-dns-tecnica-20261213-b1.service",
+        "InvocationID": "6c36e284cf064be7a4438d8680f9a3e0",
+        "KillMode": "control-group",
+        "KillSignal": "15",
+        "LimitFSIZE": "73498402",
+        "LoadState": "loaded",
+        "MainPID": "68931",
+        "Transient": "yes",
+        "User": "1000"
+      },
+      "inicio_sha256": "48de2375eb5a094c78aad1eac01beb5dd13d1176a00d2ae07401e73fa617637d",
+      "invocacion": "6c36e284cf064be7a4438d8680f9a3e0",
+      "liberada": 1797170337.490753,
+      "ok": true,
+      "pid": 68931,
+      "pid_ausente": true,
+      "ref_rc": 1,
+      "retenida": 1797170337.4413626,
+      "senal": 15,
+      "stop_rc": 0,
+      "unidad": "cf-v2-dns-tecnica-20261213-b1.service"
+    },
+    "rol": "dc1",
+    "segundos": 4.350972548010759,
+    "unidad": "cf-v2-dns-tecnica-20261213-b1.service",
+    "version": "257"
+  }
+}

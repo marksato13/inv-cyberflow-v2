@@ -1,6 +1,12 @@
 # Dictamen único de preparación de las 49 h
 
-## Vigente · 13 de diciembre de 2026, 07:32 de Lima
+## Vigente · 13 de diciembre de 2026, 09:03 de Lima
+
+**BLOQUEADO para solicitar autorización de las 49 h.** La única dependencia pendiente es la cuota física de Sensor1. Falta verificar su preasignación, montaje y pago real y vincularlos al contrato común. [Admisión y parada](admision-v10-recibos-20261213/README.md) · [Presupuesto](admision-v10-recibos-20261213/presupuesto.json) · [Controles instalados](admision-v10-recibos-20261213/controles.json) · [Reproducción](admision-v10-recibos-20261213/REPRODUCCION.md).
+
+Se acreditaron por separado el fin técnico de Clientes, los dos recibos de unidades y la vigilancia del cierre. Quedan intactos los antecedentes, sin nueva hora ni tráfico experimental. La autorización para 49 h sigue pendiente de una decisión posterior.
+
+## Histórico · 13 de diciembre de 2026, 07:32 de Lima
 
 **BLOQUEADO para solicitar autorización de las 49 h.** [Admisión V10](admision-v10-20261213/README.md) · [Presupuesto vigente](admision-v10-20261213/saldo.json) · [Verificación](admision-v10-20261213/REPRODUCCION.md) · [Conservación](admision-v10-20261213/CUSTODIA.md).
 

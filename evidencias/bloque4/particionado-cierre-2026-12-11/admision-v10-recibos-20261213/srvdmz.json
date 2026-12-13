@@ -1,0 +1,130 @@
+{
+  "antes": {
+    "auxiliar": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713",
+    "esperado": {
+      "activa_final": "inactive",
+      "grupo_vacio": true,
+      "identidad": true,
+      "pid_ausente": true,
+      "rc": 0,
+      "signal": 2
+    },
+    "hashes": {
+      "recibo_unidad_v10.py": "315aaad26264e8f3b2c977b5b9b9f6729fbf16c1c59d50d1bed49d5007685ed7",
+      "unidad_b1.py": "2ea64f84c348b9b779f77b1601e88bf739b619dffde27d2010f6d0de33714f49"
+    },
+    "inicio": 1797170334.2846363,
+    "limite_s": 240,
+    "revision": "4803be70f9d5d8ac4c735c24ec644dfe8a843c14",
+    "rol": "srvdmz"
+  },
+  "fin": 1797170338.7175386,
+  "rc_observador": 0,
+  "tecnica": {
+    "copia_fin": "aa2f388f121283e3644bef5469c1a213f7b8262161381e7372441438c33de835",
+    "copia_inicio": "66e14f5d5f3522c827e829660771e8587a565789db58dc681959689ed5d695b3",
+    "creada": true,
+    "directo_error": "Call failed: Interactive authentication required.",
+    "directo_rc": 1,
+    "eventos": [
+      "READY 133954 20258491257",
+      "SIGNAL 2 133954"
+    ],
+    "fin": {
+      "ActiveState": "inactive",
+      "ExecMainCode": "1",
+      "ExecMainPID": "133954",
+      "ExecMainStatus": "0",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "Result": "success"
+    },
+    "grupo_vacio": true,
+    "inicio": {
+      "ActiveState": "active",
+      "ControlGroup": "/system.slice/cf-v2-ext-tecnica-20261213-b1.service",
+      "InvocationID": "0398cef69b6f48a684e1eb9b401bc1c0",
+      "KillMode": "control-group",
+      "KillSignal": "2",
+      "LimitFSIZE": "20258491257",
+      "MainPID": "133954",
+      "RuntimeMaxUSec": "2d 2h",
+      "TimeoutStopUSec": "15s",
+      "User": "1000"
+    },
+    "monotono_inicio": 224859.669789766,
+    "muestras": [
+      {
+        "bloques": 1804738,
+        "fd": 0,
+        "libre": 26127286272,
+        "s": 0.053434178000316024
+      },
+      {
+        "bloques": 1804738,
+        "fd": 3,
+        "libre": 26127286272,
+        "s": 1.0539876150141936
+      },
+      {
+        "bloques": 1804738,
+        "fd": 3,
+        "libre": 26127286272,
+        "s": 2.054489176021889
+      },
+      {
+        "bloques": 1804742,
+        "fd": 0,
+        "libre": 26127269888,
+        "s": 4.346826552995481
+      }
+    ],
+    "ok": true,
+    "pid_ausente": true,
+    "pid_inicial": 133954,
+    "recibo": {
+      "antes": 1797170337.5241044,
+      "auxiliar_sha256": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713",
+      "comprobado": 1797170337.5889843,
+      "fin": {
+        "ActiveState": "inactive",
+        "ExecMainCode": "1",
+        "ExecMainPID": "133954",
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "MainPID": "0",
+        "Result": "success"
+      },
+      "fin_sha256": "aa2f388f121283e3644bef5469c1a213f7b8262161381e7372441438c33de835",
+      "grupo_vacio": true,
+      "inicio": {
+        "ActiveState": "active",
+        "ControlGroup": "/system.slice/cf-v2-ext-tecnica-20261213-b1.service",
+        "Id": "cf-v2-ext-tecnica-20261213-b1.service",
+        "InvocationID": "0398cef69b6f48a684e1eb9b401bc1c0",
+        "KillMode": "control-group",
+        "KillSignal": "2",
+        "LimitFSIZE": "20258491257",
+        "LoadState": "loaded",
+        "MainPID": "133954",
+        "Transient": "yes",
+        "User": "1000"
+      },
+      "inicio_sha256": "66e14f5d5f3522c827e829660771e8587a565789db58dc681959689ed5d695b3",
+      "invocacion": "0398cef69b6f48a684e1eb9b401bc1c0",
+      "liberada": 1797170337.5900743,
+      "ok": true,
+      "pid": 133954,
+      "pid_ausente": true,
+      "ref_rc": 1,
+      "retenida": 1797170337.5383127,
+      "senal": 2,
+      "stop_rc": 0,
+      "unidad": "cf-v2-ext-tecnica-20261213-b1.service"
+    },
+    "rol": "srvdmz",
+    "segundos": 4.346961346018361,
+    "unidad": "cf-v2-ext-tecnica-20261213-b1.service",
+    "version": "255"
+  }
+}

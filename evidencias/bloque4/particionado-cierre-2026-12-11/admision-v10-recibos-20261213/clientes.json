@@ -1,0 +1,1321 @@
+{
+  "antes": {
+    "caso": "ADMISION-V10-20261213-B1",
+    "esperado": {
+      "antes_de": 116,
+      "desde": 105,
+      "estable": 10,
+      "estado": "incompleta",
+      "max_bytes": 1048576,
+      "motivo": "sin_permiso_captura",
+      "rc_hijo": -9,
+      "rc_tutor": 0,
+      "residuos": 0
+    },
+    "inicio": 1797169906.26635,
+    "limite": 240,
+    "python": "3.12.3",
+    "red": "seccomp sin socket ni conexion",
+    "rol": "clientes",
+    "sha256": "f64d8f110f3f7f25e83b7c7f268b7fb44de8f696d058dbeff197f38a0dc4a3c7",
+    "versiones": {
+      "generador/clientes_lab_v2.py": "4e54513d195f4289854b2d2cdba591a9db6a1ae596d2d7f8e31154638ae4448d",
+      "generador/programa.py": "4c86bdda6203d181d83b052a755f37b781e14ac7ffdb53b98e84b65cea013b2e",
+      "generador/transacciones.py": "7eef88868e5e407bd1e65e4ceba319324253888eeb90013edae90708ba8e36a1",
+      "operacion/contencion_v2.py": "dfb1fd95c560ec73283473bde403838e5852c2454edef3a6007ce52cd4feb192",
+      "operacion/v2ctl.py": "c1e3adccdf76da026de6add0b2f56b60d83c40182874fb2c404decb064c4a64f",
+      "programas/captura-49h.json": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c"
+    }
+  },
+  "ausencia": {
+    "P1": true,
+    "supervisor": true
+  },
+  "fin": {
+    "codigos": {
+      "P1": -9
+    },
+    "ejecucion": "doble",
+    "entorno_fin": {},
+    "estado": "incompleta",
+    "ficheros": {
+      "inventario.jsonl": "a25197140c34550ff0777cc7a8cdf46cee30f225f0fc65f027e9e0301059f326",
+      "segundos.jsonl": "443054ddb41951d6f10dc650cdec1dea12331a056593128f945c9faf65bd99eb"
+    },
+    "motivo": "sin_permiso_captura",
+    "terminacion_forzada": [
+      "P1"
+    ]
+  },
+  "fin_epoch": 1797170023.4914215,
+  "fuser_rc": 1,
+  "pids": {
+    "P1": 23316,
+    "supervisor": 23315
+  },
+  "posterior": {
+    "ausencia": [
+      true,
+      true
+    ],
+    "bytes": 430080,
+    "epoca": 1797170057.4341319,
+    "fd_propios": 0,
+    "ilegibles_con_marca": 0,
+    "procesos": 0,
+    "rc_fuser": 1,
+    "sha256": "a1a32c3fba1fd23ca9cc5d1328340ed563d2b810f8595416a737b454c1111f04",
+    "stderr": 0,
+    "stdout": 0
+  },
+  "prefijo": 107,
+  "rc_observador": 0,
+  "segundos": 117.22416866800631,
+  "serie_sha256": "07b33ec12e4de2e32628ab1bc061c5b51bd594530b9bcc744f7fc06e02f7c56f",
+  "sin_uso_visible": false,
+  "supervisor": [
+    {
+      "monotonic": 227453.955126724,
+      "perfil": "P1",
+      "pid": 23316,
+      "tipo": "perfil_lanzado",
+      "utc": "2026-12-13T13:51:46.568260Z"
+    },
+    {
+      "monotonic": 227543.998431646,
+      "motivo": "sin_permiso_captura",
+      "tipo": "interrupcion",
+      "utc": "2026-12-13T13:53:16.611550Z"
+    },
+    {
+      "monotonic": 227559.002490067,
+      "perfil": "P1",
+      "tipo": "terminacion_forzada",
+      "utc": "2026-12-13T13:53:31.615627Z"
+    },
+    {
+      "clasificacion": "interrupcion",
+      "codigo": -9,
+      "monotonic": 227560.003101549,
+      "perfil": "P1",
+      "tipo": "perfil_terminado",
+      "utc": "2026-12-13T13:53:32.616236Z"
+    },
+    {
+      "codigos": {
+        "P1": -9
+      },
+      "monotonic": 227560.005161184,
+      "tipo": "fin",
+      "utc": "2026-12-13T13:53:32.618317Z"
+    }
+  ],
+  "supervisor_sha256": "f4b1c02819c59a3cacd496a3357a5472b97b5395b845d0dd3dd49260241b4e6b",
+  "tecnica": {
+    "estabilidad_s": 10,
+    "estado": "incompleta",
+    "inventario": "a25197140c34550ff0777cc7a8cdf46cee30f225f0fc65f027e9e0301059f326",
+    "monotono_inicio": 227453.788457974,
+    "muestras": [
+      {
+        "bloques": 0,
+        "bytes": 0,
+        "disponible": 4582133760,
+        "fd": 0,
+        "pid": null,
+        "s": 0.00131,
+        "vivo": false,
+        "wbytes_cgroup": 5530211328
+      },
+      {
+        "bloques": 4096,
+        "bytes": 4096,
+        "disponible": 4582113280,
+        "fd": 1,
+        "pid": 23316,
+        "s": 1.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5530211328
+      },
+      {
+        "bloques": 8192,
+        "bytes": 8192,
+        "disponible": 4582109184,
+        "fd": 1,
+        "pid": 23316,
+        "s": 2.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5530211328
+      },
+      {
+        "bloques": 12288,
+        "bytes": 12288,
+        "disponible": 4582105088,
+        "fd": 1,
+        "pid": 23316,
+        "s": 3.00021,
+        "vivo": true,
+        "wbytes_cgroup": 5530211328
+      },
+      {
+        "bloques": 16384,
+        "bytes": 16384,
+        "disponible": 4582100992,
+        "fd": 1,
+        "pid": 23316,
+        "s": 4.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5530211328
+      },
+      {
+        "bloques": 20480,
+        "bytes": 20480,
+        "disponible": 4582096896,
+        "fd": 1,
+        "pid": 23316,
+        "s": 5.00012,
+        "vivo": true,
+        "wbytes_cgroup": 5530235904
+      },
+      {
+        "bloques": 24576,
+        "bytes": 24576,
+        "disponible": 4582092800,
+        "fd": 1,
+        "pid": 23316,
+        "s": 6.00012,
+        "vivo": true,
+        "wbytes_cgroup": 5530604544
+      },
+      {
+        "bloques": 28672,
+        "bytes": 28672,
+        "disponible": 4582088704,
+        "fd": 1,
+        "pid": 23316,
+        "s": 7.00015,
+        "vivo": true,
+        "wbytes_cgroup": 5530604544
+      },
+      {
+        "bloques": 32768,
+        "bytes": 32768,
+        "disponible": 4582084608,
+        "fd": 1,
+        "pid": 23316,
+        "s": 8.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5530604544
+      },
+      {
+        "bloques": 36864,
+        "bytes": 36864,
+        "disponible": 4582080512,
+        "fd": 1,
+        "pid": 23316,
+        "s": 9.00022,
+        "vivo": true,
+        "wbytes_cgroup": 5530604544
+      },
+      {
+        "bloques": 40960,
+        "bytes": 40960,
+        "disponible": 4582076416,
+        "fd": 1,
+        "pid": 23316,
+        "s": 10.00019,
+        "vivo": true,
+        "wbytes_cgroup": 5530604544
+      },
+      {
+        "bloques": 45056,
+        "bytes": 45056,
+        "disponible": 4582072320,
+        "fd": 1,
+        "pid": 23316,
+        "s": 11.00015,
+        "vivo": true,
+        "wbytes_cgroup": 5530653696
+      },
+      {
+        "bloques": 49152,
+        "bytes": 49152,
+        "disponible": 4582068224,
+        "fd": 1,
+        "pid": 23316,
+        "s": 12.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5530653696
+      },
+      {
+        "bloques": 53248,
+        "bytes": 53248,
+        "disponible": 4582064128,
+        "fd": 1,
+        "pid": 23316,
+        "s": 13.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5530653696
+      },
+      {
+        "bloques": 57344,
+        "bytes": 57344,
+        "disponible": 4582060032,
+        "fd": 1,
+        "pid": 23316,
+        "s": 14.0003,
+        "vivo": true,
+        "wbytes_cgroup": 5530653696
+      },
+      {
+        "bloques": 61440,
+        "bytes": 61440,
+        "disponible": 4582055936,
+        "fd": 1,
+        "pid": 23316,
+        "s": 15.00025,
+        "vivo": true,
+        "wbytes_cgroup": 5530653696
+      },
+      {
+        "bloques": 65536,
+        "bytes": 65536,
+        "disponible": 4582051840,
+        "fd": 1,
+        "pid": 23316,
+        "s": 16.00019,
+        "vivo": true,
+        "wbytes_cgroup": 5530670080
+      },
+      {
+        "bloques": 69632,
+        "bytes": 69632,
+        "disponible": 4582047744,
+        "fd": 1,
+        "pid": 23316,
+        "s": 17.00016,
+        "vivo": true,
+        "wbytes_cgroup": 5530711040
+      },
+      {
+        "bloques": 73728,
+        "bytes": 73728,
+        "disponible": 4582043648,
+        "fd": 1,
+        "pid": 23316,
+        "s": 18.00016,
+        "vivo": true,
+        "wbytes_cgroup": 5530711040
+      },
+      {
+        "bloques": 77824,
+        "bytes": 77824,
+        "disponible": 4582039552,
+        "fd": 1,
+        "pid": 23316,
+        "s": 19.00013,
+        "vivo": true,
+        "wbytes_cgroup": 5530711040
+      },
+      {
+        "bloques": 81920,
+        "bytes": 81920,
+        "disponible": 4582035456,
+        "fd": 1,
+        "pid": 23316,
+        "s": 20.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5530711040
+      },
+      {
+        "bloques": 86016,
+        "bytes": 86016,
+        "disponible": 4582031360,
+        "fd": 1,
+        "pid": 23316,
+        "s": 21.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5530711040
+      },
+      {
+        "bloques": 90112,
+        "bytes": 90112,
+        "disponible": 4582027264,
+        "fd": 1,
+        "pid": 23316,
+        "s": 22.00016,
+        "vivo": true,
+        "wbytes_cgroup": 5530899456
+      },
+      {
+        "bloques": 94208,
+        "bytes": 94208,
+        "disponible": 4582023168,
+        "fd": 1,
+        "pid": 23316,
+        "s": 23.00022,
+        "vivo": true,
+        "wbytes_cgroup": 5530899456
+      },
+      {
+        "bloques": 98304,
+        "bytes": 98304,
+        "disponible": 4582019072,
+        "fd": 1,
+        "pid": 23316,
+        "s": 24.00021,
+        "vivo": true,
+        "wbytes_cgroup": 5530899456
+      },
+      {
+        "bloques": 102400,
+        "bytes": 102400,
+        "disponible": 4582014976,
+        "fd": 1,
+        "pid": 23316,
+        "s": 25.00016,
+        "vivo": true,
+        "wbytes_cgroup": 5530899456
+      },
+      {
+        "bloques": 106496,
+        "bytes": 106496,
+        "disponible": 4582010880,
+        "fd": 1,
+        "pid": 23316,
+        "s": 26.00015,
+        "vivo": true,
+        "wbytes_cgroup": 5530899456
+      },
+      {
+        "bloques": 110592,
+        "bytes": 110592,
+        "disponible": 4582006784,
+        "fd": 1,
+        "pid": 23316,
+        "s": 27.0001,
+        "vivo": true,
+        "wbytes_cgroup": 5530899456
+      },
+      {
+        "bloques": 114688,
+        "bytes": 114688,
+        "disponible": 4582002688,
+        "fd": 1,
+        "pid": 23316,
+        "s": 28.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5530948608
+      },
+      {
+        "bloques": 118784,
+        "bytes": 118784,
+        "disponible": 4581994496,
+        "fd": 1,
+        "pid": 23316,
+        "s": 29.00014,
+        "vivo": true,
+        "wbytes_cgroup": 5530948608
+      },
+      {
+        "bloques": 122880,
+        "bytes": 122880,
+        "disponible": 4581990400,
+        "fd": 1,
+        "pid": 23316,
+        "s": 30.00019,
+        "vivo": true,
+        "wbytes_cgroup": 5532595200
+      },
+      {
+        "bloques": 126976,
+        "bytes": 126976,
+        "disponible": 4581986304,
+        "fd": 1,
+        "pid": 23316,
+        "s": 31.00021,
+        "vivo": true,
+        "wbytes_cgroup": 5532595200
+      },
+      {
+        "bloques": 131072,
+        "bytes": 131072,
+        "disponible": 4581982208,
+        "fd": 1,
+        "pid": 23316,
+        "s": 32.00019,
+        "vivo": true,
+        "wbytes_cgroup": 5532595200
+      },
+      {
+        "bloques": 135168,
+        "bytes": 135168,
+        "disponible": 4581978112,
+        "fd": 1,
+        "pid": 23316,
+        "s": 33.00019,
+        "vivo": true,
+        "wbytes_cgroup": 5532701696
+      },
+      {
+        "bloques": 139264,
+        "bytes": 139264,
+        "disponible": 4581974016,
+        "fd": 1,
+        "pid": 23316,
+        "s": 34.00015,
+        "vivo": true,
+        "wbytes_cgroup": 5532701696
+      },
+      {
+        "bloques": 143360,
+        "bytes": 143360,
+        "disponible": 4581969920,
+        "fd": 1,
+        "pid": 23316,
+        "s": 35.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5532701696
+      },
+      {
+        "bloques": 147456,
+        "bytes": 147456,
+        "disponible": 4581965824,
+        "fd": 1,
+        "pid": 23316,
+        "s": 36.00013,
+        "vivo": true,
+        "wbytes_cgroup": 5532701696
+      },
+      {
+        "bloques": 151552,
+        "bytes": 151552,
+        "disponible": 4581961728,
+        "fd": 1,
+        "pid": 23316,
+        "s": 37.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5532701696
+      },
+      {
+        "bloques": 155648,
+        "bytes": 155648,
+        "disponible": 4581957632,
+        "fd": 1,
+        "pid": 23316,
+        "s": 38.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5532881920
+      },
+      {
+        "bloques": 159744,
+        "bytes": 159744,
+        "disponible": 4581953536,
+        "fd": 1,
+        "pid": 23316,
+        "s": 39.00013,
+        "vivo": true,
+        "wbytes_cgroup": 5532881920
+      },
+      {
+        "bloques": 163840,
+        "bytes": 163840,
+        "disponible": 4581949440,
+        "fd": 1,
+        "pid": 23316,
+        "s": 40.00027,
+        "vivo": true,
+        "wbytes_cgroup": 5532881920
+      },
+      {
+        "bloques": 167936,
+        "bytes": 167936,
+        "disponible": 4581945344,
+        "fd": 1,
+        "pid": 23316,
+        "s": 41.00013,
+        "vivo": true,
+        "wbytes_cgroup": 5532881920
+      },
+      {
+        "bloques": 172032,
+        "bytes": 172032,
+        "disponible": 4581941248,
+        "fd": 1,
+        "pid": 23316,
+        "s": 42.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5532881920
+      },
+      {
+        "bloques": 176128,
+        "bytes": 176128,
+        "disponible": 4581937152,
+        "fd": 1,
+        "pid": 23316,
+        "s": 43.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5532881920
+      },
+      {
+        "bloques": 180224,
+        "bytes": 180224,
+        "disponible": 4581933056,
+        "fd": 1,
+        "pid": 23316,
+        "s": 44.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5532939264
+      },
+      {
+        "bloques": 184320,
+        "bytes": 184320,
+        "disponible": 4581928960,
+        "fd": 1,
+        "pid": 23316,
+        "s": 45.00016,
+        "vivo": true,
+        "wbytes_cgroup": 5532939264
+      },
+      {
+        "bloques": 188416,
+        "bytes": 188416,
+        "disponible": 4581924864,
+        "fd": 1,
+        "pid": 23316,
+        "s": 46.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5532939264
+      },
+      {
+        "bloques": 192512,
+        "bytes": 192512,
+        "disponible": 4581920768,
+        "fd": 1,
+        "pid": 23316,
+        "s": 47.00022,
+        "vivo": true,
+        "wbytes_cgroup": 5532939264
+      },
+      {
+        "bloques": 196608,
+        "bytes": 196608,
+        "disponible": 4581916672,
+        "fd": 1,
+        "pid": 23316,
+        "s": 48.00022,
+        "vivo": true,
+        "wbytes_cgroup": 5532939264
+      },
+      {
+        "bloques": 200704,
+        "bytes": 200704,
+        "disponible": 4581912576,
+        "fd": 1,
+        "pid": 23316,
+        "s": 49.00015,
+        "vivo": true,
+        "wbytes_cgroup": 5533012992
+      },
+      {
+        "bloques": 204800,
+        "bytes": 204800,
+        "disponible": 4581908480,
+        "fd": 1,
+        "pid": 23316,
+        "s": 50.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5533012992
+      },
+      {
+        "bloques": 208896,
+        "bytes": 208896,
+        "disponible": 4581904384,
+        "fd": 1,
+        "pid": 23316,
+        "s": 51.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5533012992
+      },
+      {
+        "bloques": 212992,
+        "bytes": 212992,
+        "disponible": 4581900288,
+        "fd": 1,
+        "pid": 23316,
+        "s": 52.00019,
+        "vivo": true,
+        "wbytes_cgroup": 5533012992
+      },
+      {
+        "bloques": 217088,
+        "bytes": 217088,
+        "disponible": 4581896192,
+        "fd": 1,
+        "pid": 23316,
+        "s": 53.00015,
+        "vivo": true,
+        "wbytes_cgroup": 5533012992
+      },
+      {
+        "bloques": 221184,
+        "bytes": 221184,
+        "disponible": 4581892096,
+        "fd": 1,
+        "pid": 23316,
+        "s": 54.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5533152256
+      },
+      {
+        "bloques": 225280,
+        "bytes": 225280,
+        "disponible": 4581888000,
+        "fd": 1,
+        "pid": 23316,
+        "s": 55.00013,
+        "vivo": true,
+        "wbytes_cgroup": 5533201408
+      },
+      {
+        "bloques": 229376,
+        "bytes": 229376,
+        "disponible": 4581883904,
+        "fd": 1,
+        "pid": 23316,
+        "s": 56.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533201408
+      },
+      {
+        "bloques": 233472,
+        "bytes": 233472,
+        "disponible": 4581879808,
+        "fd": 1,
+        "pid": 23316,
+        "s": 57.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5533201408
+      },
+      {
+        "bloques": 237568,
+        "bytes": 237568,
+        "disponible": 4581871616,
+        "fd": 1,
+        "pid": 23316,
+        "s": 58.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533201408
+      },
+      {
+        "bloques": 241664,
+        "bytes": 241664,
+        "disponible": 4581867520,
+        "fd": 1,
+        "pid": 23316,
+        "s": 59.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533201408
+      },
+      {
+        "bloques": 245760,
+        "bytes": 245760,
+        "disponible": 4581863424,
+        "fd": 1,
+        "pid": 23316,
+        "s": 60.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5533258752
+      },
+      {
+        "bloques": 249856,
+        "bytes": 249856,
+        "disponible": 4581859328,
+        "fd": 1,
+        "pid": 23316,
+        "s": 61.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533258752
+      },
+      {
+        "bloques": 253952,
+        "bytes": 253952,
+        "disponible": 4581855232,
+        "fd": 1,
+        "pid": 23316,
+        "s": 62.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533258752
+      },
+      {
+        "bloques": 258048,
+        "bytes": 258048,
+        "disponible": 4581851136,
+        "fd": 1,
+        "pid": 23316,
+        "s": 63.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5533258752
+      },
+      {
+        "bloques": 262144,
+        "bytes": 262144,
+        "disponible": 4581847040,
+        "fd": 1,
+        "pid": 23316,
+        "s": 64.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533258752
+      },
+      {
+        "bloques": 266240,
+        "bytes": 266240,
+        "disponible": 4581842944,
+        "fd": 1,
+        "pid": 23316,
+        "s": 65.00012,
+        "vivo": true,
+        "wbytes_cgroup": 5533266944
+      },
+      {
+        "bloques": 270336,
+        "bytes": 270336,
+        "disponible": 4581838848,
+        "fd": 1,
+        "pid": 23316,
+        "s": 66.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5533299712
+      },
+      {
+        "bloques": 274432,
+        "bytes": 274432,
+        "disponible": 4581834752,
+        "fd": 1,
+        "pid": 23316,
+        "s": 67.0002,
+        "vivo": true,
+        "wbytes_cgroup": 5533299712
+      },
+      {
+        "bloques": 278528,
+        "bytes": 278528,
+        "disponible": 4581830656,
+        "fd": 1,
+        "pid": 23316,
+        "s": 68.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5533299712
+      },
+      {
+        "bloques": 282624,
+        "bytes": 282624,
+        "disponible": 4581826560,
+        "fd": 1,
+        "pid": 23316,
+        "s": 69.00025,
+        "vivo": true,
+        "wbytes_cgroup": 5533299712
+      },
+      {
+        "bloques": 286720,
+        "bytes": 286720,
+        "disponible": 4581822464,
+        "fd": 1,
+        "pid": 23316,
+        "s": 70.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5533447168
+      },
+      {
+        "bloques": 290816,
+        "bytes": 290816,
+        "disponible": 4581818368,
+        "fd": 1,
+        "pid": 23316,
+        "s": 71.00019,
+        "vivo": true,
+        "wbytes_cgroup": 5533447168
+      },
+      {
+        "bloques": 294912,
+        "bytes": 294912,
+        "disponible": 4581814272,
+        "fd": 1,
+        "pid": 23316,
+        "s": 72.00012,
+        "vivo": true,
+        "wbytes_cgroup": 5533504512
+      },
+      {
+        "bloques": 299008,
+        "bytes": 299008,
+        "disponible": 4581810176,
+        "fd": 1,
+        "pid": 23316,
+        "s": 73.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5533504512
+      },
+      {
+        "bloques": 303104,
+        "bytes": 303104,
+        "disponible": 4581806080,
+        "fd": 1,
+        "pid": 23316,
+        "s": 74.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533504512
+      },
+      {
+        "bloques": 307200,
+        "bytes": 307200,
+        "disponible": 4581801984,
+        "fd": 1,
+        "pid": 23316,
+        "s": 75.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533504512
+      },
+      {
+        "bloques": 311296,
+        "bytes": 311296,
+        "disponible": 4581797888,
+        "fd": 1,
+        "pid": 23316,
+        "s": 76.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533504512
+      },
+      {
+        "bloques": 315392,
+        "bytes": 315392,
+        "disponible": 4581793792,
+        "fd": 1,
+        "pid": 23316,
+        "s": 77.00022,
+        "vivo": true,
+        "wbytes_cgroup": 5533561856
+      },
+      {
+        "bloques": 319488,
+        "bytes": 319488,
+        "disponible": 4581789696,
+        "fd": 1,
+        "pid": 23316,
+        "s": 78.0002,
+        "vivo": true,
+        "wbytes_cgroup": 5533561856
+      },
+      {
+        "bloques": 323584,
+        "bytes": 323584,
+        "disponible": 4581785600,
+        "fd": 1,
+        "pid": 23316,
+        "s": 79.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5533561856
+      },
+      {
+        "bloques": 327680,
+        "bytes": 327680,
+        "disponible": 4581781504,
+        "fd": 1,
+        "pid": 23316,
+        "s": 80.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533561856
+      },
+      {
+        "bloques": 331776,
+        "bytes": 331776,
+        "disponible": 4581777408,
+        "fd": 1,
+        "pid": 23316,
+        "s": 81.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533561856
+      },
+      {
+        "bloques": 335872,
+        "bytes": 335872,
+        "disponible": 4581773312,
+        "fd": 1,
+        "pid": 23316,
+        "s": 82.00014,
+        "vivo": true,
+        "wbytes_cgroup": 5533561856
+      },
+      {
+        "bloques": 339968,
+        "bytes": 339968,
+        "disponible": 4581769216,
+        "fd": 1,
+        "pid": 23316,
+        "s": 83.00014,
+        "vivo": true,
+        "wbytes_cgroup": 5533594624
+      },
+      {
+        "bloques": 344064,
+        "bytes": 344064,
+        "disponible": 4581765120,
+        "fd": 1,
+        "pid": 23316,
+        "s": 84.00013,
+        "vivo": true,
+        "wbytes_cgroup": 5533594624
+      },
+      {
+        "bloques": 348160,
+        "bytes": 348160,
+        "disponible": 4581761024,
+        "fd": 1,
+        "pid": 23316,
+        "s": 85.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533594624
+      },
+      {
+        "bloques": 352256,
+        "bytes": 352256,
+        "disponible": 4581752832,
+        "fd": 1,
+        "pid": 23316,
+        "s": 86.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5533742080
+      },
+      {
+        "bloques": 356352,
+        "bytes": 356352,
+        "disponible": 4581748736,
+        "fd": 1,
+        "pid": 23316,
+        "s": 87.00022,
+        "vivo": true,
+        "wbytes_cgroup": 5533742080
+      },
+      {
+        "bloques": 360448,
+        "bytes": 360448,
+        "disponible": 4581744640,
+        "fd": 1,
+        "pid": 23316,
+        "s": 88.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5533840384
+      },
+      {
+        "bloques": 364544,
+        "bytes": 364544,
+        "disponible": 4581740544,
+        "fd": 1,
+        "pid": 23316,
+        "s": 89.00018,
+        "vivo": true,
+        "wbytes_cgroup": 5533840384
+      },
+      {
+        "bloques": 368640,
+        "bytes": 368640,
+        "disponible": 4581736448,
+        "fd": 1,
+        "pid": 23316,
+        "s": 90.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5533840384
+      },
+      {
+        "bloques": 372736,
+        "bytes": 372736,
+        "disponible": 4581732352,
+        "fd": 1,
+        "pid": 23316,
+        "s": 91.00019,
+        "vivo": true,
+        "wbytes_cgroup": 5533840384
+      },
+      {
+        "bloques": 376832,
+        "bytes": 376832,
+        "disponible": 4581728256,
+        "fd": 1,
+        "pid": 23316,
+        "s": 92.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5533840384
+      },
+      {
+        "bloques": 380928,
+        "bytes": 380928,
+        "disponible": 4581724160,
+        "fd": 1,
+        "pid": 23316,
+        "s": 93.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5533840384
+      },
+      {
+        "bloques": 385024,
+        "bytes": 385024,
+        "disponible": 4581720064,
+        "fd": 1,
+        "pid": 23316,
+        "s": 94.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5533873152
+      },
+      {
+        "bloques": 389120,
+        "bytes": 389120,
+        "disponible": 4581715968,
+        "fd": 1,
+        "pid": 23316,
+        "s": 95.00019,
+        "vivo": true,
+        "wbytes_cgroup": 5533873152
+      },
+      {
+        "bloques": 393216,
+        "bytes": 393216,
+        "disponible": 4581711872,
+        "fd": 1,
+        "pid": 23316,
+        "s": 96.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5533873152
+      },
+      {
+        "bloques": 397312,
+        "bytes": 397312,
+        "disponible": 4581707776,
+        "fd": 1,
+        "pid": 23316,
+        "s": 97.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5533873152
+      },
+      {
+        "bloques": 401408,
+        "bytes": 401408,
+        "disponible": 4581703680,
+        "fd": 1,
+        "pid": 23316,
+        "s": 98.00013,
+        "vivo": true,
+        "wbytes_cgroup": 5533873152
+      },
+      {
+        "bloques": 405504,
+        "bytes": 405504,
+        "disponible": 4581699584,
+        "fd": 1,
+        "pid": 23316,
+        "s": 99.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5533873152
+      },
+      {
+        "bloques": 409600,
+        "bytes": 409600,
+        "disponible": 4581695488,
+        "fd": 1,
+        "pid": 23316,
+        "s": 100.00032,
+        "vivo": true,
+        "wbytes_cgroup": 5533905920
+      },
+      {
+        "bloques": 413696,
+        "bytes": 413696,
+        "disponible": 4581691392,
+        "fd": 1,
+        "pid": 23316,
+        "s": 101.00024,
+        "vivo": true,
+        "wbytes_cgroup": 5533905920
+      },
+      {
+        "bloques": 417792,
+        "bytes": 417792,
+        "disponible": 4581687296,
+        "fd": 1,
+        "pid": 23316,
+        "s": 102.00016,
+        "vivo": true,
+        "wbytes_cgroup": 5534053376
+      },
+      {
+        "bloques": 421888,
+        "bytes": 421888,
+        "disponible": 4581683200,
+        "fd": 1,
+        "pid": 23316,
+        "s": 103.00022,
+        "vivo": true,
+        "wbytes_cgroup": 5534053376
+      },
+      {
+        "bloques": 425984,
+        "bytes": 425984,
+        "disponible": 4581679104,
+        "fd": 1,
+        "pid": 23316,
+        "s": 104.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5534053376
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581675008,
+        "fd": 1,
+        "pid": 23316,
+        "s": 105.00023,
+        "vivo": true,
+        "wbytes_cgroup": 5534102528
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581675008,
+        "fd": null,
+        "pid": 23316,
+        "s": 106.00017,
+        "vivo": true,
+        "wbytes_cgroup": 5534102528
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 107.00024,
+        "vivo": false,
+        "wbytes_cgroup": 5534102528
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 108.00378,
+        "vivo": false,
+        "wbytes_cgroup": 5534102528
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 109.01013,
+        "vivo": false,
+        "wbytes_cgroup": 5534102528
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 110.01606,
+        "vivo": false,
+        "wbytes_cgroup": 5534110720
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 111.02196,
+        "vivo": false,
+        "wbytes_cgroup": 5534168064
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 112.02492,
+        "vivo": false,
+        "wbytes_cgroup": 5534168064
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 113.03083,
+        "vivo": false,
+        "wbytes_cgroup": 5534168064
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 114.03662,
+        "vivo": false,
+        "wbytes_cgroup": 5534168064
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 115.03947,
+        "vivo": false,
+        "wbytes_cgroup": 5534168064
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 116.04225,
+        "vivo": false,
+        "wbytes_cgroup": 5534209024
+      },
+      {
+        "bloques": 430080,
+        "bytes": 430080,
+        "disponible": 4581666816,
+        "fd": 0,
+        "pid": 23316,
+        "s": 117.04496,
+        "vivo": false,
+        "wbytes_cgroup": 5534209024
+      }
+    ],
+    "muestras_fd_ilegibles": 1,
+    "ok": true,
+    "original": "cdc8c10ac9a3bbfb0650e1e8b591c72be207050c38cd0466a1eebe089cf00c3e",
+    "parcial": "a1a32c3fba1fd23ca9cc5d1328340ed563d2b810f8595416a737b454c1111f04",
+    "pid_tutor": 23315,
+    "procesos_y_fd_propios": 0,
+    "rc_tutor": 0,
+    "recibo": {
+      "codigos": {
+        "P1": -9
+      },
+      "motivo": "sin_permiso_captura",
+      "terminacion_forzada": [
+        "P1"
+      ]
+    },
+    "rol": "clientes",
+    "s_fin": 107.00108324500616,
+    "s_total": 117.0477516099927
+  }
+}
