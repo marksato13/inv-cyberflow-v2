@@ -326,7 +326,8 @@ class Vigia:
 
     def presupuesto(self):
         ruta = getattr(self.a, "presupuesto_plan", None)
-        if not ruta:
+        v10 = getattr(self.a,"contencion_v10",False)
+        if not ruta and not v10:
             return True  # historicos: el lanzador definitivo exige plan antes de cualquier efecto
         import presupuesto_vivo as pv
         actual = {}
@@ -335,9 +336,14 @@ class Vigia:
             import hashlib
             raw = Path(ruta).read_bytes()
             esperado = getattr(self.a, "presupuesto_sha256", None)
+            if v10 and not esperado:
+                raise ValueError("falta_huella_v10")
             if esperado and hashlib.sha256(raw).hexdigest() != esperado:
                 raise ValueError("plan_cambiado")
             plan = pv.validar(json.loads(raw))
+            if v10:
+                import fases_v2
+                fases_v2.contrato(plan,fases_v2.PROGRAMA)
             actual = pv.medir(plan, self.ejecutor)
             r = pv.evaluar(plan, actual, getattr(self, "presupuesto_previo", None), self.reloj())
         except Exception as e:

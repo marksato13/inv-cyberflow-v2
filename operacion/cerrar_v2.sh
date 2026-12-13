@@ -170,7 +170,7 @@ if [ "$V10" = 1 ]; then
     unidad="$unidad-${ID,,}"
     $SSH "$host" "systemctl is-active --quiet $unidad && systemctl show $unidad -p MainPID --value" > "$E/$unidad.pid-inicial" || touch "$E/referencia-fallida"
     pid_inicial=$(cat "$E/$unidad.pid-inicial")
-    if ! [[ "$pid_inicial" =~ ^[1-9][0-9]*$ ]] || ! ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 "$host" "python3 -IB - $unidad $pid_inicial" < "$(dirname "$0")/recibo_unidad_v10.py" > "$E/$unidad.fin"; then
+    if ! [[ "$pid_inicial" =~ ^[1-9][0-9]*$ ]] || ! ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 "$host" "python3 -IB - $unidad $pid_inicial" < "$(dirname "$0")/recibo_unidad_v10.py" > "$E/$unidad.fin" 2> "$E/$unidad.recibo.log"; then
       touch "$E/referencia-fallida"
     fi
   done

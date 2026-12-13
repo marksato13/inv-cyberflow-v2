@@ -1,5 +1,7 @@
 """Retiene la unidad por D-Bus hasta leer su estado final. No crea servicios."""
 import ctypes
+import hashlib
+import json
 import os
 import re
 from pathlib import Path
@@ -53,7 +55,31 @@ def recoger(unidad, pid):
     finally:
         lib.sd_bus_flush_close_unref(bus)
 
+def administrado(unidad,pid,invocacion=None):
+    if not re.fullmatch(r"cf-v2-(ext|dns)-(v2-[a-z0-9-]+-\d{8}t\d{6}z|tecnica-\d{8}-[a-z0-9]+)",unidad) or pid<=1:
+        raise ValueError("identidad_invalida")
+    x=propiedades(unidad+".service",["MainPID","ControlGroup","InvocationID","ActiveState"])
+    if (x["MainPID"]!=str(pid) or x["ActiveState"]!="active" or
+        x["ControlGroup"]!="/system.slice/"+unidad+".service" or
+        not re.fullmatch("[0-9a-f]{32}",x["InvocationID"]) or
+        (invocacion is not None and x["InvocationID"]!=invocacion)):
+        raise ValueError("identidad_cambiada")
+    p=subprocess.run(["sudo","-n","/usr/local/sbin/cf-recibo-v10",unidad,str(pid),x["InvocationID"]],
+                     text=True,stdout=subprocess.PIPE,timeout=90)
+    if not p.stdout:raise RuntimeError("sin_recibo_administrativo")
+    r=json.loads(p.stdout)
+    if __name__=="__main__":
+        print(json.dumps(r,sort_keys=True),file=sys.stderr,flush=True)
+    if (p.returncode or not r["ok"] or r["ref_rc"]<0 or r["stop_rc"]!=0 or r["pid"]!=pid or
+         r["invocacion"]!=x["InvocationID"] or r["unidad"]!=unidad+".service" or
+         any(r["inicio"][k]!=v for k,v in x.items()) or not r["pid_ausente"] or not r["grupo_vacio"]):
+        raise ValueError("recibo_no_conforme")
+    final={k:v for k,v in r.items() if k not in ("fin_sha256","liberada")}
+    if hashlib.sha256((json.dumps(final,sort_keys=True)+"\n").encode()).hexdigest()!=r["fin_sha256"]:
+        raise ValueError("recibo_distinto")
+    return r
+
 if __name__=="__main__":
-    previo,fin=recoger(sys.argv[1],int(sys.argv[2]))
+    fin=administrado(sys.argv[1],int(sys.argv[2]))["fin"]
     for k,v in fin.items():
         print(k+"="+v)
