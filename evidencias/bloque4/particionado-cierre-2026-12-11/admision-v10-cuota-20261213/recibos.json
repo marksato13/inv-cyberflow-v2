@@ -1,0 +1,22 @@
+{
+  "activo": false,
+  "copia": {
+    "bloque_sha256": "ab2c667d0f96ea4120b13720235fa446513aaf6bab7e8e2218277dd30ac9bfd0",
+    "recibos": {
+      "SHA256SUMS": "c2f16dd6c533dbc9fb99cd301deac73195d8c3df43e2aba93e955047ba1f1803  pago.txt\n781a9f1cf3d731806a04c9adbb0cb6ac05a5f6735dbfe4a7810e239f0cb47464  disponible.txt\n30f4badb2e9c9da2ed712d11157a99aa6e009a276d0f9e480ab92c0f00552553  montaje.txt\nd27bea5fcb18ff2e70d093f84f76c18be1ba71c3e9ef217d412482ee788901bd  loop.txt\n",
+      "disponible.txt": "Filesystem                            1-blocks        Used    Available Capacity Mounted on\n/dev/mapper/ubuntu--vg-ubuntu--lv 207953018880 92110639104 107179290624      47% /\n/dev/loop0                          4143677440       24576   4126875648       1% /var/lib/cyberflow-b4-cuota-v10/auxiliares\n",
+      "loop.txt": "/dev/loop0: [64512]:3541789 (/var/lib/cyberflow-b4-cuota-v10/cierre.img)\n",
+      "montaje.txt": "TARGET                                     SOURCE     FSTYPE OPTIONS\n/var/lib/cyberflow-b4-cuota-v10/auxiliares /dev/loop0 ext4   rw,nosuid,nodev,noexec,relatime\n",
+      "pago.txt": "F=111474274304 R=25623970612 coste=4294971392\n"
+    }
+  },
+  "copiado": 1797172602.9040105,
+  "directorio": true,
+  "fuente": "/var/lib/cyberflow-b4-cuota-v10/cierre.img",
+  "instante": 1797172658.598343,
+  "montada": true,
+  "montaje": "/dev/loop0 /var/lib/cyberflow-b4-cuota-v10/auxiliares ext4   rw,nosuid,nodev,noexec,relatime",
+  "recibos": true,
+  "sha_auxiliar": "d729be09e3eb073d52cb5ce560e238d7c43675155824ecf677e55cb44e9382a0",
+  "sha_copia": "51ed19c120658f744adc6a72a5004d6ff0bd3bf9f2808d8620f3f89f641c6844"
+}

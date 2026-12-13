@@ -1,6 +1,12 @@
 # Dictamen único de preparación de las 49 h
 
-## Vigente · 13 de diciembre de 2026, 09:03 de Lima
+## Vigente · 13 de diciembre de 2026, 09:42:40 de Lima
+
+**Preparado para solicitar autorización de las 49 h.** Admisión técnica V10 cerrada, sin autorización de inicio. [Informe](admision-v10-cuota-20261213/README.md) · [Presupuesto neto](admision-v10-cuota-20261213/presupuesto.json) · [Pago](admision-v10-cuota-20261213/recibos.json) · [Lectura final](admision-v10-cuota-20261213/monitor.json) · [Reproducción](admision-v10-cuota-20261213/REPRODUCCION.md).
+
+La cuota de 4 GiB está preasignada, montada y verificada. El coste real se descuenta una vez. Los seis montajes conservan saldo y el plan técnico coincide en los cinco consumidores. Los casos de Clientes y ambas referencias se mantienen satisfechos. Ninguna ampliación o prueba preparatoria adicional pendiente en este corte. Los controles de arranque se mantienen para una eventual ejecución autorizada. La continuidad, la calidad y los resultados reales se medirán entonces.
+
+## Histórico previo a la verificación de la cuota · 13 de diciembre de 2026, 09:03 de Lima
 
 **BLOQUEADO para solicitar autorización de las 49 h.** La única dependencia pendiente es la cuota física de Sensor1. Falta verificar su preasignación, montaje y pago real y vincularlos al contrato común. [Admisión y parada](admision-v10-recibos-20261213/README.md) · [Presupuesto](admision-v10-recibos-20261213/presupuesto.json) · [Controles instalados](admision-v10-recibos-20261213/controles.json) · [Reproducción](admision-v10-recibos-20261213/REPRODUCCION.md).
 

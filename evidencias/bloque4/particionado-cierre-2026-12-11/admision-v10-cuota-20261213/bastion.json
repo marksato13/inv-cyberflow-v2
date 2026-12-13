@@ -1,0 +1,84 @@
+{
+  "antes": 1797172916.6029518,
+  "esperado": "pago_verificado_y_captura_no_autorizada",
+  "fin": 1797172916.8712373,
+  "h": {
+    "contrato.json": "0d3fc3eb3e91f85d5e9a1a23e8084407d48fcc8e5c2d6bd26b729fd9ee036123",
+    "lecturas.json": "ee8b05d8269fa890b8a6f61f00e20c3bce04b8761d558eb49fa9d509a20d96eb",
+    "vincular.py": "3317a7e648d4567a3df109317c9ef5db53d5cb515bb070b1117da8a76961b557"
+  },
+  "huella": "0f9bdc67c7adedf018aae668fce05a1271ad19612367842b8e81e2311eaa8fa4",
+  "id": "CUOTA-V10-0d3fc3eb3e91",
+  "python": "3.13.5",
+  "rc": 0,
+  "resultado": {
+    "autoriza_captura": false,
+    "consumidores": {
+      "lanzador": "0f9bdc67c7adedf018aae668fce05a1271ad19612367842b8e81e2311eaa8fa4",
+      "monitor": "0f9bdc67c7adedf018aae668fce05a1271ad19612367842b8e81e2311eaa8fa4",
+      "plan_cierre": "0f9bdc67c7adedf018aae668fce05a1271ad19612367842b8e81e2311eaa8fa4",
+      "referencias": "0f9bdc67c7adedf018aae668fce05a1271ad19612367842b8e81e2311eaa8fa4",
+      "vigia": "0f9bdc67c7adedf018aae668fce05a1271ad19612367842b8e81e2311eaa8fa4"
+    },
+    "fuente_sha256": "0d3fc3eb3e91f85d5e9a1a23e8084407d48fcc8e5c2d6bd26b729fd9ee036123",
+    "identificador": "V2-TECNICA-CUOTA-20261213T143900Z",
+    "presupuesto_vigia": {
+      "montajes": {
+        "bastion-datos": {
+          "fondo": 1084741824,
+          "libre": 62698627072,
+          "no_atribuido": 0,
+          "reserva": 15917200000,
+          "umbral": 23382727492
+        },
+        "bastion-raiz": {
+          "fondo": 1073741824,
+          "libre": 2480406528,
+          "no_atribuido": 0,
+          "reserva": 663673242,
+          "umbral": 2010067460
+        },
+        "clientes": {
+          "fondo": 1073741824,
+          "libre": 4581548032,
+          "no_atribuido": 0,
+          "reserva": 916309607,
+          "umbral": 3151445649
+        },
+        "dc1": {
+          "fondo": 2147483204,
+          "libre": 35087036416,
+          "no_atribuido": 0,
+          "reserva": 7017407284,
+          "umbral": 9487192524
+        },
+        "sensor1": {
+          "fondo": 12386964465,
+          "libre": 107174215680,
+          "no_atribuido": 5087232,
+          "reserva": 25623970612,
+          "umbral": 94280064303
+        },
+        "srvdmz": {
+          "fondo": 268434297,
+          "libre": 26127122432,
+          "no_atribuido": 0,
+          "reserva": 5225424487,
+          "umbral": 25774264299
+        }
+      },
+      "ok": true,
+      "razones": [],
+      "utc": "2026-12-13T14:39:01.504855+00:00"
+    },
+    "reservas": {
+      "bastion-datos": 15917200000,
+      "bastion-raiz": 663673242,
+      "clientes": 916309607,
+      "dc1": 7017407284,
+      "sensor1": 25623970612,
+      "srvdmz": 5225424487
+    },
+    "veto_sin_autorizacion": true
+  }
+}
