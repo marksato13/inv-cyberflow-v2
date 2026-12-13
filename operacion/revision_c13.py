@@ -155,6 +155,8 @@ def validar_serie(p, serie, etapa, completo, fases, modo, compromiso):
         exigir(numero(t.get("salto")) and 0 <= t["salto"] <= 360, k+"traza/salto")
         z = t.get("ultima")
         exigir(numero(z) and tiempos and a-360 <= z <= b+1, k+"traza/vigencia")
+        fin_traza = dict_seguro(s.get("traza")).get("fin")
+        exigir(numero(z) and numero(fin_traza) and z <= fin_traza, k+"traza/futura")
         if i == 0:
             exigir(t.get("prefijo") == hashlib.sha256(b"").hexdigest() and t["nuevas"] == 0,
                    k+"traza/base")

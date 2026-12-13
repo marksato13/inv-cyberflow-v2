@@ -86,6 +86,33 @@ class Operacion(unittest.TestCase):
             del s[270]
             self.assertEqual(op.validar(s,ID,H,"final",T+176850)["estado"],"insuficiente")
 
+    def test_anexo_durante_lectura_no_se_pierde(self):
+        from tests.test_revision_c13 import linea
+        inicio, fin = 1797183359.8545008, 1797183361.6961434
+        t = 1797183361.248309
+        reloj = [inicio]
+        a, b = linea(1797183341.1407099), linea(t)
+        def flujo():
+            yield a
+            reloj[0] = fin
+            yield b
+        antiguo = op.fuente.resumir([a,b],None,1000,inicio)
+        self.assertEqual(antiguo["invalidas"],1)
+        nuevo = op.fuente.resumir(flujo(),None,1000,lambda: reloj[0])
+        self.assertEqual((nuevo["lineas"],nuevo["invalidas"],nuevo["ultima"]),(2,0,t))
+        self.assertEqual(antiguo["sha256"],nuevo["sha256"])
+        self.assertEqual(nuevo["bytes"],len(a+b))
+
+    def test_futura_y_aplicacion_concurrente_siguen_vetadas(self):
+        from tests.test_revision_c13 import linea
+        for raw in (linea(20.01),linea(19)[:-1],linea(19, True)):
+            r=op.fuente.resumir([linea(10),raw],None,8,lambda:20)
+            self.assertEqual(r["lineas"],2)
+            self.assertEqual(r["invalidas"]+r["aplicaciones"],1)
+        tr=self.s[1]["datos"]["srvdmz"]["traza"]
+        tr["valor"]["ultima"]=tr["fin"]+0.1
+        self.assertIn("1/traza/futura",op.validar(self.s,ID,self.h,"final",T+780)["faltas"])
+
     def test_sin_rescate_lectura_o_perdida_v1(self):
         self.s[2]["datos"]["srvdmz"]["ruleset"]["rc"]=1
         self.assertEqual(op.validar(self.s,ID,self.h,"final",T+780)["estado"],"insuficiente")

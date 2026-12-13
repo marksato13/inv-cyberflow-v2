@@ -56,7 +56,7 @@ def resumir(lineas, previo, arranque, ahora):
     import json
     import math
     def fecha(x):
-        if type(x) not in (int, float) or not math.isfinite(x) or not 0 < x <= ahora:
+        if type(x) not in (int, float) or not math.isfinite(x) or not 0 < x <= hasta:
             raise ValueError
         return x
     h = hashlib.sha256()
@@ -66,6 +66,9 @@ def resumir(lineas, previo, arranque, ahora):
     anterior = None
     salto = 0
     for raw in lineas:
+        # El escritor puede añadir la línea durante el recorrido. Acotar después
+        # de recibir sus bytes completos. Nunca anticipar el extremo ni omitirla.
+        hasta = ahora() if callable(ahora) else ahora
         if total + len(raw) > 64 * 1024**2:
             raise ValueError("limite")
         es_nueva = total >= corte and previo is not None
@@ -173,7 +176,7 @@ def observar(previo, ejecutar):
         with subprocess.Popen(["sudo", "-n", "cat", p], stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE, stdin=subprocess.DEVNULL) as proc:
             try:
-                r = resumir(proc.stdout, previo, d["antes"]["valor"]["arranque"], time.time())
+                r = resumir(proc.stdout, previo, d["antes"]["valor"]["arranque"], time.time)
                 rc = proc.wait(timeout=2)
                 if rc or proc.stderr.read():
                     raise subprocess.CalledProcessError(rc, "traza")
