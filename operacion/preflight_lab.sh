@@ -61,7 +61,13 @@ c=$(ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 dca
 [ "$c" = yes ] && ok ntp_dc1 ok yes || ok ntp_dc1 fallo "sin sincronizacion acreditada"
 # INICIO_C13
 rc_c13=0
-python3 -IB "$(dirname "$0")/aislamiento_c13.py" preflight || rc_c13=$?
+if [[ $# == 6 && ( $4 == inicial || $4 == efectivo ) ]]; then
+  python3 -IB "$(dirname "$0")/c13_operativo.py" "$4" "$5" "$6" "$INI" "$FIN" || rc_c13=$?
+elif [[ $# == 3 ]]; then
+  python3 -IB "$(dirname "$0")/aislamiento_c13.py" preflight || rc_c13=$?
+else
+  rc_c13=2
+fi
 case "$rc_c13" in
   0) ;;
   11|12|13) fallos=$((fallos+rc_c13-10)) ;;

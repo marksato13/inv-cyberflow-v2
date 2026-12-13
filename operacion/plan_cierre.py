@@ -3,6 +3,10 @@ import argparse,hashlib,json,os,shlex
 from pathlib import Path
 
 def contrato(plan):
+ if "c13" in plan or plan.get("autoriza_captura") is True:
+  if __package__:from . import fases_v2
+  else:import fases_v2
+  fases_v2.contrato(plan,fases_v2.PROGRAMA)
  c=plan['cierre']
  for k in ('raiz','imagen','montaje_reserva'):
   p=Path(c[k])

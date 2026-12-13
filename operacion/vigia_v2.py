@@ -253,7 +253,22 @@ class Vigia:
                 self.parar("c13_" + decision["estado"])
                 return False
             return True
-        if getattr(self.a, "contencion_v10", False):
+        if getattr(self, "c13_sha", None):
+            import c13_operativo
+            try:
+                acuse = c13_operativo.tomar(Path(self.a.registro).parent, self.a.ejecucion,
+                                             self.c13_sha, "vigia", self.ejecutor)
+            except Exception as exc:
+                acuse = c13_operativo.estado([type(exc).__name__], [])
+            reg["c13_operativo"] = acuse
+            if acuse["estado"] != "compatible":
+                self.registrar_archivo("supervision.jsonl", **reg)
+                if acuse["fallos"]:
+                    self.invalidar("aislamiento_v1", desde, ahora, detalle=acuse)
+                self.parar("aislamiento_v1" if acuse["fallos"] else "c13_no_verificado")
+                return False
+            aislamiento_v1 = {}
+        elif getattr(self.a, "contencion_v10", False):
             import aislamiento_c13
             aislamiento_v1, reg["recibos_c13"] = aislamiento_c13.recoger(self.ejecutor)
         else:
@@ -276,7 +291,8 @@ class Vigia:
                 aislamiento_v1.update(aislamiento(raw, ("dc1_nft_lineas",)))
             except Exception as e:
                 reg["aislamiento_dc1_error"] = str(e)
-        reg["aislamiento_v1"] = aislamiento_v1
+        if "c13_operativo" not in reg:
+            reg["aislamiento_v1"] = aislamiento_v1
         self.registrar_archivo("supervision.jsonl", **reg)
         if any(isinstance(v, int) and v > 0 for v in aislamiento_v1.values()):
             self.invalidar("aislamiento_v1", desde, ahora, valores=aislamiento_v1)
@@ -364,6 +380,11 @@ class Vigia:
             if v10:
                 import fases_v2
                 fases_v2.contrato(plan,fases_v2.PROGRAMA)
+                if "c13" in plan:
+                    if (plan.get("ejecucion") != self.a.ejecucion or plan.get("autoriza_captura") is not True
+                            or getattr(self.a, "supervision_cada_s", 300) != fases_v2.POLITICA_C13["periodo_s"]):
+                        raise ValueError("contrato_c13")
+                    self.c13_sha = esperado
             actual = pv.medir(plan, self.ejecutor)
             r = pv.evaluar(plan, actual, getattr(self, "presupuesto_previo", None), self.reloj())
         except Exception as e:

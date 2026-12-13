@@ -25,6 +25,15 @@ sw() { timeout 30 ssh -n -o BatchMode=yes -o ConnectTimeout=8 sw-core-stack "$1"
     # Una clave que no aparece = ausente, no 0.
     echo "suricata_stats $(tail -n 2000 /var/log/suricata/v2/eve.json 2>/dev/null | grep -F "\"event_type\":\"stats\"" | tail -n 1 | grep -oE "\"(uptime|kernel_packets|kernel_drops)\":[0-9]+" | tr "\n" " ")"'
   echo "=== aislamiento_v1"
-  python3 -IB "$(dirname "$0")/aislamiento_c13.py" final || echo "rc_aislamiento_v1 $?"
+  if [[ $# == 4 && $2 == final ]]; then
+    # Se añade C13 tras obtener los recibos de parada y antes de copiar referencias.
+    echo "c13_tras_parada_referencias"
+  elif [[ $# == 4 && $2 == inicio ]]; then
+    python3 -IB "$(dirname "$0")/c13_operativo.py" "$2" "$3" "$4" || { echo "rc_c13 $?" ; exit 1; }
+  elif [[ $# == 1 ]]; then
+    python3 -IB "$(dirname "$0")/aislamiento_c13.py" final || echo "rc_aislamiento_v1 $?"
+  else
+    exit 2
+  fi
 } > "$OUT" 2>&1
 echo "$OUT"

@@ -69,7 +69,15 @@ def calcular(libres):
                        libre_necesario=minimo,deficit_util=max(0,minimo-f),saldo=f-saldo-pico)
     return salida
 
+POLITICA_C13 = dict(modo="sombra_c13_v1", periodo_s=300, max_hueco_s=360,
+                    margen_v1_s=600, protocolo="2e6209835a50cbab5a0d19f98b6d69f0a337a32db6bdb3c2f26a878b6603c096")
+
+
 def contrato(plan, sha):
+    if plan.get("autoriza_captura") is True and not plan.get("ejecucion"):
+        raise ValueError("ejecucion_ausente")
+    if ("c13" in plan or plan.get("autoriza_captura") is True) and plan.get("c13") != POLITICA_C13:
+        raise ValueError("politica_c13_ausente_o_distinta")
     if sha!=PROGRAMA or plan.get("programa_sha256")!=PROGRAMA or plan.get("politica_fases")!=10:
         raise ValueError("programa_o_politica_ajenos")
     cierre=plan["cierre"]

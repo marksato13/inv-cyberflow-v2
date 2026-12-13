@@ -331,7 +331,10 @@ class Guiones(unittest.TestCase):
         cuerpo = t[d:t.index("exit 1; }", d)]
         self.assertIn("candado quitar", cuerpo)
         self.assertIn("referencias.pid", cuerpo)
-        self.assertLess(t.index("archivar_v2.py --ejecucion"), t.index("vigilar_referencias.py\" vigilar"))
+        arch = t.index("python3 $ARCH_CMD --ejecucion")
+        self.assertLess(t.index("ARCH_CMD=archivar_v2.py"), arch)
+        self.assertLess(t.index('ARCH_CMD="../operacion/contencion_v2.py'), arch)
+        self.assertLess(arch, t.index("vigilar_referencias.py\" vigilar"))
         self.assertLess(t.index("vigilar_referencias.py\" vigilar"), t.index("v2ctl.py iniciar"))
         self.assertIn('"vigilancia_referencias"', t)
         self.assertIn('"coordinacion_transferencias"', t)
@@ -339,7 +342,13 @@ class Guiones(unittest.TestCase):
     def test_cerrar_para_la_vigilancia_antes_que_las_referencias_y_quita_el_candado_despues(self):
         t = (RAIZ / "operacion" / "cerrar_v2.sh").read_text(encoding="utf-8")
         vig = t.index('kill -TERM "$(cat "$E/referencias.pid")"')
-        self.assertLess(vig, t.index("systemctl stop cf-v2-dns"))
+        # Las rutas normal, histórica y de aborto tienen órdenes de parada distintas.
+        ok = t.index("log manifiestos ok")
+        self.assertLess(vig, t.index("systemctl stop cf-v2-dns", ok))
+        self.assertLess(t.index('guardia_cierre.py" "$E" "$obs"',ok), t.index("recibo_unidad_v10.py",ok))
+        self.assertLess(t.index('guardia_cierre.py" "$E" confirmar',ok), t.index("candado quitar"))
+        for host in ("cf-v2-dns","cf-v2-ext"):
+            self.assertLess(t.index('guardia_cierre.py" "$E" "$obs"'),t.index("systemctl stop "+host))
         self.assertLess(vig, t.index("pkill -INT -f '[t]cpdump"))
         quitar = t.index("candado quitar")
         self.assertGreater(quitar, t.index("pkill -INT -f '[t]cpdump"))

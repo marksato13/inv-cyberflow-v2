@@ -29,16 +29,22 @@ PRESUPUESTO_ARG=()
 CONTENCION=""
 DNS_LIMITES=""
 REF_LIMITES=()
+VER_CODIGO=$(cat "$B/VERSION" 2>/dev/null || echo no_registrada)
+C13_INICIAL=()
+C13_EFECTIVO=()
+C13_CONTADORES=()
 if [ "$TIPO" = captura_definitiva ]; then
   [[ "$TAG" =~ ^[A-Z0-9-]+$ ]] || exit 2
   CONTENCION=--contencion-v10
+  VER_CODIGO=$(cat "$B/VERSION-C13") || exit 4
+  [[ "$VER_CODIGO" =~ ^[0-9a-f]{40}$ ]] || exit 4
   DNS_LIMITES="--property=LimitFSIZE=73498402 --property=TimeoutStopSec=15 --property=KillMode=control-group"
   REF_LIMITES=(--contencion-v10)
   : "${CF_PRESUPUESTO_PLAN:?plan presupuestario validado obligatorio}"
-  python3 - "$CF_PRESUPUESTO_PLAN" <<'V10' || exit 4
+  python3 - "$CF_PRESUPUESTO_PLAN" "$VER_CODIGO" <<'V10' || exit 4
 import json,sys
 p=json.load(open(sys.argv[1]))
-if (p.get("estado_cuota")!="comprobada" or p.get("autoriza_captura") is not True
+if (p.get("candidato")!=sys.argv[2] or p.get("estado_cuota")!="comprobada" or p.get("autoriza_captura") is not True or not p.get("c13")
         or p.get("politica_fases")!=10 or not all("fondo_no_atribuido" in m for m in p["montajes"])):
     sys.exit("V10: plantilla no admitida para captura")
 V10
@@ -63,6 +69,8 @@ import json,sys,hashlib
 from pathlib import Path
 raw=Path(sys.argv[1]).read_bytes()
 plan=json.loads(raw.decode().replace("{ID}",sys.argv[3]))
+if plan.get("ejecucion") != sys.argv[3]:
+    sys.exit("plantilla sin ID vinculado")
 plan["fuente_sha256"]=hashlib.sha256(raw).hexdigest()
 Path(sys.argv[2]).write_text(json.dumps(plan,sort_keys=True))
 PRESUPUESTO
@@ -72,6 +80,9 @@ PRESUPUESTO
   python3 "$B/operacion/plan_cierre.py" "$E/presupuesto-plan.json" --sha256 "$PRESUPUESTO_SHA" >/dev/null
   PRESUPUESTO_ARG=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA" --contencion-v10)
   REF_LIMITES+=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA")
+  C13_INICIAL=(inicial "$E" "$PRESUPUESTO_SHA")
+  C13_EFECTIVO=(efectivo "$E" "$PRESUPUESTO_SHA")
+  C13_CONTADORES=(inicio "$E" "$PRESUPUESTO_SHA")
 fi
 
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/lanzamiento.jsonl"; }
@@ -141,9 +152,10 @@ deshacer() { log deshacer "$1"
 # 1. V1 no aprende de esta ventana (respaldo del toml si hay que añadir la regla)
 r=$($SSH sensor1 "python3 $S1/codigo/operacion/exclusion_v1.py --desde $((T_ARCH - 600)) --hasta $((TOPE_INICIAL + 600))") || deshacer "exclusion_v1: $r"
 log exclusion_v1 "$r"
+if [ -n "$CONTENCION" ]; then printf '%s\n' "$r" > "$E/exclusion-v1-inicial.json"; fi
 
 # 2. Preflight del laboratorio (solo lectura)
-if ! bash "$B/operacion/preflight_lab.sh" "$T_ARCH" "$TOPE_INICIAL" "$GB" > "$E/preflight-lab.jsonl"; then
+if ! bash "$B/operacion/preflight_lab.sh" "$T_ARCH" "$TOPE_INICIAL" "$GB" "${C13_INICIAL[@]}" > "$E/preflight-lab.jsonl"; then
   log preflight fallo; cat "$E/preflight-lab.jsonl"; deshacer "preflight con fallos"; fi
 log preflight ok
 
@@ -153,7 +165,8 @@ for h in srvdmz dcadmin@10.10.10.20 sensor1 clientes; do
   $SSH "$h" 'date -u +%FT%T.%NZ; timedatectl show; (chronyc tracking 2>/dev/null || timedatectl timesync-status); echo "== carga"; cat /proc/loadavg; nproc; echo "== espacio"; df -B1 --output=target,avail / /var/log $HOME 2>/dev/null' > "$E/relojes-inicio-${h#*@}.txt" 2>&1 || true
 done
 log relojes "srvdmz y dc1"
-bash "$B/operacion/contadores_lab.sh" "$E/contadores-lab-inicio.txt" >/dev/null; log contadores inicio
+bash "$B/operacion/contadores_lab.sh" "$E/contadores-lab-inicio.txt" "${C13_CONTADORES[@]}" >/dev/null || deshacer "contadores iniciales insuficientes"
+log contadores inicio
 
 # 4. Registro DNS independiente en DC1 (unidad transitoria con tope de vida)
 $SSH dcadmin@10.10.10.20 "sudo -n mkdir -p /var/log/cyberflow-v2 && sudo -n systemd-run --unit=cf-v2-dns-${ID,,} $DNS_LIMITES --property=RuntimeMaxSec=$((DUR + 3600)) /usr/bin/python3 $DC/servidor/registro_dns_v2.py --interfaz ens224 --salida /var/log/cyberflow-v2/dns-$ID.jsonl --pcap /var/log/cyberflow-v2/dns-$ID.pcap --poblacion $POBL" \
@@ -220,11 +233,17 @@ if [ -n "$CONTROL_TIEMPO_DIR" ]; then
   INI=$CT_INI
 fi
 FIN_GEN=$((INI + DUR)); FIN=$((FIN_GEN + MARGEN_FIN_S)); TOPE=$((FIN + HOLGURA_S))
+LECTURA_V1=""
+if [ -n "$CONTENCION" ]; then
+  [ "$TOPE" -le "$TOPE_INICIAL" ] || deshacer "intervalo efectivo fuera de la exclusion inicial"
+  LECTURA_V1=--solo-lectura
+fi
 $SSH sensor1 "printf '%s\n' $TOPE > $S1/capturas/$ID/HASTA_MAX_EPOCH.tmp; mv $S1/capturas/$ID/HASTA_MAX_EPOCH.tmp $S1/capturas/$ID/HASTA_MAX_EPOCH" \
   || deshacer "no se pudo fijar el tope real del archivador"
-r=$($SSH sensor1 "python3 $S1/codigo/operacion/exclusion_v1.py --desde $((T_ARCH - 600)) --hasta $((TOPE + 600))") \
+r=$($SSH sensor1 "python3 $S1/codigo/operacion/exclusion_v1.py $LECTURA_V1 --desde $((T_ARCH - 600)) --hasta $((TOPE + 600))") \
   || deshacer "exclusion_v1 tras confirmacion: $r"
 log exclusion_v1_confirmada "$r"
+if [ -n "$CONTENCION" ]; then printf '%s\n' "$r" > "$E/exclusion-v1-efectiva.json"; fi
 cp -p "$E/preflight-lab.jsonl" "$E/preflight-lab-inicial.jsonl"
 if [ -n "$CONTROL_TIEMPO_DIR" ]; then
   while [ ! -f "$CONTROL_TIEMPO_DIR/preflight-aprobado.json" ] && [ "$(date +%s)" -lt $((INI - 20)) ]; do
@@ -234,7 +253,7 @@ if [ -n "$CONTROL_TIEMPO_DIR" ]; then
   [ -f "$CONTROL_TIEMPO_DIR/preflight-aprobado.json" ] \
     || deshacer "tandas temporales de preflight ausentes"
 fi
-if ! bash "$B/operacion/preflight_lab.sh" "$T_ARCH" "$TOPE" "$GB" > "$E/preflight-lab.jsonl"; then
+if ! bash "$B/operacion/preflight_lab.sh" "$T_ARCH" "$TOPE" "$GB" "${C13_EFECTIVO[@]}" > "$E/preflight-lab.jsonl"; then
   log preflight_efectivo fallo; cat "$E/preflight-lab.jsonl"; deshacer "preflight del intervalo efectivo con fallos"; fi
 log preflight_efectivo ok
 if [ -n "$CONTROL_TIEMPO_DIR" ]; then
@@ -273,6 +292,8 @@ if [ -n "$CONTROL_TIEMPO_DIR" ]; then
 fi
 # La preparacion puede haber consumido espacio: revalidar inmediatamente antes de generar.
 if [ "$TIPO" = captura_definitiva ]; then
+  test "$(sha256sum "$E/presupuesto-plan.json" | cut -c1-64)" = "$PRESUPUESTO_SHA" || deshacer "contrato alterado"
+  python3 -IB "$B/operacion/c13_operativo.py" puerta "$E" "$PRESUPUESTO_SHA" || deshacer "C13 previo a generacion"
   python3 "$B/operacion/presupuesto_vivo.py" "$E/presupuesto-plan.json" || deshacer "presupuesto insuficiente antes de generacion"
   test ! -e "$E/referencia-fallida" || deshacer "referencia insuficiente"
   $SSH sensor1 "test ! -e $S1/capturas/$ID/contencion.json && touch $S1/capturas/$ID/PERMISO_ARCHIVO" || deshacer "fallo al activar contención"
@@ -291,12 +312,13 @@ setsid nohup python3 "$B/operacion/vigia_v2.py" --ejecucion "$ID" \
   --v2ctl-remoto "$CL/codigo/operacion/v2ctl.py" \
   --registro "$E/vigia.jsonl" "${CONTROL_ARG[@]}" "${PRESUPUESTO_ARG[@]}" > "$E/vigia-salida.txt" 2>&1 < /dev/null &
 log vigia "pid $!"
-VER_CODIGO=$(cat "$B/VERSION" 2>/dev/null || echo no_registrada)
 python3 - "$E" "$ID" "$PROG" "$SHA" "$T_ARCH" "$T_CONF" "$INI" "$FIN_GEN" "$FIN" "$TOPE" "$DUR" "$RETRASO_PRUEBA_S" "$VER_CODIGO" "$MARGEN_SONDA_S" "$NO_ANTES" "$EXT/$ID.pcap" "$TIPO" "$CONTROL_TIEMPO_DIR" <<'PY'
 import json, sys
 e, i, p, sha, ta, conf, ini, fin_gen, fin, tope, dur, retraso, ver, margen, no_antes, ext, tipo, control = sys.argv[1:]
 json.dump({"ejecucion": i, "tipo_ejecucion": tipo, "programa": p, "programa_sha256": sha, "codigo_version": ver,
            "contencion_v10": tipo == "captura_definitiva",
+           **({"c13":"sombra_c13_v1","presupuesto_sha256":open(e+"/presupuesto-plan.sha256").read().strip()}
+              if tipo == "captura_definitiva" else {}),
            "control_temporal_c10": control or None,
            "planificado": {"archivador_desde_epoch": int(ta), "generador_inicio_epoch": int(ini),
                            "generador_fin_epoch": int(fin_gen), "captura_hasta_epoch": int(fin),

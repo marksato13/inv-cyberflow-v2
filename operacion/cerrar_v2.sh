@@ -24,6 +24,12 @@ else
   [ -d "$E" ] || { echo "ejecución $ID no encontrada en $EJ" >&2; exit 2; }
 fi
 P=$S1/pruebas/$ID
+LECTURA_V1=""
+C13_CONTADORES=()
+if [ -e "$E/c13-serie.jsonl" ] || grep -qs '"c13"' "$E/presupuesto-plan.json" "$E/lanzamiento.json"; then
+  LECTURA_V1=--solo-lectura
+  C13_CONTADORES=(final "$E" "$(cat "$E/presupuesto-plan.sha256" 2>/dev/null || true)")
+fi
 V10=0
 if [ -s "$E/lanzamiento.json" ]; then
   V10=$(python3 -c 'import json,sys;print(int(json.load(open(sys.argv[1])).get("contencion_v10") is True))' "$E/lanzamiento.json")
@@ -75,6 +81,9 @@ done
 if [ "$g$a" != sisi ]; then
   log manifiestos "faltan generador=$g archivador=$a"
   if [ "$V10" = 1 ]; then
+    for obs in sondeo-span referencias; do
+      python3 "$(dirname "$0")/guardia_cierre.py" "$E" "$obs" || log intervencion "$obs sin confirmar"
+    done
     $SSH srvdmz "sudo -n systemctl stop cf-v2-ext-${ID,,}" || log intervencion "extremo sin confirmar"
     $SSH dcadmin@10.10.10.20 "sudo -n systemctl stop cf-v2-dns-${ID,,}" || log intervencion "dc1 sin confirmar"
     rechazar_v10 manifiestos_o_parada_ausentes
@@ -143,7 +152,7 @@ log sondeo_span "analizar_sondeo rc=$RC_SONDEO (0 sin descartes, 1 con descartes
 read -r DESDE HASTA < "$E/intervalo-servidor.txt"
 if [ -f "$E/intervalo-exclusion.txt" ]; then
   read -r EX_DESDE EX_HASTA < "$E/intervalo-exclusion.txt"
-  $SSH sensor1 "python3 $S1/codigo/operacion/exclusion_v1.py --desde $EX_DESDE --hasta $EX_HASTA" > "$E/exclusion-v1.json" || true
+  $SSH sensor1 "python3 $S1/codigo/operacion/exclusion_v1.py $LECTURA_V1 --desde $EX_DESDE --hasta $EX_HASTA" > "$E/exclusion-v1.json" || true
   python3 - "$E/exclusion-v1.json" <<'PY'
 import json, pathlib, sys
 p = pathlib.Path(sys.argv[1])
@@ -160,7 +169,7 @@ log exclusion_v1 "$(cat "$E/exclusion-v1.json")"
 # Contadores de fin (C9) ANTES de las copias del cierre (PCAP de DC1 y de srv-dmz pasan por el
 # cortafuegos y se reflejan en el SPAN): en VD4 la lectura tras la copia del extremo sumó 72 output
 # drops en Gi2/0/19 fuera del intervalo de captura (el sondeo cada 2 s vio 0 durante la captura).
-bash "$(dirname "$0")/contadores_lab.sh" "$E/contadores-lab-fin.txt" >/dev/null
+bash "$(dirname "$0")/contadores_lab.sh" "$E/contadores-lab-fin.txt" "${C13_CONTADORES[@]}" >/dev/null || log c13 "corte final insuficiente o fallido"
 log contadores_fin "antes de las copias del cierre"
 
 # 2. Registro DNS
@@ -176,6 +185,10 @@ if [ "$V10" = 1 ]; then
   done
   $SSH sensor1 "cat $S1/capturas/$ID/contencion.json" > "$E/contencion.json" || touch "$E/referencia-fallida"
   python3 "$(dirname "$0")/guardia_cierre.py" "$E" confirmar "$ID" || rechazar_v10 fin_no_acreditado
+  if [ -n "$LECTURA_V1" ]; then
+    python3 -IB "$(dirname "$0")/c13_operativo.py" final "$E" "${C13_CONTADORES[2]}" >> "$E/contadores-lab-fin.txt" ||
+      log c13 "aislamiento final insuficiente o fallido"
+  fi
 fi
 comprobar_cierre
 if [ "$V10" = 1 ]; then
@@ -239,7 +252,7 @@ if python3 -c 'import json,sys;sys.exit(0 if "coordinacion_transferencias" in js
 fi
 
 # 3. Contadores (switch, sensor, aislamiento V1) y relojes de fin
-[ -f "$E/contadores-lab-fin.txt" ] || bash "$(dirname "$0")/contadores_lab.sh" "$E/contadores-lab-fin.txt" >/dev/null
+[ -f "$E/contadores-lab-fin.txt" ] || [ -n "$LECTURA_V1" ] || bash "$(dirname "$0")/contadores_lab.sh" "$E/contadores-lab-fin.txt" >/dev/null
 for h in srvdmz dcadmin@10.10.10.20 sensor1 clientes; do
   $SSH "$h" 'date -u +%FT%T.%NZ; timedatectl show; (chronyc tracking 2>/dev/null || timedatectl timesync-status); echo "== carga"; cat /proc/loadavg; nproc; echo "== espacio"; df -B1 --output=target,avail / /var/log $HOME 2>/dev/null' > "$E/relojes-fin-${h#*@}.txt" 2>&1 || true
 done

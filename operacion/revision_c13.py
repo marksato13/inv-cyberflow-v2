@@ -48,7 +48,17 @@ def dict_seguro(v):
 
 
 def evaluar(p, serie, etapa, completo=False):
-    """Reprocesa cada corte. No confía en dictámenes previos ni filtra filas por fecha."""
+    """La revisión conserva sus cuatro citas fijas, sin aceptar series operativas."""
+    try:
+        if huella(p) != huella(plan(p["inicio"])):
+            raise ValueError
+    except (TypeError, ValueError, KeyError, OverflowError):
+        return dict(estado="insuficiente", fallos=[], faltas=["plan"], fuentes=[], habilita_captura=False)
+    return validar_serie(p, serie, etapa, completo, FASES, MODO, huella(p))
+
+
+def validar_serie(p, serie, etapa, completo, fases, modo, compromiso):
+    """Predicado común. En operación las fechas son lecturas reales con cobertura auditada aparte."""
     faltas, fallos, fuentes = [], [], []
     def exigir(ok, causa):
         if not ok:
@@ -62,29 +72,22 @@ def evaluar(p, serie, etapa, completo=False):
         return dict(estado="fallo" if fallos else "insuficiente" if faltas else "compatible",
                     fallos=fallos, faltas=faltas, fuentes=fuentes, habilita_captura=False)
 
-    try:
-        exigir(huella(p) == huella(plan(p["inicio"])), "plan")
-        if faltas:
-            return resultado()
-    except (TypeError, ValueError, KeyError, OverflowError):
-        faltas.append("plan")
-        return resultado()
     if not isinstance(serie, list) or not serie:
         faltas.append("serie")
         return resultado()
-    exigir(len(serie) <= 4 and FASES[min(len(serie), 4)-1] == etapa, "fase")
+    exigir(len(serie) <= len(fases) and fases[min(len(serie), len(fases))-1] == etapa, "fase")
     if completo:
-        exigir(len(serie) == 4, "denominador")
+        exigir(len(serie) == len(fases), "denominador")
     base = ultimo = None
     for i, fila in enumerate(serie):
         k = "%d/" % i
         r = dict_seguro(fila)
         d = dict_seguro(r.get("datos"))
-        if i >= 4:
+        if i >= len(fases):
             faltas.append(k+"extra")
             continue
         cita = p["citas"][i]
-        exigir(r.get("plan") == huella(p) and r.get("modo") == MODO and r.get("fase") == FASES[i]
+        exigir(r.get("plan") == compromiso and r.get("modo") == modo and r.get("fase") == fases[i]
                and entero(r.get("indice")) and r["indice"] == i, k+"identidad")
         a, b = d.get("inicio"), d.get("fin")
         tiempos = numero(a) and numero(b) and cita <= a <= cita+2 and a <= b <= cita+20
@@ -162,7 +165,7 @@ def evaluar(p, serie, etapa, completo=False):
                    and t["bytes"] > ultimo["bytes"] and t["historicas"] == ultimo["historicas"]
                    and t["lineas"]-ultimo["lineas"] == t["nuevas"] > 0 and numero(z)
                    and numero(ultimo.get("ultima")) and z > ultimo["ultima"], k+"traza/continuidad")
-        if i == 3:
+        if fases[i] == "final":
             exigir(numero(z) and z >= p["fin"], k+"traza/extremo")
         ultimo = t
     return resultado()

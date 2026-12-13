@@ -450,6 +450,12 @@ def c13_revision(plan, serie, filas, exclusion=None):
 
 
 def c13(P, E):
+    import c13_operativo
+    if c13_operativo.presente(E):
+        d = c13_operativo.auditar(E, P.name)
+        return criterio([c("aislamiento C13 y exclusión V1 previa", False if d["fallos"] else
+                           None if d["faltas"] else True, d, "registros/c13-serie.jsonl")],
+                        d["faltas"], prolongada=["aislamiento durante el intervalo real"])
     pre = {x.get("comprobacion"): x for x in (jsonl(E / "preflight-lab.jsonl") or [])}
     fin = texto(E / "contadores-lab-fin.txt")
     ex = cargar(E / "exclusion-v1.json") or {}

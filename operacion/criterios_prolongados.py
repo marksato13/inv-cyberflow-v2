@@ -357,6 +357,13 @@ def evaluar(P, E, G, CAP, txs, leer, leer_jsonl):
     inv = leer_jsonl(E / "invalidaciones.jsonl")
     sc, sf, suficiencia = supervision(ctx, sup, inv)
     vc, vf = volumen(ctx, CAP, leer_jsonl(CAP / "volumen.jsonl"))
+    import c13_operativo
+    if c13_operativo.presente(E):
+        d = c13_operativo.auditar(E, P.name, ctx, sup)
+        c13 = ([comp("C13: aislamiento y continuidad de la fuente", False if d["fallos"] else
+                     None if d["faltas"] else True, d, "registros/c13-serie.jsonl")], d["faltas"])
+    else:
+        c13 = aislamiento(ctx, sup)
     mapas = {
         "C7": cobertura(ctx, txs, leer(P / "cobertura" / "cobertura.json")),
         "C9": ([x for x in sc if x["que"].startswith("C9:")], sf),
@@ -366,7 +373,7 @@ def evaluar(P, E, G, CAP, txs, leer, leer_jsonl):
                       ["supervisión de espacio sin cobertura temporal de captura"]) +
                 ([] if suficiencia["espacio_completo"] else
                  ["supervisión: espacio medido en cada muestra"])),
-        "C13": aislamiento(ctx, sup),
+        "C13": c13,
     }
     return {k: {"comprobaciones": ctx["comprobaciones"] + cs,
                 "falta": ctx["falta"] + falta} for k, (cs, falta) in mapas.items()}
