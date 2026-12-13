@@ -1,0 +1,45 @@
+{
+  "fin": 1797179646.16,
+  "huellas": {
+    "generador/programa.py": "4c86bdda6203d181d83b052a755f37b781e14ac7ffdb53b98e84b65cea013b2e",
+    "generador/transacciones.py": "7eef88868e5e407bd1e65e4ceba319324253888eeb90013edae90708ba8e36a1",
+    "operacion/aislamiento_c13.py": "3d31ba0a5b585eea7737c998c501280fdca790b669b22934ce72f05eda72f589",
+    "operacion/auditar_serie_ntp_c10.py": "5d60ea16b94df649ff7f6bdbb186b818302fd7b1dffc3fd9718ca7319e61b0f6",
+    "operacion/contadores_lab.sh": "f9097b5fd9055a49afa44113d8500064844268ee4d500c1b098e2d805dc26371",
+    "operacion/control_temporal_c10.py": "a438b4198a8873babe0d8aff528ce6c880f687950c98e69658afb3a3186aefdc",
+    "operacion/criterios_prolongados.py": "ba3e1a1ad3c9bf750c68ab4606fd573d14487a67629862b7d3806387110c1082",
+    "operacion/diagnostico_ntp.py": "584630c82ea0a119cf9ecf62a12a332ff8a9732f0f6b96623dc40e1936aa1d7d",
+    "operacion/estado_global.py": "4555f76bd14025584afa7738990be4f557412bcb5dff4a1f7e0a62ea2eb2aae3",
+    "operacion/lanzar_v2.sh": "65eff30a4aee6e787827408b8920b4394392614360ab24f10d81f760299c252b",
+    "operacion/observacion_intervalos.py": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+    "operacion/preflight_lab.sh": "ef1845a25f692e0c41ceac484fe16d88d2b86c84f287b6ca9812f3b8f916880b",
+    "operacion/regla_temporal_prospectiva.py": "958dc5ad787db8950cae5b308fb7326d402f1812cae0b7e25a39bf5668e9683d",
+    "operacion/revisar_criterios.py": "f7caf1d899f0e2cb727fe03137492b940bdc21193b0732ddd70f9a9e39ebeb70",
+    "operacion/suricata_stats.py": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a",
+    "operacion/v2ctl.py": "c1e3adccdf76da026de6add0b2f56b60d83c40182874fb2c404decb064c4a64f",
+    "operacion/verificacion_dirigida.sh": "56ad00495de56b9b4404c47612dfb7f8ff7bc7d0e9e53c27f9c68528519cfe6e",
+    "operacion/vigia_v2.py": "865be74625a6920d3dc36b512cd102ad4c6c80af2cc331f65850b952f6e25bd3",
+    "tests/test_c13_preflight.py": "fc2cf4da10525dbb53bb9dfef0ae7da16df01cebd975dcd11b2431c39845d3d1",
+    "tests/test_criterios_prolongados.py": "03a26f5f18f045fa1693ef27267e144b48459303334160ccebe510cb5e5f7298",
+    "tests/test_revisar_criterios.py": "093e58d5d716438158835623f95e2dc40e85ca2ccd54045938a2c2dbaceee3e4",
+    "tests/test_vigia.py": "865f75b7088a56601d155e90c2fdef4daeac9d4e41f16f88efcadca4d1b796dd"
+  },
+  "inicio": 1797179643.278473,
+  "intentos_previos": [
+    {
+      "dependencia_omitida": "lanzar_v2.sh",
+      "fin": 1797179585.857889,
+      "inicio": 1797179582.9853501,
+      "rc": 1
+    },
+    {
+      "dependencia_omitida": "verificacion_dirigida.sh",
+      "fin": 1797179612.1496835,
+      "inicio": 1797179609.2591739,
+      "rc": 1
+    }
+  ],
+  "pruebas": "test_canal_perdido (tests.test_c13_preflight.Pruebas.test_canal_perdido) ... ok\ntest_contrato_shell (tests.test_c13_preflight.Pruebas.test_contrato_shell) ... ok\ntest_dc1_no_vacio (tests.test_c13_preflight.Pruebas.test_dc1_no_vacio) ... ok\ntest_dos_ausentes (tests.test_c13_preflight.Pruebas.test_dos_ausentes) ... ok\ntest_equivalencia_ceros_comprobados (tests.test_c13_preflight.Pruebas.test_equivalencia_ceros_comprobados) ... ok\ntest_evidencia_final_incompleta (tests.test_c13_preflight.Pruebas.test_evidencia_final_incompleta) ... ok\ntest_invalidos (tests.test_c13_preflight.Pruebas.test_invalidos) ... ok\ntest_no_aprobar_rc_ilegible (tests.test_c13_preflight.Pruebas.test_no_aprobar_rc_ilegible) ... ok\ntest_positivo_y_ausencia (tests.test_c13_preflight.Pruebas.test_positivo_y_ausencia) ... ok\ntest_set_con_elementos (tests.test_c13_preflight.Pruebas.test_set_con_elementos) ... ok\ntest_shell_real_sin_red (tests.test_c13_preflight.Pruebas.test_shell_real_sin_red) ... ok\ntest_truncado_ssh (tests.test_c13_preflight.Pruebas.test_truncado_ssh) ... ok\ntest_ausencia_y_parcialidad_no_aprueban (tests.test_criterios_prolongados.Prolongados.test_ausencia_y_parcialidad_no_aprueban) ... ok\ntest_c12_supervision_sin_tiempo_ni_espacio_no_aprueba (tests.test_criterios_prolongados.Prolongados.test_c12_supervision_sin_tiempo_ni_espacio_no_aprueba) ... ok\ntest_c9_aumento_tras_lectura_ausente_en_cada_contador (tests.test_criterios_prolongados.Prolongados.test_c9_aumento_tras_lectura_ausente_en_cada_contador) ... ok\ntest_c9_cambio_que_cruza_inicio_no_se_atribuye_al_intervalo (tests.test_criterios_prolongados.Prolongados.test_c9_cambio_que_cruza_inicio_no_se_atribuye_al_intervalo) ... ok\ntest_c9_reinicio_tras_lectura_ausente_conserva_fallo_y_falta (tests.test_criterios_prolongados.Prolongados.test_c9_reinicio_tras_lectura_ausente_conserva_fallo_y_falta) ... ok\ntest_completa_cinco_criterios (tests.test_criterios_prolongados.Prolongados.test_completa_cinco_criterios) ... ok\ntest_corta_no_certifica_49h_aunque_los_registros_parezcan_completos (tests.test_criterios_prolongados.Prolongados.test_corta_no_certifica_49h_aunque_los_registros_parezcan_completos) ... ok\ntest_fallo_demostrado_prevalece_aunque_falte_otra_evidencia (tests.test_criterios_prolongados.Prolongados.test_fallo_demostrado_prevalece_aunque_falte_otra_evidencia) ... ok\ntest_global_fallo_y_falta_longitudinal (tests.test_criterios_prolongados.Prolongados.test_global_fallo_y_falta_longitudinal) ... ok\ntest_programa_parcial_mal_formado_no_lanza_excepcion (tests.test_criterios_prolongados.Prolongados.test_programa_parcial_mal_formado_no_lanza_excepcion) ... ok\ntest_rotacion_inesperada_recuperada_y_perdida (tests.test_criterios_prolongados.Prolongados.test_rotacion_inesperada_recuperada_y_perdida) ... ok\ntest_captura_definitiva_exige_prolongadas_aunque_sea_corta (tests.test_revisar_criterios.Integracion.test_captura_definitiva_exige_prolongadas_aunque_sea_corta) ... ok\ntest_corta_no_cuenta_lo_prolongado_y_lo_conserva_aparte (tests.test_revisar_criterios.Integracion.test_corta_no_cuenta_lo_prolongado_y_lo_conserva_aparte) ... ok\ntest_criterio_revisado_que_falla_no_aprueba (tests.test_revisar_criterios.Integracion.test_criterio_revisado_que_falla_no_aprueba) ... ok\ntest_lanzador_exige_el_tipo_antes_de_nada (tests.test_revisar_criterios.Integracion.test_lanzador_exige_el_tipo_antes_de_nada) ... ok\ntest_larga_lo_prolongado_sigue_pendiente (tests.test_revisar_criterios.Integracion.test_larga_lo_prolongado_sigue_pendiente) ... ok\ntest_piloto_final_exige_las_otras_comprobaciones (tests.test_revisar_criterios.Integracion.test_piloto_final_exige_las_otras_comprobaciones) ... ok\ntest_tipo_desconocido_no_aprueba (tests.test_revisar_criterios.Integracion.test_tipo_desconocido_no_aprueba) ... ok\ntest_tipo_inferido_en_lanzamientos_anteriores (tests.test_revisar_criterios.Integracion.test_tipo_inferido_en_lanzamientos_anteriores) ... ok\ntest_verificacion_dirigida_declarada (tests.test_revisar_criterios.Integracion.test_verificacion_dirigida_declarada) ... ok\ntest_c10_sin_ntp_final_de_un_equipo_queda_sin_decidir (tests.test_revisar_criterios.Revisar.test_c10_sin_ntp_final_de_un_equipo_queda_sin_decidir) ... ok\ntest_c13_aislamiento_al_final (tests.test_revisar_criterios.Revisar.test_c13_aislamiento_al_final) ... ok\ntest_c9_delta_de_drops (tests.test_revisar_criterios.Revisar.test_c9_delta_de_drops) ... ok\ntest_c9_delta_fuera_de_la_captura_con_sondeo_limpio_vd4 (tests.test_revisar_criterios.Revisar.test_c9_delta_fuera_de_la_captura_con_sondeo_limpio_vd4) ... ok\ntest_c9_segundos_sin_sondeo_es_falta_no_fallo (tests.test_revisar_criterios.Revisar.test_c9_segundos_sin_sondeo_es_falta_no_fallo) ... ok\ntest_reglas_de_ok (tests.test_revisar_criterios.Revisar.test_reglas_de_ok) ... ok\ntest_gracia_y_caducidad_con_reloj_inyectado (tests.test_vigia.TestHombreMuerto.test_gracia_y_caducidad_con_reloj_inyectado) ... ok\ntest_aislamiento_parcial_no_se_convierte_en_cero (tests.test_vigia.TestVigia.test_aislamiento_parcial_no_se_convierte_en_cero) ... ok\ntest_aislamiento_periodico_positivo_invalida_y_para (tests.test_vigia.TestVigia.test_aislamiento_periodico_positivo_invalida_y_para) ... ok\ntest_drops_crecientes_invalidan_sin_parar (tests.test_vigia.TestVigia.test_drops_crecientes_invalidan_sin_parar) ... ok\ntest_enlace_100_para (tests.test_vigia.TestVigia.test_enlace_100_para) ... ok\ntest_estado_fallo_para (tests.test_vigia.TestVigia.test_estado_fallo_para) ... ok\ntest_fin_real_escribe_hasta_y_sigue_hasta_archivador (tests.test_vigia.TestVigia.test_fin_real_escribe_hasta_y_sigue_hasta_archivador) ... ok\ntest_latido_viejo_para (tests.test_vigia.TestVigia.test_latido_viejo_para) ... ok\ntest_permiso_sano_se_renueva (tests.test_vigia.TestVigia.test_permiso_sano_se_renueva) ... ok\ntest_tres_ssh_caidos_paran (tests.test_vigia.TestVigia.test_tres_ssh_caidos_paran) ... ok\n\n----------------------------------------------------------------------\nRan 48 tests in 2.606s\n\nOK\n",
+  "python": "3.13.5",
+  "rc": 0
+}

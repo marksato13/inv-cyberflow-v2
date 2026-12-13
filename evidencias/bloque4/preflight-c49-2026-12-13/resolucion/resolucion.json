@@ -1,0 +1,102 @@
+{
+  "alternativa_adoptada": false,
+  "autorizaciones_usadas": 0,
+  "core": {
+    "coincide": true,
+    "fin": 1797178837.1522055,
+    "huella_consola": "RSA-2048 SHA-256",
+    "inicio": 1797178831.5265586,
+    "instalado": true,
+    "instalado_igual": true,
+    "lineas_cambiadas": 1,
+    "metodos": [
+      "ssh-keygen",
+      "SHA-256 de bytes SECSH decodificados"
+    ],
+    "mismo_modo_uid_gid": true,
+    "rc_prueba": 0,
+    "respaldo_igual": true,
+    "span": {
+      "mtu": {
+        "coincide": true,
+        "rc": 0,
+        "sha256": "c0cb30758b555bd380d55e460aa2c0f59b5bcaa94a0ac6ac29b0ec4400d986f7"
+      },
+      "sesion": {
+        "coincide": true,
+        "rc": 0,
+        "sha256": "b4aeaa0de079496f1e15e648da32ae4d882e91eac23a4edbd936e8d5d702ea29"
+      },
+      "velocidad": {
+        "coincide": true,
+        "rc": 0,
+        "sha256": "0635d1dcb09266dc22ea7a8aa257518350a49ad22e3b5e12654a7728a1c8f722"
+      }
+    },
+    "version_ok": true
+  },
+  "guardia": {
+    "acuse_sha256_coincidente": true,
+    "aviso_automatico": false,
+    "consola_independiente_declarada": true,
+    "emision": 1797179499.8871436,
+    "registro_privado": "884576dac7588fa0d331834e05be35406723214b",
+    "relevo": "requiere_aceptacion_en_registro_antes_de_ausencia"
+  },
+  "parada": {
+    "clientes_encendida": true,
+    "controles": {
+      "bastion_candado": "ok",
+      "bastion_procesos": "ok",
+      "clientes_esxi": "ok",
+      "clientes_procesos": "ok",
+      "dc1_registro_dns": "ok",
+      "sensor1_anillo": "ok",
+      "sensor1_codigo": "ok",
+      "sensor1_procesos_v2": "ok",
+      "sensor1_unidad_tcpdump_ring": "ok",
+      "sensor1_v1_servicios": "ok",
+      "srvdmz_tcpdump_v2": "ok"
+    },
+    "fin": 1797179297.8326087,
+    "hash": "d298f44a28e687043a537cdf1e1a5ad5dda4610a580d96884d8dd1eb18fca1cf",
+    "inicio": 1797179289.485686,
+    "rc": 0,
+    "rc_inventario": 0,
+    "resumen": {
+      "fallos": 0,
+      "no_verificados": 0,
+      "parado": "si"
+    },
+    "sha256_salida": "b7b681ca09f5fd6bcaf26008e97f2bfa44f96b8269c0970e1cd62d285f2beb0a",
+    "unica_vm": true
+  },
+  "v1": {
+    "acceso": true,
+    "fin": 1797179173.2323098,
+    "inicio": 1797179173.0656085,
+    "prueba": "copia_temporal_privada",
+    "resultados": [
+      {
+        "cubierto": true,
+        "duracion": 185070,
+        "fase": "inicial",
+        "modifico_copia": true,
+        "previas_intactas": true,
+        "rc": 0,
+        "respaldo_igual": true
+      },
+      {
+        "cubierto": true,
+        "duracion": 181820,
+        "fase": "efectiva_simulada",
+        "modifico_copia": false,
+        "previas_intactas": true,
+        "rc": 0
+      }
+    ],
+    "script": "eb3802a266ad1919eaf3f4269e65db62a10523f06bdbfb4587b13bed8baa8ec1",
+    "sin_cambio_en_v1": true,
+    "temporal_retirado": true
+  }
+}
