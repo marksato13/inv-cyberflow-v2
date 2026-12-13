@@ -1,0 +1,204 @@
+{
+  "avisos": {
+    "consultas_sin_objeto": 2,
+    "identidad_cambio": true
+  },
+  "controles": [
+    {
+      "comprobacion": "span_sesion",
+      "resultado": "fallo"
+    },
+    {
+      "comprobacion": "span_destino_velocidad",
+      "resultado": "fallo"
+    },
+    {
+      "comprobacion": "span_destino_mtu",
+      "resultado": "fallo"
+    },
+    {
+      "comprobacion": "vmnic2_velocidad",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ens37",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_servicios",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_espacio",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_sensor1",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_anillo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "exclusion_v1",
+      "resultado": "fallo"
+    },
+    {
+      "comprobacion": "servidor_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "srvdmz_sets_vacios",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "agente_v1_sombra",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_srvdmz",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "dc1_sin_restricciones",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_dc1",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_clientes",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_libre",
+      "resultado": "ok"
+    }
+  ],
+  "evaluacion": {
+    "montajes": {
+      "bastion-datos": {
+        "fondo": 1084741824,
+        "libre": 62698528768,
+        "no_atribuido": 98304,
+        "reserva": 15917200000,
+        "umbral": 23382629188
+      },
+      "bastion-raiz": {
+        "fondo": 1073741824,
+        "libre": 2471800832,
+        "no_atribuido": 8605696,
+        "reserva": 663673242,
+        "umbral": 2001461764
+      },
+      "clientes": {
+        "fondo": 1073741824,
+        "libre": 4581494784,
+        "no_atribuido": 53248,
+        "reserva": 916309607,
+        "umbral": 3151392401
+      },
+      "dc1": {
+        "fondo": 2147483204,
+        "libre": 35084533760,
+        "no_atribuido": 2502656,
+        "reserva": 7017407284,
+        "umbral": 9484689868
+      },
+      "sensor1": {
+        "fondo": 12386964465,
+        "libre": 107132657664,
+        "no_atribuido": 0,
+        "reserva": 25623970612,
+        "umbral": 94237199663
+      },
+      "srvdmz": {
+        "fondo": 268434297,
+        "libre": 26126925824,
+        "no_atribuido": 196608,
+        "reserva": 5225424487,
+        "umbral": 25774067691
+      }
+    },
+    "ok": true,
+    "razones": []
+  },
+  "fin": 1797177555.7649717,
+  "gb": 69,
+  "inicio": 1797177548.9137204,
+  "intervalo_preliminar": [
+    1797177552,
+    1797361422
+  ],
+  "mediciones": {
+    "bastion-datos": {
+      "consumos": {
+        "ejecucion": 0
+      },
+      "dispositivo": 2051,
+      "epoch": 1797177550.261361,
+      "libre": 62698528768
+    },
+    "bastion-raiz": {
+      "consumos": {
+        "transferencias": 0
+      },
+      "dispositivo": 2049,
+      "epoch": 1797177550.3093443,
+      "libre": 2471800832
+    },
+    "clientes": {
+      "consumos": {
+        "generador": 0
+      },
+      "dispositivo": 64512,
+      "epoch": 1797177552.1559436,
+      "libre": 4581494784
+    },
+    "dc1": {
+      "consumos": {
+        "jsonl": 0,
+        "pcap": 0
+      },
+      "dispositivo": 2049,
+      "epoch": 1797177550.9455454,
+      "libre": 35084533760
+    },
+    "sensor1": {
+      "consumos": {
+        "archivo": 0,
+        "cierre": 0,
+        "eve": 47951872
+      },
+      "dispositivo": 64512,
+      "epoch": 1797177550.2133224,
+      "libre": 107132657664
+    },
+    "srvdmz": {
+      "consumos": {
+        "extremo": 0
+      },
+      "dispositivo": 64512,
+      "epoch": 1797177550.714725,
+      "libre": 26126925824
+    }
+  },
+  "rc": 1,
+  "resumen": {
+    "fallos": 4,
+    "preflight": "fallo"
+  },
+  "stderr_sha256": "a91e6075d37c35c4184a1d0f76cc3a5d6bf4c51e7ab4cce979e443d76f1fe91e",
+  "stdout_sha256": "9cf90f323bb88856b4865b4cab7f2f1eb45c07b303a2b8dc05e01bc1b8cfde0d",
+  "volumen": {
+    "escritura": true,
+    "espacio": true,
+    "etiqueta": true,
+    "lectura_escritura": true,
+    "montado": true,
+    "volumen": true
+  },
+  "volumen_ok": true
+}

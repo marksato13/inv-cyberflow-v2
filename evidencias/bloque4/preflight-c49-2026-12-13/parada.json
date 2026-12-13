@@ -1,0 +1,70 @@
+{
+  "candado": false,
+  "conexion_rechazada": true,
+  "controles": [
+    {
+      "comprobacion": "bastion_candado",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "bastion_procesos",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_procesos_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_v1_servicios",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_anillo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_unidad_tcpdump_ring",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_codigo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_esxi",
+      "resultado": "no_verificado"
+    },
+    {
+      "comprobacion": "srvdmz_tcpdump_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "dc1_registro_dns",
+      "resultado": "ok"
+    }
+  ],
+  "directa": {
+    "candado": false,
+    "carpeta": true,
+    "error": false,
+    "fin": 1797177977.0252829,
+    "identidad": true,
+    "inicio": 1797177977.004629,
+    "n_c49": 0,
+    "pids": 0,
+    "programa_sha256": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c",
+    "rc_pgrep": 1
+  },
+  "fin": 1797177948.1963944,
+  "inicio": 1797177944.346772,
+  "instalado": true,
+  "inventario_rc": 255,
+  "rc": 1,
+  "resumen": {
+    "fallos": 0,
+    "no_verificados": 1,
+    "parado": "indeterminado"
+  },
+  "sha256": "d298f44a28e687043a537cdf1e1a5ad5dda4610a580d96884d8dd1eb18fca1cf",
+  "stdout_sha256": "d2ed59667713755e7d2f67013ae172bd4f84f2ea694dfb217889eb187d07fab2"
+}
