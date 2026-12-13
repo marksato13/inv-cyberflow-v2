@@ -91,6 +91,10 @@ class Ledger(unittest.TestCase):
   b={"s":{"libre":450,"epoch":1001,"dispositivo":1,"consumos":{"datos":50}}}
   x=pv.evaluar(p,a,None,1000);y=pv.evaluar(p,b,a,1001)
   self.assertEqual(x["montajes"]["s"]["libre"]-x["montajes"]["s"]["umbral"],y["montajes"]["s"]["libre"]-y["montajes"]["s"]["umbral"])
+ def test_reserva_historica_no_se_reduce_con_foto_menor(self):
+  p=self.plan();p["montajes"][0]["reserva_minima"]=300
+  a={"s":{"libre":500,"epoch":1000,"dispositivo":1,"consumos":{"datos":0}}}
+  self.assertEqual(pv.evaluar(p,a,None,1000)["montajes"]["s"]["reserva"],300)
  def test_mismo_montaje_dos_veces_rechazado(self):
   p=self.plan();p["montajes"].append(p["montajes"][0].copy())
   with self.assertRaises(ValueError):pv.validar(p)

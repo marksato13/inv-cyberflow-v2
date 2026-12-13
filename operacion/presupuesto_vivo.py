@@ -34,6 +34,7 @@ def validar(plan):
         if m["host"] not in (None,"sensor1"): raise ValueError("host_no_permitido")
         for n in ("libre_inicial","restante","temporales","drenaje","max_consumo_bytes_s"):
             if type(m[n]) is not int or m[n]<0: raise ValueError("provision_invalida:"+n)
+        if type(m.get("reserva_minima",0)) is not int or m.get("reserva_minima",0)<0:raise ValueError("reserva_invalida")
         if m["max_consumo_bytes_s"]==0: raise ValueError("envolvente_sin_definir")
     if not 0 < plan["max_hueco_s"] <= 60: raise ValueError("cadencia_invalida")
     return plan
@@ -87,7 +88,7 @@ def evaluar(plan,actual,previo,ahora):
             if type(a["libre"]) is not int or a["libre"]<0: raise ValueError()
             if a["dispositivo"]!=m["dispositivo"]:razones.append(key+":montaje_cambio")
             if not math.isfinite(a["epoch"]) or not 0<=ahora-a["epoch"]<=plan["max_hueco_s"]:razones.append(key+":medicion_vencida")
-            reserva=(m["libre_inicial"]+4)//5
+            reserva=max((m["libre_inicial"]+4)//5,m.get("reserva_minima",0))
             restante=0
             for parte in m["partidas"]:
                 c=a["consumos"][parte["id"]]

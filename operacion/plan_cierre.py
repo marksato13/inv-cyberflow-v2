@@ -20,6 +20,10 @@ def comprobar(c):
  st=os.statvfs(root)
  if st.f_blocks*st.f_frsize>c['cuota_bytes']:raise ValueError('fs_excede_cuota')
  if root.stat().st_dev==back.stat().st_dev:raise ValueError('cuota_no_aislada')
+ dev=root.stat().st_dev
+ fuente=Path('/sys/dev/block')/(str(os.major(dev))+':'+str(os.minor(dev)))/'loop/backing_file'
+ if not fuente.is_file() or Path('/'+fuente.read_text().strip().lstrip('/')).resolve()!=image.resolve():
+  raise ValueError('montaje_no_corresponde_imagen_financiada')
  s=image.stat()
  if s.st_dev!=back.stat().st_dev or s.st_size!=c['imagen_bytes'] or s.st_blocks*512<s.st_size:
   raise ValueError('imagen_no_preasignada')

@@ -1,5 +1,7 @@
 # Preparación consolidada B1–B4 (28-nov-2026)
 
+> Preparación 12-dic-2026: [dictamen único](../evidencias/bloque4/particionado-cierre-2026-12-11/DECISION.md), [resolución y límites](../evidencias/bloque4/particionado-cierre-2026-12-11/resolucion-20261212/README.md). **Bloqueado**: capacidad de volumen, financiación de cuota/drenaje y despliegue final pendientes. B1/B3: representación temporal reversible y partición excepcional comprobadas offline, sin certificar captura real. B2: plan real recorrido sin sockets, latencia cero y éxito inyectado; no prueba frecuencias reales. B4/C12: guardia integrada y parada/conservación comprobadas, déficit físico mínimo cuantificado. Pasiva/EVE/instalación histórica conservadas; requisitos longitudinales intactos.
+
 > **Estado posterior al piloto:** esta es la matriz histórica preparatoria. La
 > [matriz única vigente tras V4-a](MATRIZ-B1-B4-V4A-2026-11-30.md) conserva
 > su correspondencia R1.x/R2.x y distingue resultado real de los pendientes de 49 h.

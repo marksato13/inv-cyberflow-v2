@@ -1,0 +1,592 @@
+{
+  "conexiones_solo_extremo": {
+    "total": 0,
+    "detalles": []
+  },
+  "conexiones_solo_sensor": {
+    "total": 0,
+    "detalles": []
+  },
+  "por_clase": {
+    "syn": {
+      "extremo": 1,
+      "sensor": 1,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "syn_ack": {
+      "extremo": 1,
+      "sensor": 1,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "fin": {
+      "extremo": 1,
+      "sensor": 1,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "rst": {
+      "extremo": 0,
+      "sensor": 0,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "ack_puro": {
+      "extremo": 50001,
+      "sensor": 50011,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 10,
+        "detalles": [
+          {
+            "ts": 1001.00000004,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 9968,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 11963701,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1001.00000014,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 9969,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 11964901,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1002.00000004,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 19968,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 23963701,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1002.00000014,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 19969,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 23964901,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1003.00000004,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 29968,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 35963701,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1003.00000014,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 29969,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 35964901,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1004.00000004,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 39968,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 47963701,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1004.00000014,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 39969,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 47964901,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1005.00000004,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 49968,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 59963701,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1005.00000014,
+            "origen": "10.10.20.21",
+            "destino": "10.10.30.10",
+            "puerto_origen": 50000,
+            "puerto_destino": 80,
+            "ipid": 49969,
+            "longitud_ip": 40,
+            "seq": 101,
+            "ack": 59964901,
+            "flags": 16,
+            "carga": 0,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          }
+        ]
+      }
+    },
+    "datos": {
+      "extremo": 50000,
+      "sensor": 50010,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 10,
+        "detalles": [
+          {
+            "ts": 1001.0,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 9968,
+            "longitud_ip": 1240,
+            "seq": 11962501,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1001.0000001,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 9969,
+            "longitud_ip": 1240,
+            "seq": 11963701,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1002.0,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 19968,
+            "longitud_ip": 1240,
+            "seq": 23962501,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1002.0000001,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 19969,
+            "longitud_ip": 1240,
+            "seq": 23963701,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1003.0,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 29968,
+            "longitud_ip": 1240,
+            "seq": 35962501,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1003.0000001,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 29969,
+            "longitud_ip": 1240,
+            "seq": 35963701,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1004.0,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 39968,
+            "longitud_ip": 1240,
+            "seq": 47962501,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1004.0000001,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 39969,
+            "longitud_ip": 1240,
+            "seq": 47963701,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1005.0,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 49968,
+            "longitud_ip": 1240,
+            "seq": 59962501,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          },
+          {
+            "ts": 1005.0000001,
+            "origen": "10.10.30.10",
+            "destino": "10.10.20.21",
+            "puerto_origen": 80,
+            "puerto_destino": 50000,
+            "ipid": 49969,
+            "longitud_ip": 1240,
+            "seq": 59963701,
+            "ack": 101,
+            "flags": 16,
+            "carga": 1200,
+            "copias": 1,
+            "vlan": [
+              30
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rangos": {
+    "total": 2,
+    "detalles": [
+      {
+        "conexion": [
+          "10.10.20.21",
+          50000,
+          80,
+          100
+        ],
+        "sentido": "c2s",
+        "bytes_extremo": 0,
+        "bytes_sensor": 0,
+        "bytes_sin_sensor": 0,
+        "bytes_sin_extremo": 0,
+        "rangos_sin_sensor": {
+          "total": 0,
+          "detalles": []
+        },
+        "rangos_sin_extremo": {
+          "total": 0,
+          "detalles": []
+        }
+      },
+      {
+        "conexion": [
+          "10.10.20.21",
+          50000,
+          80,
+          100
+        ],
+        "sentido": "s2c",
+        "bytes_extremo": 60000000,
+        "bytes_sensor": 60000000,
+        "bytes_sin_sensor": 0,
+        "bytes_sin_extremo": 0,
+        "rangos_sin_sensor": {
+          "total": 0,
+          "detalles": []
+        },
+        "rangos_sin_extremo": {
+          "total": 0,
+          "detalles": []
+        }
+      }
+    ]
+  },
+  "transmisiones_verificadas_en_rangos": 0,
+  "tamaños": {
+    "pares": 100004,
+    "diferencias": 0
+  },
+  "desfases": {
+    "pares": 100004,
+    "estimado_s": 0.0,
+    "medio_s": 0.0,
+    "p50_s": 0.0,
+    "p99_s": 0.0,
+    "max_abs_s": 0.0,
+    "residual_p99_s": 0.0,
+    "deriva_s": 0.0,
+    "orden_conservado": true
+  },
+  "retransmisiones": {
+    "extremo": 0,
+    "sensor": 10,
+    "coinciden": false,
+    "por_conexion": {
+      "total": 2,
+      "detalles": [
+        {
+          "conexion": [
+            "10.10.20.21",
+            50000,
+            80,
+            100
+          ],
+          "sentido": "c2s",
+          "extremo": 0,
+          "sensor": 0,
+          "coinciden": true
+        },
+        {
+          "conexion": [
+            "10.10.20.21",
+            50000,
+            80,
+            100
+          ],
+          "sentido": "s2c",
+          "extremo": 0,
+          "sensor": 10,
+          "coinciden": false
+        }
+      ]
+    }
+  },
+  "discrepancias": 21,
+  "version": 2,
+  "parametros": {
+    "servidor": "10.10.30.10",
+    "margen_s": 0.0,
+    "ventana_copia_s": 0.02,
+    "margen_par_s": 0.05
+  },
+  "captura_extremo": {
+    "fichero": "/home/uziel/trabajo-cyberflow/particion-excepcional-20261212/extremo.pcap.gz",
+    "paquetes": 100004,
+    "primer_instante": 1000.0,
+    "ultimo_instante": 1006.0,
+    "offload_detectado": false,
+    "tamaño_maximo_ip": 1240
+  },
+  "sensor": {
+    "ficheros": [
+      "/home/uziel/trabajo-cyberflow/particion-excepcional-20261212/sensor/live-19700101000000.pcap.gz"
+    ],
+    "paquetes": 200008,
+    "eventos": 100024,
+    "copias": 200008
+  },
+  "periodo_comun": {
+    "inicio": 1000.0,
+    "fin": 1006.0
+  },
+  "modo": "paquetes",
+  "sin_periodo_comun": false,
+  "denominadores": {
+    "conexiones_extremo": 1,
+    "conexiones_sensor": 1,
+    "eventos_extremo": 100004,
+    "eventos_sensor": 100024
+  },
+  "parciales_extremo": {
+    "total": 0,
+    "detalles": []
+  },
+  "parciales_sensor": {
+    "total": 0,
+    "detalles": []
+  },
+  "fuera_de_periodo_comun": {
+    "extremo": {
+      "total": 0,
+      "detalles": []
+    },
+    "sensor": {
+      "total": 0,
+      "detalles": []
+    }
+  },
+  "comprobado": [
+    "conexiones por tupla e ISN",
+    "eventos de control uno a uno",
+    "cobertura de bytes por conexión y sentido",
+    "paquetes de datos uno a uno",
+    "tamaños IP por paquete",
+    "desfases y orden relativos",
+    "retransmisiones por transmisión"
+  ],
+  "no_comprobado": [
+    {
+      "aspecto": "tráfico fuera del periodo común y conexiones parciales",
+      "motivo": "observación incompleta en ambas capturas"
+    }
+  ]
+}

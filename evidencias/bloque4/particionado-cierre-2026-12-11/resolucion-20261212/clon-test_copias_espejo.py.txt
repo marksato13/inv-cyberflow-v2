@@ -1,0 +1,19 @@
+{"resultado_global": "incompleto", "denominadores": {"tramas_leidas": 0, "tramas_en_ventana": 0, "tramas_en_poblacion": 0, "eventos": 0, "eventos_por_clase": {}}, "integridad_entrada": {"problemas": [{"tipo": "ausente", "fichero": "live-20250101000005.pcap", "primer_paquete_epoch": 105, "ultimo_paquete_epoch": 109}], "ficheros_esperados": 2, "ficheros_con_problemas": 1}}
+test_ambas_copias_perdidas_con_referencia (test_copias_espejo.CopiasEspejoTest.test_ambas_copias_perdidas_con_referencia) ... ok
+test_cabecera_invalida_y_filtro_subred (test_copias_espejo.CopiasEspejoTest.test_cabecera_invalida_y_filtro_subred) ... ok
+test_completa_y_orden_ttl (test_copias_espejo.CopiasEspejoTest.test_completa_y_orden_ttl) ... ok
+test_copias_separadas_mas_de_5_ms (test_copias_espejo.CopiasEspejoTest.test_copias_separadas_mas_de_5_ms) ... ok
+test_falta_copia_y_sistematica (test_copias_espejo.CopiasEspejoTest.test_falta_copia_y_sistematica) ... ok
+test_gzip_y_registro_truncados (test_copias_espejo.CopiasEspejoTest.test_gzip_y_registro_truncados) ... ok
+test_identidad_y_referencia_cruzan_archivos (test_copias_espejo.CopiasEspejoTest.test_identidad_y_referencia_cruzan_archivos) ... ok
+test_indicios_no_cambian_clase (test_copias_espejo.CopiasEspejoTest.test_indicios_no_cambian_clase) ... ok
+test_inventario_ausente_y_salida_tres (test_copias_espejo.CopiasEspejoTest.test_inventario_ausente_y_salida_tres) ... ok
+test_repeticiones_y_ambiguedad (test_copias_espejo.CopiasEspejoTest.test_repeticiones_y_ambiguedad) ... ok
+test_rutas_especiales (test_copias_espejo.CopiasEspejoTest.test_rutas_especiales) ... ok
+test_transmisiones_identicas_no_se_funden (test_copias_espejo.CopiasEspejoTest.test_transmisiones_identicas_no_se_funden) ... ok
+test_vlan_incorrecta_y_copias_de_mas (test_copias_espejo.CopiasEspejoTest.test_vlan_incorrecta_y_copias_de_mas) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.145s
+
+OK

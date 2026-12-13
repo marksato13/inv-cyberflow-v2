@@ -1,0 +1,75 @@
+supervisor terminado
+supervisor terminado
+supervisor terminado
+supervisor terminado
+test_crecimiento_excesivo (test_presupuesto_integrado.IntegracionPresupuesto.test_crecimiento_excesivo) ... /home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/captura/archivar_v2.py:514: ResourceWarning: unclosed file <_io.BufferedReader name='/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/temporal-5191ee203f9448eeb126aa65c9564431/eve.json'>
+  self.seguidores = [SeguidorEve(Path(p), self) for p in self.a.eve]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_espacio_insuficiente (test_presupuesto_integrado.IntegracionPresupuesto.test_espacio_insuficiente) ... /home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/captura/archivar_v2.py:514: ResourceWarning: unclosed file <_io.BufferedReader name='/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/temporal-840901c803954923a04f0f56874b97a1/eve.json'>
+  self.seguidores = [SeguidorEve(Path(p), self) for p in self.a.eve]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_fallo_respuesta_durante_parada (test_presupuesto_integrado.IntegracionPresupuesto.test_fallo_respuesta_durante_parada) ... /home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/captura/archivar_v2.py:514: ResourceWarning: unclosed file <_io.BufferedReader name='/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/temporal-c26de87146c6463c89b25b40865f22fe/eve.json'>
+  self.seguidores = [SeguidorEve(Path(p), self) for p in self.a.eve]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+test_medicion_ausente (test_presupuesto_integrado.IntegracionPresupuesto.test_medicion_ausente) ... /home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/captura/archivar_v2.py:514: ResourceWarning: unclosed file <_io.BufferedReader name='/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/temporal-d5ee55ada2f34beba4d6b7ac6d195874/eve.json'>
+  self.seguidores = [SeguidorEve(Path(p), self) for p in self.a.eve]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FAIL
+
+======================================================================
+FAIL: test_crecimiento_excesivo (test_presupuesto_integrado.IntegracionPresupuesto.test_crecimiento_excesivo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_presupuesto_integrado.py", line 57, in test_crecimiento_excesivo
+    def test_crecimiento_excesivo(self):self.caso("crecimiento")
+                                        ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_presupuesto_integrado.py", line 50, in caso
+    self.assertTrue((ar.dir/"eve/huecos.jsonl").exists())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_espacio_insuficiente (test_presupuesto_integrado.IntegracionPresupuesto.test_espacio_insuficiente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_presupuesto_integrado.py", line 56, in test_espacio_insuficiente
+    def test_espacio_insuficiente(self):self.caso("espacio")
+                                        ~~~~~~~~~^^^^^^^^^^^
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_presupuesto_integrado.py", line 50, in caso
+    self.assertTrue((ar.dir/"eve/huecos.jsonl").exists())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_fallo_respuesta_durante_parada (test_presupuesto_integrado.IntegracionPresupuesto.test_fallo_respuesta_durante_parada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_presupuesto_integrado.py", line 59, in test_fallo_respuesta_durante_parada
+    def test_fallo_respuesta_durante_parada(self):self.caso("fallo_parada")
+                                                  ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_presupuesto_integrado.py", line 50, in caso
+    self.assertTrue((ar.dir/"eve/huecos.jsonl").exists())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_medicion_ausente (test_presupuesto_integrado.IntegracionPresupuesto.test_medicion_ausente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_presupuesto_integrado.py", line 58, in test_medicion_ausente
+    def test_medicion_ausente(self):self.caso("ausente")
+                                    ~~~~~~~~~^^^^^^^^^^^
+  File "/home/uziel/trabajo-cyberflow/v2-uziel-cierre-20261212/tests/test_presupuesto_integrado.py", line 50, in caso
+    self.assertTrue((ar.dir/"eve/huecos.jsonl").exists())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.035s
+
+FAILED (failures=4)
+
+RC=1

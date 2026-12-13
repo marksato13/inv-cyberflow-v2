@@ -1,5 +1,12 @@
 # Dictamen único de preparación de las 49 h
 
+## Resolución en curso — 12-dic-2026
+
+**BLOQUEADO para solicitar autorización de las 49 h.** Guardia presupuestaria conectada al lanzador, vigía y contrato de cierre, con ensayos offline de parada/conservación. Partición excepcional de60MB: equivalencia exacta, ambos RC0. Código candidato publicado; no equivale a despliegue final ni a capacidad completa acreditada. Los cotejos de volumen r2 siguen pendientes de recogida. Sensor1 ya tiene déficit mínimo11.686.787.746 B antes de la cuota SQL y drenaje, con reserva y provisiones heredadas conservadas. Ver [informe único de esta resolución](resolucion-20261212/README.md), [presupuesto por montaje](resolucion-20261212/presupuesto-v8-incompleto.json) y [entradas técnicas](resolucion-20261212/resultados/sensor/cierre-bin-20261212/fixture-49h-r2/ENTRADAS.json).
+
+Observación pasiva, inspección EVE e instalación anterior se conservan satisfechas. No se relanzaron sus verificaciones completas. Los textos siguientes son cortes históricos: su afirmación de que la guardia no estaba conectada corresponde a esos cortes, no al candidato publicado. Continúan pendientes de preparación capacidad completa, financiación/drenaje y despliegue del candidato final; continuidad49h solo podrá acreditarse en la captura autorizada.
+
+
 ## Actualizacion preparatoria — 12-dic-2026
 
 **BLOQUEADO.** El nuevo ensayo de 131072 conexiones agota SQLite con la cota instalada: no se propone otra cuota arbitraria. Vigilancia integrada, drenaje y capacidad representativa siguen como pendientes preparatorios. [Informe y muestras](preparacion-20261212/README.md). Los alcances antes satisfechos se conservan.
