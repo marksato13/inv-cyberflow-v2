@@ -1,0 +1,191 @@
+{
+  "estado": {
+    "epoch": 1797122683.6133564,
+    "plan_sha256": "498e97845708125815a86028534bf1df1b6dcc339a572eb6fd0be4ab58a4a212",
+    "fuentes": {
+      "a/system.log": {
+        "inicio_epoch": 1797019185.1707551,
+        "ultimo_poll_epoch": 1797033767.6057303,
+        "continuidad": true,
+        "rotaciones": 6,
+        "polls": 245,
+        "hueco_max_poll_s": 60.047966957092285,
+        "tramos": 251,
+        "lineas": 49284,
+        "estado_sha256": "64985f9624613c4e16232ad7267ab50d510a1ebab04bb9d9ff72376f58bf1231"
+      },
+      "a/ntpd.log": {
+        "inicio_epoch": 1797019185.3759797,
+        "ultimo_poll_epoch": 1797033767.7144208,
+        "continuidad": true,
+        "rotaciones": 0,
+        "polls": 245,
+        "hueco_max_poll_s": 60.131998777389526,
+        "tramos": 0,
+        "lineas": 0,
+        "estado_sha256": "dc8d5281764a75c0516a231d4c5efca826f7629842e8520da58806690939a708"
+      },
+      "b/system.log": {
+        "inicio_epoch": 1797019185.684405,
+        "ultimo_poll_epoch": 1797033767.929674,
+        "continuidad": true,
+        "rotaciones": 5,
+        "polls": 245,
+        "hueco_max_poll_s": 60.14143180847168,
+        "tramos": 250,
+        "lineas": 44592,
+        "estado_sha256": "3c1fec9794ee719246b74f70e376f9eef591e5d88062ceee7b88da0f81708a68"
+      },
+      "b/ntpd.log": {
+        "inicio_epoch": 1797019185.8975303,
+        "ultimo_poll_epoch": 1797033768.04319,
+        "continuidad": true,
+        "rotaciones": 0,
+        "polls": 245,
+        "hueco_max_poll_s": 60.179625034332275,
+        "tramos": 0,
+        "lineas": 0,
+        "estado_sha256": "6d42738cefe6000f72b8b544913592c6ba0819a3b74c5ff64dd5f1d99c0f81fa"
+      }
+    },
+    "fin.json": {
+      "inicio": 1797019185.000218,
+      "fin": 1797033768.1908302,
+      "rc": 0,
+      "error": null,
+      "plan_sha256": "498e97845708125815a86028534bf1df1b6dcc339a572eb6fd0be4ab58a4a212"
+    },
+    "dictamen.json": {
+      "estado": "conforme_cobertura_y_rotaciones",
+      "desde": 1797019365,
+      "hasta": 1797033765,
+      "rc": 0,
+      "motivos": [],
+      "fuentes": {
+        "a:system.log": {
+          "cobertura": true,
+          "rotaciones_suficientes": true,
+          "rotaciones": 6,
+          "tramos": 251,
+          "eventos": 0
+        },
+        "a:ntpd.log": {
+          "cobertura": true,
+          "rotaciones_suficientes": true,
+          "rotaciones": 0,
+          "tramos": 0,
+          "eventos": 0
+        },
+        "b:system.log": {
+          "cobertura": true,
+          "rotaciones_suficientes": true,
+          "rotaciones": 5,
+          "tramos": 250,
+          "eventos": 0
+        },
+        "b:ntpd.log": {
+          "cobertura": true,
+          "rotaciones_suficientes": true,
+          "rotaciones": 0,
+          "tramos": 0,
+          "eventos": 0
+        }
+      }
+    },
+    "evaluador.rc": 0,
+    "runner_vivo": false
+  },
+  "cotejo": {
+    "plan_sha256": "498e97845708125815a86028534bf1df1b6dcc339a572eb6fd0be4ab58a4a212",
+    "fin": {
+      "inicio": 1797019185.000218,
+      "fin": 1797033768.1908302,
+      "rc": 0,
+      "error": null,
+      "plan_sha256": "498e97845708125815a86028534bf1df1b6dcc339a572eb6fd0be4ab58a4a212"
+    },
+    "dictamen": {
+      "estado": "conforme_cobertura_y_rotaciones",
+      "desde": 1797019365,
+      "hasta": 1797033765,
+      "rc": 0,
+      "motivos": [],
+      "fuentes": {
+        "a:system.log": {
+          "cobertura": true,
+          "rotaciones_suficientes": true,
+          "rotaciones": 6,
+          "tramos": 251,
+          "eventos": 0
+        },
+        "a:ntpd.log": {
+          "cobertura": true,
+          "rotaciones_suficientes": true,
+          "rotaciones": 0,
+          "tramos": 0,
+          "eventos": 0
+        },
+        "b:system.log": {
+          "cobertura": true,
+          "rotaciones_suficientes": true,
+          "rotaciones": 5,
+          "tramos": 250,
+          "eventos": 0
+        },
+        "b:ntpd.log": {
+          "cobertura": true,
+          "rotaciones_suficientes": true,
+          "rotaciones": 0,
+          "tramos": 0,
+          "eventos": 0
+        }
+      }
+    },
+    "almacenes": {
+      "a:system.log": {
+        "tramos": 251,
+        "problemas": [],
+        "lineas": 49284,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 124442,
+        "hashes": {
+          "estado.json": "64985f9624613c4e16232ad7267ab50d510a1ebab04bb9d9ff72376f58bf1231",
+          "tramos.jsonl": "3a238a25cb7f139e7333224e6f948007652b3c3d5a036160f1a16cacc8b82111",
+          "tramos.gz": "b6a6918ab6071cd847697d4caca84a3fd4ecc8defd48b1f0d8a60ae59f3f0546"
+        }
+      },
+      "a:ntpd.log": {
+        "tramos": 0,
+        "problemas": [],
+        "lineas": 0,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 0,
+        "hashes": {
+          "estado.json": "dc8d5281764a75c0516a231d4c5efca826f7629842e8520da58806690939a708"
+        }
+      },
+      "b:system.log": {
+        "tramos": 250,
+        "problemas": [],
+        "lineas": 44592,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 121229,
+        "hashes": {
+          "estado.json": "3c1fec9794ee719246b74f70e376f9eef591e5d88062ceee7b88da0f81708a68",
+          "tramos.jsonl": "053965deb21a2c0fac37dbd2b61ebcd58d87598b468200c5655077f38f1118c8",
+          "tramos.gz": "feccc9bbe039cd1c28184216807fcf336c567c9f8ead990bf320acf2eb2896b2"
+        }
+      },
+      "b:ntpd.log": {
+        "tramos": 0,
+        "problemas": [],
+        "lineas": 0,
+        "eventos_en_tramos": 0,
+        "bytes_almacen": 0,
+        "hashes": {
+          "estado.json": "6d42738cefe6000f72b8b544913592c6ba0819a3b74c5ff64dd5f1d99c0f81fa"
+        }
+      }
+    }
+  }
+}
