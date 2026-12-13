@@ -3,6 +3,10 @@
 # Sale con código 0 si todo cumple; con 1 si algo falla. Escribe una línea JSON por comprobación.
 # Uso: bash preflight_lab.sh <inicio_epoch> <fin_epoch> <gb_necesarios>
 set -u
+if [[ ${1-} == --revision-c13 ]]; then
+    [[ $# == 1 ]] || exit 2
+    exec python3 -IB "$(dirname "$0")/revision_c13.py" preflight
+fi
 INI=${1:?inicio_epoch}; FIN=${2:?fin_epoch}; GB=${3:?gb_necesarios}
 fallos=0
 ok() { printf '{"comprobacion":"%s","resultado":"%s","detalle":"%s"}\n' "$1" "$2" "$(echo "$3" | tr -d '"\r' | tr '\n' ' ' | cut -c1-300)"; [ "$2" = ok ] || fallos=$((fallos+1)); }

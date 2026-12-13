@@ -431,6 +431,24 @@ def c12(P, E, CAP):
 
 
 # ---------------------------------------------------------------- C13 aislamiento V1
+def c13_revision(plan, serie, filas, exclusion=None):
+    """Dictamen técnico separado. No se llama desde revisar() ni alimenta estado_global."""
+    import revision_c13 as banco
+    fuente = criterios_prolongados.aislamiento_revision_c13(plan, serie, filas)
+    faltas, fallos = list(fuente["faltas"]), list(fuente["fallos"])
+    ex = banco.dict_seguro(exclusion)
+    if ex.get("preflight") == "fallo" or ex.get("cubierto") is False:
+        fallos.append("exclusion_v1")
+    if (ex.get("preflight") != "ok" or ex.get("cubierto") is not True
+            or not banco.numero(ex.get("inicio")) or not banco.numero(ex.get("fin"))
+            or not isinstance(plan, dict) or not banco.numero(plan.get("inicio"))
+            or not banco.numero(plan.get("fin")) or ex["inicio"] > plan["inicio"]
+            or ex["fin"] < plan["fin"]):
+        faltas.append("exclusion_v1")
+    return dict(fuente=fuente, fallos=fallos, faltas=faltas,
+                ok=False if fallos else None if faltas else True, habilita_captura=False)
+
+
 def c13(P, E):
     pre = {x.get("comprobacion"): x for x in (jsonl(E / "preflight-lab.jsonl") or [])}
     fin = texto(E / "contadores-lab-fin.txt")

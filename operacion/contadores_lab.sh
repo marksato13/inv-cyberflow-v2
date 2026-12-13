@@ -6,6 +6,10 @@
 # sets de srv-dmz, reglas de DC1 y modo del agente. Cero descartes en tcpdump o Suricata no
 # prueba que no haya pérdida antes del sensor: por eso se toman también los del switch.
 set -u
+if [[ ${1-} == --revision-c13 ]]; then
+    [[ $# == 1 ]] || exit 2
+    exec python3 -IB "$(dirname "$0")/revision_c13.py" final
+fi
 OUT=${1:?salida}
 sw() { timeout 30 ssh -n -o BatchMode=yes -o ConnectTimeout=8 sw-core-stack "$1" 2>&1 | tr -d '\r' | sed -E 's/Connection to [0-9.]+ closed by remote host\.//' | grep -v -E '^\*|^ *$'; }
 {

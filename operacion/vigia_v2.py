@@ -161,7 +161,10 @@ class Vigia:
             categoria=CONDICIONES["INVALIDACION"][condicion], desde_epoch=desde,
             hasta_epoch=hasta, **datos)
 
-    def supervision(self, estado: dict) -> bool:
+    def supervision(self, estado: dict, *, revision_c13=None) -> bool:
+        # Entrada solo desde el banco de revisión. No seleccionable por el lanzador.
+        if revision_c13 is not None and type(self) is not VigiaRevisionC13:
+            raise ValueError("revisión fuera del banco")
         ahora = self.reloj()
         if ahora < self.proxima_supervision:
             return True
@@ -238,6 +241,18 @@ class Vigia:
         reg["pcap_huecos"] = estado.get("pcap_huecos")
         # C13 prolongado: las instantáneas inicial y final no detectan un cambio transitorio.
         # Estas consultas son de solo lectura, pequeñas y se hacen con la supervisión de 300 s.
+        if revision_c13 is not None:
+            import revision_c13 as banco
+            plan, serie = revision_c13
+            decision = banco.evaluar(plan, serie, "vigia")
+            reg["revision_c13"] = dict(decision=decision, recibo=serie[-1] if serie else None)
+            self.registrar_archivo("supervision.jsonl", **reg)
+            if decision["estado"] != "compatible":
+                if decision["fallos"]:
+                    self.invalidar("aislamiento_v1", desde, ahora, detalle=decision)
+                self.parar("c13_" + decision["estado"])
+                return False
+            return True
         if getattr(self.a, "contencion_v10", False):
             import aislamiento_c13
             aislamiento_v1, reg["recibos_c13"] = aislamiento_c13.recoger(self.ejecutor)
@@ -485,6 +500,18 @@ def main() -> int:
     a.hasta_remoto = a.hasta_remoto or str(Path(a.estado_remoto).with_name("HASTA_EPOCH"))
     a.permiso_remoto = a.permiso_remoto or "/home/adminclientes/cyberflow-v2/ejecuciones/%s/PERMISO_CAPTURA" % a.ejecucion
     return Vigia(a).correr()
+
+
+class VigiaRevisionC13(Vigia):
+    """Supervisión aislada. Los demás equipos y el actuador están desconectados."""
+    def __init__(self, carpeta, reloj=time.time):
+        from types import SimpleNamespace
+        args = SimpleNamespace(registro=str(Path(carpeta)/"vigia-revision.jsonl"))
+        super().__init__(args, ejecutor=lambda _: "", reloj=reloj)
+
+    def parar(self, motivo):
+        self.detenido = True
+        self.registrar("parada_simulada", motivo=motivo)
 
 
 if __name__ == "__main__":

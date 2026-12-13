@@ -289,6 +289,38 @@ def volumen(ctx, CAP, filas):
     return cs, falta
 
 
+def aislamiento_revision_c13(plan, serie, filas):
+    """Recalcular la cadena de muestras del banco sin reinterpretar aislamiento_v1."""
+    import revision_c13 as banco
+    d = banco.evaluar(plan, serie, "final", completo=True)
+    faltas = d["faltas"]
+    if not isinstance(filas, list) or len(filas) != 2:
+        faltas.append("vigia/denominador")
+    else:
+        previo = None
+        for i, fila in enumerate(filas, 1):
+            try:
+                hora = fila["hasta_epoch"]
+                r = fila["revision_c13"]
+                esperado = banco.evaluar(plan, serie[:i+1], "vigia")
+                d["fallos"].extend(x for x in esperado["fallos"] if x not in d["fallos"])
+                if (not numero(hora) or not plan["inicio"] <= hora <= plan["fin"]
+                        or hora != serie[i]["datos"]["inicio"]
+                        or fila["desde_epoch"] != (previo if previo is not None else hora)
+                        or not 0 <= hora-(previo or plan["inicio"]) <= PERIODO_SUPERVISION_MAX_S
+                        or (previo is not None and hora-previo < 300)
+                        or (i == 2 and plan["fin"]-hora > PERIODO_SUPERVISION_MAX_S)
+                        or banco.huella(r["recibo"]) != banco.huella(serie[i])
+                        or banco.huella(r["decision"]) != banco.huella(esperado)
+                        or esperado["estado"] != "compatible"):
+                    faltas.append("vigia/%d" % i)
+                previo = hora
+            except (IndexError, KeyError, TypeError, ValueError, OverflowError):
+                faltas.append("vigia/%d" % i)
+    d["estado"] = "fallo" if d["fallos"] else "insuficiente" if faltas else "compatible"
+    return d
+
+
 def aislamiento(ctx, filas):
     cs, falta = [], []
     if filas is None:
