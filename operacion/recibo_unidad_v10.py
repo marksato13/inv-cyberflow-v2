@@ -20,6 +20,9 @@ def recoger(unidad, pid):
     if pid<=1:
         raise ValueError("sin_pid_inicial")
     nombre=unidad+".service"
+    inicio=propiedades(nombre,["MainPID","ActiveState","ControlGroup","InvocationID"])
+    if inicio["ActiveState"]!="active" or inicio["MainPID"]!=str(pid) or not inicio["InvocationID"]:
+        raise ValueError("pid_o_estado_cambiado")
     lib=ctypes.CDLL("libsystemd.so.0")
     bus=ctypes.c_void_p()
     if lib.sd_bus_default_system(ctypes.byref(bus))<0:
@@ -28,9 +31,13 @@ def recoger(unidad, pid):
         rc=lib.sd_bus_call_method(bus,b"org.freedesktop.systemd1",b"/org/freedesktop/systemd1",
                 b"org.freedesktop.systemd1.Manager",b"RefUnit",None,None,b"s",nombre.encode())
         if rc<0:
+            # Un rechazo de RefUnit no debe dejar una referencia escribiendo.
+            # Un stop de seguridad sin recibo sigue siendo un fallo.
+            actual=propiedades(nombre,["MainPID","ActiveState","ControlGroup","InvocationID"])
+            if actual==inicio and actual["ControlGroup"].endswith("/"+nombre):
+                subprocess.run(["sudo","-n","systemctl","stop",unidad],check=True,timeout=35)
             raise OSError(-rc,os.strerror(-rc))
-        inicio=propiedades(nombre,["MainPID","ActiveState","ControlGroup","InvocationID"])
-        if inicio["ActiveState"]!="active" or inicio["MainPID"]!=str(pid) or not inicio["InvocationID"]:
+        if inicio!=propiedades(nombre,["MainPID","ActiveState","ControlGroup","InvocationID"]):
             raise ValueError("pid_o_estado_cambiado")
         cg=inicio["ControlGroup"]
         if not cg.startswith("/") or not cg.endswith("/"+nombre):

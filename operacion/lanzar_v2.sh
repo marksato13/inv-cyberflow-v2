@@ -35,6 +35,13 @@ if [ "$TIPO" = captura_definitiva ]; then
   DNS_LIMITES="--property=LimitFSIZE=73498402 --property=TimeoutStopSec=15 --property=KillMode=control-group"
   REF_LIMITES=(--contencion-v10)
   : "${CF_PRESUPUESTO_PLAN:?plan presupuestario validado obligatorio}"
+  python3 - "$CF_PRESUPUESTO_PLAN" <<'V10' || exit 4
+import json,sys
+p=json.load(open(sys.argv[1]))
+if (p.get("estado_cuota")!="comprobada" or p.get("autoriza_captura") is not True
+        or p.get("politica_fases")!=10 or not all("fondo_no_atribuido" in m for m in p["montajes"])):
+    sys.exit("V10: plantilla no admitida para captura")
+V10
   python3 "$B/operacion/presupuesto_vivo.py" "$CF_PRESUPUESTO_PLAN" || exit 4
   PRESUPUESTO_ARG=(--presupuesto-plan "$CF_PRESUPUESTO_PLAN")
 fi

@@ -68,6 +68,10 @@ def medir(d,rol,t0):
             fd=sum(x.resolve()==arch for x in desc.iterdir())
         except (FileNotFoundError,ProcessLookupError):
             pass
+        except PermissionError:
+            # El núcleo puede retirar acceso al hijo entre SIGKILL y wait.
+            # Registrar la laguna sin interrumpir al padre que debe guardar su RC.
+            fd=None
     io=Path("/sys/fs/cgroup/io.stat")
     return dict(s=round(ahora-t0,5),pid=pid,vivo=vivo,fd=fd,
                 disponible=vol.f_bavail*vol.f_frsize,bytes=arch.stat().st_size if arch.exists() else 0,
@@ -119,12 +123,14 @@ def caso(d,rol):
             assert huella(d/"datos.parcial")==copia
         assert huella(d/"original")==orig and huella(d/"inventario.jsonl")==inv
         assert any(x["fd"] for x in registros) and not registros[-1]["vivo"]
+        assert all(x["fd"] is not None for x in registros[-10:])
         assert not Path("/proc",str(proceso.pid)).exists()
         assert 0<registros[-1]["bytes"]<=1048576 and hora()-t0<240
         return dict(ok=True,rol=rol,rc_tutor=proceso.returncode,recibo=fin,parcial=copia,
                     estado=m["estado"],s_fin=t1-t0,s_total=hora()-t0,monotono_inicio=t0,
                     pid_tutor=proceso.pid,muestras=registros,original=orig,inventario=inv,
-                    estabilidad_s=10,procesos_y_fd_propios=0)
+                    estabilidad_s=10,procesos_y_fd_propios=0,
+                    muestras_fd_ilegibles=sum(x["fd"] is None for x in registros))
     finally:
         if proceso.poll() is None:
             proceso.kill()
