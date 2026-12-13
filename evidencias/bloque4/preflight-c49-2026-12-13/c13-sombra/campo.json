@@ -1,0 +1,730 @@
+{
+  "archivo": "25dd9069becbd532b0fbcc703765746d4f54ebd889b4e72d728274fcefe4af0f",
+  "codigo_intacto": true,
+  "fin": 1797182144.1771598,
+  "huellas": {
+    "control-0.json": "19d55fd839cfcecba52935f073f0f6689746b842a4c085cd1f44ae2ac76f8333",
+    "control-1.json": "48e48d4a25dde9322630d7ba1825980e81bfa4f750c15a1cb0a8e873377bbe86",
+    "control-2.json": "465c9a5b39b5f289a55f44fae3c4870ab11dbb57b66f1773bbea8a7883642190",
+    "control-3.json": "403baa082437d8b6db6f02d091cd84f96e84909c1a780f9d34cce7bfdf0a94fc",
+    "plan.json": "22c55d1eebbf1923fdc9e7f0c575585033f226aec79a7bae3144fde3486598dc",
+    "recibo-0.json": "2d0bd49a25eda886ecdd68c816a4b19c0d4dc8c0ee71cba3b17971b2d8cb2198",
+    "recibo-1.json": "53e26fcc51e3e5a695926b842328d66e8953b82e47424019a6685220a4c1f465",
+    "recibo-2.json": "89e695568d56b1da599269b36d2683fdb51b7f385f8309fe860949199f9faf96",
+    "recibo-3.json": "0b8eec1f8165e5432459610e346f6b54847a56f1e6eeeb0e10c7a97a655f2257",
+    "resultado.json": "25dd9069becbd532b0fbcc703765746d4f54ebd889b4e72d728274fcefe4af0f",
+    "supervision.jsonl": "ec57819d4d81e771f3e31f3198dcaa7b94d4beca0735c794223a3d1d0a318c14"
+  },
+  "rc": 0,
+  "resumen": {
+    "cierre": {
+      "fallos": [],
+      "faltas": [
+        "exclusion_v1"
+      ],
+      "fuente": {
+        "estado": "compatible",
+        "fallos": [],
+        "faltas": [],
+        "fuentes": [
+          "ausencia",
+          "ausencia",
+          "ausencia",
+          "ausencia"
+        ],
+        "habilita_captura": false
+      },
+      "habilita_captura": false,
+      "ok": null
+    },
+    "compatible": true,
+    "controles": [
+      {
+        "decision": {
+          "estado": "compatible",
+          "fallos": [],
+          "faltas": [],
+          "fuentes": [
+            "ausencia"
+          ],
+          "habilita_captura": false
+        },
+        "fin": 1797181764.809268,
+        "indice": 0,
+        "rc": 0
+      },
+      {
+        "decision": {
+          "estado": "compatible",
+          "fallos": [],
+          "faltas": [],
+          "fuentes": [
+            "ausencia",
+            "ausencia"
+          ],
+          "habilita_captura": false
+        },
+        "detenido": false,
+        "fin": 1797181791.0360582,
+        "indice": 1,
+        "seguir": true
+      },
+      {
+        "decision": {
+          "estado": "compatible",
+          "fallos": [],
+          "faltas": [],
+          "fuentes": [
+            "ausencia",
+            "ausencia",
+            "ausencia"
+          ],
+          "habilita_captura": false
+        },
+        "detenido": false,
+        "fin": 1797182093.5451076,
+        "indice": 2,
+        "seguir": true
+      },
+      {
+        "decision": {
+          "estado": "compatible",
+          "fallos": [],
+          "faltas": [],
+          "fuentes": [
+            "ausencia",
+            "ausencia",
+            "ausencia",
+            "ausencia"
+          ],
+          "habilita_captura": false
+        },
+        "fin": 1797182144.155576,
+        "indice": 3,
+        "rc": 0
+      }
+    ],
+    "fijado": 1797181746.8190136,
+    "fin": 1797182144.1581116,
+    "incidencia": null,
+    "plan": {
+      "citas": [
+        1797181761,
+        1797181788,
+        1797182090,
+        1797182141
+      ],
+      "fin": 1797182096,
+      "id": "C13-REV-1797181786",
+      "inicio": 1797181786,
+      "modo": "c13_sombra_revision_1",
+      "protocolo": "2e6209835a50cbab5a0d19f98b6d69f0a337a32db6bdb3c2f26a878b6603c096"
+    },
+    "serie": [
+      {
+        "datos": {
+          "dc1": {
+            "dc1_nft_lineas": {
+              "fin": 1797181764.7223902,
+              "inicio": 1797181764.7028449,
+              "rc": 0,
+              "valor": 0
+            }
+          },
+          "fin": 1797181764.7232459,
+          "inicio": 1797181761.0001442,
+          "srvdmz": {
+            "antes": {
+              "fin": 1797181762.3468966,
+              "inicio": 1797181762.2804577,
+              "rc": 0,
+              "valor": {
+                "activo": true,
+                "anterior_inactivo": true,
+                "aplica_proceso": false,
+                "aplica_unidad": false,
+                "arranque": 1796945481,
+                "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                "mismo_espacio": true,
+                "timer_inactivo": true
+              }
+            },
+            "despues": {
+              "fin": 1797181764.1738846,
+              "inicio": 1797181764.112913,
+              "rc": 0,
+              "valor": {
+                "activo": true,
+                "anterior_inactivo": true,
+                "aplica_proceso": false,
+                "aplica_unidad": false,
+                "arranque": 1796945481,
+                "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                "mismo_espacio": true,
+                "timer_inactivo": true
+              }
+            },
+            "ruleset": {
+              "fin": 1797181762.3747077,
+              "inicio": 1797181762.3607254,
+              "rc": 0,
+              "valor": {
+                "fuente": "ausencia",
+                "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                "objetos": 0
+              }
+            },
+            "tables": {
+              "fin": 1797181762.3607228,
+              "inicio": 1797181762.3469007,
+              "rc": 0,
+              "valor": {
+                "fuente": "ausencia",
+                "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                "objetos": 0
+              }
+            },
+            "traza": {
+              "fin": 1797181764.112911,
+              "inicio": 1797181762.3747237,
+              "rc": 0,
+              "valor": {
+                "aplicaciones": 0,
+                "archivo": "3eceab0d06d3edb764e3ff4318ee38e64324f8b61ea651f816eb096e078429b1",
+                "bytes": 23479529,
+                "estable": true,
+                "historicas": 152,
+                "invalidas": 0,
+                "lineas": 88727,
+                "nuevas": 0,
+                "prefijo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "salto": 0,
+                "sha256": "fd1368366f74322f17ebe550d8a54a62c8cb0152a2f41ecd88deee2c001223be",
+                "ultima": 1797181757.0470626
+              }
+            }
+          }
+        },
+        "fase": "preflight",
+        "indice": 0,
+        "modo": "c13_sombra_revision_1",
+        "plan": "de997a80dff140db621c28c7e492f7427dc065b90e6016859d294d70826e52b7"
+      },
+      {
+        "datos": {
+          "dc1": {
+            "dc1_nft_lineas": {
+              "fin": 1797181791.0322611,
+              "inicio": 1797181791.0107691,
+              "rc": 0,
+              "valor": 0
+            }
+          },
+          "fin": 1797181791.0332167,
+          "inicio": 1797181788.0001671,
+          "srvdmz": {
+            "antes": {
+              "fin": 1797181788.721339,
+              "inicio": 1797181788.6609585,
+              "rc": 0,
+              "valor": {
+                "activo": true,
+                "anterior_inactivo": true,
+                "aplica_proceso": false,
+                "aplica_unidad": false,
+                "arranque": 1796945481,
+                "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                "mismo_espacio": true,
+                "timer_inactivo": true
+              }
+            },
+            "despues": {
+              "fin": 1797181790.5099962,
+              "inicio": 1797181790.4484408,
+              "rc": 0,
+              "valor": {
+                "activo": true,
+                "anterior_inactivo": true,
+                "aplica_proceso": false,
+                "aplica_unidad": false,
+                "arranque": 1796945481,
+                "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                "mismo_espacio": true,
+                "timer_inactivo": true
+              }
+            },
+            "ruleset": {
+              "fin": 1797181788.7487483,
+              "inicio": 1797181788.7360144,
+              "rc": 0,
+              "valor": {
+                "fuente": "ausencia",
+                "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                "objetos": 0
+              }
+            },
+            "tables": {
+              "fin": 1797181788.7360113,
+              "inicio": 1797181788.7213426,
+              "rc": 0,
+              "valor": {
+                "fuente": "ausencia",
+                "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                "objetos": 0
+              }
+            },
+            "traza": {
+              "fin": 1797181790.448438,
+              "inicio": 1797181788.7487566,
+              "rc": 0,
+              "valor": {
+                "aplicaciones": 0,
+                "archivo": "3eceab0d06d3edb764e3ff4318ee38e64324f8b61ea651f816eb096e078429b1",
+                "bytes": 23479794,
+                "estable": true,
+                "historicas": 152,
+                "invalidas": 0,
+                "lineas": 88728,
+                "nuevas": 1,
+                "prefijo": "fd1368366f74322f17ebe550d8a54a62c8cb0152a2f41ecd88deee2c001223be",
+                "salto": 20.601096391677856,
+                "sha256": "d261b954cc5f6e3436c84eaf7e32de8bfc956d4f9a55f1d38477e21e3d6f1789",
+                "ultima": 1797181777.648159
+              }
+            }
+          }
+        },
+        "fase": "vigia",
+        "indice": 1,
+        "modo": "c13_sombra_revision_1",
+        "plan": "de997a80dff140db621c28c7e492f7427dc065b90e6016859d294d70826e52b7"
+      },
+      {
+        "datos": {
+          "dc1": {
+            "dc1_nft_lineas": {
+              "fin": 1797182093.540598,
+              "inicio": 1797182093.5135648,
+              "rc": 0,
+              "valor": 0
+            }
+          },
+          "fin": 1797182093.5417957,
+          "inicio": 1797182090.0003433,
+          "srvdmz": {
+            "antes": {
+              "fin": 1797182091.229794,
+              "inicio": 1797182091.1684308,
+              "rc": 0,
+              "valor": {
+                "activo": true,
+                "anterior_inactivo": true,
+                "aplica_proceso": false,
+                "aplica_unidad": false,
+                "arranque": 1796945481,
+                "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                "mismo_espacio": true,
+                "timer_inactivo": true
+              }
+            },
+            "despues": {
+              "fin": 1797182092.9879978,
+              "inicio": 1797182092.9267695,
+              "rc": 0,
+              "valor": {
+                "activo": true,
+                "anterior_inactivo": true,
+                "aplica_proceso": false,
+                "aplica_unidad": false,
+                "arranque": 1796945481,
+                "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                "mismo_espacio": true,
+                "timer_inactivo": true
+              }
+            },
+            "ruleset": {
+              "fin": 1797182091.256976,
+              "inicio": 1797182091.243415,
+              "rc": 0,
+              "valor": {
+                "fuente": "ausencia",
+                "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                "objetos": 0
+              }
+            },
+            "tables": {
+              "fin": 1797182091.2434113,
+              "inicio": 1797182091.2297976,
+              "rc": 0,
+              "valor": {
+                "fuente": "ausencia",
+                "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                "objetos": 0
+              }
+            },
+            "traza": {
+              "fin": 1797182092.9267676,
+              "inicio": 1797182091.256985,
+              "rc": 0,
+              "valor": {
+                "aplicaciones": 0,
+                "archivo": "3eceab0d06d3edb764e3ff4318ee38e64324f8b61ea651f816eb096e078429b1",
+                "bytes": 23483762,
+                "estable": true,
+                "historicas": 152,
+                "invalidas": 0,
+                "lineas": 88743,
+                "nuevas": 15,
+                "prefijo": "d261b954cc5f6e3436c84eaf7e32de8bfc956d4f9a55f1d38477e21e3d6f1789",
+                "salto": 20.606240272521973,
+                "sha256": "53ff22a439a66d5ce54df460474fc4138470ae8553ac4b401641f5c7d1b76c71",
+                "ultima": 1797182078.1795745
+              }
+            }
+          }
+        },
+        "fase": "vigia",
+        "indice": 2,
+        "modo": "c13_sombra_revision_1",
+        "plan": "de997a80dff140db621c28c7e492f7427dc065b90e6016859d294d70826e52b7"
+      },
+      {
+        "datos": {
+          "dc1": {
+            "dc1_nft_lineas": {
+              "fin": 1797182144.0627723,
+              "inicio": 1797182144.041464,
+              "rc": 0,
+              "valor": 0
+            }
+          },
+          "fin": 1797182144.0654557,
+          "inicio": 1797182141.0001426,
+          "srvdmz": {
+            "antes": {
+              "fin": 1797182141.7079527,
+              "inicio": 1797182141.6471808,
+              "rc": 0,
+              "valor": {
+                "activo": true,
+                "anterior_inactivo": true,
+                "aplica_proceso": false,
+                "aplica_unidad": false,
+                "arranque": 1796945481,
+                "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                "mismo_espacio": true,
+                "timer_inactivo": true
+              }
+            },
+            "despues": {
+              "fin": 1797182143.5658,
+              "inicio": 1797182143.5041578,
+              "rc": 0,
+              "valor": {
+                "activo": true,
+                "anterior_inactivo": true,
+                "aplica_proceso": false,
+                "aplica_unidad": false,
+                "arranque": 1796945481,
+                "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                "mismo_espacio": true,
+                "timer_inactivo": true
+              }
+            },
+            "ruleset": {
+              "fin": 1797182141.736397,
+              "inicio": 1797182141.7225838,
+              "rc": 0,
+              "valor": {
+                "fuente": "ausencia",
+                "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                "objetos": 0
+              }
+            },
+            "tables": {
+              "fin": 1797182141.7225802,
+              "inicio": 1797182141.707956,
+              "rc": 0,
+              "valor": {
+                "fuente": "ausencia",
+                "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                "objetos": 0
+              }
+            },
+            "traza": {
+              "fin": 1797182143.5041544,
+              "inicio": 1797182141.7364063,
+              "rc": 0,
+              "valor": {
+                "aplicaciones": 0,
+                "archivo": "3eceab0d06d3edb764e3ff4318ee38e64324f8b61ea651f816eb096e078429b1",
+                "bytes": 23484557,
+                "estable": true,
+                "historicas": 152,
+                "invalidas": 0,
+                "lineas": 88746,
+                "nuevas": 3,
+                "prefijo": "53ff22a439a66d5ce54df460474fc4138470ae8553ac4b401641f5c7d1b76c71",
+                "salto": 20.60288953781128,
+                "sha256": "098690b78277d0d54d9769382fba2277c1e714101abdaaf2ca3c6b96e1953c10",
+                "ultima": 1797182137.9821403
+              }
+            }
+          }
+        },
+        "fase": "final",
+        "indice": 3,
+        "modo": "c13_sombra_revision_1",
+        "plan": "de997a80dff140db621c28c7e492f7427dc065b90e6016859d294d70826e52b7"
+      }
+    ],
+    "sha256": "de997a80dff140db621c28c7e492f7427dc065b90e6016859d294d70826e52b7",
+    "supervision": [
+      {
+        "desde_epoch": 1797181788.0001671,
+        "enlace_valido": null,
+        "eve_huecos": null,
+        "hasta_epoch": 1797181788.0001671,
+        "kernel_drops": null,
+        "kernel_drops_estado": "sin_stats",
+        "libre_gb": null,
+        "output_drops": null,
+        "pcap_huecos": null,
+        "reloj_clientes_error": "could not convert string to float: ''",
+        "reloj_sensor1_error": "could not convert string to float: ''",
+        "revision_c13": {
+          "decision": {
+            "estado": "compatible",
+            "fallos": [],
+            "faltas": [],
+            "fuentes": [
+              "ausencia",
+              "ausencia"
+            ],
+            "habilita_captura": false
+          },
+          "recibo": {
+            "datos": {
+              "dc1": {
+                "dc1_nft_lineas": {
+                  "fin": 1797181791.0322611,
+                  "inicio": 1797181791.0107691,
+                  "rc": 0,
+                  "valor": 0
+                }
+              },
+              "fin": 1797181791.0332167,
+              "inicio": 1797181788.0001671,
+              "srvdmz": {
+                "antes": {
+                  "fin": 1797181788.721339,
+                  "inicio": 1797181788.6609585,
+                  "rc": 0,
+                  "valor": {
+                    "activo": true,
+                    "anterior_inactivo": true,
+                    "aplica_proceso": false,
+                    "aplica_unidad": false,
+                    "arranque": 1796945481,
+                    "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                    "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                    "mismo_espacio": true,
+                    "timer_inactivo": true
+                  }
+                },
+                "despues": {
+                  "fin": 1797181790.5099962,
+                  "inicio": 1797181790.4484408,
+                  "rc": 0,
+                  "valor": {
+                    "activo": true,
+                    "anterior_inactivo": true,
+                    "aplica_proceso": false,
+                    "aplica_unidad": false,
+                    "arranque": 1796945481,
+                    "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                    "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                    "mismo_espacio": true,
+                    "timer_inactivo": true
+                  }
+                },
+                "ruleset": {
+                  "fin": 1797181788.7487483,
+                  "inicio": 1797181788.7360144,
+                  "rc": 0,
+                  "valor": {
+                    "fuente": "ausencia",
+                    "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                    "objetos": 0
+                  }
+                },
+                "tables": {
+                  "fin": 1797181788.7360113,
+                  "inicio": 1797181788.7213426,
+                  "rc": 0,
+                  "valor": {
+                    "fuente": "ausencia",
+                    "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                    "objetos": 0
+                  }
+                },
+                "traza": {
+                  "fin": 1797181790.448438,
+                  "inicio": 1797181788.7487566,
+                  "rc": 0,
+                  "valor": {
+                    "aplicaciones": 0,
+                    "archivo": "3eceab0d06d3edb764e3ff4318ee38e64324f8b61ea651f816eb096e078429b1",
+                    "bytes": 23479794,
+                    "estable": true,
+                    "historicas": 152,
+                    "invalidas": 0,
+                    "lineas": 88728,
+                    "nuevas": 1,
+                    "prefijo": "fd1368366f74322f17ebe550d8a54a62c8cb0152a2f41ecd88deee2c001223be",
+                    "salto": 20.601096391677856,
+                    "sha256": "d261b954cc5f6e3436c84eaf7e32de8bfc956d4f9a55f1d38477e21e3d6f1789",
+                    "ultima": 1797181777.648159
+                  }
+                }
+              }
+            },
+            "fase": "vigia",
+            "indice": 1,
+            "modo": "c13_sombra_revision_1",
+            "plan": "de997a80dff140db621c28c7e492f7427dc065b90e6016859d294d70826e52b7"
+          }
+        },
+        "utc": "2026-12-13T17:09:48.000167+00:00"
+      },
+      {
+        "desde_epoch": 1797181788.0001671,
+        "enlace_valido": null,
+        "eve_huecos": null,
+        "hasta_epoch": 1797182090.0003433,
+        "kernel_drops": null,
+        "kernel_drops_estado": "sin_stats",
+        "libre_gb": null,
+        "output_drops": null,
+        "pcap_huecos": null,
+        "reloj_clientes_error": "could not convert string to float: ''",
+        "reloj_sensor1_error": "could not convert string to float: ''",
+        "revision_c13": {
+          "decision": {
+            "estado": "compatible",
+            "fallos": [],
+            "faltas": [],
+            "fuentes": [
+              "ausencia",
+              "ausencia",
+              "ausencia"
+            ],
+            "habilita_captura": false
+          },
+          "recibo": {
+            "datos": {
+              "dc1": {
+                "dc1_nft_lineas": {
+                  "fin": 1797182093.540598,
+                  "inicio": 1797182093.5135648,
+                  "rc": 0,
+                  "valor": 0
+                }
+              },
+              "fin": 1797182093.5417957,
+              "inicio": 1797182090.0003433,
+              "srvdmz": {
+                "antes": {
+                  "fin": 1797182091.229794,
+                  "inicio": 1797182091.1684308,
+                  "rc": 0,
+                  "valor": {
+                    "activo": true,
+                    "anterior_inactivo": true,
+                    "aplica_proceso": false,
+                    "aplica_unidad": false,
+                    "arranque": 1796945481,
+                    "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                    "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                    "mismo_espacio": true,
+                    "timer_inactivo": true
+                  }
+                },
+                "despues": {
+                  "fin": 1797182092.9879978,
+                  "inicio": 1797182092.9267695,
+                  "rc": 0,
+                  "valor": {
+                    "activo": true,
+                    "anterior_inactivo": true,
+                    "aplica_proceso": false,
+                    "aplica_unidad": false,
+                    "arranque": 1796945481,
+                    "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+                    "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+                    "mismo_espacio": true,
+                    "timer_inactivo": true
+                  }
+                },
+                "ruleset": {
+                  "fin": 1797182091.256976,
+                  "inicio": 1797182091.243415,
+                  "rc": 0,
+                  "valor": {
+                    "fuente": "ausencia",
+                    "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                    "objetos": 0
+                  }
+                },
+                "tables": {
+                  "fin": 1797182091.2434113,
+                  "inicio": 1797182091.2297976,
+                  "rc": 0,
+                  "valor": {
+                    "fuente": "ausencia",
+                    "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+                    "objetos": 0
+                  }
+                },
+                "traza": {
+                  "fin": 1797182092.9267676,
+                  "inicio": 1797182091.256985,
+                  "rc": 0,
+                  "valor": {
+                    "aplicaciones": 0,
+                    "archivo": "3eceab0d06d3edb764e3ff4318ee38e64324f8b61ea651f816eb096e078429b1",
+                    "bytes": 23483762,
+                    "estable": true,
+                    "historicas": 152,
+                    "invalidas": 0,
+                    "lineas": 88743,
+                    "nuevas": 15,
+                    "prefijo": "d261b954cc5f6e3436c84eaf7e32de8bfc956d4f9a55f1d38477e21e3d6f1789",
+                    "salto": 20.606240272521973,
+                    "sha256": "53ff22a439a66d5ce54df460474fc4138470ae8553ac4b401641f5c7d1b76c71",
+                    "ultima": 1797182078.1795745
+                  }
+                }
+              }
+            },
+            "fase": "vigia",
+            "indice": 2,
+            "modo": "c13_sombra_revision_1",
+            "plan": "de997a80dff140db621c28c7e492f7427dc065b90e6016859d294d70826e52b7"
+          }
+        },
+        "utc": "2026-12-13T17:14:50.000343+00:00"
+      }
+    ]
+  },
+  "sin_captura": true,
+  "stderr": false
+}
