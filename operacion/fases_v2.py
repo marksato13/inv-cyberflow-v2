@@ -89,6 +89,12 @@ def contrato(plan, sha):
             raise ValueError(k+":reserva_incorrecta")
         if k=="sensor1" and cierre["reserva_bytes"]!=exigido["reserva"]:
             raise ValueError(k+":reserva_cierre")
+        if "fondo_no_atribuido" in m:
+            if m["reserva_minima"]!=exigido["reserva"]:
+                raise ValueError(k+":reserva_sin_congelar")
+            if (m.get("imagen_pagada")!=(IMAGEN if k=="sensor1" else 0)
+                    or m["fondo_no_atribuido"]!=m["temporales"]):
+                raise ValueError(k+":pago_o_fondo_distinto")
         # Contrato instalado después del pago de la imagen. Retener provisiones
         # de crecimiento no directamente atribuibles como fondo fijo, una sola vez.
         if m["restante"]+m["temporales"]+m["drenaje"] != exigido["pico"]-(IMAGEN if k=="sensor1" else 0):

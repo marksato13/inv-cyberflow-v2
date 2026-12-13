@@ -46,7 +46,26 @@ fi
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/cierre.jsonl"; }
 
 # 1. Manifiestos (máx. 30 min de espera)
+comprobar_cierre() {
+  if [ "$V10" = 1 ]; then
+    [ ! -e "$E/suspender-cierre" ] && kill -0 "$MON_CIERRE" 2>/dev/null &&
+      [ "$(( $(date +%s) - $(stat -c %Y "$E/control-cierre-ok") ))" -lt 60 ] ||
+      rechazar_v10 supervision_de_cierre_insuficiente
+  fi
+}
+if [ "$V10" = 1 ]; then
+  [ ! -e "$E/inicio-cierre-v10" ] || { log intervencion "cierre ya iniciado"; exit 4; }
+  python3 -B "$(dirname "$0")/vigilar_cierre_v10.py" "$E" "$$" &
+  MON_CIERRE=$!
+  trap 'touch "$E/fin-cierre-v10"; wait "$MON_CIERRE" || true' EXIT
+  for i in $(seq 1 60); do
+    [ ! -e "$E/control-cierre-ok" ] && kill -0 "$MON_CIERRE" 2>/dev/null || break
+    sleep 1
+  done
+  [ -e "$E/control-cierre-ok" ] || rechazar_v10 sin_control_inicial
+fi
 for i in $(seq 1 180); do
+  comprobar_cierre
   g=$($SSH clientes "test -f $CL/ejecuciones/$ID/manifiesto-fin.json && echo si" || true)
   EXTRA=""
   if [ "$V10" = 1 ]; then EXTRA="test -s $S1/capturas/$ID/contencion.json &&"; fi
@@ -150,13 +169,15 @@ if [ "$V10" = 1 ]; then
     read -r host unidad <<< "$par"
     unidad="$unidad-${ID,,}"
     $SSH "$host" "systemctl is-active --quiet $unidad && systemctl show $unidad -p MainPID --value" > "$E/$unidad.pid-inicial" || touch "$E/referencia-fallida"
-    if ! $SSH "$host" "sudo -n systemctl stop $unidad && systemctl show $unidad -p LoadState -p ActiveState -p Result -p MainPID -p ExecMainPID -p ExecMainCode -p ExecMainStatus" > "$E/$unidad.fin"; then
+    pid_inicial=$(cat "$E/$unidad.pid-inicial")
+    if ! [[ "$pid_inicial" =~ ^[1-9][0-9]*$ ]] || ! ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 "$host" "python3 -IB - $unidad $pid_inicial" < "$(dirname "$0")/recibo_unidad_v10.py" > "$E/$unidad.fin"; then
       touch "$E/referencia-fallida"
     fi
   done
   $SSH sensor1 "cat $S1/capturas/$ID/contencion.json" > "$E/contencion.json" || touch "$E/referencia-fallida"
   python3 "$(dirname "$0")/guardia_cierre.py" "$E" confirmar "$ID" || rechazar_v10 fin_no_acreditado
 fi
+comprobar_cierre
 if [ "$V10" = 1 ]; then
   $SSH dcadmin@10.10.10.20 "sudo -n cat /var/log/cyberflow-v2/dns-$ID.jsonl" > "$E/dns-$ID.jsonl" || touch "$E/referencia-fallida"
 else
@@ -199,6 +220,7 @@ if [ "$V10" = 1 ]; then
   python3 -c 'import sys,json;x=json.load(open(sys.argv[1])); sys.exit(0 if x["estado"]=="ok" and x["bytes"]>24 else 4)' "$E/extremo-captura.json" || rechazar_v10 extremo_incompleto
 fi
 if grep -q '"sha256_origen": "[0-9a-f]' "$E/extremo-captura.json"; then
+  comprobar_cierre
   $SSH sensor1 "mkdir -p $P/registros"
   ssh -n -o BatchMode=yes srvdmz "cat $EXT/$ID.pcap" | ssh -o BatchMode=yes sensor1 "cat > $P/registros/extremo-$ID.pcap"
   SHA_DEST=$($SSH sensor1 "sha256sum $P/registros/extremo-$ID.pcap | cut -c1-64")
@@ -239,6 +261,7 @@ done
 log servidor "$(cat "$E"/servidor-*.jsonl | wc -l) lineas en ventana"
 
 # Generador: tar desde Clientes, a Sensor1 por el bastión
+comprobar_cierre
 $SSH sensor1 "mkdir -p $P/generador $P/registros"
 ssh -o BatchMode=yes clientes "tar -C $CL/ejecuciones -cf - $ID" | ssh -o BatchMode=yes sensor1 "tar -C $P/generador -xf -"
 tar -C "$E" -cf - . | ssh -o BatchMode=yes sensor1 "tar -C $P/registros -xf -"
@@ -258,6 +281,7 @@ if [ -f "$E/presupuesto-plan.json" ]; then
 fi
 
 # 5. Análisis en Sensor1, con memoria acotada y sin cargar ficheros enteros
+comprobar_cierre
 RC_ANALISIS=0
 ssh -o BatchMode=yes sensor1 "CF_FALLO_PASO='${CF_FALLO_PASO:-}' bash -s" <<EOF > "$E/analisis-salida.txt" 2>&1 || RC_ANALISIS=$?
 set -u; ulimit -v 4000000
@@ -344,6 +368,7 @@ $SSH sensor1 "cat $P/registros/pasos-analisis.jsonl" > "$E/pasos-analisis.jsonl"
 scp -q -o BatchMode=yes "$E/analisis-salida.txt" "$E/cierre.jsonl" sensor1:"$P/registros/" || true
 
 # Dictamen de criterios y resultado global, también para ejecuciones incompletas.
+comprobar_cierre
 ssh -n -o BatchMode=yes sensor1 "python3 $S1/codigo/operacion/evaluar_piloto.py --pruebas $P --capturas $S1/capturas/$ID" > "$E/criterios-salida.txt" 2>&1 || true
 # Suricata (C9): muestras stats de la EVE dedicada COMPLETA que ACOTAN el periodo del archivador; el
 # recorte de capturas/<ID>/eve solo tiene muestras interiores. Lectura local en Sensor1 (no cruza la
@@ -357,12 +382,14 @@ log suricata_stats_ventana "rc=$rc_ventana $(head -c 400 "$E/suricata-stats-vent
 # duración prolongada queda aparte (criterios-revisados.json).
 ssh -n -o BatchMode=yes sensor1 "python3 $S1/codigo/operacion/revisar_criterios.py --pruebas $P --capturas $S1/capturas/$ID" >> "$E/criterios-salida.txt" 2>&1 || true
 RC_GLOBAL=0
+comprobar_cierre
 ssh -n -o BatchMode=yes sensor1 "python3 $S1/codigo/operacion/estado_global.py $ID --pruebas $P --ejecucion-dir $P/registros --captura-dir $S1/capturas/$ID --codigo-salida" > "$E/resultado-global.json" || RC_GLOBAL=$?
 log estado_global "$(cat "$E/resultado-global.json")"
 
 # 6. Hashes de todo lo que se va a copiar
 ssh -n -o BatchMode=yes sensor1 "cd $S1 && find capturas/$ID pruebas/$ID -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > pruebas/$ID/SHA256SUMS && wc -l < pruebas/$ID/SHA256SUMS && du -sh capturas/$ID pruebas/$ID"
 log hashes "pruebas/$ID/SHA256SUMS"
+comprobar_cierre
 
 # Código de salida = dictamen escrito: 0 aprobado, 1 fallido, 2 indeterminado; otro valor (p. ej.
 # 255 de ssh) = el dictamen no se pudo obtener, que tampoco es un aprobado.

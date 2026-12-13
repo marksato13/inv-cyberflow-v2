@@ -27,6 +27,13 @@ def comprobar(c):
  if not fuente.is_file() or Path('/'+fuente.read_text().strip().lstrip('/')).resolve()!=image.resolve():
   raise ValueError('montaje_no_corresponde_imagen_financiada')
  s=image.stat()
+ if c.get("minimo_util_bytes") is not None:
+  if s.st_blocks*512>4294971392 or image.is_symlink() or root.is_symlink():
+   raise ValueError('coste_o_ruta_no_admitida')
+  if root.stat().st_uid!=os.geteuid() or root.stat().st_mode & 0o777!=0o700:
+   raise ValueError('propietario_o_modo_incorrecto')
+  if not os.access(root,os.W_OK|os.X_OK):
+   raise ValueError('cuota_no_escribible')
  if s.st_dev!=back.stat().st_dev or s.st_size!=c['imagen_bytes'] or s.st_blocks*512<s.st_size:
   raise ValueError('imagen_no_preasignada')
  if os.statvfs(back).f_bavail*os.statvfs(back).f_frsize<c['reserva_bytes']:

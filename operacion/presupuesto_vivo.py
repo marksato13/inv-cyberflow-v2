@@ -39,7 +39,10 @@ def validar(plan):
         if m["max_consumo_bytes_s"]==0: raise ValueError("envolvente_sin_definir")
     if not 0 < plan["max_hueco_s"] <= 60: raise ValueError("cadencia_invalida")
     if plan.get("politica_fases")==10:
-        import fases_v2
+        if __package__:
+            from . import fases_v2
+        else:
+            import fases_v2
         fases_v2.contrato(plan,plan.get("programa_sha256"))
     return plan
 
@@ -59,6 +62,8 @@ m=MOUNTSPEC
 seen=set();consumos={}
 for parte in m['partidas']:
  p=Path(parte['ruta']);total=0
+ if p.is_symlink():raise ValueError('enlace_no_presupuestado')
+ if p.exists() and (not os.access(p,os.R_OK) or p.stat().st_dev!=m['dispositivo']):raise ValueError('ruta_inaccesible_o_ajena')
  if not p.exists() and parte.get('requerida',False):raise ValueError('ruta_requerida_ausente')
  for f in ([p] if p.is_file() else p.rglob('*') if p.exists() else []):
   if f.is_symlink():raise ValueError('enlace_no_presupuestado')
@@ -104,6 +109,16 @@ def evaluar(plan,actual,previo,ahora):
             # Lo ya escrito disminuye libre Y restante: no se cuenta de nuevo.
             umbral=reserva+restante+m["temporales"]+m["drenaje"]
             detalle[key]=dict(reserva=reserva,umbral=umbral,libre=a["libre"])
+            if plan.get("politica_fases")==10 and "fondo_no_atribuido" in m:
+                # Solo se descuenta contra el fondo separado de servicios, nunca de la reserva.
+                saldo=m["libre_inicial"]-m.get("imagen_pagada",0)-a["libre"]
+                ajeno=max(0,saldo-sum(a["consumos"][x["id"]] for x in m["partidas"]))
+                fondo=m["fondo_no_atribuido"]
+                if type(fondo) is not int or not 0<=fondo<=m["temporales"]:
+                    raise ValueError("fondo_invalido")
+                if ajeno>fondo:razones.append(key+":crecimiento_no_atribuido")
+                umbral-=min(ajeno,fondo)
+                detalle[key].update(umbral=umbral,no_atribuido=ajeno,fondo=fondo)
             if a["libre"]<umbral:razones.append(key+":espacio_insuficiente")
             if previo and key in previo:
                 ant=previo[key];dt=a["epoch"]-ant["epoch"]

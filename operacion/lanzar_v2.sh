@@ -64,6 +64,7 @@ PRESUPUESTO
   printf '%s\n' "$PRESUPUESTO_SHA" > "$E/presupuesto-plan.sha256"
   python3 "$B/operacion/plan_cierre.py" "$E/presupuesto-plan.json" --sha256 "$PRESUPUESTO_SHA" >/dev/null
   PRESUPUESTO_ARG=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA" --contencion-v10)
+  REF_LIMITES+=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA")
 fi
 
 log() { printf '{"utc":"%s","paso":"%s","detalle":"%s"}\n' "$(date -u +%FT%T.%3NZ)" "$1" "$(echo "${2:-}" | tr -d '"\r' | tr '\n' ' ' | cut -c1-400)" | tee -a "$E/lanzamiento.jsonl"; }

@@ -78,6 +78,15 @@ class Vigilante:
         self.parados = set()      # referencias paradas por el vigilante (espacio)
         self.avisado = set()
         self.fondos = {}
+        self.contrato = {}
+        if getattr(a,"presupuesto_plan",None):
+            import hashlib
+            import fases_v2
+            raw=Path(a.presupuesto_plan).read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=a.presupuesto_sha256:
+                raise ValueError("plan_cambiado")
+            self.contrato=fases_v2.contrato(json.loads(raw),fases_v2.PROGRAMA)
+            self.escribir(tipo="contrato",sha256=a.presupuesto_sha256)
 
     def escribir(self, **d):
         d.setdefault("utc_epoch", self.reloj())
@@ -120,6 +129,10 @@ class Vigilante:
                 techo = 20258491257 if equipo=="srvdmz" else 73498402
                 inicial = self.fondos.setdefault(equipo,m["libre_b"]+sum(max(b,0) for b in m["bytes"]))
                 reserva = max(10**9,(inicial+4)//5)
+                if self.contrato:
+                    fila=self.contrato[equipo]
+                    reserva=fila["reserva"]
+                    techo=fila["partidas"]["extremo" if equipo=="srvdmz" else "dns"]["bytes"]//len(m["bytes"])
                 if any(b<0 or b>=techo for b in m["bytes"]):
                     urgente = True
                     self.incidente(equipo,"referencia_fuera_de_cota")
@@ -225,6 +238,8 @@ def main(argv=None):
     v.add_argument("--hasta-epoch", type=float, required=True)
     v.add_argument("--cada-s", type=float, default=20)
     v.add_argument("--contencion-v10", action="store_true")
+    v.add_argument("--presupuesto-plan")
+    v.add_argument("--presupuesto-sha256")
     v.add_argument("--minimo-gb-srvdmz", type=float, default=1.0)
     v.add_argument("--minimo-gb-dc1", type=float, default=1.0)
     v.add_argument("--sin-progreso-s", type=float, default=180)
@@ -236,6 +251,8 @@ def main(argv=None):
                    help="reanálisis: recalcula sin_progreso con las muestras y la regla corregida")
     a = ap.parse_args(argv)
     if a.orden == "vigilar":
+        if a.contencion_v10 and not (a.presupuesto_plan and a.presupuesto_sha256):
+            ap.error("V10 exige el contrato y su huella")
         a.inicio = time.time()
         vig = Vigilante(a)
         signal.signal(signal.SIGTERM, lambda *_: setattr(vig, "parar_pedido", True))
