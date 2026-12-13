@@ -54,6 +54,8 @@ Path(sys.argv[2]).write_text(json.dumps(plan,sort_keys=True))
 PRESUPUESTO
   python3 "$B/operacion/presupuesto_vivo.py" "$E/presupuesto-plan.json" || exit 4
   PRESUPUESTO_SHA=$(sha256sum "$E/presupuesto-plan.json" | cut -c1-64)
+  printf '%s\n' "$PRESUPUESTO_SHA" > "$E/presupuesto-plan.sha256"
+  python3 "$B/operacion/plan_cierre.py" "$E/presupuesto-plan.json" --sha256 "$PRESUPUESTO_SHA" >/dev/null
   PRESUPUESTO_ARG=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA")
 fi
 

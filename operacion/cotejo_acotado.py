@@ -12,7 +12,7 @@ import time
 
 LOCK = Path(__file__).with_name("cierre-temporales.lock")
 
-def ejecutar(raiz, cuota, reserva, registro, orden, cuota_fs=False):
+def ejecutar(raiz, cuota, reserva, registro, orden, cuota_fs=False, montaje_reserva=None):
     raiz = Path(raiz).resolve(strict=True)
     registro = Path(registro)
     if cuota < 3 * 4096 * 16 or reserva < 0:
@@ -29,6 +29,10 @@ def ejecutar(raiz, cuota, reserva, registro, orden, cuota_fs=False):
             # El limite agregado lo impone un FS dedicado, no RLIMIT_FSIZE.
             st = os.statvfs(raiz)
             if not os.path.ismount(raiz) or st.f_blocks * st.f_frsize > cuota:
+                return 74
+            if montaje_reserva is None or shutil.disk_usage(montaje_reserva).free < reserva:
+                return 74
+            if os.stat(montaje_reserva).st_dev == os.stat(raiz).st_dev:
                 return 74
             restante = st.f_bavail * st.f_frsize
             if restante < 16 * 4096:
@@ -62,6 +66,7 @@ def ejecutar(raiz, cuota, reserva, registro, orden, cuota_fs=False):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--montaje-reserva", type=Path)
     ap.add_argument("--cuota-fs", action="store_true", help="exige filesystem dedicado con cota agregada")
     ap.add_argument("--raiz", type=Path, required=True)
     ap.add_argument("--cuota-bytes", type=int, required=True)
@@ -73,7 +78,7 @@ def main():
     if not orden:
         ap.error("falta orden")
     try:
-        return ejecutar(a.raiz, a.cuota_bytes, a.reserva_bytes, a.registro, orden, a.cuota_fs)
+        return ejecutar(a.raiz, a.cuota_bytes, a.reserva_bytes, a.registro, orden, a.cuota_fs, a.montaje_reserva)
     except (OSError, ValueError) as e:
         print(str(e), file=sys.stderr)
         return 74

@@ -193,6 +193,18 @@ ssh -o BatchMode=yes clientes "tar -C $CL/ejecuciones -cf - $ID" | ssh -o BatchM
 tar -C "$E" -cf - . | ssh -o BatchMode=yes sensor1 "tar -C $P/registros -xf -"
 log reunido "$P"
 
+# El mismo contrato congelado llega a Sensor1 por la copia de registros.
+# Sin contrato, historicos conservan el ejecutor anterior; una definitiva no puede
+# omitirlo (lanzar_v2 lo exige antes de capturar).
+TIPO_CIERRE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("tipo_ejecucion",""))' "$E/lanzamiento.json")
+if [ "$TIPO_CIERRE" = captura_definitiva ] && [ ! -f "$E/presupuesto-plan.json" ]; then
+  log presupuesto "definitiva sin contrato; analisis bloqueado"; exit 4
+fi
+if [ -f "$E/presupuesto-plan.json" ]; then
+  test -s "$E/presupuesto-plan.sha256"
+  python3 "$(dirname "$0")/presupuesto_vivo.py" "$E/presupuesto-plan.json" > "$E/presupuesto-precierre.json" || exit 4
+fi
+
 # 5. Análisis en Sensor1, con memoria acotada y sin cargar ficheros enteros
 ssh -o BatchMode=yes sensor1 "CF_FALLO_PASO='${CF_FALLO_PASO:-}' bash -s" <<EOF > "$E/analisis-salida.txt" 2>&1 || true
 set -u; ulimit -v 4000000
@@ -210,6 +222,12 @@ mkdir -p \$TEMP_CIERRE
 # Exceder la cota conserva parciales y rechaza el cotejo; no se extrapola a 49 h.
 CUOTA_CIERRE=1073741824
 RESERVA_CIERRE=25592150426
+CUOTA_ARGS=""
+if [ -f registros/presupuesto-plan.json ]; then
+  CONTRATO=\$(python3 \$C/operacion/plan_cierre.py registros/presupuesto-plan.json --sha256 \$(cat registros/presupuesto-plan.sha256) --comprobar-montaje --shell) || exit 74
+  eval "\$CONTRATO"
+  CUOTA_ARGS="--cuota-fs --montaje-reserva \$MONTAJE_RESERVA"
+fi
 export TMPDIR=\$TEMP_CIERRE SQLITE_TMPDIR=\$TEMP_CIERRE
 
 # Registro estructurado de pasos (una línea JSON por paso, con rc e instantes): es lo que lee
@@ -233,14 +251,14 @@ paso verificar \$T python3 \$C/extraccion/verificar_v2.py $S1/capturas/$ID --sal
 # Calidad de captura (bloque 1): no son pasos obligatorios (su rc no decide), pero desde la revisión
 # del 26-nov estado_global.py LEE su resultado y lo integra en el dictamen
 # (docs/BLOQUE1-POLITICA-CALIDAD.md): pérdida o entrada dañada = fallo; ausencia = indeterminado.
-paso calidad_copias python3 \$C/operacion/cotejo_acotado.py --raiz \$TEMP_CIERRE --cuota-bytes \$CUOTA_CIERRE --reserva-bytes \$RESERVA_CIERRE --registro registros/temporales-cierre.jsonl -- nice python3 \$C/captura/copias_espejo.py $S1/capturas/$ID/pcap --salida calidad-copias-espejo.json --detalle-umbral 0.4
+paso calidad_copias python3 \$C/operacion/cotejo_acotado.py \$CUOTA_ARGS --raiz \$TEMP_CIERRE --cuota-bytes \$CUOTA_CIERRE --reserva-bytes \$RESERVA_CIERRE --registro registros/temporales-cierre.jsonl -- nice python3 \$C/captura/copias_espejo.py $S1/capturas/$ID/pcap --salida calidad-copias-espejo.json --detalle-umbral 0.4
 DNSP=""; [ -s registros/dns-$ID.pcap ] && DNSP="--pcap registros/dns-$ID.pcap"
 # Registro de sondas: el de v2ctl (generador/ID/preflight.jsonl); sin él, ninguna sonda se explica.
 SONDASP=""; [ -s generador/$ID/preflight.jsonl ] && SONDASP="--sondas generador/$ID/preflight.jsonl"
 paso calidad_dns nice python3 \$C/captura/contraste_dns.py --transacciones generador/$ID/transacciones-*.jsonl --dc1 registros/dns-$ID.jsonl \
   --capturas $S1/capturas/$ID \$DNSP \$SONDASP --salida calidad-contraste-dns.json --csv calidad-contraste-dns.csv
 if [ -s registros/extremo-$ID.pcap ]; then
-  paso calidad_extremo python3 \$C/operacion/cotejo_acotado.py --raiz \$TEMP_CIERRE --cuota-bytes \$CUOTA_CIERRE --reserva-bytes \$RESERVA_CIERRE --registro registros/temporales-cierre.jsonl -- nice python3 \$C/captura/comparar_extremo.py --extremo registros/extremo-$ID.pcap --sensor $S1/capturas/$ID/pcap \
+  paso calidad_extremo python3 \$C/operacion/cotejo_acotado.py \$CUOTA_ARGS --raiz \$TEMP_CIERRE --cuota-bytes \$CUOTA_CIERRE --reserva-bytes \$RESERVA_CIERRE --registro registros/temporales-cierre.jsonl -- nice python3 \$C/captura/comparar_extremo.py --extremo registros/extremo-$ID.pcap --sensor $S1/capturas/$ID/pcap \
     --salida calidad-extremo.json
 fi
 paso metadatos python3 \$C/extraccion/metadatos_v2.py metadatos --capturas $S1/capturas/$ID --extraccion extraccion --generador generador/$ID \

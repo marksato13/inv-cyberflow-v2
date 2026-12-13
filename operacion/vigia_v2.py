@@ -29,7 +29,7 @@ CONDICIONES = {
 
 def ejecutar(orden: list[str]) -> str:
     if orden and orden[0] == "ssh":
-        orden = ["ssh", "-n", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8"] + orden[1:]
+        orden = ["ssh", "-n", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=8"] + orden[1:]
     r = subprocess.run(orden, capture_output=True, text=True, timeout=20)
     if r.returncode:
         raise RuntimeError("%s: %s" % (r.returncode, r.stderr.strip()))
@@ -343,18 +343,30 @@ class Vigia:
         # Primero generacion; aun con fallo de transporte se solicita conservar el archivo.
         self.parar(motivo)
         generacion_confirmada = False
-        try:
-            orden_estado = "python3 %s estado --ejecucion %s --json" % (
-                shlex.quote(self.a.v2ctl_remoto), shlex.quote(self.a.ejecucion))
-            estado_fin = json.loads(self.ejecutor(["ssh", "clientes", orden_estado]))
-            generacion_confirmada = estado_fin.get("terminado") is True
-        except Exception as e:
-            self.registrar("parada_generacion_no_confirmada", error=type(e).__name__)
+        # Sin canal de parada, el supervisor deja de recibir permiso. No cerrar
+        # el archivador antes de confirmar que cesaron TODOS los generadores.
+        espera = plan.get("generacion_confirmacion_s", 150) if plan else 150
+        intervalo = min(getattr(self.a, "cada", 10), espera)
+        for intento in range(max(1, int(espera / intervalo) + 1)):
+            try:
+                orden_estado = "python3 %s estado --ejecucion %s --json" % (
+                    shlex.quote(self.a.v2ctl_remoto), shlex.quote(self.a.ejecucion))
+                estado_fin = json.loads(self.ejecutor(["ssh", "clientes", orden_estado]))
+                generacion_confirmada = estado_fin.get("terminado") is True
+                if generacion_confirmada:
+                    break
+            except Exception as e:
+                self.registrar("parada_generacion_no_confirmada", error=type(e).__name__)
+            if intento < int(espera / intervalo):
+                self.dormir(intervalo)
         parada_archivo = False
         try:
             ruta_parar = str(Path(self.a.estado_remoto).with_name("PARAR"))
-            self.ejecutor(["ssh", "sensor1", "touch " + shlex.quote(ruta_parar)])
-            parada_archivo = True
+            if generacion_confirmada:
+                self.ejecutor(["ssh", "sensor1", "touch " + shlex.quote(ruta_parar)])
+                parada_archivo = True
+            else:
+                self.registrar("archivo_conservado_activo", motivo="generacion_sin_confirmar; intervencion_requerida")
         except Exception as e:
             self.registrar("parada_archivo_fallida", error=type(e).__name__)
         archivo_finalizado = self.drenaje_presupuesto(plan) if plan is not None and parada_archivo else False

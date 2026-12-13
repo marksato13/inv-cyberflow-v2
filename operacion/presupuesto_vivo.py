@@ -11,14 +11,18 @@ def validar(plan):
     if plan.get("version") != 1 or not plan.get("montajes"):
         raise ValueError("plan_presupuestario_ausente")
     if not 0 < plan.get("drenaje_max_s",0) <= 1800:raise ValueError("plazo_drenaje_ausente_o_invalido")
-    vistos=set()
+    if not 0 < plan.get("generacion_confirmacion_s",150) <= 300:raise ValueError("plazo_confirmacion_invalido")
+    vistos=set();ids=set()
     for m in plan["montajes"]:
+        if m["id"] in ids:raise ValueError("id_montaje_duplicado")
+        ids.add(m["id"])
         k=(m["host"],m["dispositivo"])
         if k in vistos: raise ValueError("montaje_duplicado")
         vistos.add(k)
         partes=m.get("partidas")
         if not partes or sum(x["provision"] for x in partes)!=m["restante"]:
             raise ValueError("partidas_no_conciliadas")
+        if len({x["id"] for x in partes})!=len(partes):raise ValueError("id_partida_duplicado")
         rutas=[Path(x["ruta"]) for x in partes]
         if any(not x.is_absolute() for x in rutas):raise ValueError("ruta_relativa")
         for i,a in enumerate(rutas):
@@ -36,6 +40,12 @@ def validar(plan):
 
 def medir(plan,ejecutor):
     out={}
+    if "cierre" in plan:
+        import inspect
+        import plan_cierre as pc
+        c=pc.contrato(plan)
+        codigo="import os\nfrom pathlib import Path\n"+inspect.getsource(pc.comprobar)+"\ncomprobar("+repr(c)+");print('{}')"
+        ejecutor(["ssh","sensor1","python3 -c "+shlex.quote(codigo)])
     for m in plan["montajes"]:
         codigo="import os,json,time;s=os.statvfs("+repr(m["ruta"])+");print(json.dumps(dict(libre=s.f_bavail*s.f_frsize,dispositivo=os.stat("+repr(m["ruta"])+").st_dev,epoch=time.time())))"
         codigo = """import os,json,time,hashlib
