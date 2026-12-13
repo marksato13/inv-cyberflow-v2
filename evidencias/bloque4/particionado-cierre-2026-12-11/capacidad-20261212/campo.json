@@ -1,0 +1,116 @@
+{
+  "fecha_local": "2026-12-12",
+  "zona": "America/Lima",
+  "unidades": "bytes",
+  "columnas": [
+    "hora_local",
+    "total",
+    "usado",
+    "disponible"
+  ],
+  "df": {
+    "sensor1": [
+      "23:12:34",
+      207953018880,
+      87698116608,
+      111591813120
+    ],
+    "bastion-datos": [
+      "23:14:39",
+      83953082368,
+      14463070208,
+      65178271744
+    ],
+    "bastion-raiz": [
+      "23:14:39",
+      19817906176,
+      16307335168,
+      2477936640
+    ],
+    "clientes": [
+      "23:12:32",
+      14130044928,
+      8806891520,
+      4583071744
+    ],
+    "dc1": [
+      "23:13:11",
+      39749976064,
+      2595442688,
+      35102367744
+    ],
+    "srvdmz": [
+      "23:12:33",
+      35093504000,
+      7382298624,
+      26137194496
+    ]
+  },
+  "dc1_tmpfs_fuera_presupuesto": [
+    "23:13:11",
+    2056183808,
+    0,
+    2056183808
+  ],
+  "sensor1": {
+    "disk": 214748364800,
+    "hctl": "2:0:0:0",
+    "particiones": [
+      1127219200,
+      2147483648,
+      211472596480
+    ],
+    "lv": 211468419072,
+    "tipo": "ext4",
+    "pv_libre_previo": 0,
+    "sudo_vgs_rc": 1,
+    "comandos_presentes": [
+      "growpart",
+      "pvresize",
+      "lvextend",
+      "resize2fs",
+      "vgcfgbackup",
+      "sfdisk",
+      "findmnt"
+    ]
+  },
+  "du_asignado_sensor1": {
+    "cf-e4": 19030855680,
+    "cf-vivo": 5136633856,
+    "v1": 8971591680,
+    "v2": 7419199488,
+    "medir-cierre-v2": 3572150272,
+    "medir-cierre-v2-r2": 4490063872,
+    "retoma-preparacion-r2": 12353536,
+    "journal": 2448412672
+  },
+  "incluidos_en_v2": {
+    "reanalisis": 2041507840,
+    "capturas": 1880719360
+  },
+  "du_bastion_datos_antes_mezcla": {
+    "visible_incompleto": 124440576,
+    "revisiones": 78094336,
+    "tmp": 31797248,
+    "pasiva": 647168,
+    "compresion_r1": 9895936,
+    "compresion_r2": 3444736
+  },
+  "du_bastion_datos_mezcla": {
+    "durante": 231010304,
+    "final": 152907776
+  },
+  "libres_intermedios": {
+    "sensor1_230603": 111598055424,
+    "sensor1_230831": 111593156608,
+    "bastion_datos_230830": 65331179520,
+    "bastion_datos_231234": 65100177408,
+    "bastion_raiz_230830": 2477953024
+  },
+  "incidencias": [
+    "Sin lectura del directorio de Uziel en Sensor1 ni de su reproducción en bastión. No se computan como vacíos.",
+    "El alias dc1 no resolvió. Lectura por el destino de cerrar_v2.sh.",
+    "La primera presentación del inventario local falló al imprimir caracteres de lsblk. El JSON privado ya estaba escrito."
+  ],
+  "fuente": "Transcripción seleccionada de df -B1 -P, lsblk -b y du -x -B1. Tomas sucesivas y no atómicas."
+}

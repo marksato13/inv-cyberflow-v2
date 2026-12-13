@@ -1,5 +1,17 @@
 # Dictamen único de preparación de las 49 h
 
+## Vigente · 12 de diciembre de 2026, 23:14:39 de Lima
+
+**BLOQUEADO para solicitar autorización de las 49 h.** [Informe único de capacidad](capacidad-20261212/README.md) · [Presupuesto v9](capacidad-20261212/presupuesto.json) · [Intervención](capacidad-20261212/INTERVENCION.md) · [Reproducción](capacidad-20261212/REPRODUCCION.md).
+
+Sensor1 dispone de 111591813120 B. El escenario financiable requiere 264071750655 B libres antes de la imagen, con reserva recalculada. Se propone ampliar el disco de 200 a 384 GiB y el LV en 183 GiB, sujeto a verificación administrativa. Faltan comprobar el espacio resultante, la cuota física de 4 GiB y el contrato instalado, acreditar el límite de servicios y drenaje con escritor persistente y delimitar la admisión según población y volumen probados. El déficit v8 de 14873713314 B era parcial.
+
+Se conservan los cotejos completos de Uziel, las validaciones pasiva y EVE y el despliegue preparatorio. La nueva mezcla Linux cruzó tres archivos con 359952 tramas y 600 retransmisiones por lado. Ambas representaciones dieron la misma salida y los cuatro RC fueron cero. No hubo tráfico experimental, cambios de disco ni otra captura. La continuidad de 49 h seguirá pendiente de una ejecución futura autorizada.
+
+## Antecedentes conservados
+
+Los cortes siguientes corresponden a versiones anteriores. Sus pendientes se interpretan solo en su fecha.
+
 ## Dictamen vigente — 12-dic-2026
 
 **BLOQUEADO.** Candidato preparatorio b86e206 desplegado y verificado en cuatro equipos. Guardia instalada12pruebas y bloque literal10pasosRC0 conformes. Los cotejos del escenario técnico completo finalizaronRC0: copias1208,91s/SQLite2701557760B y extremo1150,77s/SQLite1866788864B, con todas las entradas conservadas y reproducción byte a byte. Cuota propuesta4GiB basada en esos datos y filesystem medido; **no cuota operativa financiada**.

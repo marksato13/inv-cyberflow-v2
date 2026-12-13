@@ -1,0 +1,228 @@
+{
+  "ampliacion": {
+    "coste_fs_estimado": 19649475380,
+    "disco_final": 412316860416,
+    "disco_inicial": 214748364800,
+    "incremento_nominal": 197568495616,
+    "libre_proyectado_postimagen": 284142120140,
+    "libre_proyectado_preimagen": 288437091532,
+    "lv_adicional": 196494753792,
+    "lv_final": 407963172864,
+    "minimo_modelado_nominal": 385244259441,
+    "particion_y_pv_holgura": 1073741824,
+    "reserva_proyectada": 57687418307,
+    "saldo_proyectado": 19492272701
+  },
+  "autoriza_captura": false,
+  "conciliacion": {
+    "diferencia_libre_bastion_datos": 14183624704,
+    "imagen_asignada": 4294971392,
+    "libre_sensor_desde_v6": -16368939008,
+    "pares_gzip_logicos": [
+      4944265374,
+      4944326230
+    ],
+    "residual_indicativo": 61708
+  },
+  "dictamen": "bloqueado",
+  "mezcla": {
+    "denominadores_copias": {
+      "eventos": 169976,
+      "eventos_por_clase": {
+        "completo": 169976
+      },
+      "tramas_en_poblacion": 339952,
+      "tramas_en_ventana": 359952,
+      "tramas_leidas": 359952
+    },
+    "denominadores_extremo": {
+      "conexiones_extremo": 1,
+      "conexiones_sensor": 1,
+      "eventos_extremo": 120604,
+      "eventos_sensor": 120604
+    },
+    "equivalentes": true,
+    "retransmisiones_por_lado": 600
+  },
+  "montajes": {
+    "bastion-datos": {
+      "consumo": 9992497570,
+      "delta_desde_v8": -152907776,
+      "incremento_util": 0,
+      "libre": 65178271744,
+      "libre_minimo": 25909697570,
+      "parada": 2600468480,
+      "parada_por_fase": {
+        "confirmacion": 492830720,
+        "deteccion": 62914560,
+        "ordenar_archivo": 20971520,
+        "retirada": 20971520,
+        "seguimiento": 1887436800,
+        "ultima_vuelta": 115343360
+      },
+      "partidas": {
+        "auditor_eventos": 11000000,
+        "copia_dns": 73498402,
+        "gzip_coexistente_incompresible_provision": 3165788864,
+        "resto_ejecucion_y_temporales": 1073741824,
+        "vigilantes_sin_comprimir": 3068000000
+      },
+      "piso_reserva": 15917200000,
+      "reserva_actual": 15917200000,
+      "saldo_actual": 39268574174,
+      "tasa_supuesta_B_s": 1048576
+    },
+    "bastion-raiz": {
+      "consumo": 1583800384,
+      "delta_desde_v8": -7241728,
+      "incremento_util": 0,
+      "libre": 2477936640,
+      "libre_minimo": 2247473626,
+      "parada": 325058560,
+      "parada_por_fase": {
+        "confirmacion": 61603840,
+        "deteccion": 7864320,
+        "ordenar_archivo": 2621440,
+        "retirada": 2621440,
+        "seguimiento": 235929600,
+        "ultima_vuelta": 14417920
+      },
+      "partidas": {
+        "otros": 185000000,
+        "servicios": 1073741824
+      },
+      "piso_reserva": 663673242,
+      "reserva_actual": 663673242,
+      "saldo_actual": 230463014,
+      "tasa_supuesta_B_s": 131072
+    },
+    "clientes": {
+      "consumo": 2797600768,
+      "delta_desde_v8": null,
+      "incremento_util": 0,
+      "libre": 4583071744,
+      "libre_minimo": 3497000960,
+      "parada": 650117120,
+      "parada_por_fase": {
+        "confirmacion": 123207680,
+        "deteccion": 15728640,
+        "ordenar_archivo": 5242880,
+        "retirada": 5242880,
+        "seguimiento": 471859200,
+        "ultima_vuelta": 28835840
+      },
+      "partidas": {
+        "resultados": 1073741824,
+        "servicios_y_logs": 1073741824
+      },
+      "piso_reserva": 0,
+      "reserva_actual": 916614349,
+      "saldo_actual": 868856627,
+      "tasa_supuesta_B_s": 262144
+    },
+    "dc1": {
+      "consumo": 2546040610,
+      "delta_desde_v8": null,
+      "incremento_util": 0,
+      "libre": 35102367744,
+      "libre_minimo": 3546040610,
+      "parada": 325058560,
+      "parada_por_fase": {
+        "confirmacion": 61603840,
+        "deteccion": 7864320,
+        "ordenar_archivo": 2621440,
+        "retirada": 2621440,
+        "seguimiento": 235929600,
+        "ultima_vuelta": 14417920
+      },
+      "partidas": {
+        "referencia_dns": 73498402,
+        "servicios_y_logs": 2147483648
+      },
+      "piso_reserva": 1000000000,
+      "reserva_actual": 7020473549,
+      "saldo_actual": 25535853585,
+      "tasa_supuesta_B_s": 131072
+    },
+    "sensor1": {
+      "consumo": 211257400524,
+      "delta_desde_v8": -100229120,
+      "incremento_util": 152479937535,
+      "libre": 111591813120,
+      "libre_minimo": 264071750655,
+      "parada": 83214991360,
+      "parada_por_fase": {
+        "confirmacion": 15770583040,
+        "deteccion": 2013265920,
+        "ordenar_archivo": 671088640,
+        "retirada": 671088640,
+        "seguimiento": 60397977600,
+        "ultima_vuelta": 3690987520
+      },
+      "partidas": {
+        "capturas_pcap_gz": 22837000000,
+        "cola_original_y_copia_en_curso": 2147483648,
+        "csv_v1": 571813550,
+        "eve_copia_en_capturas": 2469000000,
+        "eve_v2_crecimiento": 2197000000,
+        "imagen_fisica": 4294971392,
+        "journal_provision_heredada": 4294967296,
+        "margen_ventana_y_bloques": 2151474499,
+        "otros_servicios": 2147483648,
+        "pruebas_registros": 24473731483,
+        "pruebas_resto": 2223000000,
+        "registros_v1_provision_heredada": 2147483648,
+        "temporales_cierre_cota": 56087000000
+      },
+      "piso_reserva": 25623970612,
+      "reserva_actual": 25623970612,
+      "saldo_actual": -125289558016,
+      "tasa_supuesta_B_s": 33554432
+    },
+    "srvdmz": {
+      "consumo": 20851985273,
+      "delta_desde_v8": null,
+      "incremento_util": 0,
+      "libre": 26137194496,
+      "libre_minimo": 26064981592,
+      "parada": 325058560,
+      "parada_por_fase": {
+        "confirmacion": 61603840,
+        "deteccion": 7864320,
+        "ordenar_archivo": 2621440,
+        "retirada": 2621440,
+        "seguimiento": 235929600,
+        "ultima_vuelta": 14417920
+      },
+      "partidas": {
+        "referencia_tcp": 20258491257,
+        "servicios_y_logs": 268435456
+      },
+      "piso_reserva": 1000000000,
+      "reserva_actual": 5227438900,
+      "saldo_actual": 57770323,
+      "tasa_supuesta_B_s": 131072
+    }
+  },
+  "registros_sensor_desglose": {
+    "otros_registros": 1073741824,
+    "referencia_dns": 73498402,
+    "referencia_tcp": 20258491257,
+    "series_en_claro": 3068000000
+  },
+  "segundos_supuesto": {
+    "confirmacion": 470,
+    "deteccion": 60,
+    "ordenar_archivo": 20,
+    "retirada": 20,
+    "seguimiento": 1800,
+    "ultima_vuelta": 110
+  },
+  "sqlite": {
+    "base": 2701579792,
+    "provision": 3376974740,
+    "util_instrumental": 4125827072
+  },
+  "total_s": 2480,
+  "version": 9
+}

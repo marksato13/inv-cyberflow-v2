@@ -1,5 +1,11 @@
 # Preparación consolidada B1–B4 (28-nov-2026)
 
+**Matriz histórica.** Consultar la [matriz vigente](MATRIZ-B1-B4-V4A-2026-11-30.md) y el [informe de capacidad](../evidencias/bloque4/particionado-cierre-2026-12-11/capacidad-20261212/README.md).
+
+## Antecedentes conservados
+
+Los cortes siguientes corresponden a versiones anteriores. Sus pendientes se interpretan solo en su fecha.
+
 > Corte vigente12-dic-2026: [dictamen único](../evidencias/bloque4/particionado-cierre-2026-12-11/DECISION.md) y [resultados finales preparatorios](../evidencias/bloque4/particionado-cierre-2026-12-11/resolucion-20261212/README.md). **BLOQUEADO** por financiaciónSensor1 (déficit mínimo14873713314B antesdrenaje), envolvente/provisión operativa de servicios/drenaje y alcance limitado del modeloTCP. B1/B3: ambos cotejos completosRC0 y partición60MB equivalente, sin modificar guardas/denominadores. B2: plan real sin sockets/latencia0, no tasas reales. B4/C12: guardia instalada12pruebas y cierre instalado10pasosRC0; propuesta4GiB de disco agregado con costeFS medido, no RAM ni cuota financiada. Cuatro instalaciones con respaldos/hashes. Clon limpio71pruebas/108hashes y entradas regeneradas idénticas. Pasiva/EVE/históricos conservados; continuidad49h pendiente longitudinal, sin nueva captura.
 
 > Preparación 12-dic-2026: [dictamen único](../evidencias/bloque4/particionado-cierre-2026-12-11/DECISION.md), [resolución y límites](../evidencias/bloque4/particionado-cierre-2026-12-11/resolucion-20261212/README.md). **Bloqueado**: capacidad de volumen, financiación de cuota/drenaje y despliegue final pendientes. B1/B3: representación temporal reversible y partición excepcional comprobadas offline, sin certificar captura real. B2: plan real recorrido sin sockets, latencia cero y éxito inyectado; no prueba frecuencias reales. B4/C12: guardia integrada y parada/conservación comprobadas, déficit físico mínimo cuantificado. Pasiva/EVE/instalación histórica conservadas; requisitos longitudinales intactos.

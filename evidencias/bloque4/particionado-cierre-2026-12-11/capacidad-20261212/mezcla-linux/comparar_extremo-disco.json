@@ -1,0 +1,320 @@
+{
+  "conexiones_solo_extremo": {
+    "total": 0,
+    "detalles": []
+  },
+  "conexiones_solo_sensor": {
+    "total": 0,
+    "detalles": []
+  },
+  "por_clase": {
+    "syn": {
+      "extremo": 1,
+      "sensor": 1,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "syn_ack": {
+      "extremo": 1,
+      "sensor": 1,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "fin": {
+      "extremo": 1,
+      "sensor": 1,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "rst": {
+      "extremo": 0,
+      "sensor": 0,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "ack_puro": {
+      "extremo": 60001,
+      "sensor": 60001,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    },
+    "datos": {
+      "extremo": 60600,
+      "sensor": 60600,
+      "sin_sensor": {
+        "total": 0,
+        "detalles": []
+      },
+      "sin_extremo": {
+        "total": 0,
+        "detalles": []
+      }
+    }
+  },
+  "rangos": {
+    "total": 2,
+    "detalles": [
+      {
+        "conexion": [
+          "10.10.20.21",
+          50000,
+          443,
+          100
+        ],
+        "sentido": "c2s",
+        "bytes_extremo": 0,
+        "bytes_sensor": 0,
+        "bytes_sin_sensor": 0,
+        "bytes_sin_extremo": 0,
+        "rangos_sin_sensor": {
+          "total": 0,
+          "detalles": []
+        },
+        "rangos_sin_extremo": {
+          "total": 0,
+          "detalles": []
+        }
+      },
+      {
+        "conexion": [
+          "10.10.20.21",
+          50000,
+          443,
+          100
+        ],
+        "sentido": "s2c",
+        "bytes_extremo": 72000000,
+        "bytes_sensor": 72000000,
+        "bytes_sin_sensor": 0,
+        "bytes_sin_extremo": 0,
+        "rangos_sin_sensor": {
+          "total": 0,
+          "detalles": []
+        },
+        "rangos_sin_extremo": {
+          "total": 0,
+          "detalles": []
+        }
+      }
+    ]
+  },
+  "transmisiones_verificadas_en_rangos": 0,
+  "tamaños": {
+    "pares": 120604,
+    "diferencias": 0
+  },
+  "desfases": {
+    "pares": 120604,
+    "estimado_s": 0.0,
+    "medio_s": 0.0,
+    "p50_s": 0.0,
+    "p99_s": 0.0,
+    "max_abs_s": 0.0,
+    "residual_p99_s": 0.0,
+    "deriva_s": 0.0,
+    "orden_conservado": true
+  },
+  "retransmisiones": {
+    "extremo": 600,
+    "sensor": 600,
+    "coinciden": true,
+    "por_conexion": {
+      "total": 2,
+      "detalles": [
+        {
+          "conexion": [
+            "10.10.20.21",
+            50000,
+            443,
+            100
+          ],
+          "sentido": "c2s",
+          "extremo": 0,
+          "sensor": 0,
+          "coinciden": true
+        },
+        {
+          "conexion": [
+            "10.10.20.21",
+            50000,
+            443,
+            100
+          ],
+          "sentido": "s2c",
+          "extremo": 600,
+          "sensor": 600,
+          "coinciden": true
+        }
+      ]
+    }
+  },
+  "discrepancias": 0,
+  "version": 2,
+  "parametros": {
+    "servidor": "10.10.30.10",
+    "margen_s": 2.0,
+    "ventana_copia_s": 0.02,
+    "margen_par_s": 0.05
+  },
+  "captura_extremo": {
+    "fichero": "extremo.pcap.gz",
+    "paquetes": 120606,
+    "primer_instante": 990.0,
+    "ultimo_instante": 1190.0,
+    "offload_detectado": false,
+    "tamaño_maximo_ip": 1240
+  },
+  "sensor": {
+    "ficheros": [
+      "sensor/live-19700101000000.pcap.gz",
+      "sensor/live-19700101000001.pcap.gz",
+      "sensor/live-19700101000002.pcap.gz"
+    ],
+    "paquetes": 359952,
+    "eventos": 120606,
+    "copias": 241212
+  },
+  "periodo_comun": {
+    "inicio": 992.0,
+    "fin": 1188.0
+  },
+  "modo": "paquetes",
+  "sin_periodo_comun": false,
+  "denominadores": {
+    "conexiones_extremo": 1,
+    "conexiones_sensor": 1,
+    "eventos_extremo": 120604,
+    "eventos_sensor": 120604
+  },
+  "parciales_extremo": {
+    "total": 0,
+    "detalles": []
+  },
+  "parciales_sensor": {
+    "total": 0,
+    "detalles": []
+  },
+  "fuera_de_periodo_comun": {
+    "extremo": {
+      "total": 2,
+      "detalles": [
+        {
+          "ts": 990.0,
+          "origen": "10.10.20.21",
+          "destino": "10.10.30.10",
+          "puerto_origen": 50002,
+          "puerto_destino": 80,
+          "ipid": 1,
+          "longitud_ip": 40,
+          "seq": 100,
+          "ack": 0,
+          "flags": 2,
+          "carga": 0,
+          "copias": 1,
+          "vlan": []
+        },
+        {
+          "ts": 1190.0,
+          "origen": "10.10.20.21",
+          "destino": "10.10.30.10",
+          "puerto_origen": 50003,
+          "puerto_destino": 80,
+          "ipid": 1,
+          "longitud_ip": 40,
+          "seq": 100,
+          "ack": 0,
+          "flags": 2,
+          "carga": 0,
+          "copias": 1,
+          "vlan": []
+        }
+      ]
+    },
+    "sensor": {
+      "total": 2,
+      "detalles": [
+        {
+          "ts": 990.0,
+          "origen": "10.10.20.21",
+          "destino": "10.10.30.10",
+          "puerto_origen": 50002,
+          "puerto_destino": 80,
+          "ipid": 1,
+          "longitud_ip": 40,
+          "seq": 100,
+          "ack": 0,
+          "flags": 2,
+          "carga": 0,
+          "copias": 2,
+          "vlan": [
+            20,
+            30
+          ]
+        },
+        {
+          "ts": 1190.0,
+          "origen": "10.10.20.21",
+          "destino": "10.10.30.10",
+          "puerto_origen": 50003,
+          "puerto_destino": 80,
+          "ipid": 1,
+          "longitud_ip": 40,
+          "seq": 100,
+          "ack": 0,
+          "flags": 2,
+          "carga": 0,
+          "copias": 2,
+          "vlan": [
+            20,
+            30
+          ]
+        }
+      ]
+    }
+  },
+  "comprobado": [
+    "conexiones por tupla e ISN",
+    "eventos de control uno a uno",
+    "cobertura de bytes por conexión y sentido",
+    "paquetes de datos uno a uno",
+    "tamaños IP por paquete",
+    "desfases y orden relativos",
+    "retransmisiones por transmisión"
+  ],
+  "no_comprobado": [
+    {
+      "aspecto": "tráfico fuera del periodo común y conexiones parciales",
+      "motivo": "observación incompleta en ambas capturas"
+    }
+  ]
+}
