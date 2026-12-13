@@ -24,7 +24,7 @@ v=$(ssh -n esxi-hv-siem 'esxcli network nic list' 2>&1 | awk '$1=="vmnic2"{print
 s=$(ssh -n sensor1 'ip -o link show ens37; systemctl is-active ppi-motor-capture suricata cyberflow-limpieza.timer; df -B1 --output=avail ~/cyberflow-v2 | tail -1; timedatectl show -p NTPSynchronized --value')
 echo "$s" | head -1 | grep -q "PROMISC" && echo "$s" | head -1 | grep -q "UP" && ok ens37 ok "UP PROMISC" || ok ens37 fallo "$s"
 [ "$(echo "$s" | sed -n 2,4p | sort -u)" = active ] && ok sensor1_servicios ok "captura, suricata, limpieza" || ok sensor1_servicios fallo "$(echo "$s" | sed -n 2,4p)"
-libre=$(echo "$s" | sed -n 5p); need=$(awk -v g="$GB" 'BEGIN{printf "%d", (g+4)*1e9}')
+libre=$(echo "$s" | sed -n 5p); need=$(awk -v g="$GB" 'BEGIN{printf "%.0f", (g+4)*1e9}')
 [ "$libre" -ge "$need" ] && ok sensor1_espacio ok "libre $((libre/1000000000)) GB >= necesario ${GB} + 4 GB" || ok sensor1_espacio fallo "libre $((libre/1000000000)) GB < ${GB}+4"
 [ "$(echo "$s" | sed -n 6p)" = yes ] && ok ntp_sensor1 ok yes || ok ntp_sensor1 fallo "$(echo "$s" | sed -n 6p)"
 # El anillo que copia el archivador V2 (/var/lib/ppi-motor-capture, tcpdump -G 5 de ppi-motor-capture):
@@ -48,16 +48,22 @@ PY
 ok exclusion_v1 "${cub%% *}" "${cub#* }"
 
 # 4. srv-dmz: servidor V2 con registro y límite; sets de restricción vacíos; agente sin --aplicar
-d=$(ssh -n srvdmz 'ps -o args= -C python3 | grep servidor_lab_v2 | grep -c -- "--limite-bps 5000000"; sudo -n nft list set inet cyberflow_dmz limitados | grep -c elements; sudo -n nft list set inet cyberflow_dmz bloqueados | grep -c elements; systemctl cat ppi-enforce-agent-v2-dmz | grep "^ExecStart=/" | grep -c -- --aplicar; timedatectl show -p NTPSynchronized --value')
+d=$(ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 srvdmz 'ps -o args= -C python3 | grep servidor_lab_v2 | grep -c -- "--limite-bps 5000000"; timedatectl show -p NTPSynchronized --value') || d=""
 [ "$(echo "$d" | sed -n 1p)" = 2 ] && ok servidor_v2 ok "http y https con registro y limite 5 MB/s" || ok servidor_v2 fallo "procesos=$(echo "$d" | sed -n 1p)"
-[ "$(echo "$d" | sed -n 2p)$(echo "$d" | sed -n 3p)" = 00 ] && ok srvdmz_sets_vacios ok "limitados y bloqueados vacios" || ok srvdmz_sets_vacios fallo "$d"
-[ "$(echo "$d" | sed -n 4p)" = 0 ] && ok agente_v1_sombra ok "sin --aplicar" || ok agente_v1_sombra fallo "agente con --aplicar"
-[ "$(echo "$d" | sed -n 5p)" = yes ] && ok ntp_srvdmz ok yes || ok ntp_srvdmz fallo "$(echo "$d" | sed -n 5p)"
+[ "$(echo "$d" | sed -n 2p)" = yes ] && ok ntp_srvdmz ok yes || ok ntp_srvdmz fallo "sin sincronizacion acreditada"
 
-# 5. DC1: sin reglas nft, zona controlada y NTP
-c=$(ssh -n dcadmin@10.10.10.20 'sudo -n nft list ruleset | wc -l; timedatectl show -p NTPSynchronized --value')
-[ "$(echo "$c" | sed -n 1p)" = 0 ] && ok dc1_sin_restricciones ok "nft vacio" || ok dc1_sin_restricciones fallo "$c"
-[ "$(echo "$c" | sed -n 2p)" = yes ] && ok ntp_dc1 ok yes || ok ntp_dc1 fallo "$c"
+# 5. C13: conservar cada RC. Un estado desconocido impide el arranque.
+c=$(ssh -n -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 dcadmin@10.10.10.20 'timedatectl show -p NTPSynchronized --value') || c=""
+[ "$c" = yes ] && ok ntp_dc1 ok yes || ok ntp_dc1 fallo "sin sincronizacion acreditada"
+# INICIO_C13
+rc_c13=0
+python3 -IB "$(dirname "$0")/aislamiento_c13.py" preflight || rc_c13=$?
+case "$rc_c13" in
+  0) ;;
+  11|12|13) fallos=$((fallos+rc_c13-10)) ;;
+  *) ok c13_lector fallo "lector sin resultado RC $rc_c13" ;;
+esac
+# FIN_C13
 
 # 6. Clientes: NTP y ninguna ejecución V2 viva
 k=$(ssh -n clientes 'timedatectl show -p NTPSynchronized --value; pgrep -fc "[c]lientes_lab_v2|[v]2ctl.py _supervisar"')

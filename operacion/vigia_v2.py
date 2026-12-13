@@ -238,24 +238,29 @@ class Vigia:
         reg["pcap_huecos"] = estado.get("pcap_huecos")
         # C13 prolongado: las instantáneas inicial y final no detectan un cambio transitorio.
         # Estas consultas son de solo lectura, pequeñas y se hacen con la supervisión de 300 s.
-        aislamiento_v1 = {}
-        try:
-            raw = self.ejecutor(["ssh", "srvdmz",
-                'for s in limitados bloqueados; do x=$(sudo -n nft list set inet cyberflow_dmz "$s") || exit 1; '
-                'echo "srvdmz_$s $(printf %s "$x" | grep -c elements)"; done; '
-                'x=$(systemctl cat ppi-enforce-agent-v2-dmz) || exit 1; '
-                'echo "agente_aplicar $(printf %s "$x" | grep "^ExecStart=/" | grep -c -- --aplicar)"'])
-            aislamiento_v1.update(aislamiento(raw, ("srvdmz_limitados", "srvdmz_bloqueados", "agente_aplicar")))
-        except Exception as e:
-            reg["aislamiento_srvdmz_error"] = str(e)
-        try:
-            raw = self.ejecutor(["ssh", "dcadmin@10.10.10.20",
-                                 'x=$(sudo -n nft list ruleset) || exit 1; '
-                                 'if [ -z "$x" ]; then echo "dc1_nft_lineas 0"; '
-                                 'else echo "dc1_nft_lineas $(printf "%s\n" "$x" | wc -l)"; fi'])
-            aislamiento_v1.update(aislamiento(raw, ("dc1_nft_lineas",)))
-        except Exception as e:
-            reg["aislamiento_dc1_error"] = str(e)
+        if getattr(self.a, "contencion_v10", False):
+            import aislamiento_c13
+            aislamiento_v1, reg["recibos_c13"] = aislamiento_c13.recoger(self.ejecutor)
+        else:
+            # Conservar el tratamiento de los modos históricos.
+            aislamiento_v1 = {}
+            try:
+                raw = self.ejecutor(["ssh", "srvdmz",
+                    'for s in limitados bloqueados; do x=$(sudo -n nft list set inet cyberflow_dmz "$s") || exit 1; '
+                    'echo "srvdmz_$s $(printf %s "$x" | grep -c elements)"; done; '
+                    'x=$(systemctl cat ppi-enforce-agent-v2-dmz) || exit 1; '
+                    'echo "agente_aplicar $(printf %s "$x" | grep "^ExecStart=/" | grep -c -- --aplicar)"'])
+                aislamiento_v1.update(aislamiento(raw, ("srvdmz_limitados", "srvdmz_bloqueados", "agente_aplicar")))
+            except Exception as e:
+                reg["aislamiento_srvdmz_error"] = str(e)
+            try:
+                raw = self.ejecutor(["ssh", "dcadmin@10.10.10.20",
+                                     'x=$(sudo -n nft list ruleset) || exit 1; '
+                                     'if [ -z "$x" ]; then echo "dc1_nft_lineas 0"; '
+                                     'else echo "dc1_nft_lineas $(printf "%s\n" "$x" | wc -l)"; fi'])
+                aislamiento_v1.update(aislamiento(raw, ("dc1_nft_lineas",)))
+            except Exception as e:
+                reg["aislamiento_dc1_error"] = str(e)
         reg["aislamiento_v1"] = aislamiento_v1
         self.registrar_archivo("supervision.jsonl", **reg)
         if any(isinstance(v, int) and v > 0 for v in aislamiento_v1.values()):
