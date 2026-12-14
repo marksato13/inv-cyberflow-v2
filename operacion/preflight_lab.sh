@@ -44,9 +44,12 @@ t = tomllib.load(open("/home/m4rk/cyberflow/configs/cyberflow.local.toml", "rb")
 ok = []
 for r in t["reentrenamiento"]["excluir_ventanas"]:
     ent, rng = r.split("@", 1); x, y = rng.split("/")
-    if ent == "*" and d.datetime.fromisoformat(x).timestamp() <= a and d.datetime.fromisoformat(y).timestamp() >= b:
-        ok.append(r)
-print("ok " + ok[0] if ok else "fallo sin regla *@ que cubra la ejecucion")
+    if ent != "*":
+        continue
+    ini, fin = d.datetime.fromisoformat(x), d.datetime.fromisoformat(y)
+    if ini.tzinfo and fin.tzinfo and ini.timestamp() <= a < b <= fin.timestamp():
+        ok.append((fin.timestamp(), -ini.timestamp(), r))
+print("ok " + max(ok)[2] if ok else "fallo sin regla *@ que cubra la ejecucion")
 PY
 )
 ok exclusion_v1 "${cub%% *}" "${cub#* }"

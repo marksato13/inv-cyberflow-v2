@@ -214,3 +214,26 @@ class Operacion(unittest.TestCase):
         self.assertLess(l.index("C13_EFECTIVO[@]"),l.index("c13_operativo.py\" puerta"))
         self.assertLess(l.index("c13_operativo.py\" puerta"),l.index("v2ctl.py iniciar"))
         self.assertIn("LECTURA_V1=--solo-lectura",(R/"operacion/cerrar_v2.sh").read_text(encoding="utf8"))
+
+    def test_v1_solapadas_misma_regla_en_los_tres_cortes(self):
+        def regla(a,b):
+            return "*@"+exclusion_v1.iso(a)+"/"+exclusion_v1.iso(b)
+        previa=regla(T-720,T+184350)
+        actual=regla(T-600,T+184470)
+        for reglas in ([previa,actual],[actual,previa]):
+            for a,b in ((T-600,T+184470),(T-600,T+181100),(T-510,T+177500)):
+                self.assertEqual(exclusion_v1.cubierto(reglas,a,b),actual)
+                self.assertTrue(op.cubre(actual,a,b))
+        self.assertIsNone(exclusion_v1.cubierto([previa],T-600,T+184470))
+        self.assertIsNone(exclusion_v1.cubierto([actual],T-601,T+177500))
+
+    def test_cambio_de_regla_previa_mantiene_veto(self):
+        self.s[1]["v1"]["regla"]="*@"+exclusion_v1.iso(T-1000)+"/"+exclusion_v1.iso(T+181300)
+        d=op.validar(self.s,ID,self.h,"final",T+780)
+        self.assertIn("1/cambio_v1",d["faltas"])
+        self.assertEqual(d["estado"],"insuficiente")
+
+    def test_desempate_y_falta_de_zona(self):
+        reglas=["*@"+exclusion_v1.iso(a)+"/"+exclusion_v1.iso(T+180600) for a in (T-100,T-600)]
+        self.assertEqual(exclusion_v1.cubierto(reglas,T,T+176400),reglas[1])
+        self.assertIsNone(exclusion_v1.cubierto([reglas[0].replace("+00:00","")],T,T+176400))

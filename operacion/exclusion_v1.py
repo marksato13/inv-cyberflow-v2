@@ -29,12 +29,16 @@ def iso(e: float) -> str:
 
 
 def cubierto(reglas, desde, hasta) -> str | None:
+    # El tope inicial es mayor que el efectivo. Una regla anterior puede
+    # cubrir solo el segundo. Mantener el extremo superior más lejano.
+    candidatas = []
     for r in reglas:
         if r.startswith("*@"):
             a, b = r[2:].split("/")
-            if dt.datetime.fromisoformat(a).timestamp() <= desde and dt.datetime.fromisoformat(b).timestamp() >= hasta:
-                return r
-    return None
+            ini, fin = dt.datetime.fromisoformat(a), dt.datetime.fromisoformat(b)
+            if ini.tzinfo and fin.tzinfo and ini.timestamp() <= desde < hasta <= fin.timestamp():
+                candidatas.append((fin.timestamp(), -ini.timestamp(), r))
+    return max(candidatas)[2] if candidatas else None
 
 
 def main() -> int:
