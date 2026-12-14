@@ -1,0 +1,418 @@
+{
+  "archivador": {
+    "delta_nic_rx_dropped": 399661,
+    "delta_nic_rx_packets": 14893815,
+    "ejecucion": "V2-C49-20261214T031952Z",
+    "estado": "incompleta",
+    "eve_bytes": 126003906,
+    "eve_completo": true,
+    "eve_corruptas": 0,
+    "eve_huecos": 0,
+    "eve_sha256": "5681c7dd542cda4d2a2c3fb03aa7fa8fe5c606ae31b760c934da6f900a5b3945",
+    "fin": "2026-12-14T11:15:43.161976Z",
+    "hasta_efectivo_epoch": 1797246928.0739434,
+    "hasta_planificado_epoch": 0.0,
+    "inicio": "2026-12-14T03:20:59.784904Z",
+    "inventario_sha256": "1234341d1685c141a384e77fad76e3fa4b231448d42390a51e3416441dd60dab",
+    "motivo": "parada",
+    "pcap_bytes": 2960380899,
+    "pcap_completo": true,
+    "pcap_ficheros": 5674,
+    "pcap_huecos": 0,
+    "primer_paquete_epoch": 1797218426.221488,
+    "ultimo_paquete_epoch": 1797246937.048643
+  },
+  "candado": true,
+  "comprobaciones": [
+    {
+      "comprobacion": "bastion_candado",
+      "resultado": "fallo"
+    },
+    {
+      "comprobacion": "bastion_procesos",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_procesos_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_v1_servicios",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_anillo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_unidad_tcpdump_ring",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_codigo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_esxi",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_procesos",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "srvdmz_tcpdump_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "dc1_registro_dns",
+      "resultado": "ok"
+    }
+  ],
+  "contencion": {
+    "confirmado": true,
+    "ejecucion": "V2-C49-20261214T031952Z",
+    "estado": "incompleta",
+    "motivo": "parada_solicitada",
+    "rc": 1
+  },
+  "control_cierre": [
+    {
+      "alerta": false,
+      "detener": false,
+      "epoch": 1797253437.778062,
+      "lecturas": {
+        "bastion-datos": {
+          "dispositivo": 2051,
+          "libre": 62681968640
+        },
+        "bastion-raiz": {
+          "dispositivo": 2049,
+          "libre": 2462101504
+        },
+        "clientes": {
+          "dispositivo": 64512,
+          "libre": 4502056960
+        },
+        "dc1": {
+          "dispositivo": 2049,
+          "libre": 34913894400
+        },
+        "sensor1": {
+          "dispositivo": 64512,
+          "libre": 105484292096
+        },
+        "srvdmz": {
+          "dispositivo": 64512,
+          "libre": 25581170688
+        }
+      },
+      "motivos": [],
+      "segundos": 2.7034610700793564,
+      "sha256": "fe4eb0f27bb7b828faa6777ad56823da881b0d56e77ffcdd837116d617fa5a7c"
+    }
+  ],
+  "dictamen": {
+    "global": "no_aprobada",
+    "motivos": [
+      "fin_no_acreditado"
+    ]
+  },
+  "drenaje": [
+    {
+      "archivo_finalizado": true,
+      "archivo_solicitado": true,
+      "generacion_confirmada": true,
+      "motivo": "presupuesto:clientes:medicion_vencida",
+      "nota": "Solicitud no equivale a confirmacion de parada; conservar manifiestos y comprobar procesos",
+      "utc": "2026-12-14T11:15:51.822964+00:00"
+    }
+  ],
+  "espejo": {
+    "desde": 1797218426.221488,
+    "hasta": 1797246937.048643,
+    "numero_muestras": 12968
+  },
+  "etapas": [
+    {
+      "detalle": "ok ",
+      "paso": "manifiestos",
+      "utc": "2026-12-14T13:03:58.683Z"
+    },
+    {
+      "detalle": "incompleta ['srvdmz:sin_progreso'] ",
+      "paso": "referencias",
+      "utc": "2026-12-14T13:03:59.352Z"
+    },
+    {
+      "detalle": "analizar_sondeo rc=0 (0 sin descartes, 1 con descartes, 2 indeterminado, 3 sin registro) ",
+      "paso": "sondeo_span",
+      "utc": "2026-12-14T13:04:00.807Z"
+    },
+    {
+      "detalle": "{  cubierto: true,  regla: *@2026-12-14T03:09:55+00:00/2026-12-16T06:34:25+00:00,  cambio: false,  cubria_antes: true } ",
+      "paso": "exclusion_v1",
+      "utc": "2026-12-14T13:04:01.276Z"
+    },
+    {
+      "detalle": "antes de las copias del cierre ",
+      "paso": "contadores_fin",
+      "utc": "2026-12-14T13:04:05.907Z"
+    },
+    {
+      "detalle": "fin_no_acreditado. Se conserva el candado y cada parcial ",
+      "paso": "intervencion",
+      "utc": "2026-12-14T13:04:08.769Z"
+    }
+  ],
+  "exclusion": {
+    "cambio": false,
+    "cubierto": true,
+    "cubria_antes": true,
+    "regla": "*@2026-12-14T03:09:55+00:00/2026-12-16T06:34:25+00:00"
+  },
+  "generador": {
+    "ejecucion": "V2-C49-20261214T031952Z",
+    "estado": "incompleta",
+    "motivo": "parada_solicitada"
+  },
+  "id": "V2-C49-20261214T031952Z",
+  "invalidaciones": [],
+  "lanzamiento": {
+    "c13": "sombra_c13_v1",
+    "codigo_version": "cfd72009c2083f6b0510b49be4c46d4a685135d0",
+    "contencion_v10": true,
+    "control_temporal_c10": null,
+    "duracion_s": 176400,
+    "ejecucion": "V2-C49-20261214T031952Z",
+    "guardas_planificadas": {
+      "captura_previa_s": 150,
+      "generador_no_antes_de_epoch": 1797218702,
+      "margen_fin_s": 120,
+      "margen_sonda_s": 240
+    },
+    "planificado": {
+      "archivador_desde_epoch": 1797218395,
+      "captura_hasta_epoch": 1797395222,
+      "generador_fin_epoch": 1797395102,
+      "generador_inicio_epoch": 1797218702,
+      "tope_epoch": 1797398822
+    },
+    "presupuesto_sha256": "fe4eb0f27bb7b828faa6777ad56823da881b0d56e77ffcdd837116d617fa5a7c",
+    "programa": "captura-49h.json",
+    "programa_sha256": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c",
+    "real": {
+      "archivador_confirmado_epoch": 1797218459,
+      "generador_fin_epoch": 1797246924.647342,
+      "generador_inicio_epoch": 1797218710.933347,
+      "primer_paquete_epoch": 1797218426.221488,
+      "ultimo_paquete_epoch": 1797246937.048643
+    },
+    "retraso_prueba_s": 0,
+    "tipo_ejecucion": "captura_definitiva",
+    "vigilancia_referencias": {
+      "cada_s": 20,
+      "minimo_gb": 1.0,
+      "registro": "referencias.jsonl",
+      "sin_lectura_s": 90,
+      "sin_progreso_s": 180
+    }
+  },
+  "parada": {
+    "fallos": 1,
+    "no_verificados": 0,
+    "parado": "no"
+  },
+  "perfiles": {
+    "P1": {
+      "bloques": [
+        "J1-B1",
+        "J1-B2",
+        "J2-B1"
+      ],
+      "estado": "interrumpida",
+      "fin": "2026-12-14T11:15:23.870924Z",
+      "n": 2080,
+      "origen": "10.10.20.21",
+      "t0": "2026-12-14T03:25:11.114887Z",
+      "tiempo": 28212.756504,
+      "tipo": "fin"
+    },
+    "P2": {
+      "bloques": [
+        "J1-B1",
+        "J1-B2",
+        "J2-B1"
+      ],
+      "estado": "interrumpida",
+      "fin": "2026-12-14T11:15:23.575643Z",
+      "n": 6051,
+      "origen": "10.10.20.22",
+      "t0": "2026-12-14T03:25:11.193304Z",
+      "tiempo": 28212.382784,
+      "tipo": "fin"
+    },
+    "P3": {
+      "bloques": [
+        "J1-B1",
+        "J1-B2",
+        "J2-B1"
+      ],
+      "estado": "interrumpida",
+      "fin": "2026-12-14T11:15:23.855772Z",
+      "n": 308,
+      "origen": "10.10.20.23",
+      "t0": "2026-12-14T03:25:11.174121Z",
+      "tiempo": 28212.682086,
+      "tipo": "fin"
+    },
+    "P4": {
+      "bloques": [
+        "J1-B1",
+        "J1-B2",
+        "J2-B1"
+      ],
+      "estado": "interrumpida",
+      "fin": "2026-12-14T11:15:23.796650Z",
+      "n": 3706,
+      "origen": "10.10.20.24",
+      "t0": "2026-12-14T03:25:11.209937Z",
+      "tiempo": 28212.587128,
+      "tipo": "fin"
+    },
+    "P5": {
+      "bloques": [
+        "J1-B1",
+        "J1-B2",
+        "J2-B1"
+      ],
+      "estado": "interrumpida",
+      "fin": "2026-12-14T11:15:23.598615Z",
+      "n": 606,
+      "origen": "10.10.20.25",
+      "t0": "2026-12-14T03:25:11.147660Z",
+      "tiempo": 28212.451404,
+      "tipo": "fin"
+    },
+    "P6": {
+      "bloques": [
+        "J1-B1",
+        "J1-B2",
+        "J2-B1"
+      ],
+      "estado": "interrumpida",
+      "fin": "2026-12-14T11:15:23.745338Z",
+      "n": 1898,
+      "origen": "10.10.20.26",
+      "t0": "2026-12-14T03:25:11.215135Z",
+      "tiempo": 28212.530619,
+      "tipo": "fin"
+    }
+  },
+  "plan_sha256": "fe4eb0f27bb7b828faa6777ad56823da881b0d56e77ffcdd837116d617fa5a7c",
+  "procesos_bastion": [],
+  "rc": 4,
+  "referencias": {
+    "estado": "incompleta",
+    "fin": "parado_por_cierre",
+    "parada_cierre_epoch": 1797253439.0,
+    "version": 1
+  },
+  "unidades": {
+    "dns": {
+      "antes": 1797253448.0864532,
+      "auxiliar_sha256": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713",
+      "comprobado": 1797253448.3858054,
+      "fin": {
+        "ActiveState": "inactive",
+        "ExecMainCode": "1",
+        "ExecMainPID": "85072",
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "MainPID": "0",
+        "Result": "success"
+      },
+      "fin_sha256": "0018574de21fb1414f07514c000426d4b43429e0afd7c6866ac16b7e93a64160",
+      "grupo_vacio": true,
+      "inicio": {
+        "ActiveState": "active",
+        "ControlGroup": "/system.slice/cf-v2-dns-v2-c49-20261214t031952z.service",
+        "Id": "cf-v2-dns-v2-c49-20261214t031952z.service",
+        "InvocationID": "ca32eea6afcc41248dfc9cacba95af81",
+        "KillMode": "control-group",
+        "KillSignal": "15",
+        "LimitFSIZE": "73498402",
+        "LoadState": "loaded",
+        "MainPID": "85072",
+        "Transient": "yes",
+        "User": ""
+      },
+      "inicio_sha256": "4307ad554b6347f372eed76487e4724a9ec021037609f85c52505283277d1917",
+      "invocacion": "ca32eea6afcc41248dfc9cacba95af81",
+      "liberada": 1797253448.3867743,
+      "ok": true,
+      "pid": 85072,
+      "pid_ausente": true,
+      "ref_rc": 1,
+      "retenida": 1797253448.1038108,
+      "senal": 15,
+      "stop_rc": 0,
+      "unidad": "cf-v2-dns-v2-c49-20261214t031952z.service"
+    },
+    "ext": {
+      "antes": 1797253447.2329674,
+      "auxiliar_sha256": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713",
+      "comprobado": 1797253447.2945294,
+      "fin": {
+        "ActiveState": "inactive",
+        "ExecMainCode": "1",
+        "ExecMainPID": "167761",
+        "ExecMainStatus": "0",
+        "LoadState": "loaded",
+        "MainPID": "0",
+        "Result": "success"
+      },
+      "fin_sha256": "6e38ebc3cf2c3e0c80ff354a1f031c6b19257f971ab70f3af795bdd6b7a393d1",
+      "grupo_vacio": true,
+      "inicio": {
+        "ActiveState": "active",
+        "ControlGroup": "/system.slice/cf-v2-ext-v2-c49-20261214t031952z.service",
+        "Id": "cf-v2-ext-v2-c49-20261214t031952z.service",
+        "InvocationID": "f4657bf5cf394dd99e5f60abcca1deae",
+        "KillMode": "control-group",
+        "KillSignal": "2",
+        "LimitFSIZE": "20258491257",
+        "LoadState": "loaded",
+        "MainPID": "167761",
+        "Transient": "yes",
+        "User": ""
+      },
+      "inicio_sha256": "9bdc185bf02d9e990767e860c4e33b7f45a8ce3ed087bcec12a66a980bb4078e",
+      "invocacion": "f4657bf5cf394dd99e5f60abcca1deae",
+      "liberada": 1797253447.2952561,
+      "ok": true,
+      "pid": 167761,
+      "pid_ausente": true,
+      "ref_rc": 1,
+      "retenida": 1797253447.2467067,
+      "senal": 2,
+      "stop_rc": 0,
+      "unidad": "cf-v2-ext-v2-c49-20261214t031952z.service"
+    }
+  },
+  "verificacion_archivos": {
+    "clientes": {
+      "manifiesto": true,
+      "n": 13
+    },
+    "sensor1": {
+      "coinciden": 5674,
+      "eve": true,
+      "fisicos": 5674,
+      "inventario": true,
+      "pcap": 5674,
+      "previstos": 5674
+    }
+  },
+  "verificado": 1797253569.4440966
+}

@@ -1,0 +1,143 @@
+{
+  "estados": {
+    "a:/var/log/ntpd.log": {
+      "base": "/var/log/ntpd.log",
+      "continuidad": true,
+      "eventos": [],
+      "fatales": 0,
+      "hueco_max_poll_s": 60.14666414260864,
+      "ilegibles": 0,
+      "incidencias": [],
+      "inicio_epoch": 1797218386.6835616,
+      "limite_inicial_ts": 1796942443.0,
+      "lineas": 0,
+      "polls": 586,
+      "polls_fallidos": 0,
+      "rotaciones": 0,
+      "tramos": 0,
+      "ultimo_poll_epoch": 1797253487.889031
+    },
+    "a:/var/log/system.log": {
+      "base": "/var/log/system.log",
+      "continuidad": true,
+      "eventos": [],
+      "fatales": 0,
+      "hueco_max_poll_s": 60.03866100311279,
+      "ilegibles": 0,
+      "incidencias": [],
+      "inicio_epoch": 1797218386.4872613,
+      "limite_inicial_ts": 1797218386.0,
+      "lineas": 118411,
+      "polls": 586,
+      "polls_fallidos": 0,
+      "rotaciones": 13,
+      "tramos": 599,
+      "ultimo_poll_epoch": 1797253487.7659712
+    },
+    "b:/var/log/ntpd.log": {
+      "base": "/var/log/ntpd.log",
+      "continuidad": true,
+      "eventos": [],
+      "fatales": 0,
+      "hueco_max_poll_s": 60.17694425582886,
+      "ilegibles": 0,
+      "incidencias": [],
+      "inicio_epoch": 1797218387.234302,
+      "limite_inicial_ts": 1796942426.0,
+      "lineas": 0,
+      "polls": 586,
+      "polls_fallidos": 0,
+      "rotaciones": 0,
+      "tramos": 0,
+      "ultimo_poll_epoch": 1797253488.230328
+    },
+    "b:/var/log/system.log": {
+      "base": "/var/log/system.log",
+      "continuidad": true,
+      "eventos": [],
+      "fatales": 0,
+      "hueco_max_poll_s": 60.16491174697876,
+      "ilegibles": 0,
+      "incidencias": [],
+      "inicio_epoch": 1797218387.0162075,
+      "limite_inicial_ts": 1797218386.0,
+      "lineas": 107135,
+      "polls": 586,
+      "polls_fallidos": 0,
+      "rotaciones": 12,
+      "tramos": 598,
+      "ultimo_poll_epoch": 1797253488.1162875
+    }
+  },
+  "orden": {
+    "confirmado": true,
+    "desde": 1797218395,
+    "edades": [
+      21.12527108192444,
+      21.002283096313477,
+      20.775074005126953,
+      20.66107678413391
+    ],
+    "fuentes": {
+      "a:/var/log/ntpd.log": {
+        "estado": "sin_eventos",
+        "eventos": 0,
+        "hueco_max_poll_s": 60.147,
+        "ilegibles": 0,
+        "motivos": [],
+        "polls": 586,
+        "problemas": 0,
+        "rotaciones": 0,
+        "tramos": 0
+      },
+      "a:/var/log/system.log": {
+        "estado": "sin_eventos",
+        "eventos": 0,
+        "hueco_max_poll_s": 60.039,
+        "ilegibles": 0,
+        "motivos": [],
+        "polls": 586,
+        "problemas": 0,
+        "rotaciones": 13,
+        "tramos": 599
+      },
+      "b:/var/log/ntpd.log": {
+        "estado": "sin_eventos",
+        "eventos": 0,
+        "hueco_max_poll_s": 60.177,
+        "ilegibles": 0,
+        "motivos": [],
+        "polls": 586,
+        "problemas": 0,
+        "rotaciones": 0,
+        "tramos": 0
+      },
+      "b:/var/log/system.log": {
+        "estado": "sin_eventos",
+        "eventos": 0,
+        "hueco_max_poll_s": 60.165,
+        "ilegibles": 0,
+        "motivos": [],
+        "polls": 586,
+        "problemas": 0,
+        "rotaciones": 12,
+        "tramos": 598
+      }
+    },
+    "hasta": 1797246943.161976,
+    "hasta_programado": 1797402856,
+    "id": "V2-C49-20261214T031952Z",
+    "motivo": "cierre_rechazado_fin_no_acreditado",
+    "parcial": "sin_eventos",
+    "pid": 1138135,
+    "recibo": {
+      "fin": 1797253508.893629,
+      "pid": 1138135,
+      "rc": -15
+    },
+    "senial": "SIGTERM",
+    "t": 1797253508.8917432
+  },
+  "sha256": "69bd0c538a5a3aa77aa4cb86501b7ccc7f9147b94cb17d15252e9c7493ed112c",
+  "version_preexistente_no_ejecutada": "44b13109bf501eeb593ba63053272401599ebcb888d7d36e09e4bc298eaf8fd0"
+}

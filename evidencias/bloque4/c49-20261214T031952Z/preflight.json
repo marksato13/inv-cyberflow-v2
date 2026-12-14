@@ -1,0 +1,353 @@
+{
+  "contrato": "fe4eb0f27bb7b828faa6777ad56823da881b0d56e77ffcdd837116d617fa5a7c",
+  "efectivo": [
+    {
+      "comprobacion": "span_sesion",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "span_destino_velocidad",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "span_destino_mtu",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "vmnic2_velocidad",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ens37",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_servicios",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_espacio",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_sensor1",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_anillo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "exclusion_v1",
+      "detalle": "*@2026-12-14T03:09:55+00:00/2026-12-16T06:34:25+00:00 ",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "servidor_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_srvdmz",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_dc1",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "c13_operativo",
+      "detalle": {
+        "estado": "compatible",
+        "fallos": [],
+        "faltas": [],
+        "fuente": "ausencia",
+        "huella": "9901ad33ed95f43d6eb759e2b3a82f24cc3559101b82cd10d98a7c4210827b60",
+        "indice": 1,
+        "modo": "sombra_c13_v1",
+        "plan": "fe4eb0f27bb7b828faa6777ad56823da881b0d56e77ffcdd837116d617fa5a7c"
+      },
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_clientes",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_libre",
+      "resultado": "ok"
+    },
+    {
+      "fallos": 0,
+      "preflight": "ok"
+    }
+  ],
+  "exclusion": {
+    "cotejo": {
+      "archivador": {
+        "estado": "ok",
+        "eve_huecos": 0,
+        "libre_gb": 107.159744512,
+        "motivo": "",
+        "pcap_huecos": 0,
+        "utc": "2026-12-14T03:24:11.046111Z"
+      },
+      "metadatos": true,
+      "respaldo": true,
+      "solo_regla": true,
+      "t": 1797218653.961498,
+      "vigente": true
+    },
+    "emision": {
+      "antes": "e661ec09517e7fb81c7b295a2587ea11df1310cc540a9e45e9766c0c9fddea8d",
+      "controles": 15,
+      "despues": "6b038dd266270eb5fcd9caad8c6764aba005bebff1a26d58155b859907c10fc8",
+      "fallos": 1,
+      "nombre": "cyberflow.local.toml.antes-v2-20261214T031955Z",
+      "regla": "*@2026-12-14T03:09:55+00:00/2026-12-16T06:34:25+00:00",
+      "tipos": [
+        "comprobacion",
+        "sonda"
+      ]
+    },
+    "id": "V2-C49-20261214T031952Z"
+  },
+  "fuente": true,
+  "huellas": {
+    "auditoria_eventos_pf.py": "69bd0c538a5a3aa77aa4cb86501b7ccc7f9147b94cb17d15252e9c7493ed112c",
+    "coordinador.py": "a433e388ee7250fd409187e9e4bb947a622ae6eb93d799ab25859f7b62e8db4d",
+    "mandato.json": "b1431de2cd4d793923761528100c678f8112d62e59056f14f4e703a6620e3eac",
+    "tecnica.json": "0d50dfb4db456cb180c8ab77e2308b93b9f5a13afbeeaa22280b8b05516131e9"
+  },
+  "identidad": true,
+  "inicial": [
+    {
+      "comprobacion": "span_sesion",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "span_destino_velocidad",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "span_destino_mtu",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "vmnic2_velocidad",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ens37",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_servicios",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_espacio",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_sensor1",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_anillo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "exclusion_v1",
+      "detalle": "*@2026-12-14T03:09:55+00:00/2026-12-16T06:34:25+00:00 ",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "servidor_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_srvdmz",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_dc1",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "c13_operativo",
+      "detalle": {
+        "estado": "compatible",
+        "fallos": [],
+        "faltas": [],
+        "fuente": "ausencia",
+        "huella": "cf062a622d315b9efe2e3d9e0b2d241a96c9f29271a77f5c4c622b0edd31269c",
+        "indice": 0,
+        "modo": "sombra_c13_v1",
+        "plan": "fe4eb0f27bb7b828faa6777ad56823da881b0d56e77ffcdd837116d617fa5a7c"
+      },
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_clientes",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_libre",
+      "resultado": "ok"
+    },
+    {
+      "fallos": 0,
+      "preflight": "ok"
+    }
+  ],
+  "lecturas_anteriores": {
+    "fallos": 0,
+    "preflight": "ok"
+  },
+  "max_hueco_s": 60,
+  "orden_lecturas": [
+    "sensor1",
+    "bastion-datos",
+    "bastion-raiz",
+    "srvdmz",
+    "dc1",
+    "clientes"
+  ],
+  "presupuesto": {
+    "montajes": {
+      "bastion-datos": {
+        "fondo": 1084741824,
+        "libre": 62693453824,
+        "no_atribuido": 5173248,
+        "reserva": 15917200000,
+        "umbral": 23377554244
+      },
+      "bastion-raiz": {
+        "fondo": 1073741824,
+        "libre": 2461122560,
+        "no_atribuido": 19283968,
+        "reserva": 663673242,
+        "umbral": 1990783492
+      },
+      "clientes": {
+        "fondo": 1073741824,
+        "libre": 4581412864,
+        "no_atribuido": 135168,
+        "reserva": 916309607,
+        "umbral": 3151310481
+      },
+      "dc1": {
+        "fondo": 2147483204,
+        "libre": 35054227456,
+        "no_atribuido": 32808960,
+        "reserva": 7017407284,
+        "umbral": 9454383564
+      },
+      "sensor1": {
+        "fondo": 12386964465,
+        "libre": 107175260160,
+        "no_atribuido": 0,
+        "reserva": 25623970612,
+        "umbral": 94168210735
+      },
+      "srvdmz": {
+        "fondo": 268434297,
+        "libre": 26125373440,
+        "no_atribuido": 1748992,
+        "reserva": 5225424487,
+        "umbral": 25772515307
+      }
+    },
+    "ok": true,
+    "razones": []
+  },
+  "recibo": "PF-GUARDIA-C13-1797217505",
+  "referencias_contrato": true,
+  "sondas": [
+    {
+      "comprobacion": "alias P1 10.10.20.21",
+      "ok": true,
+      "tipo": "comprobacion"
+    },
+    {
+      "comprobacion": "alias P2 10.10.20.22",
+      "ok": true,
+      "tipo": "comprobacion"
+    },
+    {
+      "comprobacion": "alias P3 10.10.20.23",
+      "ok": true,
+      "tipo": "comprobacion"
+    },
+    {
+      "comprobacion": "alias P4 10.10.20.24",
+      "ok": true,
+      "tipo": "comprobacion"
+    },
+    {
+      "comprobacion": "alias P5 10.10.20.25",
+      "ok": true,
+      "tipo": "comprobacion"
+    },
+    {
+      "comprobacion": "alias P6 10.10.20.26",
+      "ok": true,
+      "tipo": "comprobacion"
+    },
+    {
+      "comprobacion": "ningún generador en marcha",
+      "ok": true,
+      "tipo": "comprobacion"
+    },
+    {
+      "comprobacion": "reloj sincronizado (NTP)",
+      "ok": true,
+      "tipo": "comprobacion"
+    },
+    {
+      "comprobacion": "espacio libre > 1 GB",
+      "ok": true,
+      "tipo": "comprobacion"
+    },
+    {
+      "comprobacion": "no cruza 00:00 UTC (informativo, no bloquea)",
+      "ok": false,
+      "tipo": "comprobacion"
+    },
+    {
+      "clase": "ok",
+      "fin_utc": "2026-12-14T03:21:01.286869Z",
+      "inicio_utc": "2026-12-14T03:21:01.284897Z",
+      "sonda": "dns",
+      "tipo": "sonda"
+    },
+    {
+      "clase": "ok",
+      "fin_utc": "2026-12-14T03:21:01.290622Z",
+      "inicio_utc": "2026-12-14T03:21:01.286917Z",
+      "sonda": "obtener HTTP",
+      "tipo": "sonda"
+    },
+    {
+      "clase": "ok",
+      "fin_utc": "2026-12-14T03:21:01.306004Z",
+      "inicio_utc": "2026-12-14T03:21:01.290691Z",
+      "sonda": "obtener HTTPS",
+      "tipo": "sonda"
+    },
+    {
+      "clase": "ok",
+      "fin_utc": "2026-12-14T03:21:01.307739Z",
+      "inicio_utc": "2026-12-14T03:21:01.306057Z",
+      "sonda": "consulta",
+      "tipo": "sonda"
+    },
+    {
+      "clase": "ok",
+      "fin_utc": "2026-12-14T03:21:01.309284Z",
+      "inicio_utc": "2026-12-14T03:21:01.307785Z",
+      "sonda": "envio",
+      "tipo": "sonda"
+    }
+  ]
+}

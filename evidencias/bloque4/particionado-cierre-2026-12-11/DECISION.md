@@ -1,6 +1,10 @@
 # Dictamen único de preparación de las 49 h
 
-## Vigente · 13 de diciembre de 2026, 09:42:40 de Lima
+## Vigente · 14 de diciembre de 2026
+
+**Bloqueado.** La admisión técnica V10 se conserva como antecedente. La [ejecución efectiva C49](../c49-20261214T031952Z/README.md) se interrumpió al vetar el vigía la medición temporal del presupuesto de Clientes. El cierre devolvió RC 4 y `no_aprobada`. Candado retenido, sin autorización para otra ejecución. [Matriz actual](../../../docs/MATRIZ-B1-B4-V4A-2026-11-30.md).
+
+## Histórico · 13 de diciembre de 2026, 09:42:40 de Lima
 
 **Preparado para solicitar autorización de las 49 h.** Admisión técnica V10 cerrada, sin autorización de inicio. [Informe](admision-v10-cuota-20261213/README.md) · [Presupuesto neto](admision-v10-cuota-20261213/presupuesto.json) · [Pago](admision-v10-cuota-20261213/recibos.json) · [Lectura final](admision-v10-cuota-20261213/monitor.json) · [Reproducción](admision-v10-cuota-20261213/REPRODUCCION.md).
 
