@@ -348,8 +348,7 @@ class Vigia:
                                            estado=manifiesto.get("estado"), motivo=manifiesto.get("motivo"))
                     return True
                 import presupuesto_vivo as pv
-                actual = pv.medir(plan, self.ejecutor)
-                r = pv.evaluar(plan, actual, getattr(self, "presupuesto_previo", None), self.reloj())
+                actual,r = pv.ciclo(plan,self.ejecutor,getattr(self,"presupuesto_previo",None),self.reloj)
                 self.presupuesto_previo = actual
                 self.registrar_archivo("drenaje-presupuesto.jsonl", finalizado=False, **r)
             except Exception as e:
@@ -385,8 +384,7 @@ class Vigia:
                             or getattr(self.a, "supervision_cada_s", 300) != fases_v2.POLITICA_C13["periodo_s"]):
                         raise ValueError("contrato_c13")
                     self.c13_sha = esperado
-            actual = pv.medir(plan, self.ejecutor)
-            r = pv.evaluar(plan, actual, getattr(self, "presupuesto_previo", None), self.reloj())
+            actual,r = pv.ciclo(plan,self.ejecutor,getattr(self,"presupuesto_previo",None),self.reloj)
         except Exception as e:
             r = dict(ok=False, razones=["medicion_o_plan_ausente:" + type(e).__name__])
         self.presupuesto_previo = actual
@@ -502,6 +500,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--presupuesto-sha256")
     p.add_argument("--contencion-v10", action="store_true")
+    p.add_argument("--atender-aborto",action="store_true")
     p.add_argument("--presupuesto-plan", help="plan inmutable por montaje, obligatorio para captura definitiva")
     p.add_argument("--ejecucion", required=True)
     p.add_argument("--estado-remoto")
@@ -520,7 +519,19 @@ def main() -> int:
     a.estado_remoto = a.estado_remoto or "/home/m4rk/cyberflow-v2/capturas/%s/estado.json" % a.ejecucion
     a.hasta_remoto = a.hasta_remoto or str(Path(a.estado_remoto).with_name("HASTA_EPOCH"))
     a.permiso_remoto = a.permiso_remoto or "/home/adminclientes/cyberflow-v2/ejecuciones/%s/PERMISO_CAPTURA" % a.ejecucion
-    return Vigia(a).correr()
+    if a.atender_aborto:
+        import atencion_aborto
+        directorio=Path("/srv/cf-datos/ejecuciones")/a.ejecucion
+        if (not a.contencion_v10 or not a.presupuesto_sha256 or
+                Path(a.registro)!=directorio/"vigia.jsonl" or
+                Path(a.presupuesto_plan)!=directorio/"presupuesto-plan.json"):
+            p.error("entorno_de_atencion_invalido")
+    rc=Vigia(a).correr()
+    if a.atender_aborto and rc:
+        # Como el vigía, se ejecuta en la sesión desacoplada del lanzador.
+        atencion_aborto.atender(directorio,a.ejecucion,a.presupuesto_sha256,
+                                Path.home()/"cyberflow-v2/CAPTURA_EN_CURSO")
+    return rc
 
 
 class VigiaRevisionC13(Vigia):

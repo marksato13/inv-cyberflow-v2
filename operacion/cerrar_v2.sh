@@ -8,6 +8,8 @@
 # Se puede repetir sobre el mismo ID (rehace el análisis). No borra nada. La copia al portátil se hace después, con verificación de hashes (COMANDOS.md).
 set -euo pipefail
 ID=${1:?ID}
+ABORTO=${2:-}
+[ -z "$ABORTO" ] || [ "$ABORTO" = --solo-aborto ] || exit 2
 [[ "$ID" =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
 CL=/home/adminclientes/cyberflow-v2; S1=/home/m4rk/cyberflow-v2
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
@@ -37,6 +39,14 @@ fi
 if [ -s "$E/presupuesto-plan.json" ]; then
   POLITICA=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("politica_fases"))' "$E/presupuesto-plan.json")
   if [ "$POLITICA" = 10 ]; then V10=1; fi
+fi
+if [ -n "$ABORTO" ]; then
+  [ "$V10" = 1 ] && [ -s "$E/atencion-reclamada" ] || exit 4
+fi
+if [ "$V10" = 1 ]; then
+  # Reclamación exclusiva, compartida entre el operador y la vía desacoplada.
+  [ ! -e "$E/inicio-cierre-v10" ] && [ ! -e "$E/cierre.jsonl" ] &&
+    mkdir -m 0700 "$E/adjudicacion-cierre-v10" || exit 4
 fi
 rechazar_v10() {
   log intervencion "$1. Se conserva el candado y cada parcial"
@@ -184,6 +194,11 @@ if [ "$V10" = 1 ]; then
     fi
   done
   $SSH sensor1 "cat $S1/capturas/$ID/contencion.json" > "$E/contencion.json" || touch "$E/referencia-fallida"
+  # Incluso si se presentaran manifiestos contradictorios, un aborto nunca
+  # habilita transferencias, análisis ni retirada del candado.
+  if [ -n "$ABORTO" ] || [ -e "$E/atencion-reclamada" ]; then
+    rechazar_v10 fin_no_acreditado
+  fi
   python3 "$(dirname "$0")/guardia_cierre.py" "$E" confirmar "$ID" || rechazar_v10 fin_no_acreditado
   if [ -n "$LECTURA_V1" ]; then
     python3 -IB "$(dirname "$0")/c13_operativo.py" final "$E" "${C13_CONTADORES[2]}" >> "$E/contadores-lab-fin.txt" ||

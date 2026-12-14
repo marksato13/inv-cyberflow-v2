@@ -46,7 +46,7 @@ def validar(plan):
         fases_v2.contrato(plan,plan.get("programa_sha256"))
     return plan
 
-def medir(plan,ejecutor):
+def medir(plan,ejecutor,*,reloj=time.time,traza=None):
     out={}
     if "cierre" in plan:
         import inspect
@@ -54,8 +54,12 @@ def medir(plan,ejecutor):
         c=pc.contrato(plan)
         codigo="import os\nfrom pathlib import Path\n"+inspect.getsource(pc.comprobar)+"\ncomprobar("+repr(c)+");print('{}')"
         ejecutor(["ssh","sensor1","python3 -c "+shlex.quote(codigo)])
-    for m in plan["montajes"]:
-        codigo="import os,json,time;s=os.statvfs("+repr(m["ruta"])+");print(json.dumps(dict(libre=s.f_bavail*s.f_frsize,dispositivo=os.stat("+repr(m["ruta"])+").st_dev,epoch=time.time())))"
+    # Mantener el orden relativo en cada grupo. Terminar en el reloj evaluador
+    # evita que el último sello provenga de otro equipo. Sin espera ni reintento.
+    orden=plan["montajes"]
+    if plan.get("politica_fases")==10:
+        orden=sorted(orden,key=lambda m:m["host"] is None)
+    for m in orden:
         codigo = """import os,json,time,hashlib
 from pathlib import Path
 m=MOUNTSPEC
@@ -84,8 +88,56 @@ st=os.statvfs(m['ruta'])
 print(json.dumps(dict(libre=st.f_bavail*st.f_frsize,dispositivo=os.stat(m['ruta']).st_dev,epoch=time.time(),consumos=consumos)))
 """.replace("MOUNTSPEC",repr(m))
         cmd=["python3","-c",codigo] if m["host"] is None else ["ssh",m["host"],"python3 -c "+shlex.quote(codigo)]
-        out[m["id"]]=json.loads(ejecutor(cmd))
+        fila={"id":m["id"],"inicio":reloj(),"mono_inicio_ns":time.monotonic_ns()}
+        if traza is not None:
+            traza.append(fila)
+        try:
+            out[m["id"]]=json.loads(ejecutor(cmd))
+        except Exception as exc:
+            fila["error"]=type(exc).__name__
+            raise
+        finally:
+            fila.update(fin=reloj(),mono_fin_ns=time.monotonic_ns())
+            s=out.get(m["id"])
+            if isinstance(s,dict):
+                fila["epoch"]=sello(s.get("epoch"))
     return out
+
+def sello(x):
+    if type(x) not in (int,float):
+        return None
+    return x if math.isfinite(x) else str(x)
+
+def vigencia(marca,ahora,limite):
+    if type(marca) not in (float,int):
+        return "ausente_o_invalida",None
+    if not math.isfinite(marca):
+        return "no_finita",None
+    if type(ahora) not in (int,float) or not math.isfinite(ahora):
+        return "evaluador_invalido",None
+    edad=ahora-marca
+    if not math.isfinite(edad):
+        return "edad_no_finita",None
+    if edad<0:
+        return "adelantada",edad
+    return ("antigua" if edad>limite else "vigente"),edad
+
+def ciclo(plan,ejecutor,previo,reloj=time.time):
+    traza=[]
+    try:
+        actual=medir(plan,ejecutor,reloj=reloj,traza=traza)
+        ahora=reloj()
+        r=evaluar(plan,actual,previo,ahora)
+        for x in traza:
+            a=actual.get(x["id"])
+            t=a.get("epoch") if isinstance(a,dict) else None
+            x["estado"],x["edad_s"]=vigencia(t,ahora,plan["max_hueco_s"])
+            x["evaluacion"]=sello(ahora)
+    except Exception as exc:
+        actual={}
+        r=dict(ok=False,razones=["medicion_o_plan_ausente:"+type(exc).__name__])
+    r["adquisicion"]=traza
+    return actual,r
 
 def evaluar(plan,actual,previo,ahora):
     validar(plan);razones=[];detalle={}
@@ -96,7 +148,9 @@ def evaluar(plan,actual,previo,ahora):
         try:
             if type(a["libre"]) is not int or a["libre"]<0: raise ValueError()
             if a["dispositivo"]!=m["dispositivo"]:razones.append(key+":montaje_cambio")
-            if not math.isfinite(a["epoch"]) or not 0<=ahora-a["epoch"]<=plan["max_hueco_s"]:razones.append(key+":medicion_vencida")
+            estado,_=vigencia(a["epoch"],ahora,plan["max_hueco_s"])
+            if estado=="ausente_o_invalida":raise ValueError("epoch_invalido")
+            if estado!="vigente":razones.append(key+":medicion_vencida")
             reserva=max((m["libre_inicial"]+4)//5,m.get("reserva_minima",0))
             restante=0
             for parte in m["partidas"]:
@@ -131,7 +185,7 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("plan",type=Path);a=ap.parse_args()
     from vigia_v2 import ejecutar
     try:
-        p=validar(json.loads(a.plan.read_text()));r=evaluar(p,medir(p,ejecutar),None,time.time())
+        p=validar(json.loads(a.plan.read_text()));_,r=ciclo(p,ejecutar,None)
         print(json.dumps(r));raise SystemExit(0 if r["ok"] else 4)
     except (OSError,ValueError,KeyError,RuntimeError) as e:
         print(json.dumps(dict(ok=False,razones=[str(e)])));raise SystemExit(4)

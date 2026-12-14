@@ -119,6 +119,17 @@ def relojes() -> dict:
             "timedatectl_show": sh(["timedatectl", "show"]), "seguimiento_ntp": seguimiento}
 
 
+def muestra_nic(interfaz):
+    base=Path("/sys/class/net")/interfaz/"statistics"
+    fila={"desde_ns":time.time_ns(),"mono_desde_ns":time.monotonic_ns()}
+    for k in ("rx_packets","rx_dropped","rx_errors","rx_missed_errors","rx_nohandler"):
+        try:
+            fila[k]=int((base/k).read_text())
+        except (ValueError,OSError):
+            fila[k]=None
+    fila.update(hasta_ns=time.time_ns(),mono_hasta_ns=time.monotonic_ns())
+    return fila
+
 def contadores(interfaz: str) -> dict:
     c = {"utc": ahora_utc(), "monotonic": time.monotonic()}
     base = Path("/sys/class/net/%s/statistics" % interfaz)
@@ -524,6 +535,11 @@ class Archivador:
         temporal.replace(self.dir / "estado.json")
 
     def volumen(self, forzar=False) -> None:
+        if getattr(self.a,"limites_v10",False):
+            ahora=time.monotonic()
+            if forzar or ahora>=getattr(self,"proxima_nic",0):
+                self.jsonl(self.dir/"nic.jsonl",muestra_nic(self.a.interfaz))
+                self.proxima_nic=ahora+5
         minuto = int(time.time() // 60)
         if forzar or minuto != self.vol_minuto:
             self.jsonl(self.dir / "volumen.jsonl", {"minuto_epoch": self.vol_minuto * 60,

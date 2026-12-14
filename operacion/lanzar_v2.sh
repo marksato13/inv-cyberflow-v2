@@ -79,6 +79,10 @@ PRESUPUESTO
   printf '%s\n' "$PRESUPUESTO_SHA" > "$E/presupuesto-plan.sha256"
   python3 "$B/operacion/plan_cierre.py" "$E/presupuesto-plan.json" --sha256 "$PRESUPUESTO_SHA" >/dev/null
   PRESUPUESTO_ARG=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA" --contencion-v10)
+  if [ "$TAG" = C49 ]; then
+    [ -r "$B/operacion/atencion_aborto.py" ] || exit 4
+    PRESUPUESTO_ARG+=(--atender-aborto)
+  fi
   REF_LIMITES+=(--presupuesto-plan "$E/presupuesto-plan.json" --presupuesto-sha256 "$PRESUPUESTO_SHA")
   C13_INICIAL=(inicial "$E" "$PRESUPUESTO_SHA")
   C13_EFECTIVO=(efectivo "$E" "$PRESUPUESTO_SHA")
