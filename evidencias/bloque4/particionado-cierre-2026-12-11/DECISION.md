@@ -1,6 +1,10 @@
 # Dictamen único de preparación de las 49 h
 
-## Vigente · 14 de diciembre de 2026
+## Vigente · 14 de diciembre de 2026 · Después de la custodia
+
+**Bloqueado para otra captura.** C49 conserva `no_aprobada` y RC 4. La única copia de referencia autorizada quedó verificada tras retirar su candado. V2 detenido con 11/11 comprobaciones. [Análisis, candidato sin desplegar y límites](../c49-poscierre-20261214/README.md) · [Matriz](../../../docs/MATRIZ-B1-B4-V4A-2026-11-30.md).
+
+## Histórico · 14 de diciembre de 2026 · Cierre inicial
 
 **Bloqueado.** La admisión técnica V10 se conserva como antecedente. La [ejecución efectiva C49](../c49-20261214T031952Z/README.md) se interrumpió al vetar el vigía la medición temporal del presupuesto de Clientes. El cierre devolvió RC 4 y `no_aprobada`. Candado retenido, sin autorización para otra ejecución. [Matriz actual](../../../docs/MATRIZ-B1-B4-V4A-2026-11-30.md).
 

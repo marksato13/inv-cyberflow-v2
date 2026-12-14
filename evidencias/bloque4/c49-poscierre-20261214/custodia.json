@@ -1,0 +1,71 @@
+{
+  "antes": {
+    "controles": {
+      "bastion_candado": "fallo",
+      "bastion_procesos": "ok",
+      "clientes_esxi": "ok",
+      "clientes_procesos": "ok",
+      "dc1_registro_dns": "ok",
+      "sensor1_anillo": "ok",
+      "sensor1_codigo": "ok",
+      "sensor1_procesos_v2": "ok",
+      "sensor1_unidad_tcpdump_ring": "ok",
+      "sensor1_v1_servicios": "ok",
+      "srvdmz_tcpdump_v2": "ok"
+    },
+    "fallos": 1,
+    "fin": 1797255821.109332,
+    "inicio": 1797255815.737146,
+    "no_verificados": 0,
+    "parado": "no",
+    "rc": 1
+  },
+  "asignado": 407715840,
+  "candado_sha256": "fd3984d06970e170fca011de64901a8de213f1d7bde516eafc3043509b8d4bfa",
+  "codigo": {
+    "operacion/comprobar_parado.sh": "d298f44a28e687043a537cdf1e1a5ad5dda4610a580d96884d8dd1eb18fca1cf",
+    "operacion/transferir.py": "9996eafb31183fe7f4b774163fe8139ad39c588f66cfc185ec83451d3cdf8028"
+  },
+  "despues": {
+    "controles": {
+      "bastion_candado": "ok",
+      "bastion_procesos": "ok",
+      "clientes_esxi": "ok",
+      "clientes_procesos": "ok",
+      "dc1_registro_dns": "ok",
+      "sensor1_anillo": "ok",
+      "sensor1_codigo": "ok",
+      "sensor1_procesos_v2": "ok",
+      "sensor1_unidad_tcpdump_ring": "ok",
+      "sensor1_v1_servicios": "ok",
+      "srvdmz_tcpdump_v2": "ok"
+    },
+    "fallos": 0,
+    "fin": 1797255834.8203902,
+    "inicio": 1797255829.4839664,
+    "no_verificados": 0,
+    "parado": "si",
+    "rc": 0
+  },
+  "directorio": "0700",
+  "fin": 1797255829.4740365,
+  "id": "V2-C49-20261214T031952Z",
+  "inicio": 1797255821.927322,
+  "liberacion": 1797255821.1667202,
+  "libre_antes": 62667673600,
+  "libre_despues": 62259957760,
+  "metadatos": true,
+  "miembros": 1,
+  "modo": "0600",
+  "origen_post": true,
+  "paquete_sha256": "352f7b4ace922edfce7fa2a66cd08cf403487fb4b52966a099e7098217177d97",
+  "pcap_bytes": 407706267,
+  "pcap_sha256": "6e5f5e6b305068140209a95c1d0c7e9189aaeaa99ef83f0bfab0ebccffd8f16a",
+  "piso": 23367772996,
+  "plan": "fe4eb0f27bb7b828faa6777ad56823da881b0d56e77ffcdd837116d617fa5a7c",
+  "rc": 0,
+  "recibos_cotejados": 9,
+  "relectura": 1797255939.5314615,
+  "tamano": 407715840,
+  "transferencia": "externa-1797255821927"
+}
