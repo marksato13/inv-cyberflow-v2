@@ -1,0 +1,293 @@
+{
+  "candado": false,
+  "captura": false,
+  "causa": {
+    "anteriores": 88746,
+    "bytes": 23500727,
+    "cuentas": {
+      "posterior_al_inicio": 1
+    },
+    "extremo": [
+      {
+        "anterior": 1797183341.1407099,
+        "aplicacion": false,
+        "indice": 88807,
+        "sha256": "3caaf036f06cf66df4c12db1dc9b180b922dc53dc61dce493a014c08a5cbe3ec",
+        "t": 1797183361.248309
+      }
+    ],
+    "fin": 1797183361.6961434,
+    "historicas": 152,
+    "inicio": 1797183359.8545008,
+    "lineas": 88807,
+    "prefijo_previo_igual": true,
+    "sha256": "d3ae4d883f3491b98999970d17dd23400749309a011db09b74530e45405215df"
+  },
+  "desde": 1797183350,
+  "evaluacion": {
+    "montajes": {
+      "bastion-datos": {
+        "fondo": 1084741824,
+        "libre": 62695129088,
+        "no_atribuido": 3497984,
+        "reserva": 15917200000,
+        "umbral": 23379229508
+      },
+      "bastion-raiz": {
+        "fondo": 1073741824,
+        "libre": 2471227392,
+        "no_atribuido": 9179136,
+        "reserva": 663673242,
+        "umbral": 2000888324
+      },
+      "clientes": {
+        "fondo": 1073741824,
+        "libre": 4581421056,
+        "no_atribuido": 126976,
+        "reserva": 916309607,
+        "umbral": 3151318673
+      },
+      "dc1": {
+        "fondo": 2147483204,
+        "libre": 35072778240,
+        "no_atribuido": 14258176,
+        "reserva": 7017407284,
+        "umbral": 9472934348
+      },
+      "sensor1": {
+        "fondo": 12386964465,
+        "libre": 107071332352,
+        "no_atribuido": 49176576,
+        "reserva": 25623970612,
+        "umbral": 94177180975
+      },
+      "srvdmz": {
+        "fondo": 268434297,
+        "libre": 26126487552,
+        "no_atribuido": 634880,
+        "reserva": 5225424487,
+        "umbral": 25773629419
+      }
+    },
+    "ok": true,
+    "razones": []
+  },
+  "filas": [
+    {
+      "comprobacion": "span_sesion",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "span_destino_velocidad",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "span_destino_mtu",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "vmnic2_velocidad",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ens37",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_servicios",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_espacio",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_sensor1",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_anillo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "exclusion_v1",
+      "detalle": "*@2026-12-13T17:25:50+00:00/2026-12-15T20:50:20+00:00 ",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "servidor_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_srvdmz",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "ntp_dc1",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "c13_operativo",
+      "detalle": {
+        "estado": "insuficiente",
+        "fallos": [],
+        "faltas": [
+          "0/traza/formato"
+        ],
+        "fuente": "ausencia",
+        "huella": "f5f1e3f1c44344ec91e242a036d4316b00a75b9250d6a50f336195cd9498c314",
+        "indice": 0,
+        "modo": "sombra_c13_v1",
+        "plan": "6b786dc95a8b7ff5aa60576eb7d29d159f9a843bb546cce6b4cea9b45e76613b"
+      },
+      "resultado": "no_verificado"
+    },
+    {
+      "comprobacion": "ntp_clientes",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_libre",
+      "resultado": "ok"
+    },
+    {
+      "fallos": 1,
+      "preflight": "fallo"
+    }
+  ],
+  "fin": 1797183362.7187495,
+  "gb": 69,
+  "hasta": 1797367220,
+  "id": "PF-C13-1797183348",
+  "inicio": 1797183348.0088701,
+  "programa": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c",
+  "rc": 1,
+  "rc_v1": 0,
+  "respaldo_verificado": {
+    "actual": true,
+    "permisos": true,
+    "reglas": 30,
+    "respaldo": true,
+    "solo_regla": true
+  },
+  "segunda_lectura": {
+    "cambio": false,
+    "cubierto": true,
+    "regla": "*@2026-12-13T17:25:50+00:00/2026-12-15T20:50:20+00:00"
+  },
+  "serie": [
+    {
+      "anterior": null,
+      "datos": {
+        "dc1": {
+          "dc1_nft_lineas": {
+            "fin": 1797183361.9937358,
+            "inicio": 1797183361.9740958,
+            "rc": 0,
+            "valor": 0
+          }
+        },
+        "fin": 1797183361.99463,
+        "inicio": 1797183359.361808,
+        "srvdmz": {
+          "antes": {
+            "fin": 1797183359.826638,
+            "inicio": 1797183359.7644057,
+            "rc": 0,
+            "valor": {
+              "activo": true,
+              "anterior_inactivo": true,
+              "aplica_proceso": false,
+              "aplica_unidad": false,
+              "arranque": 1796945481,
+              "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+              "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+              "mismo_espacio": true,
+              "timer_inactivo": true
+            }
+          },
+          "despues": {
+            "fin": 1797183361.7569106,
+            "inicio": 1797183361.6961474,
+            "rc": 0,
+            "valor": {
+              "activo": true,
+              "anterior_inactivo": true,
+              "aplica_proceso": false,
+              "aplica_unidad": false,
+              "arranque": 1796945481,
+              "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+              "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+              "mismo_espacio": true,
+              "timer_inactivo": true
+            }
+          },
+          "ruleset": {
+            "fin": 1797183359.8544922,
+            "inicio": 1797183359.84058,
+            "rc": 0,
+            "valor": {
+              "fuente": "ausencia",
+              "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+              "objetos": 0
+            }
+          },
+          "tables": {
+            "fin": 1797183359.8405735,
+            "inicio": 1797183359.826642,
+            "rc": 0,
+            "valor": {
+              "fuente": "ausencia",
+              "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+              "objetos": 0
+            }
+          },
+          "traza": {
+            "fin": 1797183361.6961434,
+            "inicio": 1797183359.8545008,
+            "rc": 0,
+            "valor": {
+              "aplicaciones": 0,
+              "archivo": "3eceab0d06d3edb764e3ff4318ee38e64324f8b61ea651f816eb096e078429b1",
+              "bytes": 23500727,
+              "estable": true,
+              "historicas": 152,
+              "invalidas": 1,
+              "lineas": 88807,
+              "nuevas": 0,
+              "prefijo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "salto": 0,
+              "sha256": "d3ae4d883f3491b98999970d17dd23400749309a011db09b74530e45405215df",
+              "ultima": 1797183341.1407099
+            }
+          }
+        }
+      },
+      "fase": "inicial",
+      "id": "PF-C13-1797183348",
+      "indice": 0,
+      "intervalo": [
+        1797183350,
+        1797367220
+      ],
+      "modo": "sombra_c13_v1",
+      "plan": "6b786dc95a8b7ff5aa60576eb7d29d159f9a843bb546cce6b4cea9b45e76613b",
+      "v1": {
+        "cambio": false,
+        "cubierto": true,
+        "regla": "*@2026-12-13T17:25:50+00:00/2026-12-15T20:50:20+00:00"
+      }
+    }
+  ],
+  "sha": "6b786dc95a8b7ff5aa60576eb7d29d159f9a843bb546cce6b4cea9b45e76613b",
+  "sondas": false,
+  "stderr": false,
+  "v1": {
+    "antes": "536399fe1f5fc6fbea1b644a9651dd7f7fcf1cbc05d35e6b15edf142c768571b",
+    "cambio": true,
+    "cubierto": true,
+    "despues": "3436981e47f5f958e8aa8ffa57dae0dae0bd18c75817abf732c56b3c0b87c15a",
+    "regla": "*@2026-12-13T17:25:50+00:00/2026-12-15T20:50:20+00:00",
+    "respaldo": "cyberflow.local.toml.antes-v2-20261213T173551Z"
+  }
+}

@@ -1,0 +1,447 @@
+{
+  "adopcion": true,
+  "candado": false,
+  "controles": [
+    {
+      "fase": "inicial",
+      "filas": [
+        {
+          "comprobacion": "span_sesion",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "span_destino_velocidad",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "span_destino_mtu",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "vmnic2_velocidad",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ens37",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "sensor1_servicios",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "sensor1_espacio",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ntp_sensor1",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "sensor1_anillo",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "exclusion_v1",
+          "detalle": "*@2026-12-13T17:25:50+00:00/2026-12-15T20:50:20+00:00 ",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "servidor_v2",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ntp_srvdmz",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ntp_dc1",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "c13_operativo",
+          "detalle": {
+            "estado": "compatible",
+            "fallos": [],
+            "faltas": [],
+            "fuente": "ausencia",
+            "huella": "0b1d59a9b5450a670d3911634255fe2f6cb308f76ec10b725b6ece34476720f0",
+            "indice": 0,
+            "modo": "sombra_c13_v1",
+            "plan": "ba3ec74af43e85f0b86a19c99d003ce44bba677890f076a8a62476bac2549360"
+          },
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ntp_clientes",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "clientes_libre",
+          "resultado": "ok"
+        },
+        {
+          "fallos": 0,
+          "preflight": "ok"
+        }
+      ],
+      "fin": 1797183608.7876644,
+      "inicio": 1797183597.9544172,
+      "rc": 0,
+      "stderr": false
+    },
+    {
+      "fase": "efectivo",
+      "filas": [
+        {
+          "comprobacion": "span_sesion",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "span_destino_velocidad",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "span_destino_mtu",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "vmnic2_velocidad",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ens37",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "sensor1_servicios",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "sensor1_espacio",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ntp_sensor1",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "sensor1_anillo",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "exclusion_v1",
+          "detalle": "*@2026-12-13T17:25:50+00:00/2026-12-15T20:50:20+00:00 ",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "servidor_v2",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ntp_srvdmz",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ntp_dc1",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "c13_operativo",
+          "detalle": {
+            "estado": "compatible",
+            "fallos": [],
+            "faltas": [],
+            "fuente": "ausencia",
+            "huella": "8bee2399b0ea37047e0d18a97790e7427c7721b76fde9582da8825dab716ec30",
+            "indice": 1,
+            "modo": "sombra_c13_v1",
+            "plan": "ba3ec74af43e85f0b86a19c99d003ce44bba677890f076a8a62476bac2549360"
+          },
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "ntp_clientes",
+          "resultado": "ok"
+        },
+        {
+          "comprobacion": "clientes_libre",
+          "resultado": "ok"
+        },
+        {
+          "fallos": 0,
+          "preflight": "ok"
+        }
+      ],
+      "fin": 1797183655.6547418,
+      "inicio": 1797183643.7878616,
+      "rc": 0,
+      "stderr": false
+    }
+  ],
+  "desde": 1797183350,
+  "ejecucion_experimental": false,
+  "evaluacion": {
+    "montajes": {
+      "bastion-datos": {
+        "fondo": 1084741824,
+        "libre": 62694334464,
+        "no_atribuido": 4292608,
+        "reserva": 15917200000,
+        "umbral": 23378434884
+      },
+      "bastion-raiz": {
+        "fondo": 1073741824,
+        "libre": 2471219200,
+        "no_atribuido": 9187328,
+        "reserva": 663673242,
+        "umbral": 2000880132
+      },
+      "clientes": {
+        "fondo": 1073741824,
+        "libre": 4581404672,
+        "no_atribuido": 143360,
+        "reserva": 916309607,
+        "umbral": 3151302289
+      },
+      "dc1": {
+        "fondo": 2147483204,
+        "libre": 35072671744,
+        "no_atribuido": 14364672,
+        "reserva": 7017407284,
+        "umbral": 9472827852
+      },
+      "sensor1": {
+        "fondo": 12386964465,
+        "libre": 107061198848,
+        "no_atribuido": 58818560,
+        "reserva": 25623970612,
+        "umbral": 94167047471
+      },
+      "srvdmz": {
+        "fondo": 268434297,
+        "libre": 26126450688,
+        "no_atribuido": 671744,
+        "reserva": 5225424487,
+        "umbral": 25773592555
+      }
+    },
+    "ok": true,
+    "razones": []
+  },
+  "fin": 1797183655.6552038,
+  "hasta": 1797367220,
+  "id": "VAL-C13-1797183595",
+  "inicio": 1797183595.0273898,
+  "intervalo_dinamico": false,
+  "margen_documentado_s": 240,
+  "serie": [
+    {
+      "anterior": null,
+      "datos": {
+        "dc1": {
+          "dc1_nft_lineas": {
+            "fin": 1797183608.0290337,
+            "inicio": 1797183608.0004568,
+            "rc": 0,
+            "valor": 0
+          }
+        },
+        "fin": 1797183608.031421,
+        "inicio": 1797183605.5128963,
+        "srvdmz": {
+          "antes": {
+            "fin": 1797183605.9699252,
+            "inicio": 1797183605.9071047,
+            "rc": 0,
+            "valor": {
+              "activo": true,
+              "anterior_inactivo": true,
+              "aplica_proceso": false,
+              "aplica_unidad": false,
+              "arranque": 1796945481,
+              "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+              "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+              "mismo_espacio": true,
+              "timer_inactivo": true
+            }
+          },
+          "despues": {
+            "fin": 1797183607.7591057,
+            "inicio": 1797183607.6957362,
+            "rc": 0,
+            "valor": {
+              "activo": true,
+              "anterior_inactivo": true,
+              "aplica_proceso": false,
+              "aplica_unidad": false,
+              "arranque": 1796945481,
+              "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+              "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+              "mismo_espacio": true,
+              "timer_inactivo": true
+            }
+          },
+          "ruleset": {
+            "fin": 1797183605.9975178,
+            "inicio": 1797183605.9836755,
+            "rc": 0,
+            "valor": {
+              "fuente": "ausencia",
+              "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+              "objetos": 0
+            }
+          },
+          "tables": {
+            "fin": 1797183605.9836726,
+            "inicio": 1797183605.9699287,
+            "rc": 0,
+            "valor": {
+              "fuente": "ausencia",
+              "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+              "objetos": 0
+            }
+          },
+          "traza": {
+            "fin": 1797183607.6957338,
+            "inicio": 1797183605.9975262,
+            "rc": 0,
+            "valor": {
+              "aplicaciones": 0,
+              "archivo": "3eceab0d06d3edb764e3ff4318ee38e64324f8b61ea651f816eb096e078429b1",
+              "bytes": 23503907,
+              "estable": true,
+              "historicas": 152,
+              "invalidas": 0,
+              "lineas": 88819,
+              "nuevas": 0,
+              "prefijo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "salto": 0,
+              "sha256": "ba3cebeb20010e7e359cd496c105d642768ea5d91c7ec18ab0d28de509b588ef",
+              "ultima": 1797183601.5649543
+            }
+          }
+        }
+      },
+      "fase": "inicial",
+      "id": "VAL-C13-1797183595",
+      "indice": 0,
+      "intervalo": [
+        1797183350,
+        1797367220
+      ],
+      "modo": "sombra_c13_v1",
+      "plan": "ba3ec74af43e85f0b86a19c99d003ce44bba677890f076a8a62476bac2549360",
+      "v1": {
+        "cambio": false,
+        "cubierto": true,
+        "regla": "*@2026-12-13T17:25:50+00:00/2026-12-15T20:50:20+00:00"
+      }
+    },
+    {
+      "anterior": "0b1d59a9b5450a670d3911634255fe2f6cb308f76ec10b725b6ece34476720f0",
+      "datos": {
+        "dc1": {
+          "dc1_nft_lineas": {
+            "fin": 1797183654.8886425,
+            "inicio": 1797183654.8685632,
+            "rc": 0,
+            "valor": 0
+          }
+        },
+        "fin": 1797183654.8894944,
+        "inicio": 1797183652.3435013,
+        "srvdmz": {
+          "antes": {
+            "fin": 1797183652.8075974,
+            "inicio": 1797183652.7436547,
+            "rc": 0,
+            "valor": {
+              "activo": true,
+              "anterior_inactivo": true,
+              "aplica_proceso": false,
+              "aplica_unidad": false,
+              "arranque": 1796945481,
+              "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+              "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+              "mismo_espacio": true,
+              "timer_inactivo": true
+            }
+          },
+          "despues": {
+            "fin": 1797183654.6532578,
+            "inicio": 1797183654.5920866,
+            "rc": 0,
+            "valor": {
+              "activo": true,
+              "anterior_inactivo": true,
+              "aplica_proceso": false,
+              "aplica_unidad": false,
+              "arranque": 1796945481,
+              "espacio": "667718d2c7aa32064c95cf3dd71cc8be57935be72216327b6cf5b24dc9808668",
+              "instancia": "69d4991e2f61d96cc9b74a11eb60c1acaab04d756936a4807f98cb413a64ad56",
+              "mismo_espacio": true,
+              "timer_inactivo": true
+            }
+          },
+          "ruleset": {
+            "fin": 1797183652.836616,
+            "inicio": 1797183652.8214192,
+            "rc": 0,
+            "valor": {
+              "fuente": "ausencia",
+              "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+              "objetos": 0
+            }
+          },
+          "tables": {
+            "fin": 1797183652.821416,
+            "inicio": 1797183652.8076012,
+            "rc": 0,
+            "valor": {
+              "fuente": "ausencia",
+              "meta": "4b090deb62d52a16217e6c7244448f2db993f1e5aae1dc7402ea38ca2d409560",
+              "objetos": 0
+            }
+          },
+          "traza": {
+            "fin": 1797183654.592084,
+            "inicio": 1797183652.8366241,
+            "rc": 0,
+            "valor": {
+              "aplicaciones": 0,
+              "archivo": "3eceab0d06d3edb764e3ff4318ee38e64324f8b61ea651f816eb096e078429b1",
+              "bytes": 23504436,
+              "estable": true,
+              "historicas": 152,
+              "invalidas": 0,
+              "lineas": 88821,
+              "nuevas": 2,
+              "prefijo": "ba3cebeb20010e7e359cd496c105d642768ea5d91c7ec18ab0d28de509b588ef",
+              "salto": 20.106608629226685,
+              "sha256": "cc02093cd168087f5bfa8428fa1cd0562e4d60142ce49e51adcadb2077e3203f",
+              "ultima": 1797183641.7709413
+            }
+          }
+        }
+      },
+      "fase": "efectivo",
+      "id": "VAL-C13-1797183595",
+      "indice": 1,
+      "intervalo": [
+        1797183350,
+        1797367220
+      ],
+      "modo": "sombra_c13_v1",
+      "plan": "ba3ec74af43e85f0b86a19c99d003ce44bba677890f076a8a62476bac2549360",
+      "v1": {
+        "cambio": false,
+        "cubierto": true,
+        "regla": "*@2026-12-13T17:25:50+00:00/2026-12-15T20:50:20+00:00"
+      }
+    }
+  ],
+  "sha": "ba3ec74af43e85f0b86a19c99d003ce44bba677890f076a8a62476bac2549360",
+  "solo_administrativo": true,
+  "sondas": false
+}

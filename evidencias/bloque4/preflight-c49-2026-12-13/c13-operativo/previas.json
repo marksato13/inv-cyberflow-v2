@@ -1,0 +1,199 @@
+{
+  "aviso": true,
+  "candado": false,
+  "consola": true,
+  "controles": [
+    {
+      "comprobacion": "bastion_candado",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "bastion_procesos",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_procesos_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_v1_servicios",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_anillo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_unidad_tcpdump_ring",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "sensor1_codigo",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_esxi",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "clientes_procesos",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "srvdmz_tcpdump_v2",
+      "resultado": "ok"
+    },
+    {
+      "comprobacion": "dc1_registro_dns",
+      "resultado": "ok"
+    }
+  ],
+  "cuota": {
+    "escribible": true,
+    "offset": 0,
+    "pagado": 4294971392,
+    "sectores_loop": 8388608,
+    "total": 4143677440,
+    "util": 4126875648
+  },
+  "equipos": {
+    "bastion": {
+      "candado": false,
+      "diferencias": [],
+      "fin": 1797183246.985496,
+      "inicio": 1797183245.593981,
+      "ntp": "yes",
+      "procesos": [],
+      "python": "3.13.5"
+    },
+    "clientes": {
+      "candado": false,
+      "diferencias": [],
+      "fin": 1797183246.7850842,
+      "inicio": 1797183246.6632936,
+      "ntp": "yes",
+      "origenes": 6,
+      "procesos": [],
+      "python": "3.12.3"
+    },
+    "dc1": {
+      "auxiliar_seguro": true,
+      "candado": false,
+      "diferencias": [],
+      "fin": 1797183246.0746293,
+      "inicio": 1797183245.9512682,
+      "interfaz_up": true,
+      "ntp": "yes",
+      "procesos": [],
+      "python": "3.13.5",
+      "unidades": 0
+    },
+    "sensor1": {
+      "candado": false,
+      "cierres_libres": [
+        "cierre-analisis.lock",
+        "cierre-temporales.lock"
+      ],
+      "diferencias": [],
+      "fin": 1797183246.4729643,
+      "inicio": 1797183246.3319957,
+      "ntp": "yes",
+      "procesos": [],
+      "python": "3.12.3"
+    },
+    "srvdmz": {
+      "auxiliar_seguro": true,
+      "candado": false,
+      "diferencias": [],
+      "fin": 1797183246.774224,
+      "inicio": 1797183246.6355395,
+      "interfaz_up": true,
+      "ntp": "yes",
+      "procesos": [],
+      "python": "3.12.3",
+      "unidades": 0
+    }
+  },
+  "errores": false,
+  "evaluacion": {
+    "montajes": {
+      "bastion-datos": {
+        "fondo": 1084741824,
+        "libre": 62695145472,
+        "no_atribuido": 3481600,
+        "reserva": 15917200000,
+        "umbral": 23379245892
+      },
+      "bastion-raiz": {
+        "fondo": 1073741824,
+        "libre": 2471227392,
+        "no_atribuido": 9179136,
+        "reserva": 663673242,
+        "umbral": 2000888324
+      },
+      "clientes": {
+        "fondo": 1073741824,
+        "libre": 4581416960,
+        "no_atribuido": 131072,
+        "reserva": 916309607,
+        "umbral": 3151314577
+      },
+      "dc1": {
+        "fondo": 2147483204,
+        "libre": 35072815104,
+        "no_atribuido": 14221312,
+        "reserva": 7017407284,
+        "umbral": 9472971212
+      },
+      "sensor1": {
+        "fondo": 12386964465,
+        "libre": 107066171392,
+        "no_atribuido": 54525952,
+        "reserva": 25623970612,
+        "umbral": 94172020015
+      },
+      "srvdmz": {
+        "fondo": 268434297,
+        "libre": 26126483456,
+        "no_atribuido": 638976,
+        "reserva": 5225424487,
+        "umbral": 25773625323
+      }
+    },
+    "ok": true,
+    "razones": []
+  },
+  "eve": {
+    "ancla": true,
+    "asignado": 2499227648,
+    "kernel_drops": 0,
+    "kernel_packets": 52957452,
+    "medida": 1797183246.4597468,
+    "timestamp": "2026-12-13T17:34:04.460243+0000",
+    "uptime": 240572
+  },
+  "fin": 1797183256.0335279,
+  "inicio": 1797183249.297996,
+  "parada": {
+    "fallos": 0,
+    "no_verificados": 0,
+    "parado": "si"
+  },
+  "permisos": {
+    "dc1": {
+      "destino": 0,
+      "jsonl": 0,
+      "parada": 0,
+      "pcap": 0,
+      "recibo": 0,
+      "unidad": 0
+    },
+    "srvdmz": {
+      "parada": 0,
+      "recibo": 0,
+      "unidad": 0
+    }
+  },
+  "rc": 0,
+  "volumen": true
+}
