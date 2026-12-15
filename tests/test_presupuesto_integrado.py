@@ -102,6 +102,45 @@ class Ledger(unittest.TestCase):
   p=self.plan();p["montajes"][0]["partidas"]+=[{"id":"otra","ruta":"/nuevo/a","provision":0,"inicial":0}]
   with self.assertRaises(ValueError):pv.validar(p)
 
+class CrecimientoPresupuesto(unittest.TestCase):
+ def setUp(self):
+  self.mib = 1024**2
+  self.plan = Ledger().plan()
+  self.plan["montajes"][0].update(
+      libre_inicial=4096 * self.mib, max_consumo_bytes_s=self.mib)
+  self.previo = None
+
+ def muestra(self, segundos, libre_mib):
+  epoch = 1000 + segundos
+  actual = {"s": dict(libre=libre_mib * self.mib, epoch=epoch,
+                      dispositivo=1, consumos={"datos": 0})}
+  with patch.object(pv, "medir", return_value=actual):
+   self.previo, decision = pv.ciclo(self.plan, None, self.previo, lambda: epoch)
+  return decision
+
+ def test_rafaga_journal_y_recuperacion(self):
+  self.assertTrue(self.muestra(0, 4096)["ok"])
+  rafaga = self.muestra(15, 4080)
+  self.assertTrue(rafaga["ok"])
+  self.assertEqual(rafaga["montajes"]["s"]["exceso_consumo_bytes"], self.mib)
+  estable = self.muestra(30, 4080)
+  self.assertTrue(estable["ok"])
+  self.assertEqual(estable["montajes"]["s"]["exceso_consumo_bytes"], 0)
+
+ def test_llenado_sostenido_acumula_excesos(self):
+  self.assertTrue(self.muestra(0, 4096)["ok"])
+  self.assertTrue(self.muestra(15, 4071)["ok"])
+  self.assertEqual(self.muestra(30, 4046)["razones"], ["s:crecimiento_excesivo"])
+
+ def test_espacio_insuficiente_durante_rafaga(self):
+  self.assertTrue(self.muestra(0, 830)["ok"])
+  self.assertEqual(self.muestra(15, 814)["razones"], ["s:espacio_insuficiente"])
+
+ def test_perdida_de_seguimiento_durante_rafaga(self):
+  self.assertTrue(self.muestra(0, 4096)["ok"])
+  self.assertEqual(self.muestra(31, 4080)["razones"], ["s:seguimiento_perdido"])
+
+
 class ColectorReal(unittest.TestCase):
  def test_bloques_y_ancla_sin_leer_contenido_al_receptor(self):
   import tempfile,os,hashlib

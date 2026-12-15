@@ -7,6 +7,9 @@ from pathlib import Path
 import shlex
 import time
 
+MAX_RAFAGA_BYTES = 16 * 1024 * 1024
+MAX_RAFAGA_SEGUNDOS = 16
+
 def validar(plan):
     if plan.get("version") != 1 or not plan.get("montajes"):
         raise ValueError("plan_presupuestario_ausente")
@@ -128,6 +131,8 @@ def ciclo(plan,ejecutor,previo,reloj=time.time):
         actual=medir(plan,ejecutor,reloj=reloj,traza=traza)
         ahora=reloj()
         r=evaluar(plan,actual,previo,ahora)
+        for key, montaje in r["montajes"].items():
+            actual[key]["exceso_consumo_bytes"] = montaje.get("exceso_consumo_bytes", 0)
         for x in traza:
             a=actual.get(x["id"])
             t=a.get("epoch") if isinstance(a,dict) else None
@@ -138,6 +143,11 @@ def ciclo(plan,ejecutor,previo,reloj=time.time):
         r=dict(ok=False,razones=["medicion_o_plan_ausente:"+type(exc).__name__])
     r["adquisicion"]=traza
     return actual,r
+
+def exceso_consumo(anterior, libre, segundos, tasa):
+    """Acumula el consumo sobre la tasa sin guardar crédito de periodos ociosos."""
+    consumido = max(0, anterior["libre"] - libre)
+    return max(0, anterior.get("exceso_consumo_bytes", 0) + consumido - tasa * segundos)
 
 def evaluar(plan,actual,previo,ahora):
     validar(plan);razones=[];detalle={}
@@ -177,7 +187,13 @@ def evaluar(plan,actual,previo,ahora):
             if previo and key in previo:
                 ant=previo[key];dt=a["epoch"]-ant["epoch"]
                 if not 0<dt<=plan["max_hueco_s"]:razones.append(key+":seguimiento_perdido")
-                elif ant["libre"]-a["libre"]>m["max_consumo_bytes_s"]*dt:razones.append(key+":crecimiento_excesivo")
+                else:
+                    tasa = m["max_consumo_bytes_s"]
+                    exceso = exceso_consumo(ant, a["libre"], dt, tasa)
+                    detalle[key]["exceso_consumo_bytes"] = exceso
+                    limite = min(MAX_RAFAGA_BYTES, MAX_RAFAGA_SEGUNDOS * tasa)
+                    if exceso > limite:
+                        razones.append(key + ":crecimiento_excesivo")
         except (KeyError,TypeError,ValueError):razones.append(key+":medicion_invalida")
     return dict(ok=not razones,razones=razones,montajes=detalle)
 
