@@ -6,6 +6,7 @@
 # No se debe usar con una ejecución en curso (comprueba que no haya archivador ni generador).
 set -euo pipefail
 TGZ=${1:?tgz}; VER=${2:?commit}
+[[ $VER =~ ^[a-f0-9]{40}$ ]]
 SSH="ssh -n -o BatchMode=yes -o ConnectTimeout=8"
 if $SSH sensor1 "pgrep -f '[a]rchivar_v2.py' >/dev/null" || $SSH clientes "pgrep -f '[c]lientes_lab_v2.py' >/dev/null"; then
   echo "hay una ejecución en curso: no se despliega"; exit 1; fi
@@ -31,14 +32,33 @@ for h in sensor1 clientes; do
   $SSH "$h" "$instalar"
 done
 dns_sha=$(sha256sum "$registrador")
-ssh -o BatchMode=yes dcadmin@10.10.10.20 "bash -ec '
-  cd ~/cyberflow-v2/servidor
-  test ! -e registro_dns_v2.py.antes-$VER
-  tmp=\$(mktemp .registro_dns_v2.XXXXXX)
-  cat > \"\$tmp\"
-  echo \"\${1\}  \$tmp\" | sha256sum --check
-  cp -p -- registro_dns_v2.py registro_dns_v2.py.antes-$VER
-  chmod --reference=registro_dns_v2.py \"\$tmp\"
-  mv -- \"\$tmp\" registro_dns_v2.py
-  sha256sum registro_dns_v2.py
-' despliegue '${dns_sha%% *}'" < "$registrador"
+ssh -o BatchMode=yes dcadmin@10.10.10.20 "python3 -B -c '
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import stat
+import sys
+import tempfile
+
+version, esperado = sys.argv[1:]
+registrador = Path.home() / "cyberflow-v2/servidor/registro_dns_v2.py"
+anterior = registrador.with_name(registrador.name + ".antes-" + version)
+datos = sys.stdin.buffer.read()
+if not datos or hashlib.sha256(datos).hexdigest() != esperado:
+    raise SystemExit("registrador incompleto o distinto")
+with anterior.open("xb") as copia, registrador.open("rb") as original:
+    shutil.copyfileobj(original, copia)
+    os.fsync(copia.fileno())
+shutil.copystat(registrador, anterior)
+fd, temporal = tempfile.mkstemp(prefix=".registro_dns_v2.", dir=registrador.parent)
+try:
+    with os.fdopen(fd, "wb") as salida:
+        salida.write(datos)
+        os.fchmod(salida.fileno(), stat.S_IMODE(registrador.stat().st_mode))
+        os.fsync(salida.fileno())
+    os.replace(temporal, registrador)
+finally:
+    Path(temporal).unlink(missing_ok=True)
+print(hashlib.sha256(registrador.read_bytes()).hexdigest(), registrador)
+' '$VER' '${dns_sha%% *}'" < "$registrador"
