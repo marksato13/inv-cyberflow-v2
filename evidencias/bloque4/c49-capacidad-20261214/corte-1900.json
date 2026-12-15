@@ -1,0 +1,109 @@
+{
+  "recibo": {
+    "rc": 0,
+    "sha": "dbb55bfa7fd791536a6f5fd4cee8aaaa691783bac3df9ede064c6c151cbc7001",
+    "saldos": {
+      "bastion-datos": [
+        60326510592,
+        36943783100,
+        0
+      ],
+      "bastion-raiz": [
+        2451795968,
+        441728508,
+        0
+      ],
+      "clientes": [
+        4480999424,
+        1349663497,
+        0
+      ],
+      "dc1": [
+        34886868992,
+        25439709953,
+        0
+      ],
+      "sensor1": [
+        104317583360,
+        10032431825,
+        0
+      ],
+      "srvdmz": [
+        25752125440,
+        52860540,
+        0
+      ]
+    },
+    "pendientes": [
+      "validación de la versión final",
+      "guardia con acuse vigente",
+      "contrato, exclusión V1 y preflight efectivo"
+    ],
+    "parada": {
+      "controles": {
+        "bastion_candado": "ok",
+        "bastion_procesos": "ok",
+        "clientes_esxi": "ok",
+        "clientes_procesos": "ok",
+        "dc1_registro_dns": "ok",
+        "sensor1_anillo": "ok",
+        "sensor1_codigo": "ok",
+        "sensor1_procesos_v2": "ok",
+        "sensor1_unidad_tcpdump_ring": "ok",
+        "sensor1_v1_servicios": "ok",
+        "srvdmz_tcpdump_v2": "ok"
+      },
+      "rc": 0
+    },
+    "util": 4126875648,
+    "version": "cfd72009c2083f6b0510b49be4c46d4a685135d0",
+    "checks": {
+      "bastion": {
+        "archivos": 28,
+        "ok": true,
+        "python": "3.13.5"
+      },
+      "clientes": {
+        "archivos": 6,
+        "ok": true,
+        "python": "3.12.3"
+      },
+      "dc1": {
+        "archivos": 2,
+        "ok": true,
+        "python": "3.13.5"
+      },
+      "sensor1": {
+        "archivos": 35,
+        "ok": true,
+        "python": "3.12.3"
+      },
+      "srvdmz": {
+        "archivos": 0,
+        "ok": true,
+        "python": "3.12.3"
+      }
+    },
+    "hora": 1797292824.2212863
+  },
+  "respaldo": {
+    "sha256_archivo": "a8e65887e022d825550505b24075597ad06f2eb25fc38a461a71a93bfa9173b7",
+    "sha256_inventario": "69e4869928a71eb4ede7d281a0d39a4a6332d76cd50dd7ea0890672e2bba6588",
+    "sha256_retiro": "4cce59369108c9f7578947bb1f5834bf8608bdd744af17000f4149bba8a92ce4",
+    "bytes_logicos": 172401529,
+    "bytes_fisicos": 172568576,
+    "archivos": 89,
+    "indices": 2,
+    "paquetes": 87,
+    "pre": 25579589632,
+    "post": 25752158208,
+    "inicio": 1797292791.962562,
+    "fin": 1797292791.991833
+  },
+  "base_sensor": {
+    "coste": 4294971392,
+    "libre_previo": 111474274304,
+    "reserva": 25623970612,
+    "verificada": true
+  }
+}

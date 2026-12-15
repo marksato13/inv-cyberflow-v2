@@ -1,0 +1,628 @@
+{
+  "accesos": {
+    "horas": [
+      1797293539.8673563,
+      1797293569.8010187
+    ],
+    "inventario_reconciliado": true,
+    "pf_fuentes_legibles": [
+      2,
+      2
+    ],
+    "recibos": [
+      "c3b67a54ee0c72522a15d7bc76285d4a24e9bdf152fc7827849722c3df6fd276",
+      "bc4b1c0843d39c8acd92d85a78e8bb0f76200a07327d6e01d163b43792c9b322"
+    ],
+    "ref_permisos": [
+      6,
+      3
+    ]
+  },
+  "anterior": "cfd72009c2083f6b0510b49be4c46d4a685135d0",
+  "auxiliares": {
+    "dc1": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713",
+    "srvdmz": "6cb78fadb5e769c5f737c5ee08e1144411b91b45450204bb64fffdafc7613713"
+  },
+  "contador": {
+    "ausencia_preservada": true,
+    "disponible": {
+      "rx_dropped": true,
+      "rx_errors": true,
+      "rx_missed_errors": true,
+      "rx_nohandler": true,
+      "rx_packets": true
+    },
+    "muestra": {
+      "desde_ns": 1797293656920954169,
+      "hasta_ns": 1797293656921570768,
+      "mono_desde_ns": 351109242550603,
+      "mono_hasta_ns": 351109243166922
+    },
+    "ok": true
+  },
+  "control": {
+    "SHA256SUMS": "fff0312aa040602d7b3ba5c5b372ab4910ac81f2ea8508bdc1e119fa18e1f0b2",
+    "inventario.json": "b30e203cc4f8d4b9573ac62f6fb322f16366bc442111d212ab4f7b8c67babf9a",
+    "operador.py": "f79ba061bc817687fb90770cf71025e181d54b1cafdf8a4ab7cc098092439611"
+  },
+  "corte": {
+    "corte": {
+      "estado": "bloqueado",
+      "fin": 1797293555.8656769,
+      "generacion_habilitada": false,
+      "hora": 1797293544.9834516,
+      "instalado": "cbd679725c85a368f4e28f5b5ba6522657d9eadd",
+      "libres": {
+        "bastion-datos": 60318277632,
+        "bastion-raiz": 2451750912,
+        "clientes": 4481224704,
+        "dc1": 34886475776,
+        "sensor1": 104303071232,
+        "srvdmz": 25752297472
+      },
+      "muestra_completa": true,
+      "pago": {
+        "coste": 4294971392,
+        "libre_previo": 111474274304,
+        "reserva": 25623970612,
+        "verificada": true
+      },
+      "parada": {
+        "controles": {
+          "bastion_candado": "ok",
+          "bastion_procesos": "ok",
+          "clientes_esxi": "ok",
+          "clientes_procesos": "ok",
+          "dc1_registro_dns": "ok",
+          "sensor1_anillo": "ok",
+          "sensor1_codigo": "ok",
+          "sensor1_procesos_v2": "ok",
+          "sensor1_unidad_tcpdump_ring": "ok",
+          "sensor1_v1_servicios": "ok",
+          "srvdmz_tcpdump_v2": "ok"
+        },
+        "rc": 0
+      },
+      "pendientes": [
+        "validación de la versión final",
+        "guardia con acuse vigente",
+        "contrato, exclusión V1 y preflight efectivo"
+      ],
+      "programa": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c",
+      "registro": "activa",
+      "saldos": {
+        "bastion-datos": {
+          "deficit": 0,
+          "libre": 60318277632,
+          "margen": 36935550140,
+          "minimo": 23382727492,
+          "pagado": 0,
+          "provision": 7465527492,
+          "reserva": 15917200000
+        },
+        "bastion-raiz": {
+          "deficit": 0,
+          "libre": 2451750912,
+          "margen": 441683452,
+          "minimo": 2010067460,
+          "pagado": 0,
+          "provision": 1346394218,
+          "reserva": 663673242
+        },
+        "clientes": {
+          "deficit": 0,
+          "libre": 4481224704,
+          "margen": 1349843721,
+          "minimo": 2793920053,
+          "pagado": 0,
+          "provision": 2235136042,
+          "reserva": 896244941
+        },
+        "dc1": {
+          "deficit": 0,
+          "libre": 34886475776,
+          "margen": 25439395380,
+          "minimo": 3469785240,
+          "pagado": 0,
+          "provision": 2469785240,
+          "reserva": 6977295156
+        },
+        "sensor1": {
+          "deficit": 0,
+          "libre": 104303071232,
+          "margen": 10017919697,
+          "minimo": 94285151535,
+          "pagado": 4294971392,
+          "provision": 68661180923,
+          "reserva": 25623970612
+        },
+        "srvdmz": {
+          "deficit": 0,
+          "libre": 25752297472,
+          "margen": 52998165,
+          "minimo": 25686049765,
+          "pagado": 0,
+          "provision": 20548839812,
+          "reserva": 5150459495
+        }
+      },
+      "util": 4126875648,
+      "verificaciones": {
+        "bastion": {
+          "archivos": 29,
+          "ok": true,
+          "python": "3.13.5"
+        },
+        "clientes": {
+          "archivos": 6,
+          "ok": true,
+          "python": "3.12.3"
+        },
+        "dc1": {
+          "archivos": 2,
+          "ok": true,
+          "python": "3.13.5"
+        },
+        "sensor1": {
+          "archivos": 35,
+          "ok": true,
+          "python": "3.12.3"
+        },
+        "srvdmz": {
+          "archivos": 0,
+          "ok": true,
+          "python": "3.12.3"
+        }
+      }
+    },
+    "rc": 0,
+    "sha": "f18bda57d419661f7ef212682fe6bc9b4ec360907decdcc94c5bdcf3c6996e2f"
+  },
+  "ensayo": [
+    {
+      "epoch": 1797293706.7939577,
+      "ok": false,
+      "pruebas": [
+        "test_vigia_cierra_en_sesion_sin_terminal",
+        "test_perdida_de_canal_conserva_consultas",
+        "test_no_repetir_si_falta_recibo",
+        "test_nic_incompleta_sin_imputar_cero",
+        "test_limites_y_no_finitos"
+      ],
+      "rc": 1,
+      "sha": "7b057769c42f42a91138bae364b3d99f997d7dad0ac368b014b9e2c352438f84"
+    },
+    {
+      "epoch": 1797293728.0857933,
+      "ok": false,
+      "pruebas": [
+        "test_vigia_cierra_en_sesion_sin_terminal",
+        "test_perdida_de_canal_conserva_consultas",
+        "test_no_repetir_si_falta_recibo",
+        "test_nic_incompleta_sin_imputar_cero",
+        "test_limites_y_no_finitos"
+      ],
+      "rc": 1,
+      "sha": "6c3d6a2e99605a1d002d31bfe7f54dab635172d75421da88d8a64c8873222350"
+    },
+    {
+      "epoch": 1797293808.2781606,
+      "ok": true,
+      "pruebas": [
+        "test_vigia_cierra_en_sesion_sin_terminal",
+        "test_perdida_de_canal_conserva_consultas",
+        "test_no_repetir_si_falta_recibo",
+        "test_nic_incompleta_sin_imputar_cero",
+        "test_limites_y_no_finitos"
+      ],
+      "rc": 0,
+      "sha": "ed1f2ffe00bb05bd215a538a50626e9fa16a9e4976c839073c42e0b4e229ae45"
+    }
+  ],
+  "fuera_inventario": {
+    "operacion/auditar_serie_ntp_c10.py": "5d60ea16b94df649ff7f6bdbb186b818302fd7b1dffc3fd9718ca7319e61b0f6",
+    "operacion/diagnostico_ntp.py": "584630c82ea0a119cf9ecf62a12a332ff8a9732f0f6b96623dc40e1936aa1d7d",
+    "operacion/observacion_intervalos.py": "ef9fdae904358b70dae10bb4651d717028c0b475205ef5fc6dcc87408dae95d6",
+    "operacion/regla_temporal_prospectiva.py": "958dc5ad787db8950cae5b308fb7326d402f1812cae0b7e25a39bf5668e9683d"
+  },
+  "instalacion": {
+    "bastion": {
+      "cambios": {
+        "VERSION-C13": {
+          "antes": {
+            "modo": "0o644",
+            "sha": "64f22eca0040fc236a457d1dfee8ce8ea9013549598c22d532a255a80a392e9f"
+          },
+          "despues": {
+            "modo": "0o644",
+            "sha": "adc6ac73f72fba0286388aeda0373240011b43902897b62177a87288ab8c5ca5"
+          },
+          "identidad": true,
+          "respaldo": {
+            "modo": "0o644",
+            "sha": "64f22eca0040fc236a457d1dfee8ce8ea9013549598c22d532a255a80a392e9f"
+          }
+        },
+        "operacion/atencion_aborto.py": {
+          "antes": null,
+          "despues": {
+            "modo": "0o644",
+            "sha": "192bfaace47dc8e8e08a6663ab56e864a5eccb4543b70c44daaed3d1c2fa17ec"
+          },
+          "identidad": true,
+          "respaldo": null
+        },
+        "operacion/cerrar_v2.sh": {
+          "antes": {
+            "modo": "0o644",
+            "sha": "1ca3ffec6e2e68df6029417532491e5686ac5eab6d44139932489b439430c95a"
+          },
+          "despues": {
+            "modo": "0o644",
+            "sha": "6beb8e65d018aa85bd3a615641b6b480977822616a520c79af8d351fc08c0e03"
+          },
+          "identidad": true,
+          "respaldo": {
+            "modo": "0o644",
+            "sha": "1ca3ffec6e2e68df6029417532491e5686ac5eab6d44139932489b439430c95a"
+          }
+        },
+        "operacion/lanzar_v2.sh": {
+          "antes": {
+            "modo": "0o644",
+            "sha": "261559c544ed4a650c69ee1f01703a836395f34def0a3233001c5c74133c4e2a"
+          },
+          "despues": {
+            "modo": "0o644",
+            "sha": "f0bf2309a5c00c2802d855335ed8c94ba7d720a793bdc10fc10e243e94bda9a7"
+          },
+          "identidad": true,
+          "respaldo": {
+            "modo": "0o644",
+            "sha": "261559c544ed4a650c69ee1f01703a836395f34def0a3233001c5c74133c4e2a"
+          }
+        },
+        "operacion/presupuesto_vivo.py": {
+          "antes": {
+            "modo": "0o644",
+            "sha": "251b3f0463fc8afb9b86d71c479c57ddaeec9910fb6a27ff46897f722f86ff52"
+          },
+          "despues": {
+            "modo": "0o644",
+            "sha": "e4b6a948ac02c0ac2fad402b22f0ca9e20d961a5ab5c183e9611ed7cef75f6d1"
+          },
+          "identidad": true,
+          "respaldo": {
+            "modo": "0o644",
+            "sha": "251b3f0463fc8afb9b86d71c479c57ddaeec9910fb6a27ff46897f722f86ff52"
+          }
+        },
+        "operacion/vigia_v2.py": {
+          "antes": {
+            "modo": "0o644",
+            "sha": "ee27fe8e1ee549cc343bc6461ff46637354b9a216261738df669384a937b6dc0"
+          },
+          "despues": {
+            "modo": "0o644",
+            "sha": "d40b5ae5cee961ba6542b9b1a567b6b02cccd4ba4e9c61a901ef558d1e401943"
+          },
+          "identidad": true,
+          "respaldo": {
+            "modo": "0o644",
+            "sha": "ee27fe8e1ee549cc343bc6461ff46637354b9a216261738df669384a937b6dc0"
+          }
+        }
+      },
+      "fin": 1797293502.483239,
+      "inicio": 1797293470.5420337,
+      "rc": 0
+    },
+    "sensor1": {
+      "cambios": {
+        "VERSION-C13": {
+          "antes": {
+            "modo": "0o644",
+            "sha": "64f22eca0040fc236a457d1dfee8ce8ea9013549598c22d532a255a80a392e9f"
+          },
+          "despues": {
+            "modo": "0o644",
+            "sha": "adc6ac73f72fba0286388aeda0373240011b43902897b62177a87288ab8c5ca5"
+          },
+          "identidad": true,
+          "respaldo": {
+            "modo": "0o644",
+            "sha": "64f22eca0040fc236a457d1dfee8ce8ea9013549598c22d532a255a80a392e9f"
+          }
+        },
+        "captura/archivar_v2.py": {
+          "antes": {
+            "modo": "0o664",
+            "sha": "acb0792945e851bf21e8d085e07f1511e992b71be76180739e4e7033aa5bf4fc"
+          },
+          "despues": {
+            "modo": "0o664",
+            "sha": "56adf92db760575765f7cf6a7d48007a00a76deaa6681e57e992888347f48611"
+          },
+          "identidad": true,
+          "respaldo": {
+            "modo": "0o664",
+            "sha": "acb0792945e851bf21e8d085e07f1511e992b71be76180739e4e7033aa5bf4fc"
+          }
+        }
+      },
+      "fin": 1797293499.3346965,
+      "inicio": 1797293467.2543595,
+      "rc": 0
+    }
+  },
+  "inventario": {
+    "bastion": {
+      "VERSION-C13": "adc6ac73f72fba0286388aeda0373240011b43902897b62177a87288ab8c5ca5",
+      "operacion/aislamiento_c13.py": "3d31ba0a5b585eea7737c998c501280fdca790b669b22934ce72f05eda72f589",
+      "operacion/analizar_sondeo.py": "77d745b085f6302bbbafd4da0138ed340c61188f0a83a8bffe15987fc9095746",
+      "operacion/atencion_aborto.py": "192bfaace47dc8e8e08a6663ab56e864a5eccb4543b70c44daaed3d1c2fa17ec",
+      "operacion/c13_operativo.py": "3dc7dc27ac54cf2c0f8299446425c1a25104bd36a1862106838528fbcfb99c2d",
+      "operacion/cerrar_v2.sh": "6beb8e65d018aa85bd3a615641b6b480977822616a520c79af8d351fc08c0e03",
+      "operacion/comprimir_cierre.py": "103b9eb02682d8c2fc392edfc5578ec15bc98db4c9a0a8160967a2af54af52ee",
+      "operacion/contadores_lab.sh": "9702db7bbdf0ff2a7e8f45c69eb3ebcba50754ac1ae79bafdbff39a81ff1c9f6",
+      "operacion/control_temporal_c10.py": "a438b4198a8873babe0d8aff528ce6c880f687950c98e69658afb3a3186aefdc",
+      "operacion/criterios_prolongados.py": "a2d184e69f5350a806b956c442244ed4700177642fa2c15bafd725440377ef1d",
+      "operacion/exclusion_v1.py": "dce3bfc73821f3df3c7f5e222c01cbcd1969b67bb925b3ac3256f6cd0ac39d55",
+      "operacion/fases_v2.py": "61db7e94fda46a741e03e11fcc027ae4caa0bf8aed6dd833e3dfe9635991ab0b",
+      "operacion/fuente_sombra_c13.py": "b216f2c146265f26a826e18f0719092557fb97ac8b2dc6e72194112e5cdb2945",
+      "operacion/guardia_cierre.py": "4e46e83c5a353b077c66f5280a16e111caa1412325fc068da549dbd8eb8c1679",
+      "operacion/lanzar_v2.sh": "f0bf2309a5c00c2802d855335ed8c94ba7d720a793bdc10fc10e243e94bda9a7",
+      "operacion/plan_cierre.py": "2ab4f5a570d13c172721e5ecf6c9b6b182be6a9f2498f386141ce9fa59ee51de",
+      "operacion/preflight_lab.sh": "6c820992bc41e0f0854711ab6c42779f316f8e97261a195818f615e540bca2ad",
+      "operacion/presupuesto_vivo.py": "e4b6a948ac02c0ac2fad402b22f0ca9e20d961a5ab5c183e9611ed7cef75f6d1",
+      "operacion/recibo_unidad_v10.py": "315aaad26264e8f3b2c977b5b9b9f6729fbf16c1c59d50d1bed49d5007685ed7",
+      "operacion/revisar_criterios.py": "923c2517238b878f9d633ea00bf44350d724f1f3b75d4bb4e1569f397bc09cec",
+      "operacion/revision_c13.py": "0b241f127d5be8ca6b36be1809a427a92085f6c2184ae97fe2a94fdf716ca699",
+      "operacion/sondeo_span.py": "7da91fe00d19c87a7f91418faa215ed01a306e6165f55c3d1396f4a517ba5b53",
+      "operacion/suricata_stats.py": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a",
+      "operacion/transferir.py": "9996eafb31183fe7f4b774163fe8139ad39c588f66cfc185ec83451d3cdf8028",
+      "operacion/vigia_v2.py": "d40b5ae5cee961ba6542b9b1a567b6b02cccd4ba4e9c61a901ef558d1e401943",
+      "operacion/vigilar_cierre_v10.py": "252b6cca11296a9ffb7747cccfd6588c88d9afdb02eabf4cebf2b06a50be3d7b",
+      "operacion/vigilar_referencias.py": "d6d45bbd846b8937a990b002e77a8907fa85a12fe2368f0f65c165823f36cf83",
+      "operacion/volumen_datos.py": "85d6bdfe5ce0e370287d342ed3b49aea995a01daf186c50f8640acb15a5d52b8",
+      "programas/captura-49h.json": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c"
+    },
+    "clientes": {
+      "generador/clientes_lab_v2.py": "4e54513d195f4289854b2d2cdba591a9db6a1ae596d2d7f8e31154638ae4448d",
+      "generador/programa.py": "4c86bdda6203d181d83b052a755f37b781e14ac7ffdb53b98e84b65cea013b2e",
+      "generador/transacciones.py": "7eef88868e5e407bd1e65e4ceba319324253888eeb90013edae90708ba8e36a1",
+      "operacion/contencion_v2.py": "dfb1fd95c560ec73283473bde403838e5852c2454edef3a6007ce52cd4feb192",
+      "operacion/v2ctl.py": "c1e3adccdf76da026de6add0b2f56b60d83c40182874fb2c404decb064c4a64f",
+      "programas/captura-49h.json": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c"
+    },
+    "dc1": {
+      "programas/captura-49h.json": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c",
+      "servidor/registro_dns_v2.py": "f4d17e4d01b5d81344785192c3c5632184a77d9b56a1a37d742a21f450c4c116"
+    },
+    "sensor1": {
+      "VERSION-C13": "adc6ac73f72fba0286388aeda0373240011b43902897b62177a87288ab8c5ca5",
+      "captura/archivar_v2.py": "56adf92db760575765f7cf6a7d48007a00a76deaa6681e57e992888347f48611",
+      "captura/cobertura_v2.py": "31578fa5b6f36b3e403b72db96b1cecf133928cdb5e1a65a91bfa840169fe3bb",
+      "captura/comparar_extremo.py": "75a0974f0d389e0a72385064e419edd4484fb7e7522b1a466bd6292ea80d3b4d",
+      "captura/contraste_dns.py": "91b3d26d34e45e6fa10af6d37f55d6eba54f792c49e35b3fe29f67d00e31fa4b",
+      "captura/copias_espejo.py": "8536d55720291f1d97e163c6f444b1ead8bee83bf3025a46e43b2a95488a9581",
+      "captura/lector_pcap.py": "af7db908b645608598d11a621d8235493caf785d30c528471f80eb6d6b2eab17",
+      "captura/particiones_espejo.py": "a67bb24c7625e25f84798ee4cca399926919bdbdc2d8ce499cf0b2198a824990",
+      "captura/particiones_extremo.py": "8b6391d3bd35448822acfdf8b46929448844bc164455746650c4410d7fa320e0",
+      "extraccion/deduplicar_v2.py": "6ec71ab60e8604605436d5ea73ffcd0e41f1246dcd93b4adf72f523168d04b2d",
+      "extraccion/extraer_v2.py": "19bddbfde0cfb840cf79930781add8c3ebf25acc7bcf759230da86383dc07ed6",
+      "extraccion/metadatos_v2.py": "8d246606ee5dbab97bda971d63a01015d41c08eec17433173e6ee00eb8922ec3",
+      "extraccion/verificar_v2.py": "942548bebf5c29a99e5662eeb5edaeb90f694d572cad657bfae50950d24dd2be",
+      "operacion/aislamiento_c13.py": "3d31ba0a5b585eea7737c998c501280fdca790b669b22934ce72f05eda72f589",
+      "operacion/c13_operativo.py": "3dc7dc27ac54cf2c0f8299446425c1a25104bd36a1862106838528fbcfb99c2d",
+      "operacion/cierre-analisis.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+      "operacion/cierre-temporales.lock": "aa733d658241bf0f7945e5a7f95e9cba6ba14861e675cb1c28845c932c02e334",
+      "operacion/conciliar_v2.py": "c5aa7822294e6956fc54590f4df110fa801a14a8662f4d92423da5dd866d9e74",
+      "operacion/contencion_v2.py": "dfb1fd95c560ec73283473bde403838e5852c2454edef3a6007ce52cd4feb192",
+      "operacion/cotejo_acotado.py": "0e7b01f3772ec479574ef16db881ac99e6de45ff49f53897de61841973886e30",
+      "operacion/criterios_prolongados.py": "a2d184e69f5350a806b956c442244ed4700177642fa2c15bafd725440377ef1d",
+      "operacion/estado_global.py": "4555f76bd14025584afa7738990be4f557412bcb5dff4a1f7e0a62ea2eb2aae3",
+      "operacion/evaluar_piloto.py": "6faafb74f6bbaae643f9f1f29d82f058b0f5e744ff24f59578ecc03fd6d6b9ab",
+      "operacion/exclusion_v1.py": "dce3bfc73821f3df3c7f5e222c01cbcd1969b67bb925b3ac3256f6cd0ac39d55",
+      "operacion/fases_v2.py": "61db7e94fda46a741e03e11fcc027ae4caa0bf8aed6dd833e3dfe9635991ab0b",
+      "operacion/fuente_sombra_c13.py": "b216f2c146265f26a826e18f0719092557fb97ac8b2dc6e72194112e5cdb2945",
+      "operacion/guardia_cierre.py": "4e46e83c5a353b077c66f5280a16e111caa1412325fc068da549dbd8eb8c1679",
+      "operacion/plan_cierre.py": "2ab4f5a570d13c172721e5ecf6c9b6b182be6a9f2498f386141ce9fa59ee51de",
+      "operacion/revisar_criterios.py": "923c2517238b878f9d633ea00bf44350d724f1f3b75d4bb4e1569f397bc09cec",
+      "operacion/revision_c13.py": "0b241f127d5be8ca6b36be1809a427a92085f6c2184ae97fe2a94fdf716ca699",
+      "operacion/suricata_stats.py": "dd8384c26211987d948ecfb8938c903a4eb167e872146ddbcb392b1ba0814d3a",
+      "operacion/ventanas_sonda.py": "3589d7e95f635896502ca1145a18017908695ef952a1fef61bf00b9277cc03b1",
+      "origen_v1/scripts/features/extract_multilayer_v2.py": "7130edae65afefa2fd82a9314e20194adec684f4b2c3c35c2337880d8e636ccb",
+      "origen_v1/scripts/features/extract_multilayer_v3.py": "5adbfbf4845554430a3e8b5a4c00eb1e45c2216cae73532da73d9d3f4898fa7f",
+      "programas/captura-49h.json": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c"
+    },
+    "srvdmz": {}
+  },
+  "tecnica": {
+    "archivos": {
+      "datos.json": "9510c03e0d6738f093d67ee11530824bc83f543bc9e2f1f814fcaf7ecfa48b11",
+      "evaluacion.json": "208165cbfa607a388c87a5441ab62efca6d095e0fe642cb4f5c70d80fe54a838",
+      "lecturas.json": "4d35eb57282fa9084bf283933287d8c88e1b13123cc52d33947cf891ff3edde1",
+      "plantilla.json": "5dad85b33995641ac74d8e90a22e846d3534cffd6904878b924ffd2a7c04c5be"
+    },
+    "autoriza": false,
+    "cortador": "5cc308e701209040803b744abdb4383140c5c98ed7f007f427e66384cf88e594",
+    "evaluacion": {
+      "adquisicion": [
+        {
+          "edad_s": 1.1078829765319824,
+          "epoch": 1797293659.980881,
+          "estado": "vigente",
+          "evaluacion": 1797293661.088764,
+          "fin": 1797293659.978937,
+          "id": "sensor1",
+          "inicio": 1797293659.6033702,
+          "mono_fin_ns": 351366231821693,
+          "mono_inicio_ns": 351365856262207
+        },
+        {
+          "edad_s": 0.7265410423278809,
+          "epoch": 1797293660.362223,
+          "estado": "vigente",
+          "evaluacion": 1797293661.088764,
+          "fin": 1797293660.3694682,
+          "id": "srvdmz",
+          "inicio": 1797293659.9790006,
+          "mono_fin_ns": 351366622352875,
+          "mono_inicio_ns": 351366231883363
+        },
+        {
+          "edad_s": 0.5081031322479248,
+          "epoch": 1797293660.5806608,
+          "estado": "vigente",
+          "evaluacion": 1797293661.088764,
+          "fin": 1797293660.5779786,
+          "id": "dc1",
+          "inicio": 1797293660.3695254,
+          "mono_fin_ns": 351366830862495,
+          "mono_inicio_ns": 351366622408021
+        },
+        {
+          "edad_s": 0.09700155258178711,
+          "epoch": 1797293660.9917624,
+          "estado": "vigente",
+          "evaluacion": 1797293661.088764,
+          "fin": 1797293660.9890234,
+          "id": "clientes",
+          "inicio": 1797293660.5780277,
+          "mono_fin_ns": 351367241908019,
+          "mono_inicio_ns": 351366830910192
+        },
+        {
+          "edad_s": 0.055687665939331055,
+          "epoch": 1797293661.0330763,
+          "estado": "vigente",
+          "evaluacion": 1797293661.088764,
+          "fin": 1797293661.0398865,
+          "id": "bastion-datos",
+          "inicio": 1797293660.9890854,
+          "mono_fin_ns": 351367292771354,
+          "mono_inicio_ns": 351367241968267
+        },
+        {
+          "edad_s": 0.0068056583404541016,
+          "epoch": 1797293661.0819583,
+          "estado": "vigente",
+          "evaluacion": 1797293661.088764,
+          "fin": 1797293661.0887513,
+          "id": "bastion-raiz",
+          "inicio": 1797293661.0399227,
+          "mono_fin_ns": 351367341635662,
+          "mono_inicio_ns": 351367292804930
+        }
+      ],
+      "montajes": {
+        "bastion-datos": {
+          "fondo": 1084741824,
+          "libre": 60317220864,
+          "no_atribuido": 36864,
+          "reserva": 15917200000,
+          "umbral": 23382690628
+        },
+        "bastion-raiz": {
+          "fondo": 1073741824,
+          "libre": 2451750912,
+          "no_atribuido": 0,
+          "reserva": 663673242,
+          "umbral": 2010067460
+        },
+        "clientes": {
+          "fondo": 1073741824,
+          "libre": 4481212416,
+          "no_atribuido": 0,
+          "reserva": 896242484,
+          "umbral": 3131378526
+        },
+        "dc1": {
+          "fondo": 2147483204,
+          "libre": 34886402048,
+          "no_atribuido": 4096,
+          "reserva": 6977281229,
+          "umbral": 9447062373
+        },
+        "sensor1": {
+          "fondo": 12386964465,
+          "libre": 104296984576,
+          "no_atribuido": 2882314240,
+          "reserva": 25623970612,
+          "umbral": 91402833199
+        },
+        "srvdmz": {
+          "fondo": 268434297,
+          "libre": 25752281088,
+          "no_atribuido": 0,
+          "reserva": 5150456218,
+          "umbral": 25699296030
+        }
+      },
+      "ok": true,
+      "razones": []
+    },
+    "fin": 1797293661.0911531,
+    "inicio": 1797293657.0079148,
+    "ok": true,
+    "saldos": {
+      "bastion-datos": {
+        "deficit": 0,
+        "libre": 60317257728,
+        "margen": 36934530236,
+        "minimo": 23382727492,
+        "pagado": 0,
+        "provision": 7465527492,
+        "reserva": 15917200000
+      },
+      "bastion-raiz": {
+        "deficit": 0,
+        "libre": 2451750912,
+        "margen": 441683452,
+        "minimo": 2010067460,
+        "pagado": 0,
+        "provision": 1346394218,
+        "reserva": 663673242
+      },
+      "clientes": {
+        "deficit": 0,
+        "libre": 4481212416,
+        "margen": 1349833890,
+        "minimo": 2793920053,
+        "pagado": 0,
+        "provision": 2235136042,
+        "reserva": 896242484
+      },
+      "dc1": {
+        "deficit": 0,
+        "libre": 34886406144,
+        "margen": 25439339675,
+        "minimo": 3469785240,
+        "pagado": 0,
+        "provision": 2469785240,
+        "reserva": 6977281229
+      },
+      "sensor1": {
+        "deficit": 0,
+        "libre": 104297218048,
+        "margen": 10012066513,
+        "minimo": 94285151535,
+        "pagado": 4294971392,
+        "provision": 68661180923,
+        "reserva": 25623970612
+      },
+      "srvdmz": {
+        "deficit": 0,
+        "libre": 25752281088,
+        "margen": 52985058,
+        "minimo": 25686049765,
+        "pagado": 0,
+        "provision": 20548839812,
+        "reserva": 5150456218
+      }
+    },
+    "version": "cbd679725c85a368f4e28f5b5ba6522657d9eadd"
+  },
+  "version": "cbd679725c85a368f4e28f5b5ba6522657d9eadd"
+}

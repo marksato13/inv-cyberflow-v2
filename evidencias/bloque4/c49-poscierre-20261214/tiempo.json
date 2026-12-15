@@ -1,0 +1,180 @@
+{
+  "bastion": {
+    "rc": 0,
+    "rol": "bastion",
+    "servicios": {
+      "chrony": {
+        "advertencia": false,
+        "rc": 0,
+        "registros": []
+      }
+    },
+    "sync": [
+      "NTP=yes",
+      "NTPSynchronized=yes"
+    ],
+    "t": 1797256114.7212856
+  },
+  "clientes": {
+    "rc": 0,
+    "rol": "clientes",
+    "servicios": {
+      "systemd-timesyncd": {
+        "advertencia": false,
+        "rc": 0,
+        "registros": []
+      }
+    },
+    "sesiones": {
+      "advertencia": false,
+      "rc": 0,
+      "registros": [
+        [
+          1797246907957686,
+          304455344515,
+          "autenticacion"
+        ],
+        [
+          1797246907961879,
+          304455348708,
+          "apertura"
+        ],
+        [
+          1797246908644246,
+          304456031075,
+          "cierre"
+        ],
+        [
+          1797246909200366,
+          304456587195,
+          "autenticacion"
+        ],
+        [
+          1797246909203625,
+          304456590454,
+          "apertura"
+        ],
+        [
+          1797246909429692,
+          304456816521,
+          "cierre"
+        ],
+        [
+          1797246909967631,
+          304457354460,
+          "autenticacion"
+        ],
+        [
+          1797246909970230,
+          304457357058,
+          "apertura"
+        ],
+        [
+          1797246910092119,
+          304457478948,
+          "cierre"
+        ],
+        [
+          1797246922453771,
+          304469840600,
+          "autenticacion"
+        ],
+        [
+          1797246922456229,
+          304469843057,
+          "apertura"
+        ],
+        [
+          1797246922641206,
+          304470028034,
+          "cierre"
+        ],
+        [
+          1797246922850573,
+          304470237402,
+          "autenticacion"
+        ],
+        [
+          1797246922853241,
+          304470240069,
+          "apertura"
+        ],
+        [
+          1797246925300058,
+          304472686887,
+          "autenticacion"
+        ],
+        [
+          1797246925303207,
+          304472690036,
+          "apertura"
+        ],
+        [
+          1797246925538326,
+          304472925155,
+          "cierre"
+        ]
+      ]
+    },
+    "sync": [
+      "NTP=yes",
+      "NTPSynchronized=yes"
+    ],
+    "t": 1797256112.1312876
+  },
+  "consulta_reloj": [
+    1797246000,
+    1797247500
+  ],
+  "consulta_ssh": [
+    1797246900,
+    1797246926
+  ],
+  "id": "V2-C49-20261214T031952Z",
+  "marcas": {
+    "PERMISO_CAPTURA": {
+      "mtime_ns": 1797246910089896580,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "motivo-parada.txt": {
+      "mtime_ns": 1797246923057978284,
+      "sha256": "6575b8e75b5c9a7e92b534bd15e2bec683c4737da8086d0b1cd7615367c8e8d2"
+    },
+    "relojes-fin.json": {
+      "Delay": "463us",
+      "Frequency": "+5,910ppm",
+      "Jitter": "1.504ms",
+      "NTPSynchronized": "yes",
+      "Offset": "+239us",
+      "Root distance": "43.471ms",
+      "campos": [
+        "monotonic",
+        "seguimiento_ntp",
+        "timedatectl_show",
+        "utc"
+      ],
+      "monotonic": 304471.950098598,
+      "mtime_ns": 1797246924645988283,
+      "sha256": "f6928ba45e082da412bbffdb30465d2664328e653574d13a340344e7136fd61b",
+      "utc": "2026-12-14T11:15:24.563250Z"
+    },
+    "relojes-inicio.json": {
+      "Delay": "641us",
+      "Frequency": "+4,271ppm",
+      "Jitter": "1.633ms",
+      "NTPSynchronized": "yes",
+      "Offset": "-3.993ms",
+      "Root distance": "164.214ms",
+      "campos": [
+        "monotonic",
+        "seguimiento_ntp",
+        "timedatectl_show",
+        "utc"
+      ],
+      "monotonic": 276258.202986742,
+      "mtime_ns": 1797218710823767290,
+      "sha256": "d657d248689b7f172d2e0190df74d9bf0304bd26ed9b5f147d288dcac1c31203",
+      "utc": "2026-12-14T03:25:10.816136Z"
+    }
+  }
+}

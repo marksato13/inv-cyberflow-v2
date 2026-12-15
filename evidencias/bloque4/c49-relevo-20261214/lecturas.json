@@ -1,0 +1,131 @@
+{
+  "estado": "bloqueado",
+  "fin": 1797291843.6246014,
+  "generacion_habilitada": false,
+  "hora": 1797291830.8290539,
+  "instalado": "cfd72009c2083f6b0510b49be4c46d4a685135d0",
+  "libres": {
+    "bastion-datos": 60522299392,
+    "bastion-raiz": 2451853312,
+    "clientes": 4481044480,
+    "dc1": 34887417856,
+    "sensor1": 103924379648,
+    "srvdmz": 25579675648
+  },
+  "mandato": "MARK-C49-001/RELEVO-UNICO-20261214",
+  "muestra_completa": true,
+  "pago": {
+    "coste": 4294971392,
+    "libre_previo": 111474274304,
+    "reserva": 25623970612,
+    "verificada": true
+  },
+  "parada": {
+    "controles": {
+      "bastion_candado": "ok",
+      "bastion_procesos": "ok",
+      "clientes_esxi": "ok",
+      "clientes_procesos": "ok",
+      "dc1_registro_dns": "ok",
+      "sensor1_anillo": "ok",
+      "sensor1_codigo": "ok",
+      "sensor1_procesos_v2": "ok",
+      "sensor1_unidad_tcpdump_ring": "ok",
+      "sensor1_v1_servicios": "ok",
+      "srvdmz_tcpdump_v2": "ok"
+    },
+    "rc": 0
+  },
+  "pendientes": [
+    "capacidad de srvdmz",
+    "validación de la versión final",
+    "guardia con acuse vigente",
+    "contrato, exclusión V1 y preflight efectivo"
+  ],
+  "programa": "3fc7b0331f9b0d89ce0ad2c00e305ad944739a262715d5600cda5c186016652c",
+  "registro": "activa",
+  "saldos": {
+    "bastion-datos": {
+      "deficit": 0,
+      "libre": 60522299392,
+      "margen": 37139571900,
+      "minimo": 23382727492,
+      "pagado": 0,
+      "provision": 7465527492,
+      "reserva": 15917200000
+    },
+    "bastion-raiz": {
+      "deficit": 0,
+      "libre": 2451853312,
+      "margen": 441785852,
+      "minimo": 2010067460,
+      "pagado": 0,
+      "provision": 1346394218,
+      "reserva": 663673242
+    },
+    "clientes": {
+      "deficit": 0,
+      "libre": 4481044480,
+      "margen": 1349699542,
+      "minimo": 2793920053,
+      "pagado": 0,
+      "provision": 2235136042,
+      "reserva": 896208896
+    },
+    "dc1": {
+      "deficit": 0,
+      "libre": 34887417856,
+      "margen": 25440149044,
+      "minimo": 3469785240,
+      "pagado": 0,
+      "provision": 2469785240,
+      "reserva": 6977483572
+    },
+    "sensor1": {
+      "deficit": 0,
+      "libre": 103924379648,
+      "margen": 9639228113,
+      "minimo": 94285151535,
+      "pagado": 4294971392,
+      "provision": 68661180923,
+      "reserva": 25623970612
+    },
+    "srvdmz": {
+      "deficit": 106374117,
+      "libre": 25579675648,
+      "margen": -85099294,
+      "minimo": 25686049765,
+      "pagado": 0,
+      "provision": 20548839812,
+      "reserva": 5115935130
+    }
+  },
+  "util": 4126875648,
+  "verificaciones": {
+    "bastion": {
+      "archivos": 28,
+      "ok": true,
+      "python": "3.13.5"
+    },
+    "clientes": {
+      "archivos": 6,
+      "ok": true,
+      "python": "3.12.3"
+    },
+    "dc1": {
+      "archivos": 2,
+      "ok": true,
+      "python": "3.13.5"
+    },
+    "sensor1": {
+      "archivos": 35,
+      "ok": true,
+      "python": "3.12.3"
+    },
+    "srvdmz": {
+      "archivos": 0,
+      "ok": true,
+      "python": "3.12.3"
+    }
+  }
+}

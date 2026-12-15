@@ -1,0 +1,170 @@
+{
+  "adelanto_pcap_s": 33.563416,
+  "antes": {
+    "cdp": 2,
+    "otras": 15169,
+    "pvst": 476
+  },
+  "cola_fuera_pcap_s": 6.113333,
+  "delta": {
+    "nic_rx_bytes": 2660709991,
+    "nic_rx_dropped": 399661,
+    "nic_rx_errors": 0,
+    "nic_rx_missed_errors": 0,
+    "nic_rx_packets": 14893815,
+    "softnet_dropped_total": 0
+  },
+  "despues": {},
+  "dictamen": {
+    "global": "no_aprobada",
+    "motivos": [
+      "fin_no_acreditado"
+    ]
+  },
+  "diferencia_drops": 84,
+  "diferencia_paquetes": 3326,
+  "en_ventana": {
+    "cdp": 1053,
+    "otras": 14490912,
+    "pvst": 398524
+  },
+  "id": "V2-C49-20261214T031952Z",
+  "saldo_custodia": 38892184764,
+  "segmentos": 5674,
+  "snap_en_ventana": 399577,
+  "suricata_con_extremos": {
+    "delta_kernel_drops": 0,
+    "delta_kernel_drops_ampliado": 0,
+    "delta_kernel_drops_atribuible": 0,
+    "delta_kernel_packets": 14913074,
+    "errors": [
+      0,
+      0
+    ],
+    "estado": "presente",
+    "eventos": 3570,
+    "eventos_usados": 3566,
+    "falta_evidencia": [],
+    "hueco_maximo_admitido_s": 16,
+    "hueco_maximo_s": 8.004,
+    "intervalo_stats_s": 8,
+    "intervalos_con_perdida": [],
+    "kernel_drops": [
+      0,
+      0
+    ],
+    "kernel_packets": [
+      58503098,
+      73416172
+    ],
+    "muestra_antes_s": 7.782,
+    "muestra_despues_s": 6.164,
+    "periodo": [
+      1797218426.221488,
+      1797246937.048643
+    ],
+    "primero": "2026-12-14T03:20:18.439193+0000",
+    "ultimo": "2026-12-14T11:15:43.213017+0000",
+    "uptime": [
+      275746,
+      304271
+    ]
+  },
+  "suricata_generacion": {
+    "delta_kernel_drops": 0,
+    "delta_kernel_drops_ampliado": 0,
+    "delta_kernel_drops_atribuible": 0,
+    "delta_kernel_packets": 14775374,
+    "errors": [
+      0,
+      0
+    ],
+    "estado": "presente",
+    "eventos": 3559,
+    "eventos_usados": 3528,
+    "falta_evidencia": [],
+    "hueco_maximo_admitido_s": 16,
+    "hueco_maximo_s": 8.004,
+    "intervalo_stats_s": 8,
+    "intervalos_con_perdida": [],
+    "kernel_drops": [
+      0,
+      0
+    ],
+    "kernel_packets": [
+      58631465,
+      73406839
+    ],
+    "muestra_antes_s": 4.442,
+    "muestra_despues_s": 2.563,
+    "periodo": [
+      1797218710.933347,
+      1797246924.647342
+    ],
+    "primero": "2026-12-14T03:25:06.491035+0000",
+    "ultimo": "2026-12-14T11:15:27.210697+0000",
+    "uptime": [
+      276034,
+      304255
+    ]
+  },
+  "suricata_recorte": {
+    "delta_kernel_drops": null,
+    "delta_kernel_drops_ampliado": 0,
+    "delta_kernel_drops_atribuible": 0,
+    "delta_kernel_packets": 14886568,
+    "errors": [
+      0,
+      0
+    ],
+    "estado": "insuficiente",
+    "eventos": 3559,
+    "eventos_usados": 3559,
+    "falta_evidencia": [
+      "sin muestra en o antes del inicio"
+    ],
+    "hueco_maximo_admitido_s": 16,
+    "hueco_maximo_s": 8.004,
+    "intervalo_stats_s": 8,
+    "intervalos_con_perdida": [],
+    "kernel_drops": [
+      0,
+      0
+    ],
+    "kernel_packets": [
+      58525167,
+      73411735
+    ],
+    "motivo": "sin muestra en o antes del inicio",
+    "muestra_antes_s": null,
+    "muestra_despues_s": null,
+    "periodo": [
+      1797218426.221488,
+      1797246937.048643
+    ],
+    "primero": "2026-12-14T03:21:06.447647+0000",
+    "ultimo": "2026-12-14T11:15:35.211874+0000",
+    "uptime": [
+      275794,
+      304263
+    ]
+  },
+  "tiempo": {
+    "ejemplos_sinteticos": {
+      "adelantada": [
+        "clientes:medicion_vencida"
+      ],
+      "antigua": [
+        "clientes:medicion_vencida"
+      ],
+      "no_finita": [
+        "clientes:medicion_vencida",
+        "clientes:seguimiento_perdido"
+      ]
+    },
+    "entre_registros_s": 13.995748,
+    "mtime_menos_registro_ms": 5.072,
+    "veto_menos_mtime_s": 12.54222
+  },
+  "tramas": 14906136
+}
