@@ -23,7 +23,13 @@ def test_sondeo_cubre_el_margen_previo_del_archivador():
     assert "--margen-previo $MARGEN_PREVIO_ARCH_S" in t
     espera = re.search(r"T_SONDEO \+ MARGEN_PREVIO_ARCH_S \+ (\d+) \+ (\d+)", t)
     assert espera and int(espera.group(1)) >= av.ROTACION_S
-    assert t.index("T_SONDEO=") < t.index("archivar_v2.py --ejecucion")
+    directo = t.index("ARCH_CMD=archivar_v2.py")
+    contenido = t.index('ARCH_CMD="../operacion/contencion_v2.py ')
+    inicio = t.index("setsid nohup python3 $ARCH_CMD --ejecucion $ID")
+    assert t.index("T_SONDEO=") < espera.start() < directo < contenido < inicio
+    assert "--margen-previo $MARGEN_PREVIO_ARCH_S" in t[inicio:].splitlines()[0]
+    control = (RAIZ / "operacion" / "contencion_v2.py").read_text(encoding="utf-8")
+    assert control.index('"archivar_v2.py"') < control.index('str(arch),*argv,"--limites-v10"')
     assert m >= 0
 
 
