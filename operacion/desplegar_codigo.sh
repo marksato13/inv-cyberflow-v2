@@ -32,7 +32,7 @@ for h in sensor1 clientes; do
   $SSH "$h" "$instalar"
 done
 dns_sha=$(sha256sum "$registrador")
-ssh -o BatchMode=yes dcadmin@10.10.10.20 "python3 -B -c '
+codigo_dns=$(cat <<'PY_REMOTO'
 import hashlib
 import os
 from pathlib import Path
@@ -61,4 +61,6 @@ try:
 finally:
     Path(temporal).unlink(missing_ok=True)
 print(hashlib.sha256(registrador.read_bytes()).hexdigest(), registrador)
-' '$VER' '${dns_sha%% *}'" < "$registrador"
+PY_REMOTO
+)
+ssh -o BatchMode=yes dcadmin@10.10.10.20 "python3 -B -c '$codigo_dns' '$VER' '${dns_sha%% *}'" < "$registrador"
