@@ -389,6 +389,8 @@ class Vigia:
             r = dict(ok=False, razones=["medicion_o_plan_ausente:" + type(e).__name__])
         self.presupuesto_previo = actual
         self.registrar_archivo("presupuesto.jsonl", **r)
+        for alerta in r.get("alertas", []):
+            self.registrar("alerta_presupuesto", **alerta)
         if r["ok"]:
             return True
         motivo = "presupuesto:" + ",".join(r["razones"])

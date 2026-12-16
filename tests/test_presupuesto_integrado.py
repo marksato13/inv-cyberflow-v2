@@ -1,4 +1,4 @@
-import json,sys,subprocess,time
+import json,sys,subprocess,tempfile,time
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -62,7 +62,7 @@ class IntegracionPresupuesto(unittest.TestCase):
     name="manifiesto.json" if "manifiesto.json" in cmd[-1] else "estado.json"
     return (ar.dir/name).read_text()
    if tipo=="ausente":raise OSError("sin medicion")
-   return json.dumps({"libre":0 if tipo=="espacio" else 1000000,"dispositivo":1,"epoch":1000,"consumos":{"datos":0}})
+   return json.dumps({"libre":0 if tipo in ("espacio", "fallo_parada") else 1000000,"dispositivo":1,"epoch":1000,"consumos":{"datos":0}})
   v=vg.Vigia(a,ejecutor=comando,reloj=lambda:1000)
   v.presupuesto_previo={"sensor":{"libre":2000000,"dispositivo":1,"epoch":990,"consumos":{"datos":0}}}
   self.assertFalse(v.paso())
@@ -78,7 +78,6 @@ class IntegracionPresupuesto(unittest.TestCase):
   self.assertTrue(recibo["generacion_confirmada"])
   self.assertTrue(any(cmd[1]=="clientes" for cmd in calls))
  def test_espacio_insuficiente(self):self.caso("espacio")
- def test_crecimiento_excesivo(self):self.caso("crecimiento")
  def test_medicion_ausente(self):self.caso("ausente")
  def test_fallo_respuesta_durante_parada(self):self.caso("fallo_parada")
 
@@ -130,11 +129,47 @@ class CrecimientoPresupuesto(unittest.TestCase):
  def test_llenado_sostenido_acumula_excesos(self):
   self.assertTrue(self.muestra(0, 4096)["ok"])
   self.assertTrue(self.muestra(15, 4071)["ok"])
-  self.assertEqual(self.muestra(30, 4046)["razones"], ["s:crecimiento_excesivo"])
+  decision = self.muestra(30, 4046)
+  self.assertTrue(decision["ok"])
+  self.assertEqual(decision["alertas"][0]["motivo"], "crecimiento_excesivo")
+
+ def test_rafagas_de_srvdmz_y_clientes_alertan_sin_parar(self):
+  for montaje, consumo, intervalo in (("srvdmz", 117_000_000, 3),
+                                       ("clientes", 62_857_216, 14)):
+   with self.subTest(montaje=montaje):
+    self.plan["montajes"][0]["id"] = montaje
+    previo = dict(libre=4096 * self.mib, epoch=1000, dispositivo=1, consumos={"datos": 0})
+    actual = dict(previo, libre=previo["libre"] - consumo, epoch=1000 + intervalo)
+    decision = pv.evaluar(self.plan, {montaje: actual}, {montaje: previo}, actual["epoch"])
+    self.assertTrue(decision["ok"])
+    self.assertEqual(decision["razones"], [])
+    alerta, = decision["alertas"]
+    self.assertEqual(alerta["motivo"], "crecimiento_excesivo")
+    self.assertEqual(alerta["montaje"], montaje)
+    self.assertEqual(alerta["intervalo_s"], intervalo)
+    self.assertEqual(alerta["libre_previo"] - alerta["libre"], consumo)
+
+ def test_vigia_registra_alerta_sin_solicitar_parada(self):
+  self.muestra(0, 4096)
+  decision = self.muestra(3, 3984)
+  with tempfile.TemporaryDirectory() as carpeta:
+   plan = Path(carpeta) / "plan.json"
+   registro = Path(carpeta) / "vigia.jsonl"
+   plan.write_text(json.dumps(self.plan))
+   with patch.object(pv, "ciclo", return_value=({}, decision)):
+    vigia = vg.Vigia(SimpleNamespace(presupuesto_plan=plan, registro=registro))
+    self.assertTrue(vigia.presupuesto())
+    self.assertFalse(vigia.detenido)
+   self.assertEqual(json.loads(registro.read_text())["tipo"], "alerta_presupuesto")
+   self.assertEqual(json.loads((plan.parent / "presupuesto.jsonl").read_text())["alertas"],
+                    decision["alertas"])
 
  def test_espacio_insuficiente_durante_rafaga(self):
   self.assertTrue(self.muestra(0, 830)["ok"])
-  self.assertEqual(self.muestra(15, 814)["razones"], ["s:espacio_insuficiente"])
+  decision = self.muestra(3, 798)
+  self.assertFalse(decision["ok"])
+  self.assertEqual(decision["razones"], ["s:espacio_insuficiente"])
+  self.assertEqual(decision["alertas"][0]["motivo"], "crecimiento_excesivo")
 
  def test_perdida_de_seguimiento_durante_rafaga(self):
   self.assertTrue(self.muestra(0, 4096)["ok"])

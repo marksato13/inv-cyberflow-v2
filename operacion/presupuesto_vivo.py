@@ -150,7 +150,7 @@ def exceso_consumo(anterior, libre, segundos, tasa):
     return max(0, anterior.get("exceso_consumo_bytes", 0) + consumido - tasa * segundos)
 
 def evaluar(plan,actual,previo,ahora):
-    validar(plan);razones=[];detalle={}
+    validar(plan);razones=[];alertas=[];detalle={}
     for m in plan["montajes"]:
         key=m["id"];a=actual.get(key)
         if not isinstance(a,dict):
@@ -193,9 +193,15 @@ def evaluar(plan,actual,previo,ahora):
                     detalle[key]["exceso_consumo_bytes"] = exceso
                     limite = min(MAX_RAFAGA_BYTES, MAX_RAFAGA_SEGUNDOS * tasa)
                     if exceso > limite:
-                        razones.append(key + ":crecimiento_excesivo")
+                        alertas.append(dict(
+                            montaje=key, motivo="crecimiento_excesivo",
+                            epoch_previo=ant["epoch"], epoch=a["epoch"], intervalo_s=dt,
+                            libre_previo=ant["libre"], libre=a["libre"],
+                            tasa_max_bytes_s=tasa, exceso_consumo_bytes=exceso,
+                            limite_rafaga_bytes=limite,
+                        ))
         except (KeyError,TypeError,ValueError):razones.append(key+":medicion_invalida")
-    return dict(ok=not razones,razones=razones,montajes=detalle)
+    return dict(ok=not razones,razones=razones,alertas=alertas,montajes=detalle)
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("plan",type=Path);a=ap.parse_args()
