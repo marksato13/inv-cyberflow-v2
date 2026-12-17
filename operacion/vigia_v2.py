@@ -5,10 +5,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import shlex
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -88,7 +90,7 @@ def enlace(raw: str) -> tuple[bool | None, int | None]:
 
 
 class Vigia:
-    def __init__(self, a, ejecutor=ejecutar, reloj=time.time, dormir=time.sleep):
+    def __init__(self, a, ejecutor=ejecutar, reloj=time.time, dormir=time.sleep, monotono=time.monotonic):
         self.a, self.ejecutor, self.reloj, self.dormir = a, ejecutor, reloj, dormir
         self.fallos = 0
         self.detenido = False
@@ -97,6 +99,60 @@ class Vigia:
         self.previos = {}
         self.ultimo_control = None
         self.ultimo_control_temporal = None
+        self.inicio_vigia = self.reloj() - 600
+        self.fin_archivador = None
+        self.presupuesto_fallos = {}
+        self.presupuesto_remediacion = {}
+        self.monotono = monotono
+
+    def presupuesto_vivo(self, plan, resultado):
+        import presupuesto_vivo as pv
+
+        ahora = self.monotono()
+        anterior = self.presupuesto_fallos
+        fallos = {}
+        razones = []
+        alertas = resultado.setdefault("alertas", [])
+        fondos = {a["montaje"] for a in alertas if a["motivo"] == "crecimiento_no_atribuido"}
+        por_montaje = {razon.split(":", 1)[0]: razon for razon in resultado["razones"]}
+        for m in plan["montajes"]:
+            key = m["id"]
+            detalle = resultado.get("montajes", {}).get(key)
+            if detalle is None:
+                motivo = por_montaje.get(key, key + ":medicion_ausente")
+            else:
+                libre, reserva = detalle["libre"], detalle["reserva"]
+                motivo = None
+                cerca = libre < reserva + plan["max_hueco_s"] * m["max_consumo_bytes_s"]
+                if libre < reserva or ((cerca or key in fondos) and
+                                       ahora - self.presupuesto_remediacion.get(key, -float("inf"))
+                                       >= pv.TOLERANCIA_MEDICION_S):
+                    self.presupuesto_remediacion[key] = ahora
+                    try:
+                        remediacion = pv.remediar(m, self.ejecutor, self.inicio_vigia)
+                    except Exception as exc:
+                        remediacion = dict(error=type(exc).__name__)
+                    detalle["remediacion"] = remediacion
+                    self.registrar("remediacion_presupuesto", montaje=key, **remediacion)
+                    try:
+                        libre = pv.medir_libre(m, self.ejecutor)
+                    except Exception as exc:
+                        motivo = key + ":medicion_posremediacion_invalida"
+                        detalle["error_posremediacion"] = type(exc).__name__
+                    else:
+                        detalle["libre_posremediacion"] = libre
+                        if libre < reserva:
+                            razones.append(key + ":reserva_real_insuficiente")
+            if motivo is not None:
+                desde = anterior.get(key, ahora)
+                fallos[key] = desde
+                duracion = ahora - desde
+                alertas.append(dict(montaje=key, motivo=motivo.split(":", 1)[1], duracion_s=duracion))
+                if duracion > pv.TOLERANCIA_MEDICION_S:
+                    razones.append(motivo)
+        self.presupuesto_fallos = fallos
+        resultado.update(ok=not razones, razones=razones)
+        return resultado
 
     def control_temporal(self) -> bool:
         directorio = getattr(self.a, "control_tiempo_dir", None)
@@ -319,7 +375,8 @@ class Vigia:
         if reg.get("enlace_valido") is False:
             self.parar("enlace_invalido")
             return False
-        if reg["libre_gb"] is not None and reg["libre_gb"] < getattr(self.a, "libre_minimo_gb", 4):
+        if (not getattr(self.a, "contencion_v10", False) and reg["libre_gb"] is not None
+                and reg["libre_gb"] < getattr(self.a, "libre_minimo_gb", 4)):
             self.parar("espacio")
             return False
         return True
@@ -384,7 +441,11 @@ class Vigia:
                             or getattr(self.a, "supervision_cada_s", 300) != fases_v2.POLITICA_C13["periodo_s"]):
                         raise ValueError("contrato_c13")
                     self.c13_sha = esperado
-            actual,r = pv.ciclo(plan,self.ejecutor,getattr(self,"presupuesto_previo",None),self.reloj)
+            if v10:
+                actual,r = pv.ciclo(plan,self.ejecutor,getattr(self,"presupuesto_previo",None),self.reloj,vivo=True)
+                r = self.presupuesto_vivo(plan, r)
+            else:
+                actual,r = pv.ciclo(plan,self.ejecutor,getattr(self,"presupuesto_previo",None),self.reloj)
         except Exception as e:
             r = dict(ok=False, razones=["medicion_o_plan_ausente:" + type(e).__name__])
         self.presupuesto_previo = actual
@@ -460,6 +521,7 @@ class Vigia:
             return False
         self.consultar_fin()
         if estado.get("estado") == "terminado":
+            self.fin_archivador = epoch(estado["utc"])
             self.registrar("archivador_terminado")
             return False
         if estado.get("estado") != "ok":
@@ -498,6 +560,20 @@ class Vigia:
         return 1 if self.detenido else 0
 
 
+def recibo_fin(directorio, a, rc, fin_archivador):
+    datos = dict(ejecucion=a.ejecucion, pid=os.getpid(), compromiso=a.presupuesto_sha256,
+                 rc=rc, fin_archivador=fin_archivador, epoch=time.time())
+    with tempfile.NamedTemporaryFile(mode="w", dir=directorio, delete=False) as f:
+        temporal = Path(f.name)
+        try:
+            json.dump(datos, f)
+            f.flush()
+            os.fsync(f.fileno())
+            os.link(temporal, directorio/"fin-vigia-c49.json")
+        finally:
+            temporal.unlink()
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--presupuesto-sha256")
@@ -528,11 +604,14 @@ def main() -> int:
                 Path(a.registro)!=directorio/"vigia.jsonl" or
                 Path(a.presupuesto_plan)!=directorio/"presupuesto-plan.json"):
             p.error("entorno_de_atencion_invalido")
-    rc=Vigia(a).correr()
+    vigia = Vigia(a)
+    rc = vigia.correr()
     if a.atender_aborto and rc:
         # Como el vigía, se ejecuta en la sesión desacoplada del lanzador.
         atencion_aborto.atender(directorio,a.ejecucion,a.presupuesto_sha256,
                                 Path.home()/"cyberflow-v2/CAPTURA_EN_CURSO")
+    if a.atender_aborto:
+        recibo_fin(directorio, a, rc, vigia.fin_archivador)
     return rc
 
 

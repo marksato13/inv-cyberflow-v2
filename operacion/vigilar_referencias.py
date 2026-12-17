@@ -124,7 +124,6 @@ class Vigilante:
                 continue
             if not m["proceso"]:
                 self.incidente(equipo, "proceso_caido")
-            urgente = False
             if getattr(self.a,"contencion_v10",False):
                 techo = 20258491257 if equipo=="srvdmz" else 73498402
                 inicial = self.fondos.setdefault(equipo,m["libre_b"]+sum(max(b,0) for b in m["bytes"]))
@@ -134,15 +133,13 @@ class Vigilante:
                     reserva=fila["reserva"]
                     techo=fila["partidas"]["extremo" if equipo=="srvdmz" else "dns"]["bytes"]//len(m["bytes"])
                 if any(b<0 or b>=techo for b in m["bytes"]):
-                    urgente = True
-                    self.incidente(equipo,"referencia_fuera_de_cota")
+                    self.escribir(tipo="alerta_presupuesto", equipo=equipo,
+                                  motivo="referencia_fuera_de_cota", techo=techo, bytes=m["bytes"])
                 if m["libre_b"] < reserva + max(0,techo*len(m["bytes"])-sum(m["bytes"])):
-                    urgente = True
-                    self.incidente(equipo,"reserva_en_riesgo",reserva=reserva)
-                if equipo=="srvdmz":
-                    parar=lambda ident,ejec: ejec("srvdmz","sudo -n systemctl stop cf-v2-ext-"+ident.lower())[0]
-                minimo=max(minimo,reserva/1e9)
-            if urgente or m["libre_b"] < minimo * 1e9:
+                    self.escribir(tipo="alerta_presupuesto", equipo=equipo,
+                                  motivo="reserva_proyectada_en_riesgo", reserva=reserva, libre=m["libre_b"])
+                # El vigía mide el montaje, remedia y coordina la parada de la captura.
+            elif m["libre_b"] < minimo * 1e9:
                 rc = parar(self.a.ejecucion, self.ejecutor)
                 self.parados.add(equipo)
                 self.incidente(equipo, "espacio_bajo", libre_b=m["libre_b"], minimo_gb=minimo,
