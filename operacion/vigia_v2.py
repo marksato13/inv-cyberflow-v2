@@ -99,7 +99,7 @@ class Vigia:
         self.previos = {}
         self.ultimo_control = None
         self.ultimo_control_temporal = None
-        self.inicio_vigia = self.reloj() - 600
+        self.inicio_vigia = None
         self.fin_archivador = None
         self.presupuesto_fallos = {}
         self.presupuesto_remediacion = {}
@@ -108,6 +108,12 @@ class Vigia:
     def presupuesto_vivo(self, plan, resultado):
         import presupuesto_vivo as pv
 
+        if self.inicio_vigia is None:
+            self.inicio_vigia = self.reloj() - 600
+            ident = getattr(self.a, "ejecucion", "")
+            if re.fullmatch(r"V2-C49-[0-9]{8}T[0-9]{6}Z", ident):
+                inicio = dt.datetime.strptime(ident, "V2-C49-%Y%m%dT%H%M%SZ")
+                self.inicio_vigia = min(self.inicio_vigia, inicio.replace(tzinfo=dt.timezone.utc).timestamp())
         ahora = self.monotono()
         anterior = self.presupuesto_fallos
         fallos = {}
