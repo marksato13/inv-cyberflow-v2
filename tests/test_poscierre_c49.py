@@ -69,9 +69,14 @@ class Casos(unittest.TestCase):
         raise AssertionError(instruccion)
 
     def veto(self):
-        v=vg.Vigia(self.args,ejecutor=self.doble,reloj=lambda:1000,dormir=lambda s:None)
-        self.assertEqual(v.correr(),1)
-        r=json.loads((self.d/"presupuesto.jsonl").read_bytes())
+        monotono=0
+        v=vg.Vigia(self.args,ejecutor=self.doble,reloj=lambda:1000,dormir=lambda s:None,
+                   monotono=lambda:monotono)
+        self.assertTrue(v.presupuesto())
+        self.assertFalse(any(" parar " in x for x in self.llamadas))
+        monotono=601
+        self.assertFalse(v.presupuesto())
+        r=json.loads((self.d/"presupuesto.jsonl").read_bytes().splitlines()[-1])
         self.assertEqual(r['razones'],["clientes:medicion_vencida"])
         self.assertFalse(any("touch " in x and "PERMISO" in x for x in self.llamadas))
         self.assertTrue(any(" parar " in x for x in self.llamadas))
@@ -108,12 +113,12 @@ class Casos(unittest.TestCase):
         self.assertEqual([x.get("epoch") for x in r["adquisicion"]],[1000]*3+[None])
         self.assertEqual(r["adquisicion"][-1]["error"],"TimeoutError")
 
-    def test_sin_espera_ni_segundo_intento(self):
+    def test_reintento_hasta_agotar_gracia(self):
         self.marca=939.8
         r=self.veto()
         self.assertEqual(r["adquisicion"][3]["estado"],"antigua")
-        self.assertEqual(sum("consumos={}" in x for x in self.llamadas),6)
-        self.assertEqual(sum("comprobar(" in x for x in self.llamadas),1)
+        self.assertEqual(sum("consumos={}" in x for x in self.llamadas),12)
+        self.assertEqual(sum("comprobar(" in x for x in self.llamadas),2)
 
     def test_candado_ajeno(self):
         self.veto()
